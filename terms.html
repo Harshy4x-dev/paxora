@@ -5,602 +5,216 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08121e">
-  <meta name="description" content="Terms of Service for PAXORA. Understand the terms that apply when using our services.">
-  <title>Terms of Service — PAXORA</title>
-
+  <meta name="description" content="Terms and conditions for using the PAXORA website and engaging our creative and technology services.">
+  <title>Terms & Conditions | PAXORA</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="manifest" href="/site.webmanifest">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --bg: #08121e;
-      --text: #f5f8fc;
-      --muted: #a7b4c5;
-      --accent: #53d6c2;
-      --border: rgba(255,255,255,.13);
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.8;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .ambient {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 10% 15%, rgba(31,130,133,.17), transparent 40%),
-        radial-gradient(ellipse at 90% 60%, rgba(57,91,160,.13), transparent 42%),
-        #08121e;
-    }
-
-    .container {
-      width: min(1000px, 90%);
-      margin: auto;
-    }
-
-    header {
-      padding: 24px 0;
-      border-bottom: 1px solid rgba(255,255,255,.07);
-    }
-
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 850;
-      letter-spacing: 3px;
-    }
-
-    .logo span { color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      gap: 25px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .nav-links a:hover,
-    footer a:hover { color: var(--accent); }
-
-    .glass {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 21px;
-      border: 1px solid rgba(255,255,255,.3);
-      border-radius: 100px;
-      color: white;
-      background: rgba(255,255,255,.045);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      backdrop-filter: blur(24px) saturate(180%);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,.2);
-      transition: .3s ease;
-    }
-
-    .glass:hover {
-      background: rgba(255,255,255,.09);
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .hero {
-      padding: 100px 0 65px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: clamp(42px, 7vw, 70px);
-      letter-spacing: -3px;
-      line-height: 1.1;
-      margin-bottom: 20px;
-    }
-
-    h1 span { color: var(--accent); }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 650px;
-      font-size: 15px;
-    }
-
-    .updated {
-      display: inline-block;
-      margin-top: 22px;
-      color: #8190a2;
-      font-size: 12px;
-    }
-
-    .content {
-      padding: 65px 0 100px;
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 55px;
-      align-items: start;
-    }
-
-    .toc {
-      position: sticky;
-      top: 25px;
-      padding: 22px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: rgba(255,255,255,.025);
-    }
-
-    .toc h3 {
-      color: var(--accent);
-      font-size: 11px;
-      letter-spacing: 2px;
-      margin-bottom: 16px;
-    }
-
-    .toc a {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-      padding: 7px 0;
-    }
-
-    .toc a:hover { color: var(--accent); }
-
-    .legal-section {
-      padding-bottom: 35px;
-      margin-bottom: 35px;
-      border-bottom: 1px solid rgba(255,255,255,.09);
-      scroll-margin-top: 30px;
-    }
-
-    .legal-section:last-child {
-      border-bottom: none;
-    }
-
-    h2 {
-      font-size: 22px;
-      margin-bottom: 15px;
-      letter-spacing: -.5px;
-    }
-
-    .legal-section p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 13px;
-    }
-
-    .legal-section ul {
-      padding-left: 22px;
-      color: var(--muted);
-      font-size: 14px;
-      margin: 12px 0;
-    }
-
-    .legal-section li { margin-bottom: 8px; }
-
-    .legal-section strong { color: #eaf4f5; }
-
-    .notice {
-      border: 1px solid rgba(83,214,194,.25);
-      border-radius: 15px;
-      padding: 20px;
-      background: rgba(83,214,194,.045);
-      margin-top: 20px;
-    }
-
-    .notice p { margin: 0; }
-
-    footer {
-      padding: 30px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    footer p,
-    footer a {
-      color: #8290a1;
-      font-size: 12px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    @media(max-width: 760px) {
-      .nav-links { display: none; }
-
-      .content {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .toc {
-        position: static;
-      }
-
-      .toc div {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0 15px;
-      }
-
-      .footer-inner {
-        justify-content: center;
-        text-align: center;
-      }
-
-      .footer-links { justify-content: center; }
-    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{--bg:#08121e;--text:#f4f7fa;--muted:#a6b4c2;--accent:#53d6c2;--line:rgba(255,255,255,.11)}
+    body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1050px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,18,30,.78);backdrop-filter:blur(22px);border-bottom:1px solid var(--line)}
+    nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .wordmark{font-size:25px;font-weight:850;letter-spacing:2px}
+    .wordmark span{color:var(--accent)}
+    .navlinks{display:flex;gap:22px;align-items:center;white-space:nowrap;font-size:13px;color:var(--muted)}
+    .navlinks a:hover,.footer-links a:hover{color:var(--accent)}
+    .hero{padding:85px 0 45px}
+    .eyebrow{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:3px;text-transform:uppercase}
+    h1{font-size:clamp(42px,7vw,68px);letter-spacing:-2.5px;line-height:1.12;margin:15px 0}
+    .hero p{color:var(--muted);max-width:650px}
+    .updated{font-size:12px;color:var(--muted);margin-top:18px}
+    .content{max-width:790px;padding-bottom:100px}
+    .content section{padding:25px 0;border-bottom:1px solid var(--line)}
+    h2{font-size:21px;margin-bottom:10px}
+    .content p,.content li{font-size:14px;color:var(--muted)}
+    .content p+p{margin-top:12px}
+    .content ul{padding-left:22px;margin-top:12px}
+    .content li{margin-bottom:7px}
+    .content a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .notice{padding:18px;border:1px solid rgba(83,214,194,.25);border-radius:13px;background:rgba(83,214,194,.045);margin-top:20px}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-links{display:flex;gap:17px;flex-wrap:wrap}
+    @media(max-width:760px){nav{padding:16px 0;align-items:flex-start;flex-direction:column}.navlinks{width:100%;overflow-x:auto;padding-bottom:5px;gap:18px}.hero{padding:65px 0 35px}}
   </style>
 </head>
-
 <body>
-  <div class="ambient"></div>
-
-  <header>
-    <div class="container">
-      <nav>
-        <a href="index.html" class="logo">PAXORA<span>.</span></a>
-
-        <div class="nav-links">
-          <a href="index.html">Home</a>
-          <a href="services.html">Services</a>
-          <a href="about.html">About</a>
-          <a href="portfolio.html">Portfolio</a>
-          <a href="contact.html">Contact</a>
-        </div>
-
-        <a href="contact.html" class="glass">Let's Talk ↗</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="eyebrow">LEGAL INFORMATION</div>
-        <h1>Terms of <span>Service.</span></h1>
-        <p>
-          These terms explain the general conditions that apply
-          when you use PAXORA's website or engage our creative,
-          digital and technology services.
-        </p>
-        <span class="updated">Last updated: December 15, 2026</span>
+<header>
+  <div class="container">
+    <nav>
+      <a class="wordmark" href="/">PAX<span>ORA</span></a>
+      <div class="navlinks">
+        <a href="/">Home</a>
+        <a href="/services.html">Services</a>
+        <a href="/portfolio.html">Portfolio</a>
+        <a href="/about.html">About</a>
+        <a href="/pricing.html">Pricing</a>
+        <a href="/contact.html">Contact</a>
       </div>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow">Working together, clearly</div>
+    <h1>Terms &<br>Conditions.</h1>
+    <p>Please read these terms before using our website or engaging PAXORA for creative, digital or technology services.</p>
+    <div class="updated">Last updated: December 15, 2026</div>
+  </section>
+
+  <article class="content">
+    <section>
+      <h2>1. Introduction</h2>
+      <p>These Terms and Conditions apply to your use of the PAXORA website and the services we provide.</p>
+      <p>In this document, "PAXORA", "we", "us" and "our" refer to the PAXORA brand. "You" and "your" refer to anyone visiting our website, making an enquiry or engaging our services.</p>
+      <p>By using this website, you agree to follow these terms. A separate written proposal or service agreement may contain additional terms for a particular project.</p>
     </section>
 
-    <div class="container content">
-      <aside class="toc">
-        <h3>ON THIS PAGE</h3>
-        <div>
-          <a href="#acceptance">1. Acceptance</a>
-          <a href="#services">2. Our Services</a>
-          <a href="#clients">3. Client Responsibilities</a>
-          <a href="#payments">4. Payments</a>
-          <a href="#timelines">5. Timelines</a>
-          <a href="#revisions">6. Revisions</a>
-          <a href="#ownership">7. Intellectual Property</a>
-          <a href="#third-party">8. Third Parties</a>
-          <a href="#maintenance">9. Maintenance</a>
-          <a href="#acceptable-use">10. Acceptable Use</a>
-          <a href="#liability">11. Liability</a>
-          <a href="#termination">12. Termination</a>
-          <a href="#changes">13. Changes</a>
-          <a href="#contact">14. Contact</a>
-        </div>
-      </aside>
+    <section>
+      <h2>2. Our Services</h2>
+      <p>PAXORA offers creative and technology services that may include:</p>
+      <ul>
+        <li>Website and software development.</li>
+        <li>Mobile application development.</li>
+        <li>UI/UX and product design.</li>
+        <li>Branding and graphic design.</li>
+        <li>E-commerce solutions.</li>
+        <li>Digital marketing and social media management.</li>
+        <li>Content creation and SEO.</li>
+        <li>Automation and IT consultancy.</li>
+      </ul>
+      <p>The availability and scope of each service depend on the project and our agreed arrangement.</p>
+    </section>
 
-      <article>
-        <section class="legal-section" id="acceptance">
-          <h2>1. Acceptance of These Terms</h2>
-          <p>
-            By accessing the PAXORA website, requesting a quotation,
-            or engaging PAXORA for a project, you agree to these
-            Terms of Service where applicable.
-          </p>
-          <p>
-            If you do not agree with these terms, please do not
-            use our website or engage our services.
-          </p>
-        </section>
+    <section>
+      <h2>3. Enquiries and Quotations</h2>
+      <p>Submitting an enquiry does not automatically create a client relationship or guarantee that PAXORA will accept the project.</p>
+      <p>Quotations are based on the information available when they are prepared. If project requirements change, the price, scope or delivery timeline may also change.</p>
+      <p>A project is considered accepted only after the relevant scope, price, payment arrangement and other important terms have been agreed.</p>
+    </section>
 
-        <section class="legal-section" id="services">
-          <h2>2. Our Services</h2>
-          <p>
-            PAXORA provides creative, digital and technology-related
-            services. These may include:
-          </p>
-          <ul>
-            <li>Website and software development.</li>
-            <li>Mobile application development.</li>
-            <li>UI/UX and product design.</li>
-            <li>Brand identity and graphic design.</li>
-            <li>E-commerce solutions.</li>
-            <li>Digital marketing and social media services.</li>
-            <li>Content creation, SEO and optimization.</li>
-            <li>Automation and technology consultancy.</li>
-          </ul>
-          <p>
-            The exact scope of each project will be agreed upon
-            through a quotation, proposal or written project agreement.
-          </p>
-        </section>
+    <section>
+      <h2>4. Pricing and Payments</h2>
+      <p>Prices displayed on our website are indicative unless expressly stated otherwise in a written quotation.</p>
+      <p>Final project fees, payment schedules, deposits and applicable milestones will be communicated and agreed before work begins.</p>
+      <p>Unless a separate agreement states otherwise:</p>
+      <ul>
+        <li>Payments must follow the agreed schedule.</li>
+        <li>Work may be paused if an agreed payment is overdue.</li>
+        <li>Additional features or requests outside the agreed scope may attract extra charges.</li>
+        <li>Third-party expenses may be billed separately.</li>
+      </ul>
+      <p>Third-party expenses may include domain registration, hosting, software licences, subscriptions, stock assets, APIs and payment processing fees.</p>
+    </section>
 
-        <section class="legal-section" id="clients">
-          <h2>3. Client Responsibilities</h2>
-          <p>
-            Clients are expected to provide accurate information,
-            necessary materials, feedback and approvals required
-            for their projects.
-          </p>
-          <ul>
-            <li>Provide content, images, logos and other agreed materials.</li>
-            <li>Ensure they have permission to use supplied materials.</li>
-            <li>Review deliverables and provide feedback within agreed periods.</li>
-            <li>Keep communication and project instructions clear.</li>
-            <li>Make payments according to agreed terms.</li>
-          </ul>
-          <p>
-            Delays in receiving required materials or feedback may
-            affect project delivery dates.
-          </p>
-        </section>
+    <section>
+      <h2>5. Project Timelines and Delivery</h2>
+      <p>Estimated timelines will be discussed before a project begins. Delivery dates may depend on the complexity of the work, client feedback, approvals, payment and the availability of required materials.</p>
+      <p>We will communicate significant delays or changes where reasonably possible.</p>
+    </section>
 
-        <section class="legal-section" id="payments">
-          <h2>4. Pricing and Payments</h2>
-          <p>
-            Prices displayed on our website are indicative unless
-            expressly stated otherwise. Final pricing will be
-            confirmed in a quotation or project agreement.
-          </p>
-          <p>
-            Before work begins, PAXORA and the client should agree
-            on the project price, payment schedule, deliverables
-            and any additional costs.
-          </p>
-          <ul>
-            <li>Payments must follow the agreed payment schedule.</li>
-            <li>Additional work outside the agreed scope may incur extra charges.</li>
-            <li>Third-party costs may be billed separately.</li>
-            <li>Work may be paused when an agreed payment becomes overdue.</li>
-          </ul>
-          <p>
-            Refund eligibility will depend on the project agreement,
-            work already completed, applicable law and the circumstances
-            of the request. Any specific refund terms should be agreed
-            before payment.
-          </p>
-        </section>
+    <section>
+      <h2>6. Client Responsibilities</h2>
+      <p>Clients agree to:</p>
+      <ul>
+        <li>Provide accurate project information and requirements.</li>
+        <li>Supply content, assets and approvals when needed.</li>
+        <li>Ensure they have permission to use materials they provide.</li>
+        <li>Respond to reasonable requests for feedback.</li>
+        <li>Make payments according to the agreed arrangement.</li>
+        <li>Use delivered products and services lawfully.</li>
+      </ul>
+      <p>Delays in receiving required materials, decisions or approvals may affect delivery timelines.</p>
+    </section>
 
-        <section class="legal-section" id="timelines">
-          <h2>5. Project Timelines and Delivery</h2>
-          <p>
-            Estimated delivery dates will be communicated during
-            project planning. Timelines depend on project complexity,
-            availability of materials, feedback and approvals.
-          </p>
-          <p>
-            PAXORA will make reasonable efforts to meet agreed
-            deadlines and communicate significant delays.
-          </p>
-        </section>
+    <section>
+      <h2>7. Revisions and Additional Work</h2>
+      <p>Any included revisions will be described in the relevant proposal or project agreement.</p>
+      <p>Requests that significantly change the original scope, add new functionality or require substantial rework may be treated as additional work and quoted separately.</p>
+    </section>
 
-        <section class="legal-section" id="revisions">
-          <h2>6. Revisions and Additional Work</h2>
-          <p>
-            The number and type of revisions included in a project
-            should be specified in its quotation or agreement.
-          </p>
-          <p>
-            Requests that significantly change the original scope,
-            introduce new features or require substantial additional
-            work may require a revised quotation and timeline.
-          </p>
-        </section>
+    <section>
+      <h2>8. Intellectual Property</h2>
+      <p>Ownership and usage rights for project deliverables will be agreed in writing. Where applicable, final ownership may transfer after all agreed payments have been received.</p>
+      <p>Until ownership is transferred or a licence is granted, PAXORA retains rights to its original working materials, reusable tools, frameworks and processes, subject to any agreement with the client.</p>
+      <p>Clients are responsible for ensuring that materials they supply do not infringe another person's intellectual property rights.</p>
+    </section>
 
-        <section class="legal-section" id="ownership">
-          <h2>7. Intellectual Property</h2>
-          <p>
-            Ownership and usage rights for project deliverables
-            should be clearly established in the relevant project
-            agreement.
-          </p>
-          <p>
-            Unless otherwise agreed, PAXORA retains ownership of
-            its pre-existing tools, reusable code, frameworks,
-            processes, templates and internal materials.
-          </p>
-          <p>
-            Clients are responsible for ensuring they have the
-            necessary rights to materials they provide to PAXORA.
-          </p>
-          <p>
-            PAXORA may request permission to display completed
-            work in its portfolio or promotional materials.
-            Client permission will be obtained where required.
-          </p>
-        </section>
+    <section>
+      <h2>9. Third-Party Services</h2>
+      <p>Some projects may rely on external platforms, hosting providers, software, APIs or other third-party services.</p>
+      <p>Those services are governed by their own terms and policies. PAXORA cannot guarantee their continued availability, pricing, performance or policies.</p>
+    </section>
 
-        <section class="legal-section" id="third-party">
-          <h2>8. Third-Party Services</h2>
-          <p>
-            Some projects may rely on external platforms, hosting
-            providers, domain registrars, payment processors,
-            software tools or other third-party services.
-          </p>
-          <p>
-            These services may have separate terms, fees,
-            availability conditions and privacy policies.
-            PAXORA does not control independent third-party
-            services and cannot guarantee their uninterrupted
-            availability.
-          </p>
-        </section>
+    <section>
+      <h2>10. Website Use</h2>
+      <p>You agree not to:</p>
+      <ul>
+        <li>Use the website for unlawful or fraudulent purposes.</li>
+        <li>Attempt to disrupt or compromise website security.</li>
+        <li>Copy or misuse website content without permission.</li>
+        <li>Upload malicious code or harmful material.</li>
+        <li>Misrepresent your identity or authority when contacting us.</li>
+      </ul>
+      <p>We may restrict access where necessary to protect the website, our business or other users.</p>
+    </section>
 
-        <section class="legal-section" id="maintenance">
-          <h2>9. Maintenance and Support</h2>
-          <p>
-            Ongoing maintenance, updates, backups, security
-            monitoring and technical support are included only
-            where expressly agreed.
-          </p>
-          <p>
-            Projects without a maintenance agreement may require
-            a separate quote for future updates, repairs or support.
-          </p>
-        </section>
+    <section>
+      <h2>11. Confidentiality and Privacy</h2>
+      <p>Information shared during a project should be handled responsibly. Any specific confidentiality obligations should be agreed in writing.</p>
+      <p>Our handling of personal information is described in our <a href="/privacy.html">Privacy Policy</a>.</p>
+    </section>
 
-        <section class="legal-section" id="acceptable-use">
-          <h2>10. Acceptable Use</h2>
-          <p>
-            You agree not to use PAXORA's website or services
-            for unlawful, fraudulent, abusive or harmful purposes.
-          </p>
-          <p>You must not:</p>
-          <ul>
-            <li>Attempt unauthorized access to systems or accounts.</li>
-            <li>Distribute malicious software or harmful code.</li>
-            <li>Infringe the rights of other people or businesses.</li>
-            <li>Use our services to facilitate illegal activities.</li>
-            <li>Interfere with the security or operation of our website.</li>
-          </ul>
-        </section>
+    <section>
+      <h2>12. Cancellations and Refunds</h2>
+      <p>Cancellation arrangements, payments for completed work, expenses already incurred and any applicable refunds should be set out in the relevant project agreement.</p>
+      <p>Nothing in these terms removes any consumer rights or refund rights that cannot legally be excluded under applicable law.</p>
+    </section>
 
-        <section class="legal-section" id="liability">
-          <h2>11. Limitation of Liability</h2>
-          <p>
-            PAXORA will make reasonable efforts to provide services
-            professionally and according to agreed project requirements.
-          </p>
-          <p>
-            To the extent permitted by applicable law, PAXORA is
-            not responsible for indirect losses, third-party
-            platform failures, or issues caused by materials,
-            instructions or services outside its reasonable control.
-          </p>
-          <p>
-            Nothing in these terms excludes or limits liability
-            where doing so would be unlawful.
-          </p>
-        </section>
+    <section>
+      <h2>13. Limitation of Liability</h2>
+      <p>To the extent permitted by applicable law, PAXORA is not responsible for indirect or unforeseeable losses arising from the use of our website or services.</p>
+      <p>Nothing in these terms excludes liability where exclusion is prohibited by law, including liability for fraud or other legally non-excludable matters.</p>
+    </section>
 
-        <section class="legal-section" id="termination">
-          <h2>12. Termination</h2>
-          <p>
-            Either party may request to end a project in accordance
-            with the applicable project agreement.
-          </p>
-          <p>
-            Where a project is terminated, payment for completed
-            work, approved expenses and any applicable cancellation
-            terms will be handled according to the agreement and
-            applicable law.
-          </p>
-        </section>
+    <section>
+      <h2>14. Changes to These Terms</h2>
+      <p>We may update these terms as our services, website or business requirements change. The latest version will be published on this page with its updated date.</p>
+    </section>
 
-        <section class="legal-section" id="changes">
-          <h2>13. Changes to These Terms</h2>
-          <p>
-            PAXORA may update these Terms of Service as its
-            services and business practices evolve.
-          </p>
-          <p>
-            Updated terms will be published on this page with
-            a revised date. Material changes may also be
-            communicated where appropriate.
-          </p>
-        </section>
+    <section>
+      <h2>15. Applicable Law</h2>
+      <p>These terms are subject to applicable laws and regulations. The specific governing law and dispute resolution arrangements for a project should be confirmed in the relevant written agreement.</p>
+    </section>
 
-        <section class="legal-section" id="contact">
-          <h2>14. Contact</h2>
-          <p>
-            If you have questions about these Terms of Service
-            or need clarification about a project agreement,
-            contact PAXORA.
-          </p>
-
-          <div class="notice">
-            <p>
-              <strong>Get in touch</strong><br>
-              Telegram:
-              <a href="https://t.me/thepaxora?direct" style="color:#53d6c2;">
-                @thepaxora
-              </a><br>
-              WhatsApp:
-              <a href="https://wa.me/2347066281751" style="color:#53d6c2;">
-                Contact PAXORA
-              </a>
-            </p>
-          </div>
-        </section>
-
-        <div class="notice">
-          <p>
-            <strong>Important:</strong> This page is a general
-            starting template, not legal advice. Before publishing,
-            review it against PAXORA's actual business practices
-            and have a qualified Nigerian legal professional
-            review the terms, especially payment, refunds,
-            intellectual property and liability provisions.
-          </p>
-        </div>
-      </article>
-    </div>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <a href="index.html" class="logo">PAXORA<span>.</span></a>
-
-      <p>© <span id="year"></span> PAXORA. All rights reserved.</p>
-
-      <div class="footer-links">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="faq.html">FAQs</a>
-        <a href="contact.html">Contact</a>
+    <section>
+      <h2>16. Contact</h2>
+      <p>If you have questions about these Terms and Conditions, please contact us through our <a href="/contact.html">Contact page</a>.</p>
+      <div class="notice">
+        <p><strong>Important:</strong> This is a general terms template, not legal advice. Have it reviewed and adapted to your business location, client locations, payment arrangements and applicable laws before publishing it as a binding agreement.</p>
       </div>
-    </div>
-  </footer>
+    </section>
+  </article>
+</main>
 
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> PAXORA. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="/faq.html">FAQs</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/cookies.html">Cookies</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
