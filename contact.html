@@ -2,195 +2,636 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08121e">
-<meta name="description" content="Contact PAXORA for creative, design and technology projects.">
-<title>Contact — PAXORA</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#08121e;--text:#f5f8fc;--muted:#a7b4c5;--accent:#53d6c2}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
-a{color:inherit;text-decoration:none}
-.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 20%,rgba(31,130,133,.2),transparent 42%),radial-gradient(ellipse at 85% 60%,rgba(57,91,160,.19),transparent 40%),#08121e}
-.container{width:min(1100px,90%);margin:auto}
-header{padding:25px 0;border-bottom:1px solid rgba(255,255,255,.07)}
-nav{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:850;letter-spacing:3px}
-.logo span{color:var(--accent)}
-.nav-links{display:flex;gap:28px;font-size:13px;color:#d0d9e5}
-.glass{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;border:1px solid rgba(255,255,255,.35);border-radius:100px;background:rgba(255,255,255,.045);color:white;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.25),0 8px 30px rgba(0,0,0,.18);transition:.3s}
-.glass:hover{transform:translateY(-3px);border-color:var(--accent);background:rgba(255,255,255,.08)}
-main{padding:100px 0}
-.label{color:var(--accent);font-size:11px;letter-spacing:3px;font-weight:700;margin-bottom:20px}
-h1{font-size:clamp(45px,7vw,75px);letter-spacing:-3px;line-height:1.1}
-h1 span{color:var(--accent)}
-.intro{color:var(--muted);line-height:1.9;margin-top:20px;max-width:580px}
-.layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;margin-top:65px}
-.info h2{font-size:23px;margin-bottom:15px}
-.info p{color:var(--muted);font-size:14px;line-height:1.9}
-.info-item{margin-top:35px}
-.info-item small{display:block;color:var(--accent);font-size:11px;letter-spacing:2px;margin-bottom:10px}
-.contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.form{padding:35px;border:1px solid rgba(255,255,255,.13);border-radius:25px;background:rgba(255,255,255,.035);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-.form h2{font-size:24px;margin-bottom:27px}
-.field{margin-bottom:21px}
-label{display:block;font-size:12px;color:#d4deea;margin-bottom:10px}
-input,select,textarea{width:100%;padding:15px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.045);color:white;font:inherit;font-size:14px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-input::placeholder,textarea::placeholder{color:#8492a4}
-select option{background:#101e2d;color:white}
-textarea{resize:vertical;min-height:130px}
-button{width:100%;cursor:pointer;font:inherit;font-size:14px}
-.note{font-size:11px;color:#8492a4;line-height:1.7;margin-top:15px}
-footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.08)}
-.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-footer p{color:#8290a1;font-size:12px}
-.footer-social{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#a7b4c5}
-.footer-social a:hover{color:var(--accent)}
-@media(max-width:750px){.nav-links{display:none}.layout{grid-template-columns:1fr;gap:35px}main{padding:75px 0}.form{padding:25px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08121e">
+  <meta name="description" content="Contact PAXORA to discuss web development, mobile apps, branding, design and digital solutions.">
+  <title>Let's Talk | PAXORA</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <style>
+    :root {
+      --bg:#08121e;
+      --surface:#101e2d;
+      --teal:#53d6c2;
+      --white:#f4f7fa;
+      --muted:#a3b1bf;
+      --line:rgba(255,255,255,.12);
+    }
+
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      background:var(--bg);
+      color:var(--white);
+      font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      line-height:1.7;
+    }
+
+    a { color:inherit; text-decoration:none; }
+    button, input, select, textarea { font:inherit; }
+
+    .container { width:min(1160px,90%); margin:auto; }
+
+    header {
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(8,18,30,.78);
+      backdrop-filter:blur(22px);
+      -webkit-backdrop-filter:blur(22px);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav {
+      min-height:76px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:25px;
+    }
+
+    .brand {
+      font-size:1.55rem;
+      font-weight:850;
+      letter-spacing:2px;
+    }
+
+    .brand span { color:var(--teal); }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:25px;
+      font-size:.88rem;
+      color:var(--muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color:var(--teal); }
+
+    .glass-btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px 22px;
+      border-radius:30px;
+      border:1px solid rgba(255,255,255,.25);
+      background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
+      color:white;
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 8px 25px rgba(0,0,0,.15);
+      transition:.25s ease;
+      cursor:pointer;
+    }
+
+    .glass-btn:hover {
+      border-color:var(--teal);
+      background:rgba(83,214,194,.12);
+      transform:translateY(-2px);
+    }
+
+    .menu-btn {
+      display:none;
+      background:transparent;
+      border:1px solid var(--line);
+      color:white;
+      padding:9px 13px;
+      border-radius:12px;
+      font-size:1.2rem;
+    }
+
+    .hero {
+      padding:100px 0 60px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::before {
+      content:"";
+      position:absolute;
+      width:430px;
+      height:430px;
+      background:rgba(83,214,194,.09);
+      filter:blur(110px);
+      border-radius:50%;
+      top:-240px;
+      left:50%;
+      transform:translateX(-50%);
+      pointer-events:none;
+    }
+
+    .eyebrow {
+      color:var(--teal);
+      text-transform:uppercase;
+      letter-spacing:3px;
+      font-size:.75rem;
+      font-weight:750;
+    }
+
+    h1 {
+      font-size:clamp(2.8rem,7vw,5rem);
+      line-height:1.08;
+      letter-spacing:-3px;
+      margin:20px 0;
+    }
+
+    h1 span { color:var(--teal); }
+
+    .hero p {
+      max-width:650px;
+      margin:auto;
+      color:var(--muted);
+      font-size:1.02rem;
+    }
+
+    .contact-section { padding:35px 0 100px; }
+
+    .contact-grid {
+      display:grid;
+      grid-template-columns:.8fr 1.2fr;
+      gap:35px;
+      align-items:start;
+    }
+
+    .contact-info {
+      padding:30px;
+      border:1px solid var(--line);
+      border-radius:22px;
+      background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+    }
+
+    .contact-info h2 {
+      font-size:1.8rem;
+      margin:12px 0;
+    }
+
+    .contact-info > p {
+      color:var(--muted);
+      font-size:.93rem;
+      margin-bottom:28px;
+    }
+
+    .contact-item {
+      padding:17px 0;
+      border-top:1px solid var(--line);
+    }
+
+    .contact-item small {
+      color:var(--teal);
+      text-transform:uppercase;
+      letter-spacing:1.5px;
+      font-size:.7rem;
+    }
+
+    .contact-item a,
+    .contact-item strong {
+      display:block;
+      margin-top:5px;
+      font-size:1rem;
+      overflow-wrap:anywhere;
+    }
+
+    .contact-item a:hover { color:var(--teal); }
+
+    .form-panel {
+      padding:32px;
+      border:1px solid var(--line);
+      border-radius:22px;
+      background:rgba(255,255,255,.025);
+    }
+
+    .form-panel h2 {
+      font-size:1.7rem;
+      margin-bottom:8px;
+    }
+
+    .form-panel > p {
+      color:var(--muted);
+      font-size:.9rem;
+      margin-bottom:25px;
+    }
+
+    .form-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    .field { margin-bottom:18px; }
+
+    .field.full { grid-column:1/-1; }
+
+    label {
+      display:block;
+      font-size:.83rem;
+      font-weight:650;
+      margin-bottom:8px;
+    }
+
+    input, select, textarea {
+      width:100%;
+      padding:14px 15px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:#0c1927;
+      color:var(--white);
+      outline:none;
+      transition:.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color:var(--teal);
+      box-shadow:0 0 0 3px rgba(83,214,194,.09);
+    }
+
+    input::placeholder, textarea::placeholder { color:#718091; }
+
+    select option { background:#0c1927; }
+
+    textarea {
+      min-height:145px;
+      resize:vertical;
+    }
+
+    .form-note {
+      color:var(--muted);
+      font-size:.78rem;
+      margin:14px 0 20px;
+    }
+
+    .submit-btn {
+      width:100%;
+      padding:15px;
+      font-size:.95rem;
+    }
+
+    .direct-contact {
+      margin-top:25px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .direct-contact a { flex:1; }
+
+    .direct-contact .glass-btn { width:100%; }
+
+    .cta {
+      text-align:center;
+      border:1px solid var(--line);
+      border-radius:25px;
+      padding:50px 25px;
+      background:radial-gradient(circle at 50% 0%,rgba(83,214,194,.1),transparent 65%);
+    }
+
+    .cta p {
+      max-width:580px;
+      margin:12px auto 20px;
+      color:var(--muted);
+    }
+
+    footer {
+      border-top:1px solid var(--line);
+      padding:35px 0;
+      margin-top:75px;
+    }
+
+    .footer-inner {
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:20px;
+      color:var(--muted);
+      font-size:.85rem;
+    }
+
+    .footer-links {
+      display:flex;
+      flex-wrap:wrap;
+      gap:17px;
+    }
+
+    .footer-links a:hover { color:var(--teal); }
+
+    @media(max-width:850px) {
+      .menu-btn { display:block; }
+
+      .nav-links {
+        display:none;
+        position:absolute;
+        top:76px;
+        left:0;
+        width:100%;
+        padding:25px 5%;
+        background:rgba(8,18,30,.97);
+        border-bottom:1px solid var(--line);
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .nav-links.open { display:flex; }
+
+      .contact-grid { grid-template-columns:1fr; }
+    }
+
+    @media(max-width:550px) {
+      .hero { padding:80px 0 45px; }
+      h1 { letter-spacing:-1.5px; }
+      .form-grid { grid-template-columns:1fr; }
+      .field.full { grid-column:auto; }
+      .form-panel, .contact-info { padding:23px; }
+      .footer-inner { flex-direction:column; }
+    }
+  </style>
 </head>
+
 <body>
-<div class="ambient"></div>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">PAX<span>ORA</span></a>
 
-<header>
-<div class="container">
-<nav>
-<a class="logo" href="index.html">PAXORA<span>.</span></a>
-<div class="nav-links">
-<a href="index.html">Home</a>
-<a href="services.html">Services</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-</div>
-<a class="glass" href="#enquiry">Let's Talk ↗</a>
-</nav>
-</div>
-</header>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
 
-<main>
-<div class="container">
-<div class="label">LET'S CONNECT</div>
-<h1>Let's talk about<br><span>your next idea.</span></h1>
-<p class="intro">Whether you have a clear project brief or just an idea you're exploring, we'd love to hear from you.</p>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="collective.html">Collective</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html" class="glass-btn active">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
 
-<div class="layout">
-<div class="info">
-<h2>Start a conversation.</h2>
-<p>Tell us what you're looking to create. We'll discuss your goals and the best way to bring your project to life.</p>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Start something meaningful</div>
+        <h1>Let's talk about<br><span>your next idea.</span></h1>
+        <p>
+          Have a project, business idea or challenge in mind?
+          Tell us what you're looking to achieve. We'd love to hear from you.
+        </p>
+      </div>
+    </section>
 
-<div class="info-item">
-<small>WHATSAPP</small>
-<p>Chat directly with PAXORA on WhatsApp.</p>
-<div class="contact-links">
-<a class="glass" href="https://wa.me/2347066281751" target="_blank" rel="noopener">WhatsApp ↗</a>
-</div>
-</div>
+    <section class="contact-section">
+      <div class="container contact-grid">
 
-<div class="info-item">
-<small>TELEGRAM</small>
-<p>Prefer Telegram? Connect with us directly.</p>
-<div class="contact-links">
-<a class="glass" href="https://t.me/thepaxora?direct" target="_blank" rel="noopener">Telegram ↗</a>
-</div>
-</div>
+        <aside class="contact-info">
+          <div class="eyebrow">Get in touch</div>
+          <h2>Let's connect.</h2>
+          <p>
+            Choose the channel that works best for you.
+            You can also send your project details using the enquiry form.
+          </p>
 
-<div class="info-item">
-<small>OUR APPROACH</small>
-<p>Every project begins with understanding your goals, your audience and the outcome you want to achieve.</p>
-</div>
+          <div class="contact-item">
+            <small>WhatsApp</small>
+            <a href="https://wa.me/2347066281751" target="_blank" rel="noopener noreferrer">
+              +234 706 628 1751
+            </a>
+          </div>
 
-<div class="info-item">
-<small>WORKING HOURS</small>
-<p>By appointment and project arrangement.</p>
-</div>
-</div>
+          <div class="contact-item">
+            <small>Telegram</small>
+            <a href="https://t.me/thepaxora?direct" target="_blank" rel="noopener noreferrer">
+              @thepaxora
+            </a>
+          </div>
 
-<form class="form" id="enquiry">
-<h2>Tell us about your project.</h2>
+          <div class="contact-item">
+            <small>Our approach</small>
+            <strong>Understand. Plan. Create. Deliver.</strong>
+          </div>
 
-<div class="field">
-<label for="name">Your name</label>
-<input id="name" name="name" placeholder="Enter your full name" required>
-</div>
+          <div class="contact-item">
+            <small>Who we work with</small>
+            <strong>Individuals, startups and businesses.</strong>
+          </div>
+        </aside>
 
-<div class="field">
-<label for="email">Email address</label>
-<input id="email" name="email" type="email" placeholder="you@example.com" required>
-</div>
+        <div class="form-panel">
+          <div class="eyebrow">Project enquiry</div>
+          <h2>Tell us what you need.</h2>
+          <p>
+            Complete the details below. Your message will be prepared
+            in WhatsApp so you can review and send it.
+          </p>
 
-<div class="field">
-<label for="service">What service do you need?</label>
-<select id="service" name="service" required>
-<option value="">Select a service</option>
-<option>Web & Software Development</option>
-<option>Branding & Graphic Design</option>
-<option>UI/UX Design</option>
-<option>Digital Marketing & SEO</option>
-<option>Social Media & Content</option>
-<option>Mobile App Development</option>
-<option>Technology Solutions</option>
-<option>Other / Not sure yet</option>
-</select>
-</div>
+          <form id="contactForm">
+            <div class="form-grid">
 
-<div class="field">
-<label for="budget">Estimated budget</label>
-<select id="budget" name="budget">
-<option value="">Select your budget</option>
-<option>Below ₦30,000</option>
-<option>₦30,000 – ₦75,000</option>
-<option>₦75,000 – ₦150,000</option>
-<option>₦150,000 – ₦300,000</option>
-<option>₦300,000+</option>
-<option>Let's discuss</option>
-</select>
-</div>
+              <div class="field">
+                <label for="name">Your name *</label>
+                <input id="name" name="name" type="text" placeholder="Enter your name" required>
+              </div>
 
-<div class="field">
-<label for="message">Project details</label>
-<textarea id="message" name="message" placeholder="Tell us what you have in mind..." required></textarea>
-</div>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com">
+              </div>
 
-<button class="glass" type="submit">Send Project Enquiry ↗</button>
-<p class="note">Your enquiry will open in WhatsApp for you to review and send. No information is stored on this website yet.</p>
-</form>
-</div>
-</div>
-</main>
+              <div class="field">
+                <label for="service">What do you need? *</label>
+                <select id="service" name="service" required>
+                  <option value="">Select a service</option>
+                  <option>Website Development</option>
+                  <option>Landing Page</option>
+                  <option>Business Website</option>
+                  <option>Premium Website</option>
+                  <option>E-commerce Website</option>
+                  <option>Custom Web Application</option>
+                  <option>Website Redesign</option>
+                  <option>Mobile App Development</option>
+                  <option>UI/UX Design</option>
+                  <option>Logo Design</option>
+                  <option>Brand Identity</option>
+                  <option>Graphic Design</option>
+                  <option>Digital Marketing</option>
+                  <option>Social Media Management</option>
+                  <option>Content Creation</option>
+                  <option>SEO</option>
+                  <option>Automation</option>
+                  <option>IT Consultancy</option>
+                  <option>Other / Multiple Services</option>
+                </select>
+              </div>
 
-<footer>
-<div class="container footer-inner">
-<a class="logo" href="index.html">PAXORA<span>.</span></a>
-<div class="footer-social">
-<a href="https://wa.me/2347066281751" target="_blank" rel="noopener">WhatsApp</a>
-<a href="https://t.me/thepaxora?direct" target="_blank" rel="noopener">Telegram</a>
-<a href="privacy.html">Privacy</a>
-</div>
-<p>© <span id="year"></span> PAXORA. All rights reserved.</p>
-</div>
-</footer>
+              <div class="field">
+                <label for="budget">Estimated budget</label>
+                <select id="budget" name="budget">
+                  <option value="">Choose a budget</option>
+                  <option>Below ₦30,000</option>
+                  <option>₦30,000 – ₦60,000</option>
+                  <option>₦60,000 – ₦100,000</option>
+                  <option>₦100,000 – ₦200,000</option>
+                  <option>₦200,000 – ₦500,000</option>
+                  <option>₦500,000+</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
 
-<script>
-document.getElementById("year").textContent=new Date().getFullYear();
+              <div class="field full">
+                <label for="timeline">When would you like to start?</label>
+                <select id="timeline" name="timeline">
+                  <option value="">Choose a timeline</option>
+                  <option>As soon as possible</option>
+                  <option>Within one week</option>
+                  <option>Within one month</option>
+                  <option>Within three months</option>
+                  <option>Just exploring options</option>
+                </select>
+              </div>
 
-document.getElementById("enquiry").addEventListener("submit",function(e){
-  e.preventDefault();
-  const data=new FormData(this);
-  const message=[
-    "Hello PAXORA! I'd like to make a project enquiry.",
-    "",
-    "Name: "+data.get("name"),
-    "Email: "+data.get("email"),
-    "Service: "+data.get("service"),
-    "Budget: "+(data.get("budget")||"Not specified"),
-    "",
-    "Project details:",
-    data.get("message")
-  ].join("\n");
-  window.open("https://wa.me/2347066281751?text="+encodeURIComponent(message),"_blank","noopener");
-});
-</script>
+              <div class="field full">
+                <label for="details">Tell us about your project *</label>
+                <textarea id="details" name="details" placeholder="What are you trying to build? What features or results do you need?" required></textarea>
+              </div>
+
+            </div>
+
+            <p class="form-note">
+              Your information is used to prepare this enquiry.
+              The form opens WhatsApp; it does not store submissions
+              in a PAXORA database.
+            </p>
+
+            <button class="glass-btn submit-btn" type="submit">
+              Continue to WhatsApp ↗
+            </button>
+          </form>
+
+          <div class="direct-contact">
+            <a href="https://wa.me/2347066281751" target="_blank" rel="noopener noreferrer" class="glass-btn">
+              WhatsApp
+            </a>
+            <a href="https://t.me/thepaxora?direct" target="_blank" rel="noopener noreferrer" class="glass-btn">
+              Telegram
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <div class="eyebrow">PAXORA</div>
+          <h2>We Create. We Innovate. We Elevate.</h2>
+          <p>
+            Every great project starts with a conversation.
+            Let's make yours count.
+          </p>
+          <a href="https://wa.me/2347066281751" target="_blank" rel="noopener noreferrer" class="glass-btn">
+            Message Us Directly ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a href="index.html" class="brand">PAX<span>ORA</span></a>
+
+      <div class="footer-links">
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="collective.html">Collective</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+
+      <p>© <span id="year"></span> PAXORA. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    // Read the selected service from the pricing page URL.
+    const params = new URLSearchParams(window.location.search);
+    const selectedService = params.get("service");
+    const serviceSelect = document.getElementById("service");
+
+    if (selectedService) {
+      const matchingOption = [...serviceSelect.options].find(option =>
+        option.text.trim().toLowerCase() === selectedService.trim().toLowerCase()
+      );
+
+      if (matchingOption) {
+        serviceSelect.value = matchingOption.value;
+      } else {
+        serviceSelect.value = "Other / Multiple Services";
+        document.getElementById("details").value =
+          "I'm interested in: " + selectedService + "\n\n";
+      }
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const service = serviceSelect.value;
+      const budget = document.getElementById("budget").value || "Not specified";
+      const timeline = document.getElementById("timeline").value || "Not specified";
+      const details = document.getElementById("details").value.trim();
+
+      if (!name || !service || !details) {
+        alert("Please complete all required fields.");
+        return;
+      }
+
+      const message =
+`Hello PAXORA,
+
+I'd like to make a project enquiry.
+
+Name: ${name}
+Email: ${email || "Not provided"}
+Service: ${service}
+Estimated budget: ${budget}
+Timeline: ${timeline}
+
+Project details:
+${details}
+
+I look forward to hearing from you.
+
+Thank you.`;
+
+      const whatsappURL =
+        "https://wa.me/2347066281751?text=" + encodeURIComponent(message);
+
+      window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
