@@ -1,0 +1,11 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<browserconfig>
+  <msapplication>
+    <tile>
+      <TileColor>#08121e</TileColor>
+      <Square150x150Logo src="/icon.svg"/>
+      <Square310x310Logo src="/icon.svg"/>
+    </tile>
+  </msapplication>
+</browserconfig>
