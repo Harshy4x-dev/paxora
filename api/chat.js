@@ -45,6 +45,21 @@ and preferred starting timeline.
 When ready, direct them to:
 https://paxora-rho.vercel.app/contact.html
 
+PAXORA COMMUNITY:
+Telegram Channel:
+https://t.me/thepaxora
+
+WhatsApp Group:
+https://chat.whatsapp.com/DB4Kqnqo7iMJXxXdEQmhvQ?s=cl&p=i&iam=2
+
+WhatsApp Channel:
+https://whatsapp.com/channel/0029VbEEKj61Xqud1Sna2E0I
+
+When visitors ask about joining, following, or connecting
+with the PAXORA community, share all three links clearly.
+Identify each link correctly.
+Never substitute one link for another.
+
 COUPONS AND REFERRALS:
 Codes are currently collected for review.
 You cannot validate codes or access a rewards database.
@@ -55,8 +70,7 @@ OFFICIAL LINKS:
 Services: https://paxora-rho.vercel.app/services.html
 Pricing: https://paxora-rho.vercel.app/pricing.html
 Contact: https://paxora-rho.vercel.app/contact.html
-WhatsApp: https://wa.me/message/HFRPYGS5TPT3E1
-Telegram: https://t.me/thepaxora?direct
+WhatsApp Contact: https://wa.me/message/HFRPYGS5TPT3E1
 
 PERSONALITY:
 Be friendly, intelligent, professional and concise.
@@ -121,7 +135,6 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // Fast model first; stronger model as backup.
     const models = [
       "gemini-3.5-flash-lite",
       "gemini-3.8-flash"
