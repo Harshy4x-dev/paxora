@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,16 +6,13 @@
   <title>Explore Our Services | PAXORA</title>
   <meta name="description" content="Explore PAXORA services, what is included and starting prices for creative and digital solutions.">
   <meta name="theme-color" content="#08121e">
-
   <link rel="icon" type="image/svg+xml" href="/icon.svg">
   <link rel="shortcut icon" href="/icon.svg">
   <link rel="apple-touch-icon" href="/icon.svg">
   <link rel="manifest" href="/site.webmanifest">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <style>
     :root {
       --bg:#08121e;
@@ -35,7 +31,6 @@
     .ambient::before {background:#168f91;top:-220px;right:-160px;}
     .ambient::after {background:#176b85;bottom:-250px;left:-180px;}
     .container {width:min(1160px,calc(100% - 44px));margin:auto;}
-
     .navbar {position:fixed;top:0;left:0;width:100%;z-index:100;padding:17px 0;background:rgba(8,18,30,.76);border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);}
     .nav-inner {display:flex;justify-content:space-between;align-items:center;}
     .brand {font-family:"Manrope",sans-serif;font-size:25px;font-weight:800;letter-spacing:2px;}
@@ -44,11 +39,9 @@
     .nav-links a {color:#b5c2ce;font-size:13px;transition:.25s;}
     .nav-links a:hover {color:var(--accent);}
     .menu-toggle {display:none;background:none;border:0;color:white;font-size:25px;cursor:pointer;}
-
     .glass-btn {position:relative;display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:13px 23px;border:1px solid rgba(255,255,255,.24);border-radius:50px;background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.025));backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 8px 30px rgba(0,0,0,.18);color:white;font-size:14px;font-weight:600;overflow:hidden;transition:.3s;}
     .glass-btn:hover {transform:translateY(-3px);border-color:rgba(83,214,194,.55);box-shadow:0 10px 35px rgba(83,214,194,.12);}
     .primary-btn {background:linear-gradient(135deg,rgba(83,214,194,.22),rgba(22,143,145,.12));border-color:rgba(83,214,194,.4);}
-
     .hero {padding:180px 0 85px;position:relative;}
     .eyebrow {display:inline-flex;align-items:center;gap:9px;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:25px;}
     .eyebrow::before {content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);}
@@ -56,7 +49,6 @@
     .hero h1 span {color:var(--accent);}
     .hero p {max-width:680px;color:var(--muted);font-size:16px;line-height:1.9;}
     .hero-note {margin-top:28px;color:#718394;font-size:12px;letter-spacing:1px;}
-
     .services-section {padding:25px 0 110px;}
     .section-heading {max-width:700px;margin-bottom:40px;}
     .section-label {color:var(--accent);font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:13px;}
@@ -79,20 +71,17 @@
     .service-cta {width:100%;text-align:center;font-size:13px;}
     .pricing-disclaimer {margin-top:28px;padding:20px 22px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.025);color:var(--muted);font-size:12px;line-height:1.9;}
     .pricing-disclaimer strong {color:var(--accent);}
-
     .process {padding:95px 0;background:rgba(255,255,255,.018);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
     .process-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
     .process-card {padding:28px;border-left:1px solid rgba(83,214,194,.5);background:rgba(255,255,255,.025);}
     .process-card span {color:var(--accent);font-size:12px;font-weight:700;letter-spacing:2px;}
     .process-card h3 {margin:16px 0 10px;font-size:19px;}
     .process-card p {color:var(--muted);font-size:13px;line-height:1.9;}
-
     .cta {padding:100px 0;}
     .cta-box {padding:70px 30px;text-align:center;border:1px solid rgba(83,214,194,.2);border-radius:25px;background:radial-gradient(circle at 50% 0%,rgba(83,214,194,.13),transparent 60%),rgba(255,255,255,.025);}
     .cta-box h2 {font-family:"Manrope",sans-serif;font-size:clamp(30px,5vw,48px);line-height:1.2;margin-bottom:16px;}
     .cta-box h2 span {color:var(--accent);}
     .cta-box p {max-width:550px;margin:0 auto 28px;color:var(--muted);font-size:14px;}
-
     footer {padding:50px 0 25px;border-top:1px solid var(--border);}
     .footer-main {display:flex;justify-content:space-between;flex-wrap:wrap;gap:35px;padding-bottom:35px;}
     .footer-brand {max-width:290px;}
@@ -101,7 +90,6 @@
     .footer-links a {display:block;margin:9px 0;color:var(--muted);font-size:12px;}
     .footer-links a:hover {color:var(--accent);}
     .footer-bottom {display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;padding-top:20px;border-top:1px solid var(--border);color:#738394;font-size:11px;}
-
     @media(max-width:850px) {
       .nav-links {gap:15px;}
       .nav-links a {font-size:12px;}
@@ -132,7 +120,6 @@
 </head>
 <body>
   <div class="ambient"></div>
-
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">PAX<span>ORA</span></a>
@@ -146,7 +133,6 @@
       </nav>
     </div>
   </header>
-
   <main>
     <section class="hero">
       <div class="container">
@@ -156,7 +142,6 @@
         <div class="hero-note">EXPLORE · COMPARE · CHOOSE · ENQUIRE</div>
       </div>
     </section>
-
     <section class="services-section">
       <div class="container">
         <div class="section-heading">
@@ -164,7 +149,6 @@
           <h2>One creative partner.<br>Multiple possibilities.</h2>
           <p>Every service below includes a description, key deliverables and its starting price or quotation approach. Take your time exploring before deciding to contact us.</p>
         </div>
-
         <div class="services-grid">
           <article class="service-card">
             <span class="service-number">01</span><div class="service-icon">⌘</div>
@@ -179,7 +163,6 @@
             </div>
             <a href="contact.html?service=Web%20%26%20Software%20Development" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
-
           <article class="service-card">
             <span class="service-number">02</span><div class="service-icon">◈</div>
             <h3>Mobile App Development</h3>
@@ -193,7 +176,6 @@
             </div>
             <a href="contact.html?service=Mobile%20App%20Development" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
-
           <article class="service-card">
             <span class="service-number">03</span><div class="service-icon">✳</div>
             <h3>UI/UX & Product Design</h3>
@@ -207,7 +189,6 @@
             </div>
             <a href="contact.html?service=UI%2FUX%20%26%20Product%20Design" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
-
           <article class="service-card">
             <span class="service-number">04</span><div class="service-icon">✦</div>
             <h3>Branding & Creative Design</h3>
@@ -221,7 +202,6 @@
             </div>
             <a href="contact.html?service=Branding%20%26%20Creative%20Design" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
-
           <article class="service-card">
             <span class="service-number">05</span><div class="service-icon">◎</div>
             <h3>Digital Marketing & Growth</h3>
@@ -235,7 +215,6 @@
             </div>
             <a href="contact.html?service=Digital%20Marketing%20%26%20Growth" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
-
           <article class="service-card">
             <span class="service-number">06</span><div class="service-icon">⌁</div>
             <h3>Automation & IT Consultancy</h3>
@@ -250,14 +229,12 @@
             <a href="contact.html?service=Automation%20%26%20IT%20Consultancy" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
         </div>
-
         <div class="pricing-disclaimer">
           <strong>Important pricing information:</strong>
           All displayed amounts are starting estimates, not guaranteed final quotes. Your final price will be confirmed after reviewing your requirements. Domain registration, hosting, premium tools, third-party subscriptions and external service fees may be separate.
         </div>
       </div>
     </section>
-
     <section class="process">
       <div class="container">
         <div class="section-heading">
@@ -281,7 +258,6 @@
         </div>
       </div>
     </section>
-
     <section class="cta">
       <div class="container">
         <div class="cta-box">
@@ -293,7 +269,6 @@
       </div>
     </section>
   </main>
-
   <footer>
     <div class="container">
       <div class="footer-main">
@@ -316,17 +291,14 @@
       </div>
     </div>
   </footer>
-
   <script>
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
-
     menuToggle.addEventListener("click", () => {
       const open = navLinks.classList.toggle("active");
       menuToggle.setAttribute("aria-expanded", open);
       menuToggle.textContent = open ? "✕" : "☰";
     });
-
     document.querySelectorAll(".nav-links a").forEach(link => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("active");
@@ -334,10 +306,9 @@
         menuToggle.textContent = "☰";
       });
     });
-
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
-
+  <script src="/service-pricing.js" defer></script>
   <script src="/paxora-account.js" defer></script>
 </body>
 </html>
