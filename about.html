@@ -13,339 +13,87 @@
 
   <style>
     :root {
-      --bg: #08121e;
-      --surface: #101e2d;
-      --teal: #53d6c2;
-      --white: #f4f7fa;
-      --muted: #a3b1bf;
-      --line: rgba(255,255,255,.11);
+      --bg:#08121e;
+      --surface:#101e2d;
+      --teal:#53d6c2;
+      --white:#f4f7fa;
+      --muted:#a3b1bf;
+      --line:rgba(255,255,255,.11);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {box-sizing:border-box;margin:0;padding:0;}
+    html {scroll-behavior:smooth;}
+    body {background:var(--bg);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7;}
+    a {color:inherit;text-decoration:none;}
+    .container {width:min(1160px,90%);margin:auto;}
 
-    html { scroll-behavior: smooth; }
+    header {position:sticky;top:0;z-index:20;background:rgba(8,18,30,.76);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid var(--line);}
+    .nav {min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:25px;}
+    .brand {font-size:1.55rem;font-weight:850;letter-spacing:2px;}
+    .brand span {color:var(--teal);}
+    .nav-links {display:flex;align-items:center;gap:25px;font-size:.88rem;color:var(--muted);}
+    .nav-links a:hover,.nav-links a.active {color:var(--teal);}
 
-    body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.7;
-    }
+    .glass-btn {display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:30px;border:1px solid rgba(255,255,255,.25);background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));color:white;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 8px 25px rgba(0,0,0,.15);transition:.25s ease;}
+    .glass-btn:hover {border-color:var(--teal);background:rgba(83,214,194,.12);transform:translateY(-2px);}
+    .menu-btn {display:none;background:transparent;border:1px solid var(--line);color:white;padding:9px 13px;border-radius:12px;font-size:1.2rem;}
 
-    a { color: inherit; text-decoration: none; }
+    .hero {padding:115px 0 95px;text-align:center;position:relative;overflow:hidden;}
+    .hero::before {content:"";position:absolute;width:450px;height:450px;background:rgba(83,214,194,.09);filter:blur(110px);border-radius:50%;top:-230px;left:50%;transform:translateX(-50%);pointer-events:none;}
+    .eyebrow {color:var(--teal);text-transform:uppercase;letter-spacing:3px;font-size:.75rem;font-weight:750;}
+    h1 {font-size:clamp(2.7rem,7vw,5.2rem);line-height:1.08;letter-spacing:-3px;max-width:900px;margin:22px auto;}
+    h1 span {color:var(--teal);}
+    .hero p {max-width:690px;margin:auto;color:var(--muted);font-size:1.05rem;}
 
-    .container {
-      width: min(1160px, 90%);
-      margin: auto;
-    }
+    section {padding:85px 0;}
+    .section-heading {max-width:720px;margin-bottom:38px;}
+    h2 {font-size:clamp(2rem,4vw,3.1rem);line-height:1.2;letter-spacing:-1.5px;margin:12px 0;}
+    .section-heading p,.muted {color:var(--muted);}
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(8,18,30,.76);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-bottom: 1px solid var(--line);
-    }
+    .story-grid {display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center;}
+    .story-copy p {color:var(--muted);margin:18px 0;}
+    .editorial-panel {min-height:350px;border:1px solid var(--line);border-radius:28px;padding:38px;background:radial-gradient(circle at 90% 10%,rgba(83,214,194,.17),transparent 35%),linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.015));display:flex;flex-direction:column;justify-content:space-between;}
+    .editorial-panel .large-text {font-size:clamp(2rem,5vw,3.8rem);font-weight:800;line-height:1.1;letter-spacing:-2px;}
+    .editorial-panel .large-text span {color:var(--teal);}
+    .editorial-panel small {color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
 
-    .nav {
-      min-height: 76px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 25px;
-    }
+    .values {background:rgba(255,255,255,.025);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+    .cards {display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+    .card {padding:28px;min-height:220px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));transition:.25s ease;}
+    .card:hover {transform:translateY(-5px);border-color:rgba(83,214,194,.5);}
+    .card .number {color:var(--teal);font-size:.8rem;letter-spacing:2px;}
+    .card h3 {font-size:1.2rem;margin:18px 0 9px;}
+    .card p {color:var(--muted);font-size:.93rem;}
 
-    .brand {
-      font-size: 1.55rem;
-      font-weight: 850;
-      letter-spacing: 2px;
-    }
+    .founder {display:grid;grid-template-columns:.75fr 1.25fr;gap:45px;align-items:center;}
+    .founder-panel {min-height:300px;border:1px solid var(--line);border-radius:25px;background:radial-gradient(circle at 50% 30%,rgba(83,214,194,.15),transparent 60%),var(--surface);display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;}
+    .founder-panel p {font-size:1.8rem;font-weight:800;line-height:1.25;}
+    .founder-panel span {color:var(--teal);}
+    .founder-copy p {color:var(--muted);margin:15px 0;}
 
-    .brand span { color: var(--teal); }
+    .cta {text-align:center;border:1px solid var(--line);border-radius:28px;padding:65px 25px;background:radial-gradient(circle at 50% 0%,rgba(83,214,194,.12),transparent 65%);}
+    .cta p {color:var(--muted);max-width:600px;margin:12px auto 25px;}
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-      font-size: .88rem;
-      color: var(--muted);
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active { color: var(--teal); }
-
-    .glass-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 30px;
-      border: 1px solid rgba(255,255,255,.25);
-      background: linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
-      color: white;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,.2), 0 8px 25px rgba(0,0,0,.15);
-      transition: .25s ease;
-    }
-
-    .glass-btn:hover {
-      border-color: var(--teal);
-      background: rgba(83,214,194,.12);
-      transform: translateY(-2px);
-    }
-
-    .menu-btn {
-      display: none;
-      background: transparent;
-      border: 1px solid var(--line);
-      color: white;
-      padding: 9px 13px;
-      border-radius: 12px;
-      font-size: 1.2rem;
-    }
-
-    .hero {
-      padding: 115px 0 95px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 450px;
-      height: 450px;
-      background: rgba(83,214,194,.09);
-      filter: blur(110px);
-      border-radius: 50%;
-      top: -230px;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
-    }
-
-    .eyebrow {
-      color: var(--teal);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: .75rem;
-      font-weight: 750;
-    }
-
-    h1 {
-      font-size: clamp(2.7rem,7vw,5.2rem);
-      line-height: 1.08;
-      letter-spacing: -3px;
-      max-width: 900px;
-      margin: 22px auto;
-    }
-
-    h1 span { color: var(--teal); }
-
-    .hero p {
-      max-width: 690px;
-      margin: auto;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    section { padding: 85px 0; }
-
-    .section-heading {
-      max-width: 720px;
-      margin-bottom: 38px;
-    }
-
-    h2 {
-      font-size: clamp(2rem,4vw,3.1rem);
-      line-height: 1.2;
-      letter-spacing: -1.5px;
-      margin: 12px 0;
-    }
-
-    .section-heading p,
-    .muted { color: var(--muted); }
-
-    .story-grid {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 55px;
-      align-items: center;
-    }
-
-    .story-copy p {
-      color: var(--muted);
-      margin: 18px 0;
-    }
-
-    .editorial-panel {
-      min-height: 350px;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      padding: 38px;
-      background:
-        radial-gradient(circle at 90% 10%,rgba(83,214,194,.17),transparent 35%),
-        linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.015));
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .editorial-panel .large-text {
-      font-size: clamp(2rem,5vw,3.8rem);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -2px;
-    }
-
-    .editorial-panel .large-text span { color: var(--teal); }
-
-    .editorial-panel small {
-      color: var(--muted);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .values {
-      background: rgba(255,255,255,.025);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 18px;
-    }
-
-    .card {
-      padding: 28px;
-      min-height: 220px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
-      transition: .25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(83,214,194,.5);
-    }
-
-    .card .number {
-      color: var(--teal);
-      font-size: .8rem;
-      letter-spacing: 2px;
-    }
-
-    .card h3 {
-      font-size: 1.2rem;
-      margin: 18px 0 9px;
-    }
-
-    .card p { color: var(--muted); font-size: .93rem; }
-
-    .founder {
-      display: grid;
-      grid-template-columns: .75fr 1.25fr;
-      gap: 45px;
-      align-items: center;
-    }
-
-    .founder-panel {
-      min-height: 300px;
-      border: 1px solid var(--line);
-      border-radius: 25px;
-      background: radial-gradient(circle at 50% 30%,rgba(83,214,194,.15),transparent 60%),var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 30px;
-    }
-
-    .founder-panel p {
-      font-size: 1.8rem;
-      font-weight: 800;
-      line-height: 1.25;
-    }
-
-    .founder-panel span { color: var(--teal); }
-
-    .founder-copy p { color: var(--muted); margin: 15px 0; }
-
-    .cta {
-      text-align: center;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      padding: 65px 25px;
-      background: radial-gradient(circle at 50% 0%,rgba(83,214,194,.12),transparent 65%);
-    }
-
-    .cta p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 12px auto 25px;
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 35px 0;
-      margin-top: 80px;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-      color: var(--muted);
-      font-size: .85rem;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 17px;
-    }
-
-    .footer-links a:hover { color: var(--teal); }
+    footer {border-top:1px solid var(--line);padding:35px 0;margin-top:80px;}
+    .footer-inner {display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:var(--muted);font-size:.85rem;}
+    .footer-links {display:flex;flex-wrap:wrap;gap:17px;}
+    .footer-links a:hover {color:var(--teal);}
 
     @media(max-width:850px) {
-      .menu-btn { display: block; }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        width: 100%;
-        padding: 25px 5%;
-        background: rgba(8,18,30,.97);
-        border-bottom: 1px solid var(--line);
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .nav-links.open { display: flex; }
-
-      .story-grid,
-      .founder { grid-template-columns: 1fr; }
-
-      .cards { grid-template-columns: repeat(2,1fr); }
+      .menu-btn {display:block;}
+      .nav-links {display:none;position:absolute;top:76px;left:0;width:100%;padding:25px 5%;background:rgba(8,18,30,.97);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;}
+      .nav-links.open {display:flex;}
+      .story-grid,.founder {grid-template-columns:1fr;}
+      .cards {grid-template-columns:repeat(2,1fr);}
     }
 
     @media(max-width:550px) {
-      .hero { padding: 85px 0 70px; }
-      h1 { letter-spacing: -1.5px; }
-      section { padding: 65px 0; }
-      .cards { grid-template-columns: 1fr; }
-      .editorial-panel { min-height: 260px; }
-      .footer-inner { flex-direction: column; }
+      .hero {padding:85px 0 70px;}
+      h1 {letter-spacing:-1.5px;}
+      section {padding:65px 0;}
+      .cards {grid-template-columns:1fr;}
+      .editorial-panel {min-height:260px;}
+      .footer-inner {flex-direction:column;}
     }
   </style>
 </head>
@@ -354,8 +102,7 @@
   <header>
     <div class="container nav">
       <a href="index.html" class="brand">PAX<span>ORA</span></a>
-
-      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
 
       <nav class="nav-links" id="navLinks">
         <a href="index.html">Home</a>
@@ -374,11 +121,7 @@
       <div class="container">
         <div class="eyebrow">Get to know us</div>
         <h1>More than ideas.<br><span>We build possibilities.</span></h1>
-        <p>
-          PAXORA is a creative technology studio bringing together design,
-          technology and strategy to create meaningful digital experiences
-          and solutions.
-        </p>
+        <p>PAXORA is a creative technology studio bringing together design, technology and strategy to create meaningful digital experiences and solutions.</p>
       </div>
     </section>
 
@@ -387,30 +130,14 @@
         <div class="story-copy">
           <div class="eyebrow">Our story</div>
           <h2>Built around creativity. Driven by innovation.</h2>
-          <p>
-            We believe great ideas deserve more than imagination.
-            They deserve thoughtful execution, purposeful design
-            and technology that makes a difference.
-          </p>
-          <p>
-            PAXORA was created to help individuals, startups and businesses
-            turn their ideas into practical digital products, stronger brands
-            and better online experiences.
-          </p>
-          <p>
-            From the first conversation to the final delivery, our focus is
-            on understanding the goal, finding the right approach and
-            creating work that moves things forward.
-          </p>
+          <p>We believe great ideas deserve more than imagination. They deserve thoughtful execution, purposeful design and technology that makes a difference.</p>
+          <p>PAXORA was created to help individuals, startups and businesses turn their ideas into practical digital products, stronger brands and better online experiences.</p>
+          <p>From the first conversation to the final delivery, our focus is on understanding the goal, finding the right approach and creating work that moves things forward.</p>
         </div>
 
         <div class="editorial-panel">
           <small>Our philosophy</small>
-          <div class="large-text">
-            Think beyond<br>
-            <span>ordinary.</span><br>
-            Build with purpose.
-          </div>
+          <div class="large-text">Think beyond<br><span>ordinary.</span><br>Build with purpose.</div>
           <small>We Create. We Innovate. We Elevate.</small>
         </div>
       </div>
@@ -421,37 +148,26 @@
         <div class="section-heading">
           <div class="eyebrow">What guides us</div>
           <h2>Our mission, vision and values.</h2>
-          <p>
-            The principles behind how we think, create and work with people.
-          </p>
+          <p>The principles behind how we think, create and work with people.</p>
         </div>
 
         <div class="cards">
           <article class="card">
             <div class="number">01 / MISSION</div>
             <h3>Make ideas real</h3>
-            <p>
-              To make creative and technology-driven solutions more accessible
-              while helping businesses and individuals grow.
-            </p>
+            <p>To make creative and technology-driven solutions more accessible while helping businesses and individuals grow.</p>
           </article>
 
           <article class="card">
             <div class="number">02 / VISION</div>
             <h3>Shape what comes next</h3>
-            <p>
-              To become a trusted creative technology brand known for
-              thoughtful innovation, quality and meaningful impact.
-            </p>
+            <p>To become a trusted creative technology brand known for thoughtful innovation, quality and meaningful impact.</p>
           </article>
 
           <article class="card">
             <div class="number">03 / VALUES</div>
             <h3>Quality with purpose</h3>
-            <p>
-              We value creativity, integrity, continuous learning,
-              clear communication and attention to detail.
-            </p>
+            <p>We value creativity, integrity, continuous learning, clear communication and attention to detail.</p>
           </article>
         </div>
       </div>
@@ -466,20 +182,9 @@
         <div class="founder-copy">
           <div class="eyebrow">The founder</div>
           <h2>Meet Peter Austin Alokpa.</h2>
-          <p>
-            PAXORA is founded by Peter Austin Alokpa, with a vision to bring
-            creativity and technology together to solve problems and create
-            opportunities.
-          </p>
-          <p>
-            His interest in digital experiences, design and innovation
-            inspired the creation of PAXORA: a platform for turning ideas
-            into useful, thoughtful and impactful work.
-          </p>
-          <p>
-            The journey is built on curiosity, learning, experimentation
-            and a commitment to getting better with every project.
-          </p>
+          <p>PAXORA is founded by Peter Austin Alokpa, with a vision to bring creativity and technology together to solve problems and create opportunities.</p>
+          <p>His interest in digital experiences, design and innovation inspired the creation of PAXORA: a platform for turning ideas into useful, thoughtful and impactful work.</p>
+          <p>The journey is built on curiosity, learning, experimentation and a commitment to getting better with every project.</p>
         </div>
       </div>
     </section>
@@ -489,10 +194,7 @@
         <div class="cta">
           <div class="eyebrow">Let's create something</div>
           <h2>Your idea deserves a great beginning.</h2>
-          <p>
-            Whether you're starting from scratch or ready to take your
-            business further, let's talk about what we can build together.
-          </p>
+          <p>Whether you're starting from scratch or ready to take your business further, let's talk about what we can build together.</p>
           <a href="contact.html" class="glass-btn">Start a Project ↗</a>
         </div>
       </div>
@@ -523,18 +225,22 @@
     const navLinks = document.getElementById("navLinks");
 
     menuBtn.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
-      menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
     });
 
     navLinks.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("open");
         menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
       });
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
+
+  <script src="/paxora-account.js" defer></script>
 </body>
 </html>
