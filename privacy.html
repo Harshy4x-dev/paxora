@@ -16,7 +16,7 @@
     body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
     a{color:inherit;text-decoration:none}
     .container{width:min(1050px,90%);margin:auto}
-    header{position:sticky;top:0;z-index:10;background:rgba(8,18,30,.78);backdrop-filter:blur(22px);border-bottom:1px solid var(--line)}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,18,30,.78);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid var(--line)}
     nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
     .wordmark{font-size:25px;font-weight:850;letter-spacing:2px}
     .wordmark span{color:var(--accent)}
@@ -47,7 +47,7 @@
   <div class="container">
     <nav>
       <a class="wordmark" href="/">PAX<span>ORA</span></a>
-      <div class="navlinks">
+      <div class="navlinks" id="navLinks">
         <a href="/">Home</a>
         <a href="/services.html">Services</a>
         <a href="/portfolio.html">Portfolio</a>
@@ -182,5 +182,6 @@
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+<script src="/paxora-account.js" defer></script>
 </body>
 </html>
