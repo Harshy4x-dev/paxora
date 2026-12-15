@@ -17,7 +17,7 @@
     body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
     a{color:inherit;text-decoration:none}
     .container{width:min(1120px,90%);margin:auto}
-    header{position:sticky;top:0;z-index:10;background:rgba(8,18,30,.76);backdrop-filter:blur(22px);border-bottom:1px solid var(--line)}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,18,30,.76);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid var(--line)}
     nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
     .wordmark{font-size:25px;font-weight:850;letter-spacing:2px}
     .wordmark span{color:var(--accent)}
@@ -61,7 +61,7 @@
   <div class="container">
     <nav>
       <a class="wordmark" href="/">PAX<span>ORA</span></a>
-      <div class="navlinks">
+      <div class="navlinks" id="navLinks">
         <a href="/">Home</a>
         <a href="/services.html">Services</a>
         <a href="/portfolio.html">Portfolio</a>
@@ -84,22 +84,18 @@
   <section class="faq-wrap">
     <div class="faq-group">
       <h2 class="group-title">About PAXORA</h2>
-
       <details>
         <summary>What is PAXORA?</summary>
         <p>PAXORA is a creative technology studio focused on building digital experiences, developing software, creating visual identities and helping businesses grow through technology and creativity.</p>
       </details>
-
       <details>
         <summary>What services do you offer?</summary>
         <p>Our services include website and software development, mobile applications, UI/UX design, branding, graphic design, e-commerce solutions, digital marketing, social media management, content creation, SEO, automation and IT consultancy.</p>
       </details>
-
       <details>
         <summary>Who can work with PAXORA?</summary>
         <p>We welcome startups, small businesses, established brands, creators, entrepreneurs and individuals with ideas they want to bring to life.</p>
       </details>
-
       <details>
         <summary>Where is PAXORA based?</summary>
         <p>We work digitally and can collaborate with clients remotely. Contact us to discuss your location and project requirements.</p>
@@ -108,27 +104,22 @@
 
     <div class="faq-group">
       <h2 class="group-title">Projects & Process</h2>
-
       <details>
         <summary>How do I start a project?</summary>
         <p>Visit our Contact page, complete the project enquiry form and submit your details through WhatsApp. We'll use the information to understand your project and discuss the next steps.</p>
       </details>
-
       <details>
         <summary>What happens after I send an enquiry?</summary>
         <p>We'll review your requirements, discuss the scope, clarify any missing details and provide a suitable proposal or quotation before work begins.</p>
       </details>
-
       <details>
         <summary>How long does a project take?</summary>
         <p>Timelines depend on the project's size, complexity, features and feedback process. We'll agree on a realistic delivery timeline before starting.</p>
       </details>
-
       <details>
         <summary>Can I request changes during a project?</summary>
         <p>Yes. Feedback and revisions can be discussed during the project. The number of included revisions and any additional costs will be clarified in your project agreement.</p>
       </details>
-
       <details>
         <summary>Can you work with an existing website or brand?</summary>
         <p>Yes. We can help improve existing websites, redesign digital experiences, refresh brand identities and work with suitable existing assets.</p>
@@ -137,27 +128,22 @@
 
     <div class="faq-group">
       <h2 class="group-title">Pricing & Payments</h2>
-
       <details>
         <summary>How much do your services cost?</summary>
         <p>Pricing depends on the service and project requirements. Our Pricing page provides indicative starting prices. A final quotation is provided after we understand the scope of your project.</p>
       </details>
-
       <details>
         <summary>Are the prices on your website fixed?</summary>
         <p>Prices are guides, not automatic final quotations. Custom features, integrations, additional pages and other requirements may affect the total cost.</p>
       </details>
-
       <details>
         <summary>Do I need to pay before work begins?</summary>
         <p>Payment arrangements, including any deposit and milestone payments, will be discussed and agreed upon before work begins.</p>
       </details>
-
       <details>
         <summary>Are domain and hosting costs included?</summary>
         <p>Not necessarily. Domain registration, hosting, premium software, third-party subscriptions and other external expenses may be separate unless your quotation explicitly includes them.</p>
       </details>
-
       <details>
         <summary>Can I request a custom quotation?</summary>
         <p>Absolutely. Tell us what you want to build, your preferred features and your budget. We'll review the requirements and discuss a suitable approach.</p>
@@ -166,17 +152,14 @@
 
     <div class="faq-group">
       <h2 class="group-title">Support & Collaboration</h2>
-
       <details>
         <summary>Do you provide support after delivery?</summary>
         <p>Post-delivery support and maintenance can be discussed as part of your project or arranged separately, depending on your needs.</p>
       </details>
-
       <details>
         <summary>Can I collaborate with PAXORA?</summary>
         <p>Yes. PAXORA Collective is our wider creative collaboration concept. If you're a designer, developer, creator or other creative professional interested in collaborating, reach out through our Contact page.</p>
       </details>
-
       <details>
         <summary>How can I contact PAXORA?</summary>
         <p>You can reach us through the Contact page, WhatsApp or Telegram. Use whichever channel is most convenient for your enquiry.</p>
@@ -207,5 +190,6 @@
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+<script src="/paxora-account.js" defer></script>
 </body>
 </html>
