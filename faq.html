@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07131d">
+  <meta name="description" content="Frequently asked questions about PAXORA, our creative and technology services, project process, pricing and support.">
+  <title>FAQs | PAXORA</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #07131d;
+      color: #f5f8fa;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(83,214,194,.13), transparent 38%),
+        radial-gradient(ellipse at 85% 55%, rgba(24,112,125,.12), transparent 40%);
+    }
+
+    header {
+      width: 100%;
+      padding: 22px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(7,19,29,.55);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 850;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: #53d6c2;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      font-size: 13px;
+      color: #b9c7ce;
+    }
+
+    nav a:hover {
+      color: #53d6c2;
+    }
+
+    .glass-button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 22px;
+      border-radius: 30px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 650;
+      border: 1px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.045);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.2),
+        0 8px 30px rgba(0,0,0,.15);
+      transition: .3s ease;
+    }
+
+    .glass-button:hover {
+      border-color: rgba(83,214,194,.65);
+      background: rgba(83,214,194,.09);
+      transform: translateY(-2px);
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 100px 24px 110px;
+    }
+
+    .eyebrow {
+      color: #53d6c2;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: 750;
+      margin-bottom: 16px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 65px;
+    }
+
+    h1 {
+      font-size: clamp(40px, 7vw, 68px);
+      line-height: 1.1;
+      letter-spacing: -2.5px;
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      color: #53d6c2;
+    }
+
+    .intro p {
+      max-width: 570px;
+      margin: auto;
+      color: #aabac3;
+      font-size: 15px;
+    }
+
+    .faq-section {
+      margin-bottom: 48px;
+    }
+
+    .section-heading {
+      font-size: 19px;
+      margin-bottom: 18px;
+      color: #53d6c2;
+      letter-spacing: -.3px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    .faq-item:first-of-type {
+      border-top: 1px solid rgba(255,255,255,.09);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 22px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      color: #53d6c2;
+      font-size: 25px;
+      font-weight: 400;
+      transition: transform .25s ease;
+    }
+
+    .faq-item[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      color: #aabac3;
+      font-size: 14px;
+      padding: 0 35px 22px 4px;
+      max-width: 750px;
+    }
+
+    .contact-box {
+      margin-top: 75px;
+      padding: 45px 30px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      background: rgba(255,255,255,.035);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .contact-box h2 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: #aabac3;
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: #81939d;
+      border-top: 1px solid rgba(255,255,255,.07);
+      font-size: 12px;
+    }
+
+    @media(max-width: 700px) {
+      header {
+        padding: 18px 5%;
+      }
+
+      nav {
+        gap: 13px;
+        font-size: 11px;
+      }
+
+      nav .optional {
+        display: none;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      main {
+        padding-top: 75px;
+      }
+
+      .faq-item summary {
+        font-size: 14px;
+      }
+
+      .contact-box {
+        padding: 35px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ambient"></div>
+
+  <header>
+    <a href="index.html" class="logo">PAXORA<span>.</span></a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html" class="optional">Work</a>
+      <a href="pricing.html" class="optional">Pricing</a>
+      <a href="about.html" class="optional">About</a>
+      <a href="contact.html" class="glass-button">Let's Talk</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow">Questions & Answers</div>
+      <h1>Good questions.<br><span>Clear answers.</span></h1>
+      <p>
+        Everything you might want to know before working with PAXORA.
+        Can't find your answer? Reach out to us directly.
+      </p>
+    </section>
+
+    <section class="faq-section">
+      <h2 class="section-heading">About PAXORA</h2>
+
+      <details class="faq-item">
+        <summary>What is PAXORA?</summary>
+        <div class="faq-answer">
+          PAXORA is a creative and technology agency focused on building
+          digital experiences, brands and solutions that help businesses
+          and individuals move forward.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What services do you offer?</summary>
+        <div class="faq-answer">
+          Our services include website and software development, mobile
+          applications, UI/UX design, branding, graphic design, e-commerce,
+          digital marketing, social media management, content creation,
+          SEO and technology consultancy.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Who can work with PAXORA?</summary>
+        <div class="faq-answer">
+          We work with startups, established businesses, entrepreneurs,
+          organisations and individuals who need creative or technology
+          solutions.
+        </div>
+      </details>
+    </section>
+
+    <section class="faq-section">
+      <h2 class="section-heading">Projects & Process</h2>
+
+      <details class="faq-item">
+        <summary>How do I start a project?</summary>
+        <div class="faq-answer">
+          Visit our Contact page and tell us about your idea, goals,
+          preferred service and budget. We'll review your enquiry and
+          discuss the next steps with you.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How long does a project take?</summary>
+        <div class="faq-answer">
+          Timelines depend on the size and complexity of the project.
+          A simple design project may take a few days, while larger
+          websites or software projects may require several weeks or more.
+          We'll discuss an estimated timeline before work begins.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can I request changes during a project?</summary>
+        <div class="faq-answer">
+          Yes. We encourage communication throughout the process.
+          The number and scope of revisions will be agreed upon before
+          the project starts. Major changes outside the original scope
+          may require a revised quote.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can you work with an existing website or brand?</summary>
+        <div class="faq-answer">
+          Absolutely. We can improve, redesign, maintain or expand an
+          existing digital product or brand, depending on its condition
+          and your goals.
+        </div>
+      </details>
+    </section>
+
+    <section class="faq-section">
+      <h2 class="section-heading">Pricing & Payments</h2>
+
+      <details class="faq-item">
+        <summary>How much do your services cost?</summary>
+        <div class="faq-answer">
+          Pricing depends on the service, requirements and complexity.
+          Visit our Pricing page for indicative starting prices.
+          We'll provide a clearer quote after understanding your project.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Do you require payment before starting?</summary>
+        <div class="faq-answer">
+          Projects begin after the scope, timeline and payment arrangement
+          have been agreed upon. Any initial payment and remaining milestones
+          will be clearly communicated before work begins.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Are domain names and hosting included?</summary>
+        <div class="faq-answer">
+          Not automatically. Domain registration, hosting, premium software
+          and third-party services may have separate costs. Any additional
+          expenses will be discussed before they are incurred.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Do you offer ongoing support?</summary>
+        <div class="faq-answer">
+          Yes. Maintenance, updates and ongoing support can be discussed
+          depending on the project and the support required.
+        </div>
+      </details>
+    </section>
+
+    <section class="contact-box">
+      <div class="eyebrow">Still curious?</div>
+      <h2>Let's talk about your idea.</h2>
+      <p>
+        Tell us what you're planning. We'll help you figure out the next step.
+      </p>
+      <a href="contact.html" class="glass-button">Contact PAXORA ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> PAXORA. All rights reserved.
+    <br>
+    We Create. We Innovate. We Elevate.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
