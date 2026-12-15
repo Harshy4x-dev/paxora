@@ -26,642 +26,117 @@
       --muted:#9aaab8;
       --border:rgba(255,255,255,.09);
     }
-
-    * {
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-    }
-
-    html {
-      scroll-behavior:smooth;
-      scroll-padding-top:100px;
-    }
-
-    body {
-      background:var(--bg);
-      color:var(--white);
-      font-family:"DM Sans",sans-serif;
-      line-height:1.7;
-      overflow-x:hidden;
-    }
-
-    a {
-      text-decoration:none;
-      color:inherit;
-    }
-
-    .ambient {
-      position:fixed;
-      inset:0;
-      z-index:-1;
-      pointer-events:none;
-      overflow:hidden;
-    }
-
-    .ambient::before,
-    .ambient::after {
-      content:"";
-      position:absolute;
-      width:500px;
-      height:500px;
-      border-radius:50%;
-      filter:blur(130px);
-      opacity:.14;
-    }
-
-    .ambient::before {
-      background:#168f91;
-      top:-220px;
-      right:-160px;
-    }
-
-    .ambient::after {
-      background:#176b85;
-      bottom:-250px;
-      left:-180px;
-    }
-
-    .container {
-      width:min(1160px,calc(100% - 44px));
-      margin:auto;
-    }
-
-    /* NAVIGATION */
-
-    .navbar {
-      position:fixed;
-      top:0;
-      left:0;
-      width:100%;
-      z-index:100;
-      padding:17px 0;
-      background:rgba(8,18,30,.76);
-      border-bottom:1px solid rgba(255,255,255,.06);
-      backdrop-filter:blur(24px);
-      -webkit-backdrop-filter:blur(24px);
-    }
-
-    .nav-inner {
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-    }
-
-    .brand {
-      font-family:"Manrope",sans-serif;
-      font-size:25px;
-      font-weight:800;
-      letter-spacing:2px;
-    }
-
-    .brand span {
-      color:var(--accent);
-    }
-
-    .nav-links {
-      display:flex;
-      align-items:center;
-      gap:27px;
-    }
-
-    .nav-links a {
-      color:#b5c2ce;
-      font-size:13px;
-      transition:.25s;
-    }
-
-    .nav-links a:hover {
-      color:var(--accent);
-    }
-
-    .menu-toggle {
-      display:none;
-      background:none;
-      border:0;
-      color:white;
-      font-size:25px;
-      cursor:pointer;
-    }
-
-    /* GLASS BUTTONS */
-
-    .glass-btn {
-      position:relative;
-      display:inline-flex;
-      justify-content:center;
-      align-items:center;
-      gap:10px;
-      padding:13px 23px;
-      border:1px solid rgba(255,255,255,.24);
-      border-radius:50px;
-      background:linear-gradient(
-        135deg,
-        rgba(255,255,255,.105),
-        rgba(255,255,255,.025)
-      );
-      backdrop-filter:blur(28px) saturate(190%);
-      -webkit-backdrop-filter:blur(28px) saturate(190%);
-      box-shadow:
-        inset 0 1px 1px rgba(255,255,255,.2),
-        0 8px 30px rgba(0,0,0,.18);
-      color:white;
-      font-size:14px;
-      font-weight:600;
-      overflow:hidden;
-      transition:.3s;
-    }
-
-    .glass-btn:hover {
-      transform:translateY(-3px);
-      border-color:rgba(83,214,194,.55);
-      box-shadow:0 10px 35px rgba(83,214,194,.12);
-    }
-
-    .primary-btn {
-      background:linear-gradient(
-        135deg,
-        rgba(83,214,194,.22),
-        rgba(22,143,145,.12)
-      );
-      border-color:rgba(83,214,194,.4);
-    }
-
-    /* HERO */
-
-    .hero {
-      padding:180px 0 85px;
-      position:relative;
-    }
-
-    .eyebrow {
-      display:inline-flex;
-      align-items:center;
-      gap:9px;
-      color:var(--accent);
-      font-size:11px;
-      font-weight:700;
-      letter-spacing:2px;
-      text-transform:uppercase;
-      margin-bottom:25px;
-    }
-
-    .eyebrow::before {
-      content:"";
-      width:7px;
-      height:7px;
-      border-radius:50%;
-      background:var(--accent);
-      box-shadow:0 0 12px var(--accent);
-    }
-
-    .hero h1 {
-      max-width:850px;
-      font-family:"Manrope",sans-serif;
-      font-size:clamp(45px,8vw,82px);
-      line-height:1.12;
-      letter-spacing:-3px;
-      margin-bottom:24px;
-    }
-
-    .hero h1 span {
-      color:var(--accent);
-    }
-
-    .hero p {
-      max-width:680px;
-      color:var(--muted);
-      font-size:16px;
-      line-height:1.9;
-    }
-
-    .hero-note {
-      margin-top:28px;
-      color:#718394;
-      font-size:12px;
-      letter-spacing:1px;
-    }
-
-    /* SERVICES */
-
-    .services-section {
-      padding:25px 0 110px;
-    }
-
-    .section-heading {
-      max-width:700px;
-      margin-bottom:40px;
-    }
-
-    .section-label {
-      color:var(--accent);
-      font-size:11px;
-      font-weight:700;
-      letter-spacing:2.5px;
-      text-transform:uppercase;
-      margin-bottom:13px;
-    }
-
-    .section-heading h2 {
-      font-family:"Manrope",sans-serif;
-      font-size:clamp(30px,5vw,45px);
-      line-height:1.2;
-      margin-bottom:15px;
-    }
-
-    .section-heading p {
-      color:var(--muted);
-      font-size:14px;
-      line-height:1.9;
-    }
-
-    .services-grid {
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:20px;
-    }
-
-    .service-card {
-      position:relative;
-      padding:34px;
-      border:1px solid var(--border);
-      border-radius:20px;
-      background:linear-gradient(
-        145deg,
-        rgba(255,255,255,.045),
-        rgba(255,255,255,.012)
-      );
-      transition:.3s;
-    }
-
-    .service-card:hover {
-      transform:translateY(-5px);
-      border-color:rgba(83,214,194,.38);
-      background:rgba(83,214,194,.035);
-    }
-
-    .service-number {
-      position:absolute;
-      top:28px;
-      right:30px;
-      color:#607384;
-      font-size:12px;
-      letter-spacing:1px;
-    }
-
-    .service-icon {
-      width:48px;
-      height:48px;
-      display:grid;
-      place-items:center;
-      border-radius:14px;
-      background:rgba(83,214,194,.1);
-      color:var(--accent);
-      font-size:22px;
-      margin-bottom:25px;
-    }
-
-    .service-card h3 {
-      font-family:"Manrope",sans-serif;
-      font-size:21px;
-      margin-bottom:12px;
-    }
-
-    .service-card p {
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.9;
-      margin-bottom:22px;
-    }
-
-    .service-card ul {
-      list-style:none;
-      display:grid;
-      gap:10px;
-      margin-bottom:25px;
-    }
-
-    .service-card li {
-      color:#bdc9d3;
-      font-size:12px;
-      display:flex;
-      align-items:center;
-      gap:10px;
-    }
-
-    .service-card li::before {
-      content:"";
-      width:6px;
-      height:6px;
-      background:var(--accent);
-      border-radius:50%;
-      flex-shrink:0;
-    }
-
-    /* PRICING INSIDE EACH SERVICE */
-
-    .service-price {
-      margin:8px 0 22px;
-      padding:17px;
-      border:1px solid rgba(83,214,194,.22);
-      border-radius:15px;
-      background:rgba(83,214,194,.045);
-    }
-
-    .service-price span {
-      display:block;
-      color:var(--accent);
-      font-size:10px;
-      font-weight:700;
-      letter-spacing:1.5px;
-      text-transform:uppercase;
-      margin-bottom:7px;
-    }
-
-    .service-price strong {
-      display:block;
-      color:var(--white);
-      font-size:16px;
-      line-height:1.6;
-      font-weight:750;
-    }
-
-    .service-price small {
-      display:block;
-      color:var(--muted);
-      font-size:11px;
-      line-height:1.7;
-      margin-top:5px;
-    }
-
-    .service-cta {
-      width:100%;
-      text-align:center;
-      font-size:13px;
-    }
-
-    .pricing-disclaimer {
-      margin-top:28px;
-      padding:20px 22px;
-      border:1px solid var(--border);
-      border-radius:16px;
-      background:rgba(255,255,255,.025);
-      color:var(--muted);
-      font-size:12px;
-      line-height:1.9;
-    }
-
-    .pricing-disclaimer strong {
-      color:var(--accent);
-    }
-
-    /* PROCESS */
-
-    .process {
-      padding:95px 0;
-      background:rgba(255,255,255,.018);
-      border-top:1px solid var(--border);
-      border-bottom:1px solid var(--border);
-    }
-
-    .process-grid {
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:20px;
-    }
-
-    .process-card {
-      padding:28px;
-      border-left:1px solid rgba(83,214,194,.5);
-      background:rgba(255,255,255,.025);
-    }
-
-    .process-card span {
-      color:var(--accent);
-      font-size:12px;
-      font-weight:700;
-      letter-spacing:2px;
-    }
-
-    .process-card h3 {
-      margin:16px 0 10px;
-      font-size:19px;
-    }
-
-    .process-card p {
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.9;
-    }
-
-    /* CTA */
-
-    .cta {
-      padding:100px 0;
-    }
-
-    .cta-box {
-      padding:70px 30px;
-      text-align:center;
-      border:1px solid rgba(83,214,194,.2);
-      border-radius:25px;
-      background:
-        radial-gradient(
-          circle at 50% 0%,
-          rgba(83,214,194,.13),
-          transparent 60%
-        ),
-        rgba(255,255,255,.025);
-    }
-
-    .cta-box h2 {
-      font-family:"Manrope",sans-serif;
-      font-size:clamp(30px,5vw,48px);
-      line-height:1.2;
-      margin-bottom:16px;
-    }
-
-    .cta-box h2 span {
-      color:var(--accent);
-    }
-
-    .cta-box p {
-      max-width:550px;
-      margin:0 auto 28px;
-      color:var(--muted);
-      font-size:14px;
-    }
-
-    /* FOOTER */
-
-    footer {
-      padding:50px 0 25px;
-      border-top:1px solid var(--border);
-    }
-
-    .footer-main {
-      display:flex;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      gap:35px;
-      padding-bottom:35px;
-    }
-
-    .footer-brand {
-      max-width:290px;
-    }
-
-    .footer-brand p {
-      margin-top:14px;
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.9;
-    }
-
-    .footer-links h4 {
-      font-size:13px;
-      margin-bottom:14px;
-    }
-
-    .footer-links a {
-      display:block;
-      margin:9px 0;
-      color:var(--muted);
-      font-size:12px;
-    }
-
-    .footer-links a:hover {
-      color:var(--accent);
-    }
-
-    .footer-bottom {
-      display:flex;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      gap:15px;
-      padding-top:20px;
-      border-top:1px solid var(--border);
-      color:#738394;
-      font-size:11px;
-    }
-
-    /* MOBILE */
+    * {margin:0;padding:0;box-sizing:border-box;}
+    html {scroll-behavior:smooth;scroll-padding-top:100px;}
+    body {background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;line-height:1.7;overflow-x:hidden;}
+    a {text-decoration:none;color:inherit;}
+    .ambient {position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}
+    .ambient::before,.ambient::after {content:"";position:absolute;width:500px;height:500px;border-radius:50%;filter:blur(130px);opacity:.14;}
+    .ambient::before {background:#168f91;top:-220px;right:-160px;}
+    .ambient::after {background:#176b85;bottom:-250px;left:-180px;}
+    .container {width:min(1160px,calc(100% - 44px));margin:auto;}
+
+    .navbar {position:fixed;top:0;left:0;width:100%;z-index:100;padding:17px 0;background:rgba(8,18,30,.76);border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);}
+    .nav-inner {display:flex;justify-content:space-between;align-items:center;}
+    .brand {font-family:"Manrope",sans-serif;font-size:25px;font-weight:800;letter-spacing:2px;}
+    .brand span {color:var(--accent);}
+    .nav-links {display:flex;align-items:center;gap:27px;}
+    .nav-links a {color:#b5c2ce;font-size:13px;transition:.25s;}
+    .nav-links a:hover {color:var(--accent);}
+    .menu-toggle {display:none;background:none;border:0;color:white;font-size:25px;cursor:pointer;}
+
+    .glass-btn {position:relative;display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:13px 23px;border:1px solid rgba(255,255,255,.24);border-radius:50px;background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.025));backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 8px 30px rgba(0,0,0,.18);color:white;font-size:14px;font-weight:600;overflow:hidden;transition:.3s;}
+    .glass-btn:hover {transform:translateY(-3px);border-color:rgba(83,214,194,.55);box-shadow:0 10px 35px rgba(83,214,194,.12);}
+    .primary-btn {background:linear-gradient(135deg,rgba(83,214,194,.22),rgba(22,143,145,.12));border-color:rgba(83,214,194,.4);}
+
+    .hero {padding:180px 0 85px;position:relative;}
+    .eyebrow {display:inline-flex;align-items:center;gap:9px;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:25px;}
+    .eyebrow::before {content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);}
+    .hero h1 {max-width:850px;font-family:"Manrope",sans-serif;font-size:clamp(45px,8vw,82px);line-height:1.12;letter-spacing:-3px;margin-bottom:24px;}
+    .hero h1 span {color:var(--accent);}
+    .hero p {max-width:680px;color:var(--muted);font-size:16px;line-height:1.9;}
+    .hero-note {margin-top:28px;color:#718394;font-size:12px;letter-spacing:1px;}
+
+    .services-section {padding:25px 0 110px;}
+    .section-heading {max-width:700px;margin-bottom:40px;}
+    .section-label {color:var(--accent);font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:13px;}
+    .section-heading h2 {font-family:"Manrope",sans-serif;font-size:clamp(30px,5vw,45px);line-height:1.2;margin-bottom:15px;}
+    .section-heading p {color:var(--muted);font-size:14px;line-height:1.9;}
+    .services-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+    .service-card {position:relative;padding:34px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:.3s;}
+    .service-card:hover {transform:translateY(-5px);border-color:rgba(83,214,194,.38);background:rgba(83,214,194,.035);}
+    .service-number {position:absolute;top:28px;right:30px;color:#607384;font-size:12px;letter-spacing:1px;}
+    .service-icon {width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:rgba(83,214,194,.1);color:var(--accent);font-size:22px;margin-bottom:25px;}
+    .service-card h3 {font-family:"Manrope",sans-serif;font-size:21px;margin-bottom:12px;}
+    .service-card p {color:var(--muted);font-size:13px;line-height:1.9;margin-bottom:22px;}
+    .service-card ul {list-style:none;display:grid;gap:10px;margin-bottom:25px;}
+    .service-card li {color:#bdc9d3;font-size:12px;display:flex;align-items:center;gap:10px;}
+    .service-card li::before {content:"";width:6px;height:6px;background:var(--accent);border-radius:50%;flex-shrink:0;}
+    .service-price {margin:8px 0 22px;padding:17px;border:1px solid rgba(83,214,194,.22);border-radius:15px;background:rgba(83,214,194,.045);}
+    .service-price span {display:block;color:var(--accent);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;}
+    .service-price strong {display:block;color:var(--white);font-size:16px;line-height:1.6;font-weight:750;}
+    .service-price small {display:block;color:var(--muted);font-size:11px;line-height:1.7;margin-top:5px;}
+    .service-cta {width:100%;text-align:center;font-size:13px;}
+    .pricing-disclaimer {margin-top:28px;padding:20px 22px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.025);color:var(--muted);font-size:12px;line-height:1.9;}
+    .pricing-disclaimer strong {color:var(--accent);}
+
+    .process {padding:95px 0;background:rgba(255,255,255,.018);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+    .process-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+    .process-card {padding:28px;border-left:1px solid rgba(83,214,194,.5);background:rgba(255,255,255,.025);}
+    .process-card span {color:var(--accent);font-size:12px;font-weight:700;letter-spacing:2px;}
+    .process-card h3 {margin:16px 0 10px;font-size:19px;}
+    .process-card p {color:var(--muted);font-size:13px;line-height:1.9;}
+
+    .cta {padding:100px 0;}
+    .cta-box {padding:70px 30px;text-align:center;border:1px solid rgba(83,214,194,.2);border-radius:25px;background:radial-gradient(circle at 50% 0%,rgba(83,214,194,.13),transparent 60%),rgba(255,255,255,.025);}
+    .cta-box h2 {font-family:"Manrope",sans-serif;font-size:clamp(30px,5vw,48px);line-height:1.2;margin-bottom:16px;}
+    .cta-box h2 span {color:var(--accent);}
+    .cta-box p {max-width:550px;margin:0 auto 28px;color:var(--muted);font-size:14px;}
+
+    footer {padding:50px 0 25px;border-top:1px solid var(--border);}
+    .footer-main {display:flex;justify-content:space-between;flex-wrap:wrap;gap:35px;padding-bottom:35px;}
+    .footer-brand {max-width:290px;}
+    .footer-brand p {margin-top:14px;color:var(--muted);font-size:13px;line-height:1.9;}
+    .footer-links h4 {font-size:13px;margin-bottom:14px;}
+    .footer-links a {display:block;margin:9px 0;color:var(--muted);font-size:12px;}
+    .footer-links a:hover {color:var(--accent);}
+    .footer-bottom {display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;padding-top:20px;border-top:1px solid var(--border);color:#738394;font-size:11px;}
 
     @media(max-width:850px) {
-      .nav-links {
-        gap:15px;
-      }
-
-      .nav-links a {
-        font-size:12px;
-      }
+      .nav-links {gap:15px;}
+      .nav-links a {font-size:12px;}
     }
-
     @media(max-width:650px) {
-      .container {
-        width:min(100% - 34px,1160px);
-      }
-
-      .menu-toggle {
-        display:block;
-      }
-
-      .nav-links {
-        display:none;
-        position:absolute;
-        top:68px;
-        left:17px;
-        right:17px;
-        padding:22px;
-        border:1px solid rgba(255,255,255,.12);
-        border-radius:18px;
-        background:rgba(8,18,30,.97);
-        backdrop-filter:blur(25px);
-        -webkit-backdrop-filter:blur(25px);
-        flex-direction:column;
-        align-items:stretch;
-        gap:18px;
-      }
-
-      .nav-links.active {
-        display:flex;
-      }
-
-      .nav-links a {
-        font-size:14px;
-      }
-
-      .hero {
-        padding:145px 0 70px;
-      }
-
-      .hero h1 {
-        letter-spacing:-2px;
-      }
-
-      .services-section {
-        padding-bottom:75px;
-      }
-
-      .services-grid {
-        grid-template-columns:1fr;
-      }
-
-      .service-card {
-        padding:27px;
-      }
-
-      .process-grid {
-        grid-template-columns:1fr;
-      }
-
-      .process {
-        padding:75px 0;
-      }
-
-      .cta {
-        padding:75px 0;
-      }
-
-      .cta-box {
-        padding:50px 22px;
-      }
-
-      .footer-main {
-        flex-direction:column;
-      }
-
-      .footer-bottom {
-        flex-direction:column;
-      }
+      .container {width:min(100% - 34px,1160px);}
+      .menu-toggle {display:block;}
+      .nav-links {display:none;position:absolute;top:68px;left:17px;right:17px;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(8,18,30,.97);backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);flex-direction:column;align-items:stretch;gap:18px;}
+      .nav-links.active {display:flex;}
+      .nav-links a {font-size:14px;}
+      .hero {padding:145px 0 70px;}
+      .hero h1 {letter-spacing:-2px;}
+      .services-section {padding-bottom:75px;}
+      .services-grid {grid-template-columns:1fr;}
+      .service-card {padding:27px;}
+      .process-grid {grid-template-columns:1fr;}
+      .process {padding:75px 0;}
+      .cta {padding:75px 0;}
+      .cta-box {padding:50px 22px;}
+      .footer-main {flex-direction:column;}
+      .footer-bottom {flex-direction:column;}
     }
-
     @media(prefers-reduced-motion:reduce) {
-      html {
-        scroll-behavior:auto;
-      }
-
-      * {
-        transition-duration:.01ms !important;
-      }
+      html {scroll-behavior:auto;}
+      * {transition-duration:.01ms !important;}
     }
   </style>
 </head>
-
 <body>
-
   <div class="ambient"></div>
 
   <header class="navbar">
     <div class="container nav-inner">
-
       <a href="index.html" class="brand">PAX<span>ORA</span></a>
-
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Open navigation menu" aria-expanded="false">
-        ☰
-      </button>
-
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks">
         <a href="index.html">Home</a>
         <a href="services.html">Explore Services</a>
@@ -669,398 +144,176 @@
         <a href="about.html">About</a>
         <a href="collective.html">Collective</a>
       </nav>
-
     </div>
   </header>
 
   <main>
-
     <section class="hero">
       <div class="container">
-
         <div class="eyebrow">Explore What We Do</div>
-
-        <h1>
-          Find the right solution<br>
-          for your <span>next move.</span>
-        </h1>
-
-        <p>
-          Explore our services, understand what each one includes
-          and review the starting prices before making a decision.
-          When you find what works for you, you can continue to an enquiry.
-        </p>
-
-        <div class="hero-note">
-          EXPLORE · COMPARE · CHOOSE · ENQUIRE
-        </div>
-
+        <h1>Find the right solution<br>for your <span>next move.</span></h1>
+        <p>Explore our services, understand what each one includes and review the starting prices before making a decision. When you find what works for you, you can continue to an enquiry.</p>
+        <div class="hero-note">EXPLORE · COMPARE · CHOOSE · ENQUIRE</div>
       </div>
     </section>
 
     <section class="services-section">
       <div class="container">
-
         <div class="section-heading">
           <div class="section-label">Our Services & Starting Prices</div>
-
           <h2>One creative partner.<br>Multiple possibilities.</h2>
-
-          <p>
-            Every service below includes a description, key deliverables
-            and its starting price or quotation approach. Take your time
-            exploring before deciding to contact us.
-          </p>
+          <p>Every service below includes a description, key deliverables and its starting price or quotation approach. Take your time exploring before deciding to contact us.</p>
         </div>
 
         <div class="services-grid">
-
-          <!-- WEB DEVELOPMENT -->
-
           <article class="service-card">
-            <span class="service-number">01</span>
-            <div class="service-icon">⌘</div>
-
+            <span class="service-number">01</span><div class="service-icon">⌘</div>
             <h3>Web & Software Development</h3>
-
-            <p>
-              Functional, responsive and scalable digital platforms
-              designed around your business needs.
-            </p>
-
+            <p>Functional, responsive and scalable digital platforms designed around your business needs.</p>
             <ul>
-              <li>Business and corporate websites</li>
-              <li>E-commerce platforms</li>
-              <li>Custom web applications</li>
-              <li>Software and system development</li>
-              <li>Website maintenance and improvements</li>
+              <li>Business and corporate websites</li><li>E-commerce platforms</li><li>Custom web applications</li><li>Software and system development</li><li>Website maintenance and improvements</li>
             </ul>
-
             <div class="service-price">
-              <span>Starting prices</span>
-              <strong>₦30,000 – ₦250,000+</strong>
-              <small>
-                Landing pages from ₦30,000 · Business websites from ₦65,000 ·
-                Premium websites from ₦120,000 · E-commerce from ₦160,000 ·
-                Custom web applications from ₦250,000.
-              </small>
+              <span>Starting prices</span><strong>₦30,000 – ₦250,000+</strong>
+              <small>Landing pages from ₦30,000 · Business websites from ₦65,000 · Premium websites from ₦120,000 · E-commerce from ₦160,000 · Custom web applications from ₦250,000.</small>
             </div>
-
-            <a href="contact.html?service=Web%20%26%20Software%20Development"
-              class="glass-btn primary-btn service-cta">
-              Continue to Enquiry →
-            </a>
+            <a href="contact.html?service=Web%20%26%20Software%20Development" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
 
-          <!-- MOBILE APP DEVELOPMENT -->
-
           <article class="service-card">
-            <span class="service-number">02</span>
-            <div class="service-icon">◈</div>
-
+            <span class="service-number">02</span><div class="service-icon">◈</div>
             <h3>Mobile App Development</h3>
-
-            <p>
-              Mobile experiences that make your products and services
-              accessible wherever your customers are.
-            </p>
-
+            <p>Mobile experiences that make your products and services accessible wherever your customers are.</p>
             <ul>
-              <li>Android application development</li>
-              <li>iOS application development</li>
-              <li>Cross-platform applications</li>
-              <li>App interface design</li>
-              <li>App maintenance and improvements</li>
+              <li>Android application development</li><li>iOS application development</li><li>Cross-platform applications</li><li>App interface design</li><li>App maintenance and improvements</li>
             </ul>
-
             <div class="service-price">
-              <span>Pricing approach</span>
-              <strong>Custom Quote</strong>
-              <small>
-                Final pricing depends on app features, platforms,
-                integrations and development complexity.
-              </small>
+              <span>Pricing approach</span><strong>Custom Quote</strong>
+              <small>Final pricing depends on app features, platforms, integrations and development complexity.</small>
             </div>
-
-            <a href="contact.html?service=Mobile%20App%20Development"
-              class="glass-btn primary-btn service-cta">
-              Continue to Enquiry →
-            </a>
+            <a href="contact.html?service=Mobile%20App%20Development" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
 
-          <!-- UI UX DESIGN -->
-
           <article class="service-card">
-            <span class="service-number">03</span>
-            <div class="service-icon">✳</div>
-
+            <span class="service-number">03</span><div class="service-icon">✳</div>
             <h3>UI/UX & Product Design</h3>
-
-            <p>
-              User-focused digital experiences that make products
-              intuitive, accessible and enjoyable.
-            </p>
-
+            <p>User-focused digital experiences that make products intuitive, accessible and enjoyable.</p>
             <ul>
-              <li>Website interface design</li>
-              <li>Mobile app interface design</li>
-              <li>User experience research</li>
-              <li>Wireframes and prototypes</li>
-              <li>Design systems</li>
+              <li>Website interface design</li><li>Mobile app interface design</li><li>User experience research</li><li>Wireframes and prototypes</li><li>Design systems</li>
             </ul>
-
             <div class="service-price">
-              <span>Starting price</span>
-              <strong>₦20,000+</strong>
-              <small>
-                The final price depends on the number of screens,
-                design complexity and project requirements.
-              </small>
+              <span>Starting price</span><strong>₦20,000+</strong>
+              <small>The final price depends on the number of screens, design complexity and project requirements.</small>
             </div>
-
-            <a href="contact.html?service=UI%2FUX%20%26%20Product%20Design"
-              class="glass-btn primary-btn service-cta">
-              Continue to Enquiry →
-            </a>
+            <a href="contact.html?service=UI%2FUX%20%26%20Product%20Design" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
 
-          <!-- BRANDING -->
-
           <article class="service-card">
-            <span class="service-number">04</span>
-            <div class="service-icon">✦</div>
-
+            <span class="service-number">04</span><div class="service-icon">✦</div>
             <h3>Branding & Creative Design</h3>
-
-            <p>
-              Visual communication that gives your business
-              a distinctive and consistent identity.
-            </p>
-
+            <p>Visual communication that gives your business a distinctive and consistent identity.</p>
             <ul>
-              <li>Brand identity development</li>
-              <li>Graphic design</li>
-              <li>Marketing materials</li>
-              <li>Social media graphics</li>
-              <li>Creative direction</li>
+              <li>Brand identity development</li><li>Graphic design</li><li>Marketing materials</li><li>Social media graphics</li><li>Creative direction</li>
             </ul>
-
             <div class="service-price">
-              <span>Starting prices</span>
-              <strong>₦10,000 – ₦25,000+</strong>
-              <small>
-                Logo design from ₦10,000 · Complete brand identity
-                from ₦25,000. Other creative work is quoted by scope.
-              </small>
+              <span>Starting prices</span><strong>₦10,000 – ₦25,000+</strong>
+              <small>Logo design from ₦10,000 · Complete brand identity from ₦25,000. Other creative work is quoted by scope.</small>
             </div>
-
-            <a href="contact.html?service=Branding%20%26%20Creative%20Design"
-              class="glass-btn primary-btn service-cta">
-              Continue to Enquiry →
-            </a>
+            <a href="contact.html?service=Branding%20%26%20Creative%20Design" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
 
-          <!-- DIGITAL MARKETING -->
-
           <article class="service-card">
-            <span class="service-number">05</span>
-            <div class="service-icon">◎</div>
-
+            <span class="service-number">05</span><div class="service-icon">◎</div>
             <h3>Digital Marketing & Growth</h3>
-
-            <p>
-              Digital strategies that help brands reach audiences,
-              build visibility and grow.
-            </p>
-
+            <p>Digital strategies that help brands reach audiences, build visibility and grow.</p>
             <ul>
-              <li>Digital marketing strategy</li>
-              <li>Social media management</li>
-              <li>Search engine optimization</li>
-              <li>Content planning</li>
-              <li>Campaign development</li>
+              <li>Digital marketing strategy</li><li>Social media management</li><li>Search engine optimization</li><li>Content planning</li><li>Campaign development</li>
             </ul>
-
             <div class="service-price">
-              <span>Starting prices</span>
-              <strong>SEO from ₦15,000+</strong>
-              <small>
-                Social media management and campaign services
-                receive a custom quote based on the work required.
-              </small>
+              <span>Starting prices</span><strong>SEO from ₦15,000+</strong>
+              <small>Social media management and campaign services receive a custom quote based on the work required.</small>
             </div>
-
-            <a href="contact.html?service=Digital%20Marketing%20%26%20Growth"
-              class="glass-btn primary-btn service-cta">
-              Continue to Enquiry →
-            </a>
+            <a href="contact.html?service=Digital%20Marketing%20%26%20Growth" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
-
-          <!-- AUTOMATION AND CONSULTANCY -->
 
           <article class="service-card">
-            <span class="service-number">06</span>
-            <div class="service-icon">⌁</div>
-
+            <span class="service-number">06</span><div class="service-icon">⌁</div>
             <h3>Automation & IT Consultancy</h3>
-
-            <p>
-              Practical technology solutions that simplify operations
-              and improve the way businesses work.
-            </p>
-
+            <p>Practical technology solutions that simplify operations and improve the way businesses work.</p>
             <ul>
-              <li>Workflow automation</li>
-              <li>Business technology consulting</li>
-              <li>Digital transformation support</li>
-              <li>System integration</li>
-              <li>Technical support and guidance</li>
+              <li>Workflow automation</li><li>Business technology consulting</li><li>Digital transformation support</li><li>System integration</li><li>Technical support and guidance</li>
             </ul>
-
             <div class="service-price">
-              <span>Pricing approach</span>
-              <strong>Custom Quote</strong>
-              <small>
-                Pricing depends on your systems, workflow,
-                integrations and the level of technical support required.
-              </small>
+              <span>Pricing approach</span><strong>Custom Quote</strong>
+              <small>Pricing depends on your systems, workflow, integrations and the level of technical support required.</small>
             </div>
-
-            <a href="contact.html?service=Automation%20%26%20IT%20Consultancy"
-              class="glass-btn primary-btn service-cta">
-              Continue to Enquiry →
-            </a>
+            <a href="contact.html?service=Automation%20%26%20IT%20Consultancy" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
-
         </div>
 
         <div class="pricing-disclaimer">
           <strong>Important pricing information:</strong>
-          All displayed amounts are starting estimates, not guaranteed
-          final quotes. Your final price will be confirmed after reviewing
-          your requirements. Domain registration, hosting, premium tools,
-          third-party subscriptions and external service fees may be separate.
+          All displayed amounts are starting estimates, not guaranteed final quotes. Your final price will be confirmed after reviewing your requirements. Domain registration, hosting, premium tools, third-party subscriptions and external service fees may be separate.
         </div>
-
       </div>
     </section>
-
-    <!-- HOW WE WORK -->
 
     <section class="process">
       <div class="container">
-
         <div class="section-heading">
           <div class="section-label">How We Work</div>
           <h2>From possibility to reality.</h2>
-          <p>
-            Once you have explored the service and selected a suitable
-            option, we follow a clear process to move your project forward.
-          </p>
+          <p>Once you have explored the service and selected a suitable option, we follow a clear process to move your project forward.</p>
         </div>
-
         <div class="process-grid">
-
           <article class="process-card">
-            <span>01 / DISCOVER</span>
-            <h3>Understand the vision</h3>
-            <p>
-              We learn about your objectives, audience,
-              requirements and expectations.
-            </p>
+            <span>01 / DISCOVER</span><h3>Understand the vision</h3>
+            <p>We learn about your objectives, audience, requirements and expectations.</p>
           </article>
-
           <article class="process-card">
-            <span>02 / CREATE</span>
-            <h3>Plan and develop</h3>
-            <p>
-              We shape the right strategy and create a
-              solution that addresses the challenge.
-            </p>
+            <span>02 / CREATE</span><h3>Plan and develop</h3>
+            <p>We shape the right strategy and create a solution that addresses the challenge.</p>
           </article>
-
           <article class="process-card">
-            <span>03 / ELEVATE</span>
-            <h3>Deliver and improve</h3>
-            <p>
-              We work towards a polished delivery and
-              identify opportunities for improvement.
-            </p>
+            <span>03 / ELEVATE</span><h3>Deliver and improve</h3>
+            <p>We work towards a polished delivery and identify opportunities for improvement.</p>
           </article>
-
         </div>
-
       </div>
     </section>
-
-    <!-- FINAL ENQUIRY -->
 
     <section class="cta">
       <div class="container">
-
         <div class="cta-box">
           <div class="section-label">Your Next Step</div>
-
-          <h2>
-            Found what<br>
-            <span>you're looking for?</span>
-          </h2>
-
-          <p>
-            Once you've reviewed the services and starting prices,
-            you can continue to the enquiry form. Tell us what you need
-            and we'll discuss the next steps with you.
-          </p>
-
-          <a href="contact.html"
-            class="glass-btn primary-btn">
-            Continue to Enquiry ↗
-          </a>
+          <h2>Found what<br><span>you're looking for?</span></h2>
+          <p>Once you've reviewed the services and starting prices, you can continue to the enquiry form. Tell us what you need and we'll discuss the next steps with you.</p>
+          <a href="contact.html" class="glass-btn primary-btn">Continue to Enquiry ↗</a>
         </div>
-
       </div>
     </section>
-
   </main>
 
   <footer>
     <div class="container">
-
       <div class="footer-main">
-
         <div class="footer-brand">
           <a href="index.html" class="brand">PAX<span>ORA</span></a>
-          <p>
-            We Create. We Innovate. We Elevate.
-            Building meaningful experiences through
-            creativity and technology.
-          </p>
+          <p>We Create. We Innovate. We Elevate. Building meaningful experiences through creativity and technology.</p>
         </div>
-
         <div class="footer-links">
           <h4>Explore</h4>
-          <a href="index.html">Home</a>
-          <a href="services.html">Services</a>
-          <a href="portfolio.html">Portfolio</a>
-          <a href="about.html">About</a>
-          <a href="collective.html">Collective</a>
+          <a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="about.html">About</a><a href="collective.html">Collective</a>
         </div>
-
         <div class="footer-links">
           <h4>Information</h4>
-          <a href="faq.html">FAQs</a>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="terms.html">Terms of Service</a>
-          <a href="cookies.html">Cookie Policy</a>
+          <a href="faq.html">FAQs</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="cookies.html">Cookie Policy</a>
         </div>
-
       </div>
-
       <div class="footer-bottom">
         <span>© <span id="year"></span> PAXORA. All rights reserved.</span>
         <span>Designed with purpose. Built for possibilities.</span>
       </div>
-
     </div>
   </footer>
 
@@ -1082,9 +335,9 @@
       });
     });
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 
+  <script src="/paxora-account.js" defer></script>
 </body>
 </html>
