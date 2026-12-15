@@ -2,153 +2,539 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08121e">
-<meta name="description" content="Discover PAXORA, a creative and technology agency founded to turn bold ideas into meaningful experiences.">
-<title>About Us — PAXORA</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#08121e;--text:#f5f8fc;--muted:#a7b4c5;--accent:#53d6c2}
-html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 20%,rgba(31,130,133,.2),transparent 42%),radial-gradient(ellipse at 85% 60%,rgba(57,91,160,.19),transparent 40%),#08121e}
-.container{width:min(1160px,90%);margin:auto}
-header{padding:25px 0;border-bottom:1px solid rgba(255,255,255,.07)}
-nav{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:850;letter-spacing:3px}
-.logo span{color:var(--accent)}
-.nav-links{display:flex;gap:30px;font-size:13px;color:#d0d9e5}
-.nav-links a:hover{color:var(--accent)}
-.glass{display:inline-flex;align-items:center;gap:10px;padding:14px 23px;border:1px solid rgba(255,255,255,.35);border-radius:100px;background:rgba(255,255,255,.045);color:white;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.25),0 8px 30px rgba(0,0,0,.18);transition:.3s}
-.glass:hover{transform:translateY(-3px);border-color:var(--accent);background:rgba(255,255,255,.09)}
-.hero{padding:120px 0 100px}
-.label{color:var(--accent);font-size:11px;letter-spacing:3px;font-weight:700;margin-bottom:22px}
-h1{font-size:clamp(48px,8vw,82px);letter-spacing:-4px;line-height:1.08;max-width:850px}
-h1 span{color:var(--accent)}
-.intro{max-width:650px;color:var(--muted);font-size:17px;line-height:1.9;margin-top:25px}
-section{padding:85px 0}
-.section-title{font-size:clamp(34px,5vw,53px);letter-spacing:-2px;margin-bottom:20px}
-.description{color:var(--muted);line-height:1.9;font-size:15px}
-.story{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
-.visual{min-height:350px;border:1px solid rgba(255,255,255,.14);border-radius:28px;background:radial-gradient(circle at center,rgba(83,214,194,.17),transparent 55%),rgba(255,255,255,.025);display:grid;place-items:center}
-.mark{font-size:150px;font-weight:850;letter-spacing:-12px}
-.mark span{color:var(--accent)}
-.values{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
-.value{padding:30px;border:1px solid rgba(255,255,255,.1);border-radius:22px;background:rgba(255,255,255,.025)}
-.value small{color:var(--accent);letter-spacing:2px}
-.value h3{margin:20px 0 12px;font-size:20px}
-.value p{color:var(--muted);font-size:13px;line-height:1.9}
-.founder{padding:38px;border:1px solid rgba(255,255,255,.13);border-radius:26px;background:rgba(255,255,255,.035)}
-.founder h3{font-size:27px;margin-bottom:10px}
-.founder p{color:var(--muted);line-height:1.9}
-.cta{padding:90px 25px;text-align:center;border:1px solid rgba(255,255,255,.15);border-radius:28px;background:rgba(255,255,255,.035);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-.cta h2{font-size:clamp(32px,5vw,50px);letter-spacing:-2px;margin-bottom:18px}
-.cta p{color:var(--muted);line-height:1.8;margin:0 auto 28px;max-width:550px}
-footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.08);margin-top:90px}
-.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-footer p{color:#8290a1;font-size:12px}
-@media(max-width:700px){.nav-links{display:none}.story{grid-template-columns:1fr;gap:35px}.values{grid-template-columns:1fr}.hero{padding:85px 0 65px}h1{letter-spacing:-2px}.mark{font-size:110px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08121e">
+  <meta name="description" content="Discover PAXORA, a creative technology studio focused on building digital experiences, brands and solutions that move businesses forward.">
+  <title>About PAXORA | We Create. We Innovate. We Elevate.</title>
+
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <style>
+    :root {
+      --bg: #08121e;
+      --surface: #101e2d;
+      --teal: #53d6c2;
+      --white: #f4f7fa;
+      --muted: #a3b1bf;
+      --line: rgba(255,255,255,.11);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8,18,30,.76);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .brand {
+      font-size: 1.55rem;
+      font-weight: 850;
+      letter-spacing: 2px;
+    }
+
+    .brand span { color: var(--teal); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-size: .88rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--teal); }
+
+    .glass-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,.25);
+      background: linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
+      color: white;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.2), 0 8px 25px rgba(0,0,0,.15);
+      transition: .25s ease;
+    }
+
+    .glass-btn:hover {
+      border-color: var(--teal);
+      background: rgba(83,214,194,.12);
+      transform: translateY(-2px);
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: white;
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: 1.2rem;
+    }
+
+    .hero {
+      padding: 115px 0 95px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      background: rgba(83,214,194,.09);
+      filter: blur(110px);
+      border-radius: 50%;
+      top: -230px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: .75rem;
+      font-weight: 750;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem,7vw,5.2rem);
+      line-height: 1.08;
+      letter-spacing: -3px;
+      max-width: 900px;
+      margin: 22px auto;
+    }
+
+    h1 span { color: var(--teal); }
+
+    .hero p {
+      max-width: 690px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    section { padding: 85px 0; }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 38px;
+    }
+
+    h2 {
+      font-size: clamp(2rem,4vw,3.1rem);
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+      margin: 12px 0;
+    }
+
+    .section-heading p,
+    .muted { color: var(--muted); }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .story-copy p {
+      color: var(--muted);
+      margin: 18px 0;
+    }
+
+    .editorial-panel {
+      min-height: 350px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 38px;
+      background:
+        radial-gradient(circle at 90% 10%,rgba(83,214,194,.17),transparent 35%),
+        linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.015));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .editorial-panel .large-text {
+      font-size: clamp(2rem,5vw,3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -2px;
+    }
+
+    .editorial-panel .large-text span { color: var(--teal); }
+
+    .editorial-panel small {
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .values {
+      background: rgba(255,255,255,.025);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 28px;
+      min-height: 220px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+      transition: .25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(83,214,194,.5);
+    }
+
+    .card .number {
+      color: var(--teal);
+      font-size: .8rem;
+      letter-spacing: 2px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin: 18px 0 9px;
+    }
+
+    .card p { color: var(--muted); font-size: .93rem; }
+
+    .founder {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .founder-panel {
+      min-height: 300px;
+      border: 1px solid var(--line);
+      border-radius: 25px;
+      background: radial-gradient(circle at 50% 30%,rgba(83,214,194,.15),transparent 60%),var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .founder-panel p {
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .founder-panel span { color: var(--teal); }
+
+    .founder-copy p { color: var(--muted); margin: 15px 0; }
+
+    .cta {
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 65px 25px;
+      background: radial-gradient(circle at 50% 0%,rgba(83,214,194,.12),transparent 65%);
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 12px auto 25px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 35px 0;
+      margin-top: 80px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 17px;
+    }
+
+    .footer-links a:hover { color: var(--teal); }
+
+    @media(max-width:850px) {
+      .menu-btn { display: block; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        background: rgba(8,18,30,.97);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .story-grid,
+      .founder { grid-template-columns: 1fr; }
+
+      .cards { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media(max-width:550px) {
+      .hero { padding: 85px 0 70px; }
+      h1 { letter-spacing: -1.5px; }
+      section { padding: 65px 0; }
+      .cards { grid-template-columns: 1fr; }
+      .editorial-panel { min-height: 260px; }
+      .footer-inner { flex-direction: column; }
+    }
+  </style>
 </head>
+
 <body>
-<div class="ambient"></div>
-<header>
-<div class="container">
-<nav>
-<a class="logo" href="index.html">PAXORA<span>.</span></a>
-<div class="nav-links">
-<a href="index.html">Home</a>
-<a href="services.html">Services</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-</div>
-<a class="glass" href="contact.html">Let's Talk ↗</a>
-</nav>
-</div>
-</header>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">PAX<span>ORA</span></a>
 
-<main>
-<section class="hero">
-<div class="container">
-<div class="label">GET TO KNOW US</div>
-<h1>More than ideas.<br><span>We create impact.</span></h1>
-<p class="intro">PAXORA is a creative and technology agency bringing together design, innovation and digital solutions to help ideas become reality.</p>
-</div>
-</section>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
 
-<section>
-<div class="container story">
-<div class="visual"><div class="mark">P<span>.</span></div></div>
-<div>
-<div class="label">OUR STORY</div>
-<h2 class="section-title">A vision to create what's next.</h2>
-<p class="description">PAXORA was founded on a simple belief: every great idea deserves the opportunity to become something meaningful.</p>
-<br>
-<p class="description">We bring creative thinking and technology together to help businesses build their identities, strengthen their digital presence and solve real-world problems.</p>
-<br>
-<p class="description">From design to development, our focus is on creating work that has purpose, quality and lasting value.</p>
-</div>
-</div>
-</section>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html" class="active">About</a>
+        <a href="collective.html">Collective</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html" class="glass-btn">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
 
-<section>
-<div class="container">
-<div class="label">WHAT DRIVES US</div>
-<h2 class="section-title">Our purpose. Our principles.</h2>
-<p class="description">The ideas and values that guide the way we work.</p>
-<div class="values">
-<div class="value">
-<small>01 / MISSION</small>
-<h3>Our Mission</h3>
-<p>To empower businesses and individuals with creative, accessible and effective digital and technology solutions.</p>
-</div>
-<div class="value">
-<small>02 / VISION</small>
-<h3>Our Vision</h3>
-<p>To become a trusted creative and technology partner known for innovation, quality and meaningful impact.</p>
-</div>
-<div class="value">
-<small>03 / VALUES</small>
-<h3>Our Values</h3>
-<p>Creativity, integrity, thoughtful innovation, continuous improvement and a commitment to excellent work.</p>
-</div>
-</div>
-</div>
-</section>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Get to know us</div>
+        <h1>More than ideas.<br><span>We build possibilities.</span></h1>
+        <p>
+          PAXORA is a creative technology studio bringing together design,
+          technology and strategy to create meaningful digital experiences
+          and solutions.
+        </p>
+      </div>
+    </section>
 
-<section>
-<div class="container">
-<div class="label">THE FOUNDER</div>
-<div class="founder">
-<h3>Peter Austin Alokpa</h3>
-<p>Founder of PAXORA</p>
-<br>
-<p>Driven by creativity and an interest in technology, Peter founded PAXORA to bring ideas, design and digital innovation together under one vision.</p>
-</div>
-</div>
-</section>
+    <section>
+      <div class="container story-grid">
+        <div class="story-copy">
+          <div class="eyebrow">Our story</div>
+          <h2>Built around creativity. Driven by innovation.</h2>
+          <p>
+            We believe great ideas deserve more than imagination.
+            They deserve thoughtful execution, purposeful design
+            and technology that makes a difference.
+          </p>
+          <p>
+            PAXORA was created to help individuals, startups and businesses
+            turn their ideas into practical digital products, stronger brands
+            and better online experiences.
+          </p>
+          <p>
+            From the first conversation to the final delivery, our focus is
+            on understanding the goal, finding the right approach and
+            creating work that moves things forward.
+          </p>
+        </div>
 
-<section>
-<div class="container">
-<div class="cta">
-<div class="label">THE NEXT CHAPTER STARTS HERE</div>
-<h2>Let's build something meaningful.</h2>
-<p>Have an idea or a project in mind? We'd love to hear about it.</p>
-<a class="glass" href="contact.html">Work With PAXORA ↗</a>
-</div>
-</div>
-</section>
-</main>
+        <div class="editorial-panel">
+          <small>Our philosophy</small>
+          <div class="large-text">
+            Think beyond<br>
+            <span>ordinary.</span><br>
+            Build with purpose.
+          </div>
+          <small>We Create. We Innovate. We Elevate.</small>
+        </div>
+      </div>
+    </section>
 
-<footer>
-<div class="container footer-inner">
-<a class="logo" href="index.html">PAXORA<span>.</span></a>
-<p>© <span id="year"></span> PAXORA. All rights reserved.</p>
-<p>We Create. We Innovate. We Elevate.</p>
-</div>
-</footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+    <section class="values">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">What guides us</div>
+          <h2>Our mission, vision and values.</h2>
+          <p>
+            The principles behind how we think, create and work with people.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="number">01 / MISSION</div>
+            <h3>Make ideas real</h3>
+            <p>
+              To make creative and technology-driven solutions more accessible
+              while helping businesses and individuals grow.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="number">02 / VISION</div>
+            <h3>Shape what comes next</h3>
+            <p>
+              To become a trusted creative technology brand known for
+              thoughtful innovation, quality and meaningful impact.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="number">03 / VALUES</div>
+            <h3>Quality with purpose</h3>
+            <p>
+              We value creativity, integrity, continuous learning,
+              clear communication and attention to detail.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container founder">
+        <div class="founder-panel">
+          <p>Ideas start<br>with <span>people.</span></p>
+        </div>
+
+        <div class="founder-copy">
+          <div class="eyebrow">The founder</div>
+          <h2>Meet Peter Austin Alokpa.</h2>
+          <p>
+            PAXORA is founded by Peter Austin Alokpa, with a vision to bring
+            creativity and technology together to solve problems and create
+            opportunities.
+          </p>
+          <p>
+            His interest in digital experiences, design and innovation
+            inspired the creation of PAXORA: a platform for turning ideas
+            into useful, thoughtful and impactful work.
+          </p>
+          <p>
+            The journey is built on curiosity, learning, experimentation
+            and a commitment to getting better with every project.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <div class="eyebrow">Let's create something</div>
+          <h2>Your idea deserves a great beginning.</h2>
+          <p>
+            Whether you're starting from scratch or ready to take your
+            business further, let's talk about what we can build together.
+          </p>
+          <a href="contact.html" class="glass-btn">Start a Project ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a href="index.html" class="brand">PAX<span>ORA</span></a>
+
+      <div class="footer-links">
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="collective.html">Collective</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+
+      <p>© <span id="year"></span> PAXORA. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
