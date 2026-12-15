@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08121e">
+<title>Contact — PAXORA</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#08121e;--text:#f5f8fc;--muted:#a7b4c5;--accent:#53d6c2}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 20%,rgba(31,130,133,.2),transparent 42%),radial-gradient(ellipse at 85% 60%,rgba(57,91,160,.19),transparent 40%),#08121e}
+.container{width:min(1100px,90%);margin:auto}
+header{padding:25px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:850;letter-spacing:3px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:28px;font-size:13px;color:#d0d9e5}
+.glass{display:inline-flex;align-items:center;gap:10px;padding:14px 23px;border:1px solid rgba(255,255,255,.35);border-radius:100px;background:rgba(255,255,255,.045);color:white;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);transition:.3s}
+.glass:hover{transform:translateY(-3px);border-color:var(--accent);background:rgba(255,255,255,.09)}
+main{padding:100px 0}
+.label{color:var(--accent);font-size:11px;letter-spacing:3px;font-weight:700;margin-bottom:20px}
+h1{font-size:clamp(45px,7vw,75px);letter-spacing:-3px;line-height:1.1}
+h1 span{color:var(--accent)}
+.intro{color:var(--muted);line-height:1.9;margin-top:20px;max-width:580px}
+.layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;margin-top:65px}
+.info h2{font-size:23px;margin-bottom:15px}
+.info p{color:var(--muted);font-size:14px;line-height:1.9}
+.info-item{margin-top:35px}
+.info-item small{display:block;color:var(--accent);font-size:11px;letter-spacing:2px;margin-bottom:10px}
+.form{padding:35px;border:1px solid rgba(255,255,255,.13);border-radius:25px;background:rgba(255,255,255,.035);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.form h2{font-size:24px;margin-bottom:27px}
+.field{margin-bottom:21px}
+label{display:block;font-size:12px;color:#d4deea;margin-bottom:10px}
+input,select,textarea{width:100%;padding:15px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.045);color:white;font:inherit;font-size:14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+input::placeholder,textarea::placeholder{color:#8492a4}
+select option{background:#101e2d;color:white}
+textarea{resize:vertical;min-height:130px}
+button{width:100%;cursor:pointer;font:inherit;font-size:14px}
+.note{font-size:11px;color:#8492a4;line-height:1.7;margin-top:15px}
+footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.08)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer p{color:#8290a1;font-size:12px}
+@media(max-width:750px){.nav-links{display:none}.layout{grid-template-columns:1fr;gap:35px}main{padding:75px 0}.form{padding:25px}}
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+<header>
+<div class="container">
+<nav>
+<a class="logo" href="index.html">PAXORA<span>.</span></a>
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="services.html">Services</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</div>
+<a class="glass" href="#enquiry">Let's Talk ↗</a>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="container">
+<div class="label">LET'S CONNECT</div>
+<h1>Let's talk about<br><span>your next idea.</span></h1>
+<p class="intro">Whether you have a clear project brief or just an idea you're exploring, we'd love to hear from you.</p>
+
+<div class="layout">
+<div class="info">
+<h2>Start a conversation.</h2>
+<p>Tell us what you're looking to create. We'll discuss your goals and the best way to bring your project to life.</p>
+
+<div class="info-item">
+<small>WHATSAPP</small>
+<p>Chat directly with PAXORA.</p>
+<a class="glass" style="margin-top:14px" href="https://wa.me/2347066281751">Message us ↗</a>
+</div>
+
+<div class="info-item">
+<small>OUR APPROACH</small>
+<p>Every project begins with understanding your goals, your audience and the outcome you want to achieve.</p>
+</div>
+
+<div class="info-item">
+<small>WORKING HOURS</small>
+<p>By appointment and project arrangement.</p>
+</div>
+</div>
+
+<form class="form" id="enquiry">
+<h2>Tell us about your project.</h2>
+
+<div class="field">
+<label for="name">Your name</label>
+<input id="name" name="name" placeholder="Enter your full name" required>
+</div>
+
+<div class="field">
+<label for="email">Email address</label>
+<input id="email" name="email" type="email" placeholder="you@example.com" required>
+</div>
+
+<div class="field">
+<label for="service">What service do you need?</label>
+<select id="service" name="service" required>
+<option value="">Select a service</option>
+<option>Web & Software Development</option>
+<option>Branding & Graphic Design</option>
+<option>UI/UX Design</option>
+<option>Digital Marketing & SEO</option>
+<option>Social Media & Content</option>
+<option>Mobile App Development</option>
+<option>Technology Solutions</option>
+<option>Other / Not sure yet</option>
+</select>
+</div>
+
+<div class="field">
+<label for="budget">Estimated budget</label>
+<select id="budget" name="budget">
+<option value="">Select your budget</option>
+<option>Below ₦30,000</option>
+<option>₦30,000 – ₦75,000</option>
+<option>₦75,000 – ₦150,000</option>
+<option>₦150,000 – ₦300,000</option>
+<option>₦300,000+</option>
+<option>Let's discuss</option>
+</select>
+</div>
+
+<div class="field">
+<label for="message">Project details</label>
+<textarea id="message" name="message" placeholder="Tell us what you have in mind..." required></textarea>
+</div>
+
+<button class="glass" type="submit">Send Project Enquiry ↗</button>
+<p class="note">Your enquiry will open in WhatsApp for you to review and send. No information is stored on this website yet.</p>
+</form>
+</div>
+</div>
+</main>
+
+<footer>
+<div class="container footer-inner">
+<a class="logo" href="index.html">PAXORA<span>.</span></a>
+<p>© <span id="year"></span> PAXORA. All rights reserved.</p>
+<p>We Create. We Innovate. We Elevate.</p>
+</div>
+</footer>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+
+document.getElementById("enquiry").addEventListener("submit",function(e){
+  e.preventDefault();
+  const data=new FormData(this);
+  const message=[
+    "Hello PAXORA! I'd like to make a project enquiry.",
+    "",
+    "Name: "+data.get("name"),
+    "Email: "+data.get("email"),
+    "Service: "+data.get("service"),
+    "Budget: "+(data.get("budget")||"Not specified"),
+    "",
+    "Project details:",
+    data.get("message")
+  ].join("\n");
+  window.open("https://wa.me/2347066281751?text="+encodeURIComponent(message),"_blank","noopener");
+});
+</script>
+</body>
+</html>
