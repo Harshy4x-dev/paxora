@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -94,8 +95,6 @@ button {cursor:pointer}
 .container {width:min(1160px,calc(100% - 40px));margin:auto}
 .accent {color:var(--accent)}
 
-/* LOADING SCREEN */
-
 .loader {
   position:fixed;inset:0;z-index:9999;
   display:flex;flex-direction:column;
@@ -114,8 +113,6 @@ button {cursor:pointer}
 @keyframes load {from{transform:translateX(-110%)}to{transform:translateX(380%)}}
 @keyframes pulse {50%{opacity:.5}}
 
-/* BACKGROUND */
-
 .ambient {
   position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
@@ -130,8 +127,6 @@ button {cursor:pointer}
     linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
   background-size:70px 70px;
 }
-
-/* NAVIGATION */
 
 .navbar {
   position:fixed;top:0;left:0;width:100%;z-index:100;
@@ -148,8 +143,6 @@ button {cursor:pointer}
 .nav-links a:not(.glass-btn) {font-size:13px;color:#b5c2ce}
 .nav-links a:hover {color:var(--accent)}
 .menu-toggle {display:none;background:none;border:0;color:white;font-size:25px}
-
-/* LIQUID GLASS BUTTONS */
 
 .glass-btn {
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
@@ -168,8 +161,6 @@ button {cursor:pointer}
   background:linear-gradient(135deg,rgba(83,214,194,.23),rgba(22,143,145,.1));
 }
 
-/* HERO */
-
 .hero {min-height:760px;display:flex;align-items:center;padding:145px 0 90px}
 .hero-grid {display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px}
 .eyebrow,.section-label {color:var(--accent);font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
@@ -178,8 +169,6 @@ button {cursor:pointer}
 .hero-description {max-width:590px;color:var(--muted);font-size:15px;line-height:1.95}
 .hero-actions {display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
 .hero-note {margin-top:42px;color:#718394;font-size:10px;letter-spacing:2px;text-transform:uppercase}
-
-/* HERO VISUAL */
 
 .hero-visual {position:relative;min-height:420px;display:grid;place-items:center}
 .orbit {position:absolute;width:340px;height:340px;border:1px solid rgba(83,214,194,.17);border-radius:50%;animation:rotate 35s linear infinite}
@@ -212,14 +201,10 @@ button {cursor:pointer}
 .float-two {bottom:40px;left:0;animation-delay:-2s}
 @keyframes float {50%{transform:translateY(-12px)}}
 
-/* GENERAL SECTIONS */
-
 section {padding:95px 0}
 .section-heading {max-width:690px;margin-bottom:42px}
 .section-heading h2,.about-copy h2 {font:800 clamp(32px,4.5vw,50px)/1.2 Manrope,sans-serif;letter-spacing:-1.8px;margin:12px 0 16px}
 .section-heading p,.about-copy p {color:var(--muted);font-size:14px;line-height:1.95}
-
-/* SERVICES */
 
 .services-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
 
@@ -238,8 +223,6 @@ section {padding:95px 0}
 .services-footer p {color:var(--muted);font-size:13px}
 .text-link {color:var(--accent);font-size:13px;font-weight:700}
 
-/* ABOUT */
-
 .about-section {background:rgba(255,255,255,.018);border-top:1px solid rgba(255,255,255,.045);border-bottom:1px solid rgba(255,255,255,.045)}
 .about-grid {display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:65px}
 .about-visual {min-height:370px;padding:40px;display:flex;flex-direction:column;justify-content:center;gap:20px;border:1px solid rgba(83,214,194,.2);border-radius:24px;background:radial-gradient(circle at 20% 20%,rgba(83,214,194,.15),transparent 55%),linear-gradient(145deg,#102536,#091522)}
@@ -249,15 +232,11 @@ section {padding:95px 0}
 .about-copy p {margin-bottom:15px}
 .about-copy .glass-btn {margin-top:10px}
 
-/* CAPABILITIES */
-
 .capabilities-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .capability {display:flex;gap:15px;padding:21px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.025)}
 .capability-mark {flex:0 0 33px;height:33px;display:grid;place-items:center;background:rgba(83,214,194,.1);color:var(--accent);border-radius:10px}
 .capability h3 {font-size:14px;margin-bottom:5px}
 .capability p {color:var(--muted);font-size:12px}
-
-/* PROCESS */
 
 .approach-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .approach-card {padding:28px;border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.022)}
@@ -265,25 +244,17 @@ section {padding:95px 0}
 .approach-card h3 {margin:13px 0 8px}
 .approach-card p {color:var(--muted);font-size:12px;line-height:1.9}
 
-/* PRICING */
-
 .pricing-panel {display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;padding:40px;border:1px solid rgba(83,214,194,.2);border-radius:22px;background:radial-gradient(circle at 90% 10%,rgba(83,214,194,.12),transparent 45%),rgba(255,255,255,.025)}
 .pricing-panel h2 {font:800 36px/1.25 Manrope,sans-serif;margin:12px 0}
 .pricing-panel p {color:var(--muted);font-size:13px;max-width:600px}
-
-/* COLLECTIVE */
 
 .collective-panel {padding:60px;border:1px solid rgba(83,214,194,.17);border-radius:24px;background:radial-gradient(circle at 90% 10%,rgba(83,214,194,.13),transparent 45%),rgba(255,255,255,.02)}
 .collective-panel h2 {font:800 clamp(34px,5vw,50px)/1.2 Manrope,sans-serif;margin:12px 0}
 .collective-panel p {max-width:650px;color:var(--muted);font-size:14px;margin-bottom:25px}
 
-/* CTA */
-
 .cta-box {padding:70px 25px;text-align:center;border:1px solid rgba(83,214,194,.2);border-radius:25px;background:radial-gradient(circle at 50% 0%,rgba(83,214,194,.15),transparent 60%),rgba(255,255,255,.025)}
 .cta-box h2 {font:800 clamp(34px,5vw,50px)/1.2 Manrope,sans-serif;margin:12px 0}
 .cta-box p {max-width:550px;margin:0 auto 25px;color:var(--muted);font-size:13px}
-
-/* FOOTER */
 
 footer {padding:55px 0 22px;border-top:1px solid var(--border)}
 .footer-main {display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;padding-bottom:38px}
@@ -292,8 +263,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
 .footer-links a {display:block;color:var(--muted);font-size:12px;margin:9px 0}
 .footer-links a:hover {color:var(--accent)}
 .footer-bottom {display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:20px;border-top:1px solid var(--border);color:#718394;font-size:11px}
-
-/* AI CHATBOT */
 
 .chat-launcher {
   position:fixed;right:22px;bottom:22px;z-index:500;
@@ -335,8 +304,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
 .chat-form button {width:43px;flex:0 0 43px;border:1px solid rgba(83,214,194,.45);border-radius:50%;color:white;background:rgba(83,214,194,.17);font-size:17px}
 .chat-form button:disabled {opacity:.5;cursor:not-allowed}
 .chat-disclaimer {padding:0 14px 10px;color:#748697;text-align:center;font-size:9px}
-
-/* RESPONSIVE */
 
 @media(max-width:950px) {
   .nav-links {gap:14px}
@@ -806,6 +773,9 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
 
 <!-- SERVICE PRICE REVEAL -->
 <script src="/service-pricing.js"></script>
+
+<!-- PAXORA ACCOUNT STATUS -->
+<script src="/paxora-account.js" defer></script>
 
 </body>
 </html>
