@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08121e">
+  <meta name="description" content="The page you're looking for could not be found. Return to PAXORA.">
+  <title>404 — Page Not Found | PAXORA</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #08121e;
+      --text: #f5f8fc;
+      --muted: #a7b4c5;
+      --accent: #53d6c2;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 20% 25%, rgba(31,130,133,.22), transparent 42%),
+        radial-gradient(ellipse at 85% 75%, rgba(57,91,160,.17), transparent 42%),
+        #08121e;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      padding: 25px 0;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 850;
+      letter-spacing: 3px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .glass {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 100px;
+      color: white;
+      text-decoration: none;
+      background: rgba(255,255,255,.045);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(24px) saturate(180%);
+      box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.22),
+        inset 0 -1px 1px rgba(255,255,255,.06),
+        0 8px 30px rgba(0,0,0,.18);
+      transition: .3s ease;
+    }
+
+    .glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(
+        125deg,
+        rgba(255,255,255,.2),
+        transparent 40%,
+        transparent 75%,
+        rgba(83,214,194,.12)
+      );
+      z-index: -1;
+    }
+
+    .glass:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: rgba(255,255,255,.08);
+      box-shadow: 0 0 28px rgba(83,214,194,.15);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 70px 0 100px;
+      text-align: center;
+    }
+
+    .error-content {
+      max-width: 750px;
+    }
+
+    .error-code {
+      font-size: clamp(115px, 25vw, 240px);
+      line-height: .95;
+      font-weight: 900;
+      letter-spacing: -12px;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(83,214,194,.65);
+      text-shadow: 0 0 55px rgba(83,214,194,.12);
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      letter-spacing: -2px;
+      margin-bottom: 18px;
+    }
+
+    .description {
+      color: var(--muted);
+      max-width: 510px;
+      margin: 0 auto 32px;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid rgba(255,255,255,.09);
+      text-align: center;
+    }
+
+    footer p {
+      color: #8290a1;
+      font-size: 12px;
+    }
+
+    @media(max-width: 500px) {
+      .error-code {
+        letter-spacing: -7px;
+      }
+
+      .description {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ambient"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo">PAXORA<span>.</span></a>
+      <a href="contact.html" class="glass">Contact ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="error-content">
+
+        <div class="error-code">404</div>
+
+        <div class="eyebrow">LOST IN THE DIGITAL SPACE?</div>
+
+        <h1>This page doesn't exist.</h1>
+
+        <p class="description">
+          The page you're looking for may have moved,
+          been removed, or never existed.
+          Don't worry — there's still somewhere to go.
+        </p>
+
+        <div class="actions">
+          <a href="index.html" class="glass">← Back to Homepage</a>
+          <a href="services.html" class="glass">Explore Our Services ↗</a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> PAXORA. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+</body>
+</html>
