@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08121e">
+  <meta name="description" content="Explore PAXORA's creative, technology, branding and digital growth services.">
+  <title>Our Services — PAXORA</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{--bg:#08121e;--text:#f5f8fc;--muted:#a7b4c5;--accent:#53d6c2}
+    html{scroll-behavior:smooth}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 20%,rgba(31,130,133,.2),transparent 42%),radial-gradient(ellipse at 85% 60%,rgba(57,91,160,.19),transparent 40%),#08121e}
+    .container{width:min(1160px,90%);margin:auto}
+    header{padding:25px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+    nav{display:flex;justify-content:space-between;align-items:center}
+    .logo{font-size:25px;font-weight:850;letter-spacing:3px}
+    .logo span{color:var(--accent)}
+    .nav-links{display:flex;gap:30px;font-size:13px;color:#d0d9e5}
+    .nav-links a:hover{color:var(--accent)}
+    .glass{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:14px 23px;border:1px solid rgba(255,255,255,.35);border-radius:100px;background:rgba(255,255,255,.045);color:white;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.25),0 8px 30px rgba(0,0,0,.18);transition:.3s}
+    .glass:hover{transform:translateY(-3px);border-color:var(--accent);background:rgba(255,255,255,.09);box-shadow:0 0 28px rgba(83,214,194,.15)}
+    .hero{padding:115px 0 90px}
+    .label{font-size:11px;letter-spacing:3px;color:var(--accent);font-weight:700;margin-bottom:22px}
+    h1{font-size:clamp(48px,8vw,82px);letter-spacing:-4px;line-height:1.05;max-width:800px}
+    h1 span{color:var(--accent)}
+    .intro{max-width:580px;color:var(--muted);line-height:1.9;margin-top:25px;font-size:16px}
+    .services{padding:30px 0 110px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .card{padding:35px;border:1px solid rgba(255,255,255,.11);border-radius:24px;background:rgba(255,255,255,.025);transition:.3s}
+    .card:hover{transform:translateY(-5px);border-color:rgba(83,214,194,.4);background:rgba(255,255,255,.045)}
+    .number{font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:30px}
+    .card h2{font-size:25px;margin-bottom:15px}
+    .card p{font-size:14px;line-height:1.9;color:var(--muted);margin-bottom:22px}
+    .features{list-style:none;display:grid;gap:11px;margin-bottom:28px}
+    .features li{font-size:13px;color:#d1dae5}
+    .features li::before{content:"✳";color:var(--accent);margin-right:10px}
+    .enquire{font-size:13px;color:var(--accent)}
+    .cta{padding:90px 0}
+    .panel{text-align:center;padding:65px 25px;border:1px solid rgba(255,255,255,.15);border-radius:28px;background:rgba(255,255,255,.035);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+    .panel h2{font-size:clamp(34px,5vw,52px);letter-spacing:-2px;margin-bottom:20px}
+    .panel p{color:var(--muted);line-height:1.8;margin:0 auto 30px;max-width:550px}
+    footer{border-top:1px solid rgba(255,255,255,.08);padding:30px 0}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+    footer p{font-size:12px;color:#8290a1}
+    @media(max-width:650px){.nav-links{display:none}.grid{grid-template-columns:1fr}h1{letter-spacing:-2px}.hero{padding:85px 0 60px}.card{padding:28px}.panel{padding:45px 20px}}
+  </style>
+</head>
+
+<body>
+  <div class="ambient"></div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="index.html">PAXORA<span>.</span></a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="#services">Services</a>
+          <a href="index.html#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a class="glass" href="#contact">Let's Talk ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="label">OUR CAPABILITIES</div>
+        <h1>Solutions built for <span>what's next.</span></h1>
+        <p class="intro">
+          We bring creative thinking and modern technology
+          together to help brands build better experiences,
+          solve problems and reach their next level.
+        </p>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="grid">
+
+          <article class="card">
+            <div class="number">01 / DIGITAL DEVELOPMENT</div>
+            <h2>Web & Software Development</h2>
+            <p>Digital platforms designed to perform, scale and make business easier.</p>
+            <ul class="features">
+              <li>Business and corporate websites</li>
+              <li>E-commerce platforms</li>
+              <li>Custom web applications</li>
+              <li>Software solutions</li>
+              <li>Website maintenance</li>
+            </ul>
+            <a class="enquire" href="#contact">Discuss this service ↗</a>
+          </article>
+
+          <article class="card">
+            <div class="number">02 / BRAND IDENTITY</div>
+            <h2>Branding & Graphic Design</h2>
+            <p>Distinctive visual identities that communicate value and create recognition.</p>
+            <ul class="features">
+              <li>Logo design</li>
+              <li>Complete brand identity</li>
+              <li>Marketing materials</li>
+              <li>Business stationery</li>
+              <li>Social media graphics</li>
+            </ul>
+            <a class="enquire" href="#contact">Discuss this service ↗</a>
+          </article>
+
+          <article class="card">
+            <div class="number">03 / USER EXPERIENCE</div>
+            <h2>UI/UX & Product Design</h2>
+            <p>Intuitive interfaces and user experiences that make digital products easier to use.</p>
+            <ul class="features">
+              <li>Website interface design</li>
+              <li>Mobile app interface design</li>
+              <li>User journey planning</li>
+              <li>Wireframes and prototypes</li>
+              <li>Design systems</li>
+            </ul>
+            <a class="enquire" href="#contact">Discuss this service ↗</a>
+          </article>
+
+          <article class="card">
+            <div class="number">04 / DIGITAL GROWTH</div>
+            <h2>Digital Marketing & SEO</h2>
+            <p>Smarter online visibility and marketing strategies to help businesses reach customers.</p>
+            <ul class="features">
+              <li>Search engine optimization</li>
+              <li>Digital advertising strategy</li>
+              <li>Campaign planning</li>
+              <li>Online brand positioning</li>
+              <li>Performance optimization</li>
+            </ul>
+            <a class="enquire" href="#contact">Discuss this service ↗</a>
+          </article>
+
+          <article class="card">
+            <div class="number">05 / SOCIAL & MEDIA</div>
+            <h2>Social Media & Content</h2>
+            <p>Consistent, engaging content that gives brands a stronger online presence.</p>
+            <ul class="features">
+              <li>Social media management</li>
+              <li>Content creation</li>
+              <li>Creative direction</li>
+              <li>Content calendars</li>
+              <li>Social media strategy</li>
+            </ul>
+            <a class="enquire" href="#contact">Discuss this service ↗</a>
+          </article>
+
+          <article class="card">
+            <div class="number">06 / TECHNOLOGY & INNOVATION</div>
+            <h2>Technology Solutions</h2>
+            <p>Practical technology that helps businesses work smarter and operate efficiently.</p>
+            <ul class="features">
+              <li>Mobile application development</li>
+              <li>Business process automation</li>
+              <li>IT consultancy</li>
+              <li>Digital transformation</li>
+              <li>Technical support</li>
+            </ul>
+            <a class="enquire" href="#contact">Discuss this service ↗</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container">
+        <div class="panel">
+          <div class="label">LET'S BUILD SOMETHING</div>
+          <h2>Your next big idea starts here.</h2>
+          <p>
+            Have a project, a challenge or an idea?
+            Let's talk about how PAXORA can help.
+          </p>
+          <a class="glass" href="https://wa.me/2347066281751">
+            Start a Conversation ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="logo" href="index.html">PAXORA<span>.</span></a>
+      <p>© <span id="year"></span> PAXORA. All rights reserved.</p>
+      <p>We Create. We Innovate. We Elevate.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+</body>
+</html>
