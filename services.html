@@ -4,204 +4,912 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services | PAXORA</title>
+  <meta name="description" content="Explore PAXORA's creative, technology and digital business services, from software development to branding and digital growth.">
   <meta name="theme-color" content="#08121e">
-  <meta name="description" content="Explore PAXORA's creative, technology, branding and digital growth services.">
-  <title>Our Services — PAXORA</title>
+
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="shortcut icon" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    *{margin:0;padding:0;box-sizing:border-box}
-    :root{--bg:#08121e;--text:#f5f8fc;--muted:#a7b4c5;--accent:#53d6c2}
-    html{scroll-behavior:smooth}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
-    a{color:inherit;text-decoration:none}
-    .ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 20%,rgba(31,130,133,.2),transparent 42%),radial-gradient(ellipse at 85% 60%,rgba(57,91,160,.19),transparent 40%),#08121e}
-    .container{width:min(1160px,90%);margin:auto}
-    header{padding:25px 0;border-bottom:1px solid rgba(255,255,255,.07)}
-    nav{display:flex;justify-content:space-between;align-items:center}
-    .logo{font-size:25px;font-weight:850;letter-spacing:3px}
-    .logo span{color:var(--accent)}
-    .nav-links{display:flex;gap:30px;font-size:13px;color:#d0d9e5}
-    .nav-links a:hover{color:var(--accent)}
-    .glass{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:14px 23px;border:1px solid rgba(255,255,255,.35);border-radius:100px;background:rgba(255,255,255,.045);color:white;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.25),0 8px 30px rgba(0,0,0,.18);transition:.3s}
-    .glass:hover{transform:translateY(-3px);border-color:var(--accent);background:rgba(255,255,255,.09);box-shadow:0 0 28px rgba(83,214,194,.15)}
-    .hero{padding:115px 0 90px}
-    .label{font-size:11px;letter-spacing:3px;color:var(--accent);font-weight:700;margin-bottom:22px}
-    h1{font-size:clamp(48px,8vw,82px);letter-spacing:-4px;line-height:1.05;max-width:800px}
-    h1 span{color:var(--accent)}
-    .intro{max-width:580px;color:var(--muted);line-height:1.9;margin-top:25px;font-size:16px}
-    .services{padding:30px 0 110px}
-    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-    .card{padding:35px;border:1px solid rgba(255,255,255,.11);border-radius:24px;background:rgba(255,255,255,.025);transition:.3s}
-    .card:hover{transform:translateY(-5px);border-color:rgba(83,214,194,.4);background:rgba(255,255,255,.045)}
-    .number{font-size:12px;color:var(--accent);letter-spacing:2px;margin-bottom:30px}
-    .card h2{font-size:25px;margin-bottom:15px}
-    .card p{font-size:14px;line-height:1.9;color:var(--muted);margin-bottom:22px}
-    .features{list-style:none;display:grid;gap:11px;margin-bottom:28px}
-    .features li{font-size:13px;color:#d1dae5}
-    .features li::before{content:"✳";color:var(--accent);margin-right:10px}
-    .enquire{font-size:13px;color:var(--accent)}
-    .cta{padding:90px 0}
-    .panel{text-align:center;padding:65px 25px;border:1px solid rgba(255,255,255,.15);border-radius:28px;background:rgba(255,255,255,.035);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-    .panel h2{font-size:clamp(34px,5vw,52px);letter-spacing:-2px;margin-bottom:20px}
-    .panel p{color:var(--muted);line-height:1.8;margin:0 auto 30px;max-width:550px}
-    footer{border-top:1px solid rgba(255,255,255,.08);padding:30px 0}
-    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-    footer p{font-size:12px;color:#8290a1}
-    @media(max-width:650px){.nav-links{display:none}.grid{grid-template-columns:1fr}h1{letter-spacing:-2px}.hero{padding:85px 0 60px}.card{padding:28px}.panel{padding:45px 20px}}
+    :root {
+      --bg:#08121e;
+      --surface:#0d1b29;
+      --accent:#53d6c2;
+      --white:#f5f8fb;
+      --muted:#9aaab8;
+      --border:rgba(255,255,255,.09);
+    }
+
+    * {
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html {
+      scroll-behavior:smooth;
+      scroll-padding-top:100px;
+    }
+
+    body {
+      background:var(--bg);
+      color:var(--white);
+      font-family:"DM Sans",sans-serif;
+      line-height:1.7;
+      overflow-x:hidden;
+    }
+
+    a {
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .ambient {
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      overflow:hidden;
+    }
+
+    .ambient::before,
+    .ambient::after {
+      content:"";
+      position:absolute;
+      width:500px;
+      height:500px;
+      border-radius:50%;
+      filter:blur(130px);
+      opacity:.14;
+    }
+
+    .ambient::before {
+      background:#168f91;
+      top:-220px;
+      right:-160px;
+    }
+
+    .ambient::after {
+      background:#176b85;
+      bottom:-250px;
+      left:-180px;
+    }
+
+    .container {
+      width:min(1160px,calc(100% - 44px));
+      margin:auto;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      z-index:100;
+      padding:17px 0;
+      background:rgba(8,18,30,.76);
+      border-bottom:1px solid rgba(255,255,255,.06);
+      backdrop-filter:blur(24px);
+      -webkit-backdrop-filter:blur(24px);
+    }
+
+    .nav-inner {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .brand {
+      font-family:"Manrope",sans-serif;
+      font-size:25px;
+      font-weight:800;
+      letter-spacing:2px;
+    }
+
+    .brand span {
+      color:var(--accent);
+    }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:27px;
+    }
+
+    .nav-links a {
+      color:#b5c2ce;
+      font-size:13px;
+      transition:.25s;
+    }
+
+    .nav-links a:hover {
+      color:var(--accent);
+    }
+
+    .menu-toggle {
+      display:none;
+      background:none;
+      border:0;
+      color:white;
+      font-size:25px;
+      cursor:pointer;
+    }
+
+    /* LIQUID GLASS */
+
+    .glass-btn {
+      position:relative;
+      display:inline-flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      padding:13px 23px;
+      border:1px solid rgba(255,255,255,.24);
+      border-radius:50px;
+      background:linear-gradient(
+        135deg,
+        rgba(255,255,255,.105),
+        rgba(255,255,255,.025)
+      );
+      backdrop-filter:blur(28px) saturate(190%);
+      -webkit-backdrop-filter:blur(28px) saturate(190%);
+      box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.2),
+        0 8px 30px rgba(0,0,0,.18);
+      color:white;
+      font-size:14px;
+      font-weight:600;
+      overflow:hidden;
+      transition:.3s;
+    }
+
+    .glass-btn:hover {
+      transform:translateY(-3px);
+      border-color:rgba(83,214,194,.55);
+      box-shadow:0 10px 35px rgba(83,214,194,.12);
+    }
+
+    .primary-btn {
+      background:linear-gradient(
+        135deg,
+        rgba(83,214,194,.22),
+        rgba(22,143,145,.12)
+      );
+      border-color:rgba(83,214,194,.4);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding:180px 0 100px;
+      position:relative;
+    }
+
+    .eyebrow {
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      color:var(--accent);
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      margin-bottom:25px;
+    }
+
+    .eyebrow::before {
+      content:"";
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 12px var(--accent);
+    }
+
+    .hero h1 {
+      max-width:850px;
+      font-family:"Manrope",sans-serif;
+      font-size:clamp(45px,8vw,82px);
+      line-height:1.12;
+      letter-spacing:-3px;
+      margin-bottom:24px;
+    }
+
+    .hero h1 span {
+      color:var(--accent);
+    }
+
+    .hero p {
+      max-width:650px;
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.9;
+    }
+
+    /* SERVICES */
+
+    .services-section {
+      padding:30px 0 110px;
+    }
+
+    .section-heading {
+      max-width:650px;
+      margin-bottom:40px;
+    }
+
+    .section-label {
+      color:var(--accent);
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:2.5px;
+      text-transform:uppercase;
+      margin-bottom:13px;
+    }
+
+    .section-heading h2 {
+      font-family:"Manrope",sans-serif;
+      font-size:clamp(30px,5vw,45px);
+      line-height:1.2;
+      margin-bottom:15px;
+    }
+
+    .section-heading p {
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.9;
+    }
+
+    .services-grid {
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:20px;
+    }
+
+    .service-card {
+      position:relative;
+      padding:34px;
+      border:1px solid var(--border);
+      border-radius:20px;
+      background:linear-gradient(
+        145deg,
+        rgba(255,255,255,.045),
+        rgba(255,255,255,.012)
+      );
+      transition:.3s;
+    }
+
+    .service-card:hover {
+      transform:translateY(-5px);
+      border-color:rgba(83,214,194,.38);
+      background:rgba(83,214,194,.035);
+    }
+
+    .service-number {
+      position:absolute;
+      top:28px;
+      right:30px;
+      color:#607384;
+      font-size:12px;
+      letter-spacing:1px;
+    }
+
+    .service-icon {
+      width:48px;
+      height:48px;
+      display:grid;
+      place-items:center;
+      border-radius:14px;
+      background:rgba(83,214,194,.1);
+      color:var(--accent);
+      font-size:22px;
+      margin-bottom:25px;
+    }
+
+    .service-card h3 {
+      font-family:"Manrope",sans-serif;
+      font-size:21px;
+      margin-bottom:12px;
+    }
+
+    .service-card p {
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.9;
+      margin-bottom:22px;
+    }
+
+    .service-card ul {
+      list-style:none;
+      display:grid;
+      gap:10px;
+      margin-bottom:25px;
+    }
+
+    .service-card li {
+      color:#bdc9d3;
+      font-size:12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .service-card li::before {
+      content:"";
+      width:6px;
+      height:6px;
+      background:var(--accent);
+      border-radius:50%;
+      flex-shrink:0;
+    }
+
+    .service-link {
+      color:var(--accent);
+      font-size:13px;
+      font-weight:700;
+    }
+
+    /* PROCESS */
+
+    .process {
+      padding:95px 0;
+      background:rgba(255,255,255,.018);
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+    }
+
+    .process-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .process-card {
+      padding:28px;
+      border-left:1px solid rgba(83,214,194,.5);
+      background:rgba(255,255,255,.025);
+    }
+
+    .process-card span {
+      color:var(--accent);
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:2px;
+    }
+
+    .process-card h3 {
+      margin:16px 0 10px;
+      font-size:19px;
+    }
+
+    .process-card p {
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.9;
+    }
+
+    /* CTA */
+
+    .cta {
+      padding:100px 0;
+    }
+
+    .cta-box {
+      padding:70px 30px;
+      text-align:center;
+      border:1px solid rgba(83,214,194,.2);
+      border-radius:25px;
+      background:
+        radial-gradient(
+          circle at 50% 0%,
+          rgba(83,214,194,.13),
+          transparent 60%
+        ),
+        rgba(255,255,255,.025);
+    }
+
+    .cta-box h2 {
+      font-family:"Manrope",sans-serif;
+      font-size:clamp(30px,5vw,48px);
+      line-height:1.2;
+      margin-bottom:16px;
+    }
+
+    .cta-box h2 span {
+      color:var(--accent);
+    }
+
+    .cta-box p {
+      max-width:550px;
+      margin:0 auto 28px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding:50px 0 25px;
+      border-top:1px solid var(--border);
+    }
+
+    .footer-main {
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:35px;
+      padding-bottom:35px;
+    }
+
+    .footer-brand {
+      max-width:290px;
+    }
+
+    .footer-brand p {
+      margin-top:14px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.9;
+    }
+
+    .footer-links h4 {
+      font-size:13px;
+      margin-bottom:14px;
+    }
+
+    .footer-links a {
+      display:block;
+      margin:9px 0;
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .footer-links a:hover {
+      color:var(--accent);
+    }
+
+    .footer-bottom {
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:15px;
+      padding-top:20px;
+      border-top:1px solid var(--border);
+      color:#738394;
+      font-size:11px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:850px) {
+      .nav-links {
+        gap:15px;
+      }
+
+      .nav-links a {
+        font-size:12px;
+      }
+    }
+
+    @media(max-width:650px) {
+      .container {
+        width:min(100% - 34px,1160px);
+      }
+
+      .menu-toggle {
+        display:block;
+      }
+
+      .nav-links {
+        display:none;
+        position:absolute;
+        top:68px;
+        left:17px;
+        right:17px;
+        padding:22px;
+        border:1px solid rgba(255,255,255,.12);
+        border-radius:18px;
+        background:rgba(8,18,30,.97);
+        backdrop-filter:blur(25px);
+        -webkit-backdrop-filter:blur(25px);
+        flex-direction:column;
+        align-items:stretch;
+        gap:18px;
+      }
+
+      .nav-links.active {
+        display:flex;
+      }
+
+      .nav-links a {
+        font-size:14px;
+      }
+
+      .hero {
+        padding:145px 0 75px;
+      }
+
+      .hero h1 {
+        letter-spacing:-2px;
+      }
+
+      .services-section {
+        padding-bottom:75px;
+      }
+
+      .services-grid {
+        grid-template-columns:1fr;
+      }
+
+      .service-card {
+        padding:27px;
+      }
+
+      .process-grid {
+        grid-template-columns:1fr;
+      }
+
+      .process {
+        padding:75px 0;
+      }
+
+      .cta {
+        padding:75px 0;
+      }
+
+      .cta-box {
+        padding:50px 22px;
+      }
+
+      .footer-main {
+        flex-direction:column;
+      }
+
+      .footer-bottom {
+        flex-direction:column;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior:auto;
+      }
+
+      * {
+        transition-duration:.01ms !important;
+      }
+    }
   </style>
 </head>
 
 <body>
+
   <div class="ambient"></div>
 
-  <header>
-    <div class="container">
-      <nav>
-        <a class="logo" href="index.html">PAXORA<span>.</span></a>
-        <div class="nav-links">
-          <a href="index.html">Home</a>
-          <a href="#services">Services</a>
-          <a href="index.html#about">About</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <a class="glass" href="#contact">Let's Talk ↗</a>
+  <header class="navbar">
+    <div class="container nav-inner">
+
+      <a href="index.html" class="brand">PAX<span>ORA</span></a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation menu" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="collective.html">Collective</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html" class="glass-btn">Let's Talk ↗</a>
       </nav>
+
     </div>
   </header>
 
   <main>
+
     <section class="hero">
       <div class="container">
-        <div class="label">OUR CAPABILITIES</div>
-        <h1>Solutions built for <span>what's next.</span></h1>
-        <p class="intro">
-          We bring creative thinking and modern technology
-          together to help brands build better experiences,
-          solve problems and reach their next level.
+
+        <div class="eyebrow">Our Expertise</div>
+
+        <h1>
+          Solutions built<br>
+          for a <span>digital world.</span>
+        </h1>
+
+        <p>
+          We combine technology, creativity and strategic thinking
+          to help individuals, startups and businesses turn ideas
+          into valuable digital experiences.
         </p>
+
       </div>
     </section>
 
-    <section class="services" id="services">
+    <section class="services-section">
       <div class="container">
-        <div class="grid">
 
-          <article class="card">
-            <div class="number">01 / DIGITAL DEVELOPMENT</div>
-            <h2>Web & Software Development</h2>
-            <p>Digital platforms designed to perform, scale and make business easier.</p>
-            <ul class="features">
+        <div class="section-heading">
+          <div class="section-label">What We Offer</div>
+
+          <h2>One creative partner.<br>Multiple possibilities.</h2>
+
+          <p>
+            From the first idea to the final product, we bring
+            together the skills and thinking needed to move
+            your project forward.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service-card">
+            <span class="service-number">01</span>
+            <div class="service-icon">⌘</div>
+            <h3>Web & Software Development</h3>
+            <p>
+              Functional, responsive and scalable digital
+              platforms designed around your business needs.
+            </p>
+            <ul>
               <li>Business and corporate websites</li>
               <li>E-commerce platforms</li>
               <li>Custom web applications</li>
-              <li>Software solutions</li>
-              <li>Website maintenance</li>
+              <li>Software and system development</li>
+              <li>Website maintenance and improvements</li>
             </ul>
-            <a class="enquire" href="#contact">Discuss this service ↗</a>
+            <a href="contact.html" class="service-link">Discuss a project →</a>
           </article>
 
-          <article class="card">
-            <div class="number">02 / BRAND IDENTITY</div>
-            <h2>Branding & Graphic Design</h2>
-            <p>Distinctive visual identities that communicate value and create recognition.</p>
-            <ul class="features">
-              <li>Logo design</li>
-              <li>Complete brand identity</li>
-              <li>Marketing materials</li>
-              <li>Business stationery</li>
-              <li>Social media graphics</li>
+          <article class="service-card">
+            <span class="service-number">02</span>
+            <div class="service-icon">◈</div>
+            <h3>Mobile App Development</h3>
+            <p>
+              Mobile experiences that make your products and
+              services accessible wherever your customers are.
+            </p>
+            <ul>
+              <li>Android application development</li>
+              <li>iOS application development</li>
+              <li>Cross-platform applications</li>
+              <li>App interface design</li>
+              <li>App maintenance and improvements</li>
             </ul>
-            <a class="enquire" href="#contact">Discuss this service ↗</a>
+            <a href="contact.html" class="service-link">Discuss a project →</a>
           </article>
 
-          <article class="card">
-            <div class="number">03 / USER EXPERIENCE</div>
-            <h2>UI/UX & Product Design</h2>
-            <p>Intuitive interfaces and user experiences that make digital products easier to use.</p>
-            <ul class="features">
+          <article class="service-card">
+            <span class="service-number">03</span>
+            <div class="service-icon">✳</div>
+            <h3>UI/UX & Product Design</h3>
+            <p>
+              User-focused digital experiences that make
+              products intuitive, accessible and enjoyable.
+            </p>
+            <ul>
               <li>Website interface design</li>
               <li>Mobile app interface design</li>
-              <li>User journey planning</li>
+              <li>User experience research</li>
               <li>Wireframes and prototypes</li>
               <li>Design systems</li>
             </ul>
-            <a class="enquire" href="#contact">Discuss this service ↗</a>
+            <a href="contact.html" class="service-link">Discuss a project →</a>
           </article>
 
-          <article class="card">
-            <div class="number">04 / DIGITAL GROWTH</div>
-            <h2>Digital Marketing & SEO</h2>
-            <p>Smarter online visibility and marketing strategies to help businesses reach customers.</p>
-            <ul class="features">
-              <li>Search engine optimization</li>
-              <li>Digital advertising strategy</li>
-              <li>Campaign planning</li>
-              <li>Online brand positioning</li>
-              <li>Performance optimization</li>
-            </ul>
-            <a class="enquire" href="#contact">Discuss this service ↗</a>
-          </article>
-
-          <article class="card">
-            <div class="number">05 / SOCIAL & MEDIA</div>
-            <h2>Social Media & Content</h2>
-            <p>Consistent, engaging content that gives brands a stronger online presence.</p>
-            <ul class="features">
-              <li>Social media management</li>
-              <li>Content creation</li>
+          <article class="service-card">
+            <span class="service-number">04</span>
+            <div class="service-icon">✦</div>
+            <h3>Branding & Creative Design</h3>
+            <p>
+              Visual communication that gives your business
+              a distinctive and consistent identity.
+            </p>
+            <ul>
+              <li>Brand identity development</li>
+              <li>Graphic design</li>
+              <li>Marketing materials</li>
+              <li>Social media graphics</li>
               <li>Creative direction</li>
-              <li>Content calendars</li>
-              <li>Social media strategy</li>
             </ul>
-            <a class="enquire" href="#contact">Discuss this service ↗</a>
+            <a href="contact.html" class="service-link">Discuss a project →</a>
           </article>
 
-          <article class="card">
-            <div class="number">06 / TECHNOLOGY & INNOVATION</div>
-            <h2>Technology Solutions</h2>
-            <p>Practical technology that helps businesses work smarter and operate efficiently.</p>
-            <ul class="features">
-              <li>Mobile application development</li>
-              <li>Business process automation</li>
-              <li>IT consultancy</li>
-              <li>Digital transformation</li>
-              <li>Technical support</li>
+          <article class="service-card">
+            <span class="service-number">05</span>
+            <div class="service-icon">◎</div>
+            <h3>Digital Marketing & Growth</h3>
+            <p>
+              Digital strategies that help brands reach
+              audiences, build visibility and grow.
+            </p>
+            <ul>
+              <li>Digital marketing strategy</li>
+              <li>Social media management</li>
+              <li>Search engine optimization</li>
+              <li>Content planning</li>
+              <li>Campaign development</li>
             </ul>
-            <a class="enquire" href="#contact">Discuss this service ↗</a>
+            <a href="contact.html" class="service-link">Discuss a project →</a>
+          </article>
+
+          <article class="service-card">
+            <span class="service-number">06</span>
+            <div class="service-icon">⌁</div>
+            <h3>Automation & IT Consultancy</h3>
+            <p>
+              Practical technology solutions that simplify
+              operations and improve the way businesses work.
+            </p>
+            <ul>
+              <li>Workflow automation</li>
+              <li>Business technology consulting</li>
+              <li>Digital transformation support</li>
+              <li>System integration</li>
+              <li>Technical support and guidance</li>
+            </ul>
+            <a href="contact.html" class="service-link">Discuss a project →</a>
           </article>
 
         </div>
+
       </div>
     </section>
 
-    <section class="cta" id="contact">
+    <section class="process">
       <div class="container">
-        <div class="panel">
-          <div class="label">LET'S BUILD SOMETHING</div>
-          <h2>Your next big idea starts here.</h2>
+
+        <div class="section-heading">
+          <div class="section-label">How We Work</div>
+          <h2>From possibility to reality.</h2>
           <p>
-            Have a project, a challenge or an idea?
-            Let's talk about how PAXORA can help.
+            A clear process helps us create work that is
+            purposeful, practical and aligned with your goals.
           </p>
-          <a class="glass" href="https://wa.me/2347066281751">
+        </div>
+
+        <div class="process-grid">
+
+          <article class="process-card">
+            <span>01 / DISCOVER</span>
+            <h3>Understand the vision</h3>
+            <p>
+              We learn about your objectives, audience,
+              requirements and expectations.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <span>02 / CREATE</span>
+            <h3>Plan and develop</h3>
+            <p>
+              We shape the right strategy and create a
+              solution that addresses the challenge.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <span>03 / ELEVATE</span>
+            <h3>Deliver and improve</h3>
+            <p>
+              We work towards a polished delivery and
+              identify opportunities for improvement.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+
+        <div class="cta-box">
+          <div class="section-label">Let's Work Together</div>
+
+          <h2>
+            Have a project<br>
+            in <span>mind?</span>
+          </h2>
+
+          <p>
+            Tell us what you are planning. We'll help you
+            explore the right creative and technical direction.
+          </p>
+
+          <a href="contact.html" class="glass-btn primary-btn">
             Start a Conversation ↗
           </a>
         </div>
+
       </div>
     </section>
+
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <a class="logo" href="index.html">PAXORA<span>.</span></a>
-      <p>© <span id="year"></span> PAXORA. All rights reserved.</p>
-      <p>We Create. We Innovate. We Elevate.</p>
+    <div class="container">
+
+      <div class="footer-main">
+
+        <div class="footer-brand">
+          <a href="index.html" class="brand">PAX<span>ORA</span></a>
+          <p>
+            We Create. We Innovate. We Elevate.
+            Building meaningful experiences through
+            creativity and technology.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="about.html">About</a>
+          <a href="collective.html">Collective</a>
+        </div>
+
+        <div class="footer-links">
+          <h4>Information</h4>
+          <a href="pricing.html">Pricing</a>
+          <a href="faq.html">FAQs</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="cookies.html">Cookie Policy</a>
+        </div>
+
+        <div class="footer-links">
+          <h4>Connect</h4>
+          <a href="contact.html">Contact Us</a>
+          <a href="https://wa.me/2347066281751" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://t.me/thepaxora?direct" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> PAXORA. All rights reserved.</span>
+        <span>Designed with purpose. Built for possibilities.</span>
+      </div>
+
     </div>
   </footer>
 
   <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("active");
+      menuToggle.setAttribute("aria-expanded", open);
+      menuToggle.textContent = open ? "✕" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
     document.getElementById("year").textContent =
       new Date().getFullYear();
   </script>
+
 </body>
 </html>
