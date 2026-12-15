@@ -4,357 +4,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07131d">
-  <meta name="description" content="PAXORA Privacy Policy explaining how information submitted through our website is handled.">
+  <meta name="theme-color" content="#08121e">
+  <meta name="description" content="Read the PAXORA Privacy Policy and learn how information shared with us is handled.">
   <title>Privacy Policy | PAXORA</title>
-
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="manifest" href="/site.webmanifest">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #07131d;
-      color: #f5f8fa;
-      line-height: 1.8;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    header {
-      padding: 22px 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,.07);
-      background: rgba(7,19,29,.65);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .logo {
-      font-size: 23px;
-      font-weight: 850;
-      letter-spacing: 2px;
-    }
-
-    .logo span {
-      color: #53d6c2;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 13px;
-      color: #b9c7ce;
-    }
-
-    nav a:hover {
-      color: #53d6c2;
-    }
-
-    .glass-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 30px;
-      border: 1px solid rgba(255,255,255,.25);
-      background: rgba(255,255,255,.045);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,.2);
-      font-size: 13px;
-      font-weight: 650;
-      transition: .3s ease;
-    }
-
-    .glass-button:hover {
-      background: rgba(83,214,194,.09);
-      border-color: rgba(83,214,194,.65);
-      transform: translateY(-2px);
-    }
-
-    main {
-      max-width: 850px;
-      margin: auto;
-      padding: 85px 24px 100px;
-    }
-
-    .eyebrow {
-      color: #53d6c2;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 11px;
-      font-weight: 750;
-      margin-bottom: 15px;
-    }
-
-    h1 {
-      font-size: clamp(40px, 7vw, 65px);
-      letter-spacing: -2px;
-      line-height: 1.1;
-      margin-bottom: 18px;
-    }
-
-    .intro {
-      color: #aabac3;
-      margin-bottom: 55px;
-      font-size: 14px;
-    }
-
-    .policy-section {
-      margin-bottom: 38px;
-    }
-
-    h2 {
-      color: #53d6c2;
-      font-size: 19px;
-      margin-bottom: 12px;
-    }
-
-    p {
-      color: #b6c4cb;
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
-
-    ul {
-      padding-left: 22px;
-      color: #b6c4cb;
-      font-size: 14px;
-      margin: 10px 0;
-    }
-
-    li {
-      margin-bottom: 7px;
-    }
-
-    .notice {
-      border: 1px solid rgba(83,214,194,.2);
-      background: rgba(83,214,194,.045);
-      border-radius: 16px;
-      padding: 22px;
-      margin-top: 45px;
-    }
-
-    .notice p {
-      margin: 0;
-    }
-
-    footer {
-      text-align: center;
-      padding: 28px 20px;
-      border-top: 1px solid rgba(255,255,255,.07);
-      color: #81939d;
-      font-size: 12px;
-    }
-
-    @media(max-width: 650px) {
-      header {
-        padding: 18px 5%;
-      }
-
-      nav {
-        gap: 12px;
-        font-size: 11px;
-      }
-
-      nav .optional {
-        display: none;
-      }
-
-      .logo {
-        font-size: 20px;
-      }
-
-      main {
-        padding-top: 65px;
-      }
-    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{--bg:#08121e;--text:#f4f7fa;--muted:#a6b4c2;--accent:#53d6c2;--line:rgba(255,255,255,.11)}
+    body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1050px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,18,30,.78);backdrop-filter:blur(22px);border-bottom:1px solid var(--line)}
+    nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .wordmark{font-size:25px;font-weight:850;letter-spacing:2px}
+    .wordmark span{color:var(--accent)}
+    .navlinks{display:flex;gap:22px;align-items:center;white-space:nowrap;font-size:13px;color:var(--muted)}
+    .navlinks a:hover,.footer-links a:hover{color:var(--accent)}
+    .hero{padding:85px 0 45px}
+    .eyebrow{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:3px;text-transform:uppercase}
+    h1{font-size:clamp(42px,7vw,68px);letter-spacing:-2.5px;line-height:1.12;margin:15px 0}
+    .hero p{color:var(--muted);max-width:650px}
+    .updated{font-size:12px;color:var(--muted);margin-top:18px}
+    .content{max-width:790px;padding-bottom:100px}
+    .content section{padding:25px 0;border-bottom:1px solid var(--line)}
+    h2{font-size:21px;margin-bottom:10px}
+    .content p,.content li{font-size:14px;color:var(--muted)}
+    .content p+p{margin-top:12px}
+    .content ul{padding-left:22px;margin-top:12px}
+    .content li{margin-bottom:7px}
+    .content a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .notice{padding:18px;border:1px solid rgba(83,214,194,.25);border-radius:13px;background:rgba(83,214,194,.045);margin-top:20px}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-links{display:flex;gap:17px;flex-wrap:wrap}
+    @media(max-width:760px){nav{padding:16px 0;align-items:flex-start;flex-direction:column}.navlinks{width:100%;overflow-x:auto;padding-bottom:5px;gap:18px}.hero{padding:65px 0 35px}}
   </style>
 </head>
-
 <body>
-  <header>
-    <a href="index.html" class="logo">PAXORA<span>.</span></a>
-
+<header>
+  <div class="container">
     <nav>
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="about.html" class="optional">About</a>
-      <a href="contact.html" class="glass-button">Contact</a>
+      <a class="wordmark" href="/">PAX<span>ORA</span></a>
+      <div class="navlinks">
+        <a href="/">Home</a>
+        <a href="/services.html">Services</a>
+        <a href="/portfolio.html">Portfolio</a>
+        <a href="/about.html">About</a>
+        <a href="/pricing.html">Pricing</a>
+        <a href="/contact.html">Contact</a>
+      </div>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <div class="eyebrow">Your Privacy Matters</div>
-    <h1>Privacy <span style="color:#53d6c2;">Policy.</span></h1>
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow">Your information matters</div>
+    <h1>Privacy Policy.</h1>
+    <p>This policy explains how PAXORA handles information you choose to share when visiting our website or contacting us about our services.</p>
+    <div class="updated">Last updated: December 15, 2026</div>
+  </section>
 
-    <p class="intro">
-      Effective date: December 15, 2026
-      <br>
-      This policy explains how PAXORA handles information when you visit
-      our website or contact us about our services.
-    </p>
-
-    <section class="policy-section">
-      <h2>1. Information We May Collect</h2>
-      <p>
-        When you contact us or submit a project enquiry, you may choose
-        to provide information such as:
-      </p>
-      <ul>
-        <li>Your name and contact details.</li>
-        <li>Your business or organisation name.</li>
-        <li>Information about your project or requested service.</li>
-        <li>Budget, preferences and other details you choose to share.</li>
-      </ul>
-      <p>
-        Basic technical information may also be processed by website
-        hosting or infrastructure providers when you visit the site.
-      </p>
+  <article class="content">
+    <section>
+      <h2>1. Introduction</h2>
+      <p>PAXORA respects your privacy. This Privacy Policy describes the information that may be collected through our website and communications, how it may be used, and the choices available to you.</p>
+      <p>By using our website or contacting us, you acknowledge this policy. Where consent is legally required, we will request it separately.</p>
     </section>
 
-    <section class="policy-section">
-      <h2>2. How We Use Information</h2>
+    <section>
+      <h2>2. Information You Provide</h2>
+      <p>When you contact us or submit a project enquiry, you may choose to provide information such as:</p>
+      <ul>
+        <li>Your name or business name.</li>
+        <li>Your email address and contact details.</li>
+        <li>The service you are interested in.</li>
+        <li>Your estimated budget and project timeline.</li>
+        <li>Project descriptions, files or other information you voluntarily share.</li>
+      </ul>
+      <p>Please avoid sending passwords, payment card details or other sensitive information through ordinary enquiry channels.</p>
+    </section>
+
+    <section>
+      <h2>3. How We Use Information</h2>
       <p>Information you provide may be used to:</p>
       <ul>
         <li>Respond to enquiries and messages.</li>
         <li>Understand your project requirements.</li>
-        <li>Prepare proposals, estimates and service recommendations.</li>
-        <li>Communicate about ongoing projects.</li>
-        <li>Maintain and improve our website and services.</li>
-        <li>Protect the website against misuse or security threats.</li>
+        <li>Prepare proposals, quotations and project plans.</li>
+        <li>Communicate about services and ongoing projects.</li>
+        <li>Improve our website and customer experience.</li>
+        <li>Protect our services and address misuse or security issues.</li>
       </ul>
     </section>
 
-    <section class="policy-section">
-      <h2>3. How Information Is Shared</h2>
-      <p>
-        We do not sell personal information submitted through our website.
-      </p>
-      <p>
-        Information may be processed by service providers that help operate
-        our website or communicate with visitors, such as hosting providers,
-        messaging platforms and technical infrastructure providers.
-      </p>
-      <p>
-        Information may also be disclosed where required by applicable law
-        or where reasonably necessary to protect rights and security.
-      </p>
+    <section>
+      <h2>4. Contact Forms and WhatsApp</h2>
+      <p>Our website enquiry form is designed to prepare a message and open WhatsApp with the information you entered. You must choose to send that message yourself.</p>
+      <p>The current form does not independently submit your enquiry to a PAXORA database or email system. Information you send through WhatsApp is handled by WhatsApp under its own privacy terms.</p>
+      <p>Do not submit information you are not comfortable sharing through the selected communication channel.</p>
     </section>
 
-    <section class="policy-section">
-      <h2>4. Third-Party Services</h2>
-      <p>
-        Our website may link to external platforms, including WhatsApp,
-        social networks and other websites. Those platforms operate under
-        their own privacy policies and terms.
-      </p>
-      <p>
-        We are not responsible for the privacy practices of websites
-        or services we do not operate.
-      </p>
+    <section>
+      <h2>5. Cookies and Website Technologies</h2>
+      <p>Our website may use essential browser technologies to support basic functionality. If analytics, advertising, embedded third-party services or additional tracking technologies are introduced, this policy should be updated to describe them accurately and obtain consent where required.</p>
+      <p>For more information, see our <a href="/cookies.html">Cookie Policy</a>.</p>
     </section>
 
-    <section class="policy-section">
-      <h2>5. Data Security</h2>
-      <p>
-        We take reasonable steps to protect information against
-        unauthorised access, loss, misuse or disclosure. However,
-        no online transmission or storage system can be guaranteed
-        to be completely secure.
-      </p>
+    <section>
+      <h2>6. Sharing of Information</h2>
+      <p>We do not sell your personal information. Information may be shared only where reasonably necessary, such as:</p>
+      <ul>
+        <li>With service providers supporting website operations or project delivery.</li>
+        <li>With collaborators involved in a project, where appropriate.</li>
+        <li>When required by applicable law or a lawful request.</li>
+        <li>To protect the rights, safety and security of PAXORA or others.</li>
+      </ul>
+      <p>Where information is shared with a service provider, we aim to limit it to what is necessary for the relevant purpose.</p>
     </section>
 
-    <section class="policy-section">
-      <h2>6. Data Retention</h2>
-      <p>
-        Information may be retained for as long as reasonably necessary
-        to respond to enquiries, manage projects, maintain business
-        records, meet legal obligations or resolve disputes.
-      </p>
-      <p>
-        Retention periods depend on the nature of the information
-        and the reason it was collected.
-      </p>
+    <section>
+      <h2>7. Data Security</h2>
+      <p>We take reasonable steps to protect information shared with us. However, no website, internet transmission or digital storage method can be guaranteed to be completely secure.</p>
+      <p>You should use appropriate care when sharing information online.</p>
     </section>
 
-    <section class="policy-section">
-      <h2>7. Your Choices and Rights</h2>
-      <p>
-        Depending on applicable law, you may have rights to request access
-        to, correction of or deletion of personal information you have
-        provided to us.
-      </p>
-      <p>
-        You may contact us to ask questions or make a privacy-related request.
-        We may need to verify your identity before responding.
-      </p>
+    <section>
+      <h2>8. Data Retention</h2>
+      <p>Information may be retained for as long as reasonably necessary to respond to enquiries, manage projects, maintain business records, resolve disputes or meet legal obligations.</p>
+      <p>Retention periods may vary depending on the nature of the information and the reason it was collected.</p>
     </section>
 
-    <section class="policy-section">
-      <h2>8. Children's Privacy</h2>
-      <p>
-        Our website is not designed to knowingly collect personal
-        information from children without appropriate authorisation.
-        If you believe a child has submitted personal information
-        inappropriately, please contact us.
-      </p>
+    <section>
+      <h2>9. Your Privacy Choices</h2>
+      <p>Depending on applicable law, you may have rights to request access to, correction of or deletion of personal information, or to object to certain uses of it.</p>
+      <p>You may contact us to make a privacy-related request. We may need to verify your identity before acting on certain requests.</p>
     </section>
 
-    <section class="policy-section">
-      <h2>9. Changes to This Policy</h2>
-      <p>
-        We may update this Privacy Policy as our services or website
-        change. Any updated version will be published on this page
-        with a revised effective date.
-      </p>
+    <section>
+      <h2>10. Third-Party Websites</h2>
+      <p>Our website may link to external platforms such as WhatsApp, Telegram or other third-party services. We do not control their privacy practices. Please review the policies of those services before sharing information with them.</p>
     </section>
 
-    <section class="policy-section">
-      <h2>10. Contact Us</h2>
-      <p>
-        For questions, concerns or requests relating to this Privacy Policy,
-        please contact PAXORA through our contact page.
-      </p>
-      <a href="contact.html" class="glass-button">Contact PAXORA ↗</a>
+    <section>
+      <h2>11. Children's Privacy</h2>
+      <p>Our website and services are not intentionally directed at children under the age where they can legally provide consent to the processing of their personal information in their location. We do not knowingly collect children's personal information without appropriate authorization.</p>
     </section>
 
-    <div class="notice">
-      <p>
-        This page is a general privacy-policy starting point. Before
-        publishing, confirm that it accurately reflects the information
-        your website actually collects, the services you use and your
-        applicable legal obligations.
-      </p>
+    <section>
+      <h2>12. Changes to This Policy</h2>
+      <p>We may update this Privacy Policy as our website, services or legal obligations change. The latest version will be published on this page with its updated date.</p>
+    </section>
+
+    <section>
+      <h2>13. Contact Us</h2>
+      <p>For questions, concerns or requests relating to this Privacy Policy, contact PAXORA through our <a href="/contact.html">Contact page</a>.</p>
+      <div class="notice">
+        <p><strong>Important:</strong> This is a general privacy policy template. It should be reviewed and adjusted to reflect PAXORA's actual data practices, service providers and applicable privacy laws before the website is launched publicly.</p>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> PAXORA. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="/faq.html">FAQs</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/cookies.html">Cookies</a>
+      <a href="/contact.html">Contact</a>
     </div>
-  </main>
-
-  <footer>
-    © <span id="year"></span> PAXORA. All rights reserved.
-    <br>
-    We Create. We Innovate. We Elevate.
-  </footer>
-
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+  </div>
+</footer>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
