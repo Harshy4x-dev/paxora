@@ -7,25 +7,21 @@
 
   <title>PAXORA | Creative Technology & Digital Solutions</title>
 
-  <meta name="description" content="PAXORA is a creative technology studio delivering web and software development, mobile applications, branding, design, digital marketing and business solutions.">
-
+  <meta name="description" content="PAXORA is a creative technology and digital solutions studio delivering web development, mobile apps, branding, design, marketing and business solutions.">
   <meta name="theme-color" content="#08121e">
   <meta name="author" content="PAXORA">
 
-  <!-- PAXORA BROWSER AND APP ICON -->
   <link rel="icon" type="image/svg+xml" href="/icon.svg">
   <link rel="shortcut icon" href="/icon.svg">
   <link rel="apple-touch-icon" href="/icon.svg">
   <link rel="manifest" href="/site.webmanifest">
 
-  <!-- SOCIAL SHARING -->
   <meta property="og:title" content="PAXORA | Creative Technology Studio">
   <meta property="og:description" content="We Create. We Innovate. We Elevate.">
   <meta property="og:type" content="website">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
@@ -59,8 +55,8 @@
     }
 
     a {
-      text-decoration: none;
       color: inherit;
+      text-decoration: none;
     }
 
     button {
@@ -139,7 +135,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 27px;
+      gap: 25px;
     }
 
     .nav-links a {
@@ -161,7 +157,7 @@
       cursor: pointer;
     }
 
-    /* LIQUID GLASS */
+    /* LIQUID GLASS BUTTONS */
 
     .glass-btn {
       position: relative;
@@ -183,7 +179,7 @@
         inset 0 1px 1px rgba(255,255,255,.2),
         inset 0 -1px 1px rgba(255,255,255,.04),
         0 8px 30px rgba(0,0,0,.18);
-      color: white;
+      color: white !important;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
@@ -276,7 +272,8 @@
       margin-bottom: 25px;
     }
 
-    .hero h1 span {
+    .hero h1 span,
+    .accent-text {
       color: var(--accent);
     }
 
@@ -302,7 +299,7 @@
       text-transform: uppercase;
     }
 
-    /* SECTIONS */
+    /* GENERAL SECTIONS */
 
     section {
       padding: 105px 0;
@@ -411,27 +408,39 @@
 
     .about-visual {
       min-height: 390px;
+      padding: 45px;
       border: 1px solid rgba(83,214,194,.18);
       border-radius: 25px;
       background:
         radial-gradient(
-          circle at 50% 40%,
-          rgba(83,214,194,.17),
+          circle at 20% 20%,
+          rgba(83,214,194,.13),
           transparent 55%
         ),
         linear-gradient(145deg,#102536,#091522);
       display: flex;
+      flex-direction: column;
       justify-content: center;
-      align-items: center;
-      overflow: hidden;
+      gap: 20px;
     }
 
-    .about-mark {
+    .about-visual h3 {
       font-family: "Manrope", sans-serif;
-      font-size: 85px;
-      font-weight: 800;
+      font-size: clamp(25px, 3vw, 34px);
+      line-height: 1.3;
+    }
+
+    .about-visual p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .about-visual span {
       color: var(--accent);
-      letter-spacing: -8px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
 
     .about-copy h2 {
@@ -484,6 +493,36 @@
       line-height: 1.9;
     }
 
+    /* COLLECTIVE */
+
+    .collective-panel {
+      padding: 65px;
+      border: 1px solid rgba(83,214,194,.16);
+      border-radius: 24px;
+      background:
+        radial-gradient(
+          circle at 90% 10%,
+          rgba(83,214,194,.12),
+          transparent 45%
+        ),
+        rgba(255,255,255,.02);
+    }
+
+    .collective-panel h2 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .collective-panel p {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 27px;
+    }
+
     /* CTA */
 
     .cta-box {
@@ -505,10 +544,6 @@
       font-size: clamp(32px, 5vw, 52px);
       line-height: 1.2;
       margin-bottom: 18px;
-    }
-
-    .cta-box h2 span {
-      color: var(--accent);
     }
 
     .cta-box p {
@@ -573,11 +608,11 @@
       font-size: 11px;
     }
 
-    /* MOBILE */
+    /* RESPONSIVE DESIGN */
 
-    @media (max-width: 850px) {
+    @media (max-width: 950px) {
       .nav-links {
-        gap: 17px;
+        gap: 14px;
       }
 
       .nav-links a {
@@ -631,6 +666,10 @@
         font-size: 14px;
       }
 
+      .nav-links .glass-btn {
+        align-self: flex-start;
+      }
+
       .hero {
         min-height: 700px;
         padding: 135px 0 80px;
@@ -663,10 +702,15 @@
 
       .about-visual {
         min-height: 290px;
+        padding: 30px;
       }
 
       .approach-grid {
         grid-template-columns: 1fr;
+      }
+
+      .collective-panel {
+        padding: 35px 25px;
       }
 
       .cta-box {
@@ -702,6 +746,7 @@
   <div class="ambient"></div>
 
   <!-- NAVIGATION -->
+
   <header class="navbar">
     <div class="container nav-inner">
 
@@ -714,6 +759,7 @@
         id="menuToggle"
         aria-label="Open navigation menu"
         aria-expanded="false"
+        aria-controls="navLinks"
       >
         ☰
       </button>
@@ -734,6 +780,7 @@
   <main>
 
     <!-- HERO -->
+
     <section class="hero">
       <div class="container">
 
@@ -775,6 +822,7 @@
     </section>
 
     <!-- SERVICES -->
+
     <section id="services">
       <div class="container">
 
@@ -783,7 +831,7 @@
 
           <h2>
             Ideas deserve<br>
-            <span style="color:var(--accent)">exceptional execution.</span>
+            <span class="accent-text">exceptional execution.</span>
           </h2>
 
           <p>
@@ -836,7 +884,7 @@
             <h3>Digital Marketing & Growth</h3>
             <p>
               Digital campaigns, social media management,
-              SEO and strategies that improve visibility.
+              content creation, SEO and strategies that improve visibility.
             </p>
           </article>
 
@@ -859,13 +907,23 @@
     </section>
 
     <!-- ABOUT -->
+
     <section class="about-section">
       <div class="container">
 
         <div class="about-grid">
 
           <div class="about-visual">
-            <div class="about-mark">PX.</div>
+            <span>Our Philosophy</span>
+
+            <h3>
+              Ideas become possibilities when creativity meets technology.
+            </h3>
+
+            <p>
+              We combine thoughtful design, innovation and practical
+              solutions to help ideas move forward.
+            </p>
           </div>
 
           <div class="about-copy">
@@ -907,6 +965,7 @@
     </section>
 
     <!-- APPROACH -->
+
     <section>
       <div class="container">
 
@@ -956,15 +1015,17 @@
     </section>
 
     <!-- COLLECTIVE -->
+
     <section class="about-section">
       <div class="container">
 
-        <div class="section-heading">
+        <div class="collective-panel">
+
           <div class="section-label">PAXORA Collective</div>
 
           <h2>
             Different minds.<br>
-            <span style="color:var(--accent)">One direction.</span>
+            <span class="accent-text">One direction.</span>
           </h2>
 
           <p>
@@ -976,12 +1037,14 @@
           <a href="collective.html" class="glass-btn">
             Explore the Collective →
           </a>
+
         </div>
 
       </div>
     </section>
 
-    <!-- CTA -->
+    <!-- CALL TO ACTION -->
+
     <section>
       <div class="container">
 
@@ -991,7 +1054,7 @@
 
           <h2>
             Let's build something<br>
-            <span>meaningful.</span>
+            <span class="accent-text">meaningful.</span>
           </h2>
 
           <p>
@@ -1012,6 +1075,7 @@
   </main>
 
   <!-- FOOTER -->
+
   <footer>
     <div class="container">
 
@@ -1071,7 +1135,12 @@
     menuToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("active");
 
-      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+
       menuToggle.textContent = isOpen ? "✕" : "☰";
     });
 
@@ -1079,6 +1148,7 @@
       link.addEventListener("click", () => {
         navLinks.classList.remove("active");
         menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
         menuToggle.textContent = "☰";
       });
     });
