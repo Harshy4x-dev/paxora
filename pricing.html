@@ -2,295 +2,644 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08121e">
-<title>Pricing & Packages — PAXORA</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#08121e;--text:#f5f8fc;--muted:#a7b4c5;--accent:#53d6c2}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
-a{color:inherit;text-decoration:none}
-.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 20%,rgba(31,130,133,.2),transparent 42%),radial-gradient(ellipse at 85% 60%,rgba(57,91,160,.19),transparent 40%),#08121e}
-.container{width:min(1160px,90%);margin:auto}
-header{padding:25px 0;border-bottom:1px solid rgba(255,255,255,.07)}
-nav{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:850;letter-spacing:3px}
-.logo span{color:var(--accent)}
-.nav-links{display:flex;gap:27px;font-size:13px;color:#d0d9e5}
-.nav-links a:hover{color:var(--accent)}
-.glass{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;border:1px solid rgba(255,255,255,.35);border-radius:100px;background:rgba(255,255,255,.045);color:white;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);transition:.3s;cursor:pointer}
-.glass:hover{transform:translateY(-3px);border-color:var(--accent);background:rgba(255,255,255,.09)}
-.hero{padding:110px 0 65px;text-align:center}
-.label{font-size:11px;letter-spacing:3px;color:var(--accent);font-weight:700;margin-bottom:20px}
-h1{font-size:clamp(43px,7vw,75px);letter-spacing:-3px;line-height:1.1}
-h1 span{color:var(--accent)}
-.intro{max-width:600px;margin:22px auto 0;color:var(--muted);line-height:1.9}
-.section-title{font-size:32px;letter-spacing:-1px;margin-bottom:12px}
-.sub{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:35px}
-.pricing{padding:30px 0 90px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{padding:30px;border:1px solid rgba(255,255,255,.12);border-radius:23px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;transition:.3s}
-.card:hover{transform:translateY(-5px);border-color:rgba(83,214,194,.4)}
-.card.featured{border-color:rgba(83,214,194,.55);background:rgba(83,214,194,.055)}
-.card-label{font-size:11px;letter-spacing:2px;color:var(--accent);margin-bottom:20px}
-.card h3{font-size:21px;margin-bottom:12px}
-.price{font-size:31px;font-weight:750;letter-spacing:-1px;margin:14px 0}
-.price small{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0}
-.card p{font-size:13px;color:var(--muted);line-height:1.8}
-.features{list-style:none;display:grid;gap:12px;margin:25px 0 30px;flex:1}
-.features li{font-size:13px;color:#d4deea}
-.features li:before{content:"✓";color:var(--accent);margin-right:10px}
-.card .glass{width:100%;font-size:13px}
-.note{font-size:12px;color:#8290a1;line-height:1.8;margin-top:25px}
-.custom{padding:60px 25px;text-align:center;border:1px solid rgba(255,255,255,.13);border-radius:25px;background:rgba(255,255,255,.03);margin:20px 0 90px}
-.custom h2{font-size:35px;margin-bottom:15px}
-.custom p{max-width:600px;margin:0 auto 25px;color:var(--muted);line-height:1.8}
-footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.08)}
-.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-footer p{color:#8290a1;font-size:12px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.nav-links{display:none}.grid{grid-template-columns:1fr}.hero{padding:80px 0 50px}h1{letter-spacing:-2px}.custom h2{font-size:28px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08121e">
+  <meta name="description" content="Explore PAXORA's indicative pricing for web development, apps, branding, design and digital services.">
+  <title>Pricing | PAXORA</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <style>
+    :root {
+      --bg:#08121e;
+      --surface:#101e2d;
+      --teal:#53d6c2;
+      --white:#f4f7fa;
+      --muted:#a3b1bf;
+      --line:rgba(255,255,255,.11);
+    }
+
+    * { box-sizing:border-box; margin:0; padding:0; }
+
+    html { scroll-behavior:smooth; }
+
+    body {
+      background:var(--bg);
+      color:var(--white);
+      font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      line-height:1.7;
+    }
+
+    a { color:inherit; text-decoration:none; }
+
+    .container { width:min(1160px,90%); margin:auto; }
+
+    header {
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(8,18,30,.78);
+      backdrop-filter:blur(22px);
+      -webkit-backdrop-filter:blur(22px);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav {
+      min-height:76px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:25px;
+    }
+
+    .brand {
+      font-size:1.55rem;
+      font-weight:850;
+      letter-spacing:2px;
+    }
+
+    .brand span { color:var(--teal); }
+
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:25px;
+      font-size:.88rem;
+      color:var(--muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color:var(--teal); }
+
+    .glass-btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px 22px;
+      border-radius:30px;
+      border:1px solid rgba(255,255,255,.25);
+      background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));
+      color:white;
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 8px 25px rgba(0,0,0,.15);
+      transition:.25s ease;
+    }
+
+    .glass-btn:hover {
+      border-color:var(--teal);
+      background:rgba(83,214,194,.12);
+      transform:translateY(-2px);
+    }
+
+    .menu-btn {
+      display:none;
+      background:transparent;
+      border:1px solid var(--line);
+      color:white;
+      padding:9px 13px;
+      border-radius:12px;
+      font-size:1.2rem;
+    }
+
+    .hero {
+      padding:105px 0 65px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::before {
+      content:"";
+      position:absolute;
+      width:430px;
+      height:430px;
+      background:rgba(83,214,194,.09);
+      filter:blur(110px);
+      border-radius:50%;
+      top:-240px;
+      left:50%;
+      transform:translateX(-50%);
+      pointer-events:none;
+    }
+
+    .eyebrow {
+      color:var(--teal);
+      text-transform:uppercase;
+      letter-spacing:3px;
+      font-size:.75rem;
+      font-weight:750;
+    }
+
+    h1 {
+      font-size:clamp(2.8rem,7vw,5.1rem);
+      line-height:1.08;
+      letter-spacing:-3px;
+      margin:20px 0;
+    }
+
+    h1 span { color:var(--teal); }
+
+    .hero p {
+      max-width:680px;
+      margin:auto;
+      color:var(--muted);
+      font-size:1.03rem;
+    }
+
+    section { padding:65px 0; }
+
+    .section-heading {
+      margin-bottom:35px;
+      max-width:720px;
+    }
+
+    h2 {
+      font-size:clamp(2rem,4vw,3rem);
+      line-height:1.2;
+      letter-spacing:-1.5px;
+      margin:10px 0;
+    }
+
+    .section-heading p { color:var(--muted); }
+
+    .price-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .price-card {
+      padding:27px;
+      border:1px solid var(--line);
+      border-radius:22px;
+      background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+      display:flex;
+      flex-direction:column;
+      transition:.25s ease;
+    }
+
+    .price-card:hover {
+      transform:translateY(-5px);
+      border-color:rgba(83,214,194,.45);
+    }
+
+    .price-card.featured {
+      border-color:rgba(83,214,194,.55);
+      background:linear-gradient(145deg,rgba(83,214,194,.1),rgba(255,255,255,.02));
+    }
+
+    .price-card h3 {
+      font-size:1.2rem;
+      margin-bottom:8px;
+    }
+
+    .price-card .description {
+      color:var(--muted);
+      font-size:.88rem;
+      min-height:52px;
+    }
+
+    .price {
+      font-size:2rem;
+      font-weight:800;
+      margin:22px 0 5px;
+      letter-spacing:-1px;
+    }
+
+    .price small {
+      font-size:.78rem;
+      font-weight:500;
+      color:var(--muted);
+      letter-spacing:0;
+    }
+
+    .price-card ul {
+      list-style:none;
+      margin:20px 0 25px;
+      flex:1;
+    }
+
+    .price-card li {
+      color:var(--muted);
+      font-size:.88rem;
+      padding:8px 0;
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+
+    .price-card li::before {
+      content:"✓";
+      color:var(--teal);
+      margin-right:10px;
+    }
+
+    .price-card .glass-btn {
+      width:100%;
+      margin-top:auto;
+    }
+
+    .note {
+      margin-top:25px;
+      padding:17px 20px;
+      border:1px solid var(--line);
+      border-radius:15px;
+      color:var(--muted);
+      font-size:.87rem;
+      background:rgba(255,255,255,.025);
+    }
+
+    .note strong { color:var(--teal); }
+
+    .custom-section {
+      background:rgba(255,255,255,.025);
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+    }
+
+    .custom-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .custom-copy p {
+      color:var(--muted);
+      margin:15px 0;
+    }
+
+    .custom-list {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .custom-list div {
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:17px;
+      background:rgba(255,255,255,.035);
+      font-size:.9rem;
+    }
+
+    .custom-list span {
+      display:block;
+      color:var(--teal);
+      font-size:.75rem;
+      margin-bottom:5px;
+    }
+
+    .faq-list {
+      display:grid;
+      gap:12px;
+      max-width:850px;
+    }
+
+    details {
+      border:1px solid var(--line);
+      border-radius:15px;
+      padding:19px 21px;
+      background:rgba(255,255,255,.025);
+    }
+
+    summary {
+      cursor:pointer;
+      font-weight:650;
+    }
+
+    details p {
+      color:var(--muted);
+      margin-top:12px;
+      font-size:.92rem;
+    }
+
+    .cta {
+      text-align:center;
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:65px 25px;
+      background:radial-gradient(circle at 50% 0%,rgba(83,214,194,.12),transparent 65%);
+    }
+
+    .cta p {
+      color:var(--muted);
+      max-width:590px;
+      margin:12px auto 25px;
+    }
+
+    footer {
+      border-top:1px solid var(--line);
+      padding:35px 0;
+      margin-top:75px;
+    }
+
+    .footer-inner {
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:20px;
+      color:var(--muted);
+      font-size:.85rem;
+    }
+
+    .footer-links {
+      display:flex;
+      flex-wrap:wrap;
+      gap:17px;
+    }
+
+    .footer-links a:hover { color:var(--teal); }
+
+    @media(max-width:900px) {
+      .price-grid { grid-template-columns:repeat(2,1fr); }
+      .custom-grid { grid-template-columns:1fr; }
+    }
+
+    @media(max-width:850px) {
+      .menu-btn { display:block; }
+
+      .nav-links {
+        display:none;
+        position:absolute;
+        top:76px;
+        left:0;
+        width:100%;
+        padding:25px 5%;
+        background:rgba(8,18,30,.97);
+        border-bottom:1px solid var(--line);
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .nav-links.open { display:flex; }
+    }
+
+    @media(max-width:600px) {
+      .hero { padding:85px 0 50px; }
+      h1 { letter-spacing:-1.5px; }
+      section { padding:55px 0; }
+      .price-grid { grid-template-columns:1fr; }
+      .custom-list { grid-template-columns:1fr; }
+      .footer-inner { flex-direction:column; }
+    }
+  </style>
 </head>
+
 <body>
-<div class="ambient"></div>
-<header>
-<div class="container">
-<nav>
-<a class="logo" href="index.html">PAXORA<span>.</span></a>
-<div class="nav-links">
-<a href="index.html">Home</a>
-<a href="services.html">Services</a>
-<a href="portfolio.html">Portfolio</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-</div>
-<a class="glass" href="contact.html">Let's Talk ↗</a>
-</nav>
-</div>
-</header>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">PAX<span>ORA</span></a>
 
-<main>
-<section class="hero">
-<div class="container">
-<div class="label">TRANSPARENT PRICING</div>
-<h1>Good work.<br><span>Clear investment.</span></h1>
-<p class="intro">Explore our starting prices. Every project is different, so we'll confirm the final quote after understanding your requirements.</p>
-</div>
-</section>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
 
-<section class="pricing">
-<div class="container">
-<h2 class="section-title">Web & Development</h2>
-<p class="sub">Digital experiences designed to help businesses grow.</p>
-<div class="grid">
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="collective.html">Collective</a>
+        <a href="pricing.html" class="active">Pricing</a>
+        <a href="contact.html" class="glass-btn">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
 
-<article class="card">
-<div class="card-label">01 / STARTER</div>
-<h3>Landing Page</h3>
-<div class="price">₦30,000 <small>/ starting</small></div>
-<p>A focused single-page website for a product, service or campaign.</p>
-<ul class="features">
-<li>One-page layout</li>
-<li>Responsive design</li>
-<li>Contact section</li>
-<li>Basic SEO setup</li>
-<li>WhatsApp integration</li>
-</ul>
-<a class="glass" href="contact.html">Request a Quote ↗</a>
-</article>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Simple. Transparent. Flexible.</div>
+        <h1>Good work.<br><span>Clear pricing.</span></h1>
+        <p>
+          Explore our indicative starting prices. Every project is different,
+          so your final quote depends on its features, complexity and goals.
+        </p>
+      </div>
+    </section>
 
-<article class="card featured">
-<div class="card-label">02 / BUSINESS</div>
-<h3>Business Website</h3>
-<div class="price">₦65,000 <small>/ starting</small></div>
-<p>A professional website for businesses building their online presence.</p>
-<ul class="features">
-<li>Up to 5 pages</li>
-<li>Responsive design</li>
-<li>Contact form</li>
-<li>Basic SEO setup</li>
-<li>Social media links</li>
-</ul>
-<a class="glass" href="contact.html">Request a Quote ↗</a>
-</article>
+    <section>
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Web & software</div>
+          <h2>Build your digital foundation.</h2>
+          <p>Starting estimates for websites, platforms and digital products.</p>
+        </div>
 
-<article class="card">
-<div class="card-label">03 / PREMIUM</div>
-<h3>Premium Website</h3>
-<div class="price">₦120,000 <small>/ starting</small></div>
-<p>A more advanced website with richer content and custom sections.</p>
-<ul class="features">
-<li>Up to 10 pages</li>
-<li>Custom design direction</li>
-<li>Advanced interactions</li>
-<li>SEO foundation</li>
-<li>Performance optimization</li>
-</ul>
-<a class="glass" href="contact.html">Request a Quote ↗</a>
-</article>
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>Landing Page</h3>
+            <p class="description">A focused page for a product, service or campaign.</p>
+            <div class="price">₦30,000 <small>starting</small></div>
+            <ul>
+              <li>Single-page website</li>
+              <li>Mobile-friendly layout</li>
+              <li>Contact or enquiry section</li>
+              <li>Basic search optimisation</li>
+            </ul>
+            <a href="contact.html?service=Landing%20Page" class="glass-btn">Get a Quote</a>
+          </article>
 
-<article class="card">
-<div class="card-label">04 / ONLINE STORE</div>
-<h3>E-commerce Website</h3>
-<div class="price">₦160,000 <small>/ starting</small></div>
-<p>An online store designed for product discovery and sales.</p>
-<ul class="features">
-<li>Product catalogue</li>
-<li>Shopping cart</li>
-<li>Checkout setup</li>
-<li>Payment integration</li>
-<li>Order management</li>
-</ul>
-<a class="glass" href="contact.html">Request a Quote ↗</a>
-</article>
+          <article class="price-card">
+            <h3>Business Website</h3>
+            <p class="description">A professional online presence for your business.</p>
+            <div class="price">₦65,000 <small>starting</small></div>
+            <ul>
+              <li>Up to 5 pages</li>
+              <li>Responsive design</li>
+              <li>Contact integration</li>
+              <li>Basic SEO setup</li>
+            </ul>
+            <a href="contact.html?service=Business%20Website" class="glass-btn">Get a Quote</a>
+          </article>
 
-<article class="card">
-<div class="card-label">05 / CUSTOM</div>
-<h3>Custom Web Application</h3>
-<div class="price">₦250,000+ <small>/ starting</small></div>
-<p>Custom digital platforms built around your business requirements.</p>
-<ul class="features">
-<li>Custom functionality</li>
-<li>Database integration</li>
-<li>User authentication</li>
-<li>Dashboard development</li>
-<li>Project-specific architecture</li>
-</ul>
-<a class="glass" href="contact.html">Request a Quote ↗</a>
-</article>
+          <article class="price-card featured">
+            <h3>Premium Website</h3>
+            <p class="description">A more complete website for growing businesses.</p>
+            <div class="price">₦120,000 <small>starting</small></div>
+            <ul>
+              <li>Up to 10 pages</li>
+              <li>Custom visual direction</li>
+              <li>Advanced page layouts</li>
+              <li>SEO and performance basics</li>
+            </ul>
+            <a href="contact.html?service=Premium%20Website" class="glass-btn">Get a Quote</a>
+          </article>
 
-<article class="card">
-<div class="card-label">06 / IMPROVEMENT</div>
-<h3>Website Redesign</h3>
-<div class="price">₦25,000 <small>/ starting</small></div>
-<p>Refresh an existing website with better design and usability.</p>
-<ul class="features">
-<li>Visual refresh</li>
-<li>Layout improvements</li>
-<li>Mobile responsiveness</li>
-<li>Usability improvements</li>
-<li>Basic performance review</li>
-</ul>
-<a class="glass" href="contact.html">Request a Quote ↗</a>
-</article>
-</div>
-</div>
-</section>
+          <article class="price-card">
+            <h3>E-commerce Website</h3>
+            <p class="description">An online store designed to sell products.</p>
+            <div class="price">₦160,000 <small>starting</small></div>
+            <ul>
+              <li>Product catalogue</li>
+              <li>Shopping cart experience</li>
+              <li>Checkout integration</li>
+              <li>Store management setup</li>
+            </ul>
+            <a href="contact.html?service=E-commerce%20Website" class="glass-btn">Get a Quote</a>
+          </article>
 
-<section class="pricing">
-<div class="container">
-<h2 class="section-title">Creative & Growth Services</h2>
-<p class="sub">Brand identity, design and online visibility.</p>
-<div class="grid">
+          <article class="price-card">
+            <h3>Custom Web Application</h3>
+            <p class="description">Purpose-built platforms and interactive systems.</p>
+            <div class="price">₦250,000+ <small>starting</small></div>
+            <ul>
+              <li>Custom functionality</li>
+              <li>User interface development</li>
+              <li>Database and integrations</li>
+              <li>Project-specific architecture</li>
+            </ul>
+            <a href="contact.html?service=Custom%20Web%20Application" class="glass-btn">Discuss Your Idea</a>
+          </article>
 
-<article class="card">
-<div class="card-label">07 / DESIGN</div>
-<h3>UI/UX Design</h3>
-<div class="price">₦20,000 <small>/ starting</small></div>
-<p>User-focused interfaces for websites and applications.</p>
-<ul class="features">
-<li>Interface design</li>
-<li>Wireframes</li>
-<li>Prototype planning</li>
-<li>Mobile layouts</li>
-</ul>
-<a class="glass" href="contact.html">Request a Quote ↗</a>
-</article>
+          <article class="price-card">
+            <h3>Website Redesign</h3>
+            <p class="description">Give an existing website a fresh direction.</p>
+            <div class="price">₦25,000 <small>starting</small></div>
+            <ul>
+              <li>Visual refresh</li>
+              <li>Layout improvements</li>
+              <li>Mobile responsiveness review</li>
+              <li>User experience improvements</li>
+            </ul>
+            <a href="contact.html?service=Website%20Redesign" class="glass-btn">Get a Quote</a>
+          </article>
+        </div>
 
-<article class="card">
-<div class="card-label">08 / IDENTITY</div>
-<h3>Logo Design</h3>
-<div class="price">₦10,000 <small>/ starting</small></div>
-<p>A distinctive visual mark for your business or brand.</p>
-<ul class="features">
-<li>Logo concepts</li>
-<li>Selected logo refinement</li>
-<li>Digital logo files</li>
-<li>Basic colour guidance</li>
-</ul>
-<a class="glass" href="contact.html">Request a Quote ↗</a>
-</article>
+        <div class="note">
+          <strong>Important:</strong> These are draft starting estimates,
+          not guaranteed final prices. Hosting, domain registration,
+          premium software, third-party subscriptions and external service
+          fees may be separate.
+        </div>
+      </div>
+    </section>
 
-<article class="card">
-<div class="card-label">09 / BRANDING</div>
-<h3>Brand Identity</h3>
-<div class="price">₦25,000 <small>/ starting</small></div>
-<p>A cohesive visual identity to give your business consistency.</p>
-<ul class="features">
-<li>Logo direction</li>
-<li>Colour palette</li>
-<li>Typography selection</li>
-<li>Brand guidelines</li>
-</ul>
-<a class="glass" href="contact.html">Request a Quote ↗</a>
-</article>
+    <section class="custom-section">
+      <div class="container custom-grid">
+        <div class="custom-copy">
+          <div class="eyebrow">Design & growth</div>
+          <h2>Make your brand stand out.</h2>
+          <p>
+            From visual identity to online growth, PAXORA offers creative
+            services that help businesses communicate and connect.
+          </p>
+          <a href="contact.html" class="glass-btn">Request a Custom Quote</a>
+        </div>
 
-<article class="card">
-<div class="card-label">10 / VISIBILITY</div>
-<h3>SEO Setup</h3>
-<div class="price">₦15,000 <small>/ starting</small></div>
-<p>Help search engines understand and discover your website.</p>
-<ul class="features">
-<li>On-page SEO basics</li>
-<li>Metadata setup</li>
-<li>Search indexing guidance</li>
-<li>Technical review</li>
-</ul>
-<a class="glass" href="contact.html">Request a Quote ↗</a>
-</article>
+        <div class="custom-list">
+          <div><span>01 / DESIGN</span>UI/UX Design — ₦20,000+</div>
+          <div><span>02 / BRANDING</span>Logo Design — ₦10,000+</div>
+          <div><span>03 / IDENTITY</span>Brand Identity — ₦25,000+</div>
+          <div><span>04 / VISIBILITY</span>SEO — ₦15,000+</div>
+          <div><span>05 / PERFORMANCE</span>Speed Optimisation — ₦15,000+</div>
+          <div><span>06 / SUPPORT</span>Website Maintenance — ₦10,000/month+</div>
+        </div>
+      </div>
+    </section>
 
-<article class="card">
-<div class="card-label">11 / PERFORMANCE</div>
-<h3>Speed Optimization</h3>
-<div class="price">₦15,000 <small>/ starting</small></div>
-<p>Improve website loading performance and user experience.</p>
-<ul class="features">
-<li>Performance review</li>
-<li>Image optimization</li>
-<li>Code improvements</li>
-<li>Loading checks</li>
-</ul>
-<a class="glass" href="contact.html">Request a Quote ↗</a>
-</article>
+    <section>
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">A few things to know</div>
+          <h2>Pricing questions.</h2>
+        </div>
 
-<article class="card">
-<div class="card-label">12 / SUPPORT</div>
-<h3>Website Maintenance</h3>
-<div class="price">₦10,000 <small>/ month starting</small></div>
-<p>Ongoing support to help keep your website updated and working.</p>
-<ul class="features">
-<li>Content updates</li>
-<li>Routine checks</li>
-<li>Minor fixes</li>
-<li>Technical assistance</li>
-</ul>
-<a class="glass" href="contact.html">Request a Quote ↗</a>
-</article>
+        <div class="faq-list">
+          <details>
+            <summary>Are these the final prices?</summary>
+            <p>
+              No. They are indicative starting estimates. A final quote
+              is provided after we understand your requirements.
+            </p>
+          </details>
 
-</div>
-<p class="note">All prices are indicative starting prices, not guaranteed final quotes. Domain registration, hosting, paid software, third-party services, advertising spend and other external charges are separate unless explicitly included in a written proposal. Scope and delivery timelines are agreed before work begins.</p>
-</div>
-</section>
+          <details>
+            <summary>Can I request a custom package?</summary>
+            <p>
+              Yes. We can discuss your goals, priorities and budget
+              to determine a suitable project scope.
+            </p>
+          </details>
 
-<section class="container">
-<div class="custom">
-<div class="label">SOMETHING DIFFERENT?</div>
-<h2>Need a custom solution?</h2>
-<p>Tell us what you want to build. We'll understand your goals and prepare a proposal around your requirements.</p>
-<a class="glass" href="contact.html">Discuss Your Project ↗</a>
-</div>
-</section>
-</main>
+          <details>
+            <summary>Are domain and hosting included?</summary>
+            <p>
+              Not automatically. Domain registration, hosting and
+              third-party subscriptions may be separate costs.
+              Their inclusion will be stated in your quote.
+            </p>
+          </details>
 
-<footer>
-<div class="container footer-inner">
-<a class="logo" href="index.html">PAXORA<span>.</span></a>
-<p>© <span id="year"></span> PAXORA. All rights reserved.</p>
-<p>We Create. We Innovate. We Elevate.</p>
-</div>
-</footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+          <details>
+            <summary>How do I get a project quote?</summary>
+            <p>
+              Use the contact page to tell us about your project.
+              We will review the requirements and discuss the next steps.
+            </p>
+          </details>
+
+          <details>
+            <summary>Do you work with small businesses and startups?</summary>
+            <p>
+              Yes. We welcome projects from individuals, startups,
+              small businesses and established organisations.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <div class="eyebrow">Your next move</div>
+          <h2>Let's find the right solution.</h2>
+          <p>
+            Tell us what you want to create. We'll help you understand
+            the scope, possibilities and estimated cost.
+          </p>
+          <a href="contact.html" class="glass-btn">Start a Conversation ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a href="index.html" class="brand">PAX<span>ORA</span></a>
+
+      <div class="footer-links">
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="collective.html">Collective</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+
+      <p>© <span id="year"></span> PAXORA. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
