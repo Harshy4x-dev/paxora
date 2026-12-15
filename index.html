@@ -1,19 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08121e">
-
   <title>PAXORA | We Create. We Innovate. We Elevate.</title>
   <meta name="description" content="PAXORA is a creative technology studio delivering web development, mobile apps, branding, design, marketing and digital solutions.">
   <meta name="author" content="PAXORA">
-
   <link rel="icon" type="image/svg+xml" href="/icon.svg">
   <link rel="apple-touch-icon" href="/icon.svg">
   <link rel="manifest" href="/site.webmanifest">
-
   <meta property="og:title" content="PAXORA | Creative Technology Studio">
   <meta property="og:description" content="We Create. We Innovate. We Elevate.">
   <meta property="og:type" content="website">
@@ -22,44 +18,41 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- PAXORA AUTHENTICATION GATE -->
+  <!-- PAXORA FIREBASE AUTHENTICATION GATE -->
   <style>
-    html.paxora-auth-check body {
-      visibility: hidden;
-    }
+    html.paxora-auth-check body { visibility:hidden; }
   </style>
 
   <script>
     document.documentElement.classList.add("paxora-auth-check");
   </script>
 
-  <script
-    defer
-    crossorigin="anonymous"
-    data-clerk-publishable-key="pk_test_Ymxlc3NlZC1tb2xseS02MC5jbGVyay5hY2NvdW50cy5kZXYk"
-    src="https://blessed-molly-60.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js">
-  </script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
   <script>
-    window.addEventListener("DOMContentLoaded", async () => {
-      try {
-        if (!window.Clerk) {
-          throw new Error("Clerk did not load.");
-        }
+    const paxoraFirebaseConfig = {
+      apiKey: "AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",
+      authDomain: "paxora-1.firebaseapp.com",
+      databaseURL: "https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "paxora-1",
+      storageBucket: "paxora-1.firebasestorage.app",
+      messagingSenderId: "830462568125",
+      appId: "1:830462568125:web:607adb12a531b51157b9d4",
+      measurementId: "G-8VJ9B49G2G"
+    };
 
-        await Clerk.load();
+    if (!firebase.apps.length) firebase.initializeApp(paxoraFirebaseConfig);
 
-        if (!Clerk.isSignedIn) {
+    firebase.auth().onAuthStateChanged(user => {
+      if (!user || !user.emailVerified) {
+        firebase.auth().signOut().finally(() => {
           window.location.replace("/auth.html");
-          return;
-        }
-
-        document.documentElement.classList.remove("paxora-auth-check");
-
-      } catch (error) {
-        console.error("PAXORA authentication error:", error);
-        window.location.replace("/auth.html");
+        });
+        return;
       }
+
+      document.documentElement.classList.remove("paxora-auth-check");
     });
   </script>
 
@@ -76,22 +69,12 @@
 }
 
 * {margin:0;padding:0;box-sizing:border-box}
-
 html {scroll-behavior:smooth;scroll-padding-top:90px}
-
-body {
-  background:var(--bg);
-  color:var(--white);
-  font-family:"DM Sans",sans-serif;
-  line-height:1.7;
-  overflow-x:hidden;
-}
-
+body {background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;line-height:1.7;overflow-x:hidden}
 body.loading {overflow:hidden}
 a {color:inherit;text-decoration:none}
 button,input,textarea {font:inherit}
 button {cursor:pointer}
-
 .container {width:min(1160px,calc(100% - 40px));margin:auto}
 .accent {color:var(--accent)}
 
@@ -102,14 +85,12 @@ button {cursor:pointer}
   background:var(--bg);
   transition:opacity .6s,visibility .6s;
 }
-
 .loader.hide {opacity:0;visibility:hidden;pointer-events:none}
 .loader-logo {font:800 43px Manrope,sans-serif;letter-spacing:7px;animation:pulse 1.5s infinite}
 .loader-logo span {color:var(--accent)}
 .loader p {color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:8px}
 .loader-line {width:150px;height:3px;margin-top:30px;background:rgba(255,255,255,.1);border-radius:20px;overflow:hidden}
 .loader-line:after {content:"";display:block;width:40%;height:100%;background:var(--accent);animation:load 1s infinite}
-
 @keyframes load {from{transform:translateX(-110%)}to{transform:translateX(380%)}}
 @keyframes pulse {50%{opacity:.5}}
 
@@ -119,7 +100,6 @@ button {cursor:pointer}
     radial-gradient(circle at 90% 5%,rgba(22,143,145,.13),transparent 32%),
     radial-gradient(circle at 0% 90%,rgba(23,107,133,.12),transparent 35%);
 }
-
 .grid-bg {
   position:absolute;inset:0;opacity:.12;
   background-image:
@@ -135,7 +115,6 @@ button {cursor:pointer}
   backdrop-filter:blur(24px);
   -webkit-backdrop-filter:blur(24px);
 }
-
 .nav-inner {display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand {font:800 25px Manrope,sans-serif;letter-spacing:2px}
 .brand span {color:var(--accent)}
@@ -153,13 +132,8 @@ button {cursor:pointer}
   box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 8px 25px rgba(0,0,0,.15);
   font-size:13px;font-weight:700;transition:.3s;
 }
-
 .glass-btn:hover {transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 30px rgba(83,214,194,.12)}
-
-.primary-btn {
-  border-color:rgba(83,214,194,.5);
-  background:linear-gradient(135deg,rgba(83,214,194,.23),rgba(22,143,145,.1));
-}
+.primary-btn {border-color:rgba(83,214,194,.5);background:linear-gradient(135deg,rgba(83,214,194,.23),rgba(22,143,145,.1))}
 
 .hero {min-height:760px;display:flex;align-items:center;padding:145px 0 90px}
 .hero-grid {display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px}
@@ -184,7 +158,6 @@ button {cursor:pointer}
   background:radial-gradient(circle at 30% 20%,rgba(83,214,194,.2),transparent 60%),linear-gradient(145deg,#132f3e,#08121e);
   box-shadow:0 0 80px rgba(83,214,194,.08);transform:rotate(-6deg);
 }
-
 .core strong {font:800 35px Manrope,sans-serif;letter-spacing:3px}
 .core strong span {color:var(--accent)}
 .core small {color:var(--muted);font-size:9px;letter-spacing:2px}
@@ -194,7 +167,6 @@ button {cursor:pointer}
   border-radius:14px;background:rgba(13,27,41,.85);
   backdrop-filter:blur(20px);animation:float 5s ease-in-out infinite;
 }
-
 .float-card small {display:block;color:var(--muted);font-size:9px}
 .float-card strong {font-size:12px}
 .float-one {top:45px;right:0}
@@ -205,16 +177,13 @@ section {padding:95px 0}
 .section-heading {max-width:690px;margin-bottom:42px}
 .section-heading h2,.about-copy h2 {font:800 clamp(32px,4.5vw,50px)/1.2 Manrope,sans-serif;letter-spacing:-1.8px;margin:12px 0 16px}
 .section-heading p,.about-copy p {color:var(--muted);font-size:14px;line-height:1.95}
-
 .services-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-
 .service-card {
   min-height:225px;padding:27px;border:1px solid var(--border);
   border-radius:19px;
   background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
   transition:.3s;
 }
-
 .service-card:hover {transform:translateY(-6px);border-color:rgba(83,214,194,.4)}
 .service-icon {width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:rgba(83,214,194,.1);color:var(--accent);font-size:20px;margin-bottom:19px}
 .service-card h3 {font-size:16px;margin-bottom:9px}
@@ -247,11 +216,9 @@ section {padding:95px 0}
 .pricing-panel {display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;padding:40px;border:1px solid rgba(83,214,194,.2);border-radius:22px;background:radial-gradient(circle at 90% 10%,rgba(83,214,194,.12),transparent 45%),rgba(255,255,255,.025)}
 .pricing-panel h2 {font:800 36px/1.25 Manrope,sans-serif;margin:12px 0}
 .pricing-panel p {color:var(--muted);font-size:13px;max-width:600px}
-
 .collective-panel {padding:60px;border:1px solid rgba(83,214,194,.17);border-radius:24px;background:radial-gradient(circle at 90% 10%,rgba(83,214,194,.13),transparent 45%),rgba(255,255,255,.02)}
 .collective-panel h2 {font:800 clamp(34px,5vw,50px)/1.2 Manrope,sans-serif;margin:12px 0}
 .collective-panel p {max-width:650px;color:var(--muted);font-size:14px;margin-bottom:25px}
-
 .cta-box {padding:70px 25px;text-align:center;border:1px solid rgba(83,214,194,.2);border-radius:25px;background:radial-gradient(circle at 50% 0%,rgba(83,214,194,.15),transparent 60%),rgba(255,255,255,.025)}
 .cta-box h2 {font:800 clamp(34px,5vw,50px)/1.2 Manrope,sans-serif;margin:12px 0}
 .cta-box p {max-width:550px;margin:0 auto 25px;color:var(--muted);font-size:13px}
@@ -273,9 +240,7 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
   box-shadow:0 10px 35px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.2);
   font-size:13px;font-weight:700;cursor:pointer;
 }
-
 .chat-dot {width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-
 .chat-window {
   position:fixed;right:22px;bottom:88px;z-index:501;
   width:min(390px,calc(100vw - 28px));height:min(560px,calc(100dvh - 125px));
@@ -284,7 +249,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
   background:rgba(8,18,30,.97);backdrop-filter:blur(25px);
   -webkit-backdrop-filter:blur(25px);box-shadow:0 20px 70px rgba(0,0,0,.5);
 }
-
 .chat-window.open {display:flex}
 .chat-header {display:flex;align-items:center;justify-content:space-between;padding:17px 18px;border-bottom:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035)}
 .chat-brand {display:flex;align-items:center;gap:11px}
@@ -311,12 +275,10 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
   .about-grid {gap:35px}
   .services-grid {grid-template-columns:repeat(2,1fr)}
 }
-
 @media(max-width:650px) {
   .container {width:min(100% - 34px,1160px)}
   .navbar {padding:14px 0}
   .menu-toggle {display:block}
-
   .nav-links {
     display:none;position:absolute;top:68px;left:17px;right:17px;
     padding:22px;border:1px solid rgba(255,255,255,.12);
@@ -324,7 +286,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
     backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
     flex-direction:column;align-items:stretch;gap:19px;
   }
-
   .nav-links.active {display:flex}
   .nav-links a:not(.glass-btn) {font-size:14px}
   .nav-links .glass-btn {align-self:flex-start}
@@ -347,7 +308,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
   .chat-launcher {right:14px;bottom:14px}
   .chat-window {right:10px;bottom:76px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 100px))}
 }
-
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
   *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -356,7 +316,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
 </head>
 
 <body class="loading">
-
 <div class="loader" id="pageLoader" role="status" aria-label="Loading PAXORA">
   <div class="loader-logo">PAX<span>ORA</span></div>
   <p>WE CREATE. WE INNOVATE. WE ELEVATE.</p>
@@ -368,9 +327,7 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
 <header class="navbar">
   <div class="container nav-inner">
     <a href="index.html" class="brand">PAX<span>ORA</span></a>
-
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
-
     <nav class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
       <a href="services.html">Services</a>
@@ -385,7 +342,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
 </header>
 
 <main>
-
 <section class="hero">
   <div class="container hero-grid">
     <div>
@@ -398,7 +354,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
       </div>
       <div class="hero-note">Strategy · Creativity · Technology · Growth</div>
     </div>
-
     <div class="hero-visual">
       <div class="orbit"></div>
       <div class="core">
@@ -418,45 +373,14 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
       <h2>Creative thinking.<br><span class="accent">Powerful solutions.</span></h2>
       <p>We bring creativity and technology together to deliver digital solutions that solve problems, strengthen brands and create opportunities.</p>
     </div>
-
     <div class="services-grid">
-      <article class="service-card">
-        <div class="service-icon">⌘</div>
-        <h3>Web & Software Development</h3>
-        <p>Modern websites, web applications, e-commerce platforms and custom software.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-icon">◈</div>
-        <h3>Mobile App Development</h3>
-        <p>Useful, engaging mobile experiences designed around the needs of your users.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-icon">✳</div>
-        <h3>UI/UX & Product Design</h3>
-        <p>Intuitive interfaces, thoughtful user journeys and purposeful product experiences.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-icon">✦</div>
-        <h3>Branding & Graphic Design</h3>
-        <p>Visual identities, brand systems, graphics and creative direction.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-icon">◎</div>
-        <h3>Digital Marketing & Growth</h3>
-        <p>Digital campaigns, social media management, content creation and SEO.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-icon">⌁</div>
-        <h3>Automation & IT Solutions</h3>
-        <p>Smarter workflows, technology consulting and business-focused digital systems.</p>
-      </article>
+      <article class="service-card"><div class="service-icon">⌘</div><h3>Web & Software Development</h3><p>Modern websites, web applications, e-commerce platforms and custom software.</p></article>
+      <article class="service-card"><div class="service-icon">◈</div><h3>Mobile App Development</h3><p>Useful, engaging mobile experiences designed around the needs of your users.</p></article>
+      <article class="service-card"><div class="service-icon">✳</div><h3>UI/UX & Product Design</h3><p>Intuitive interfaces, thoughtful user journeys and purposeful product experiences.</p></article>
+      <article class="service-card"><div class="service-icon">✦</div><h3>Branding & Graphic Design</h3><p>Visual identities, brand systems, graphics and creative direction.</p></article>
+      <article class="service-card"><div class="service-icon">◎</div><h3>Digital Marketing & Growth</h3><p>Digital campaigns, social media management, content creation and SEO.</p></article>
+      <article class="service-card"><div class="service-icon">⌁</div><h3>Automation & IT Solutions</h3><p>Smarter workflows, technology consulting and business-focused digital systems.</p></article>
     </div>
-
     <div class="services-footer">
       <p>Looking for something specific? Explore our full range of services.</p>
       <a href="services.html" class="text-link">View All Services →</a>
@@ -471,7 +395,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
       <h3>Ideas become possibilities when creativity meets technology.</h3>
       <p>We combine thoughtful design, innovation and practical solutions to help ideas move forward.</p>
     </div>
-
     <div class="about-copy">
       <div class="section-label">About PAXORA</div>
       <h2>Beyond ideas.<br>Into <span class="accent">possibilities.</span></h2>
@@ -490,7 +413,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
       <h2>Everything you need to <span class="accent">move forward.</span></h2>
       <p>Our capabilities extend across the digital landscape, helping ideas grow into complete solutions.</p>
     </div>
-
     <div class="capabilities-grid">
       <div class="capability"><div class="capability-mark">✓</div><div><h3>E-commerce Solutions</h3><p>Online stores, product experiences and digital commerce systems.</p></div></div>
       <div class="capability"><div class="capability-mark">✓</div><div><h3>Social Media Management</h3><p>Content planning, audience engagement and brand consistency.</p></div></div>
@@ -509,7 +431,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
       <h2>A thoughtful process.<br><span class="accent">A better outcome.</span></h2>
       <p>Every project is different. Our approach keeps the process clear, collaborative and focused on what matters.</p>
     </div>
-
     <div class="approach-grid">
       <article class="approach-card"><div class="approach-number">01</div><h3>Understand</h3><p>We listen, ask the right questions and understand your goals before recommending a solution.</p></article>
       <article class="approach-card"><div class="approach-number">02</div><h3>Create</h3><p>We turn the plan into a purposeful design or digital solution through collaboration and iteration.</p></article>
@@ -552,7 +473,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
     </div>
   </div>
 </section>
-
 </main>
 
 <footer>
@@ -562,7 +482,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
         <a href="index.html" class="brand">PAX<span>ORA</span></a>
         <p>We Create. We Innovate. We Elevate. Creative thinking and technology for a world of possibilities.</p>
       </div>
-
       <div class="footer-links">
         <h4>Explore</h4>
         <a href="index.html">Home</a>
@@ -571,7 +490,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
         <a href="portfolio.html">Portfolio</a>
         <a href="collective.html">Collective</a>
       </div>
-
       <div class="footer-links">
         <h4>Information</h4>
         <a href="pricing.html">Pricing</a>
@@ -580,7 +498,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
         <a href="terms.html">Terms</a>
         <a href="cookies.html">Cookies</a>
       </div>
-
       <div class="footer-links">
         <h4>PAXORA Community</h4>
         <a href="https://t.me/thepaxora" target="_blank" rel="noopener noreferrer">Telegram Channel ↗</a>
@@ -589,7 +506,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
         <a href="contact.html">Contact Us</a>
       </div>
     </div>
-
     <div class="footer-bottom">
       <span>© <span id="currentYear"></span> PAXORA. All rights reserved.</span>
       <span>Designed with purpose. Built for possibilities.</span>
@@ -610,7 +526,6 @@ footer {padding:55px 0 22px;border-top:1px solid var(--border)}
     </div>
     <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
   </div>
-
   <div class="chat-messages" id="chatMessages" aria-live="polite">
     <div class="chat-message assistant">Hi! Welcome to PAXORA.
 
@@ -618,24 +533,20 @@ I can help you explore our services, understand pricing, learn about promotions 
 
 What would you like to know?</div>
   </div>
-
   <div class="chat-suggestions" id="chatSuggestions">
     <button type="button" data-prompt="What services does PAXORA offer?">Our services</button>
     <button type="button" data-prompt="How can I get a price estimate?">Pricing</button>
     <button type="button" data-prompt="How do I start a project with PAXORA?">Start a project</button>
   </div>
-
   <form class="chat-form" id="chatForm">
     <input id="chatInput" type="text" maxlength="1500" placeholder="Ask us anything..." autocomplete="off" aria-label="Your message" required>
     <button id="chatSend" type="submit" aria-label="Send message">➤</button>
   </form>
-
   <div class="chat-disclaimer">AI-generated responses may be inaccurate. Confirm project details with our team.</div>
 </section>
 
 <script>
 /* LOADING SCREEN */
-
 const loader = document.getElementById("pageLoader");
 
 function hideLoader() {
@@ -650,9 +561,7 @@ function hideLoader() {
 window.addEventListener("load", hideLoader, { once:true });
 setTimeout(hideLoader, 5000);
 
-
 /* MOBILE NAVIGATION */
-
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -672,14 +581,10 @@ document.querySelectorAll(".nav-links a").forEach(link => {
   });
 });
 
-
 /* CURRENT YEAR */
-
 document.getElementById("currentYear").textContent = new Date().getFullYear();
 
-
 /* PAXORA AI CHATBOT */
-
 (() => {
   const launcher = document.getElementById("chatLauncher");
   const panel = document.getElementById("chatWindow");
@@ -718,7 +623,6 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
     waiting = true;
     input.value = "";
     addMessage(cleanMessage, "user");
-
     conversation.push({role:"user",content:cleanMessage});
     send.disabled = true;
 
@@ -740,7 +644,6 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
 
       pending.textContent = answer;
       conversation.push({role:"assistant",content:answer});
-
       while (conversation.length > 12) conversation.shift();
 
     } catch (error) {
