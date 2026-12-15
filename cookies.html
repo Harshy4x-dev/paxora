@@ -5,518 +5,147 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08121e">
-  <meta name="description" content="Learn how PAXORA uses cookies and similar technologies on its website.">
-  <title>Cookie Policy — PAXORA</title>
-
+  <meta name="description" content="Learn how cookies and similar technologies may be used on the PAXORA website.">
+  <title>Cookie Policy | PAXORA</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="manifest" href="/site.webmanifest">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --bg: #08121e;
-      --text: #f5f8fc;
-      --muted: #a7b4c5;
-      --accent: #53d6c2;
-      --border: rgba(255,255,255,.13);
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.8;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .ambient {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 12% 15%, rgba(31,130,133,.17), transparent 40%),
-        radial-gradient(ellipse at 90% 65%, rgba(57,91,160,.13), transparent 42%),
-        #08121e;
-    }
-
-    .container {
-      width: min(1000px, 90%);
-      margin: auto;
-    }
-
-    header {
-      padding: 24px 0;
-      border-bottom: 1px solid rgba(255,255,255,.07);
-    }
-
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 850;
-      letter-spacing: 3px;
-    }
-
-    .logo span { color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      gap: 25px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .nav-links a:hover,
-    footer a:hover { color: var(--accent); }
-
-    .glass {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 21px;
-      border: 1px solid rgba(255,255,255,.3);
-      border-radius: 100px;
-      color: white;
-      background: rgba(255,255,255,.045);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      backdrop-filter: blur(24px) saturate(180%);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,.2);
-      transition: .3s ease;
-    }
-
-    .glass:hover {
-      background: rgba(255,255,255,.09);
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .hero {
-      padding: 100px 0 65px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: clamp(42px, 7vw, 70px);
-      letter-spacing: -3px;
-      line-height: 1.1;
-      margin-bottom: 20px;
-    }
-
-    h1 span { color: var(--accent); }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 650px;
-      font-size: 15px;
-    }
-
-    .updated {
-      display: inline-block;
-      margin-top: 22px;
-      color: #8190a2;
-      font-size: 12px;
-    }
-
-    .content {
-      padding: 65px 0 100px;
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 55px;
-      align-items: start;
-    }
-
-    .toc {
-      position: sticky;
-      top: 25px;
-      padding: 22px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: rgba(255,255,255,.025);
-    }
-
-    .toc h3 {
-      color: var(--accent);
-      font-size: 11px;
-      letter-spacing: 2px;
-      margin-bottom: 16px;
-    }
-
-    .toc a {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-      padding: 7px 0;
-    }
-
-    .toc a:hover { color: var(--accent); }
-
-    .legal-section {
-      padding-bottom: 35px;
-      margin-bottom: 35px;
-      border-bottom: 1px solid rgba(255,255,255,.09);
-      scroll-margin-top: 30px;
-    }
-
-    .legal-section:last-child { border-bottom: none; }
-
-    h2 {
-      font-size: 22px;
-      margin-bottom: 15px;
-      letter-spacing: -.5px;
-    }
-
-    .legal-section p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 13px;
-    }
-
-    .legal-section ul {
-      padding-left: 22px;
-      color: var(--muted);
-      font-size: 14px;
-      margin: 12px 0;
-    }
-
-    .legal-section li { margin-bottom: 8px; }
-
-    .legal-section strong { color: #eaf4f5; }
-
-    .notice {
-      border: 1px solid rgba(83,214,194,.25);
-      border-radius: 15px;
-      padding: 20px;
-      background: rgba(83,214,194,.045);
-      margin-top: 20px;
-    }
-
-    .notice p {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 0;
-    }
-
-    footer {
-      padding: 30px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    footer p,
-    footer a {
-      color: #8290a1;
-      font-size: 12px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    @media(max-width: 760px) {
-      .nav-links { display: none; }
-
-      .content {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .toc { position: static; }
-
-      .toc div {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0 15px;
-      }
-
-      .footer-inner {
-        justify-content: center;
-        text-align: center;
-      }
-
-      .footer-links { justify-content: center; }
-    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{--bg:#08121e;--text:#f4f7fa;--muted:#a6b4c2;--accent:#53d6c2;--line:rgba(255,255,255,.11)}
+    body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1050px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,18,30,.78);backdrop-filter:blur(22px);border-bottom:1px solid var(--line)}
+    nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .wordmark{font-size:25px;font-weight:850;letter-spacing:2px}
+    .wordmark span{color:var(--accent)}
+    .navlinks{display:flex;gap:22px;align-items:center;white-space:nowrap;font-size:13px;color:var(--muted)}
+    .navlinks a:hover,.footer-links a:hover{color:var(--accent)}
+    .hero{padding:85px 0 45px}
+    .eyebrow{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:3px;text-transform:uppercase}
+    h1{font-size:clamp(42px,7vw,68px);letter-spacing:-2.5px;line-height:1.12;margin:15px 0}
+    .hero p{color:var(--muted);max-width:650px}
+    .updated{font-size:12px;color:var(--muted);margin-top:18px}
+    .content{max-width:790px;padding-bottom:100px}
+    .content section{padding:25px 0;border-bottom:1px solid var(--line)}
+    h2{font-size:21px;margin-bottom:10px}
+    .content p,.content li{font-size:14px;color:var(--muted)}
+    .content p+p{margin-top:12px}
+    .content ul{padding-left:22px;margin-top:12px}
+    .content li{margin-bottom:7px}
+    .content a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .notice{padding:18px;border:1px solid rgba(83,214,194,.25);border-radius:13px;background:rgba(83,214,194,.045);margin-top:20px}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-links{display:flex;gap:17px;flex-wrap:wrap}
+    @media(max-width:760px){nav{padding:16px 0;align-items:flex-start;flex-direction:column}.navlinks{width:100%;overflow-x:auto;padding-bottom:5px;gap:18px}.hero{padding:65px 0 35px}}
   </style>
 </head>
-
 <body>
-  <div class="ambient"></div>
-
-  <header>
-    <div class="container">
-      <nav>
-        <a href="index.html" class="logo">PAXORA<span>.</span></a>
-
-        <div class="nav-links">
-          <a href="index.html">Home</a>
-          <a href="services.html">Services</a>
-          <a href="about.html">About</a>
-          <a href="portfolio.html">Portfolio</a>
-          <a href="contact.html">Contact</a>
-        </div>
-
-        <a href="contact.html" class="glass">Let's Talk ↗</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="eyebrow">LEGAL INFORMATION</div>
-        <h1>Cookie <span>Policy.</span></h1>
-        <p>
-          This policy explains what cookies are, how they may be
-          used on the PAXORA website, and how visitors can manage
-          their preferences.
-        </p>
-        <span class="updated">Last updated: December 15, 2026</span>
+<header>
+  <div class="container">
+    <nav>
+      <a class="wordmark" href="/">PAX<span>ORA</span></a>
+      <div class="navlinks">
+        <a href="/">Home</a>
+        <a href="/services.html">Services</a>
+        <a href="/portfolio.html">Portfolio</a>
+        <a href="/about.html">About</a>
+        <a href="/pricing.html">Pricing</a>
+        <a href="/contact.html">Contact</a>
       </div>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow">A little transparency</div>
+    <h1>Cookie Policy.</h1>
+    <p>Here's how cookies and similar browser technologies may work when you visit the PAXORA website.</p>
+    <div class="updated">Last updated: December 15, 2026</div>
+  </section>
+
+  <article class="content">
+    <section>
+      <h2>1. What Are Cookies?</h2>
+      <p>Cookies are small text files that websites may store in your browser or device. They can help websites remember preferences, maintain sessions, understand usage and provide certain features.</p>
+      <p>Similar technologies may include local storage, session storage, pixels and scripts.</p>
     </section>
 
-    <div class="container content">
-      <aside class="toc">
-        <h3>ON THIS PAGE</h3>
-        <div>
-          <a href="#what">1. What Are Cookies?</a>
-          <a href="#use">2. How We May Use Them</a>
-          <a href="#types">3. Types of Cookies</a>
-          <a href="#third-party">4. Third-Party Cookies</a>
-          <a href="#control">5. Managing Cookies</a>
-          <a href="#retention">6. Cookie Duration</a>
-          <a href="#changes">7. Policy Updates</a>
-          <a href="#contact">8. Contact Us</a>
-        </div>
-      </aside>
+    <section>
+      <h2>2. How PAXORA May Use Cookies</h2>
+      <p>Depending on the features available on the website, cookies or similar technologies may be used for:</p>
+      <ul>
+        <li>Essential website functionality.</li>
+        <li>Remembering selected preferences.</li>
+        <li>Improving website performance and reliability.</li>
+        <li>Understanding website usage, if analytics tools are introduced.</li>
+        <li>Supporting third-party integrations, where applicable.</li>
+      </ul>
+      <p>We do not claim that every category listed above is currently active on this website.</p>
+    </section>
 
-      <article>
-        <section class="legal-section" id="what">
-          <h2>1. What Are Cookies?</h2>
-          <p>
-            Cookies are small text files that websites may store
-            on your device when you visit them. They help websites
-            remember certain information about your visit.
-          </p>
-          <p>
-            Similar technologies may include local storage,
-            pixels and other tools used to support website
-            functionality or understand how a website is used.
-          </p>
-        </section>
+    <section>
+      <h2>3. Essential Technologies</h2>
+      <p>Some browser technologies may be necessary for basic website functionality. These may help pages load correctly, maintain required settings or support features you choose to use.</p>
+      <p>Where applicable law permits essential technologies without consent, they may operate for those necessary purposes.</p>
+    </section>
 
-        <section class="legal-section" id="use">
-          <h2>2. How We May Use Cookies</h2>
-          <p>
-            Depending on the features and technologies active
-            on our website, PAXORA may use cookies or similar
-            technologies for purposes such as:
-          </p>
-          <ul>
-            <li>Keeping website features working correctly.</li>
-            <li>Remembering visitor preferences.</li>
-            <li>Understanding general website usage and performance.</li>
-            <li>Supporting security and preventing misuse.</li>
-            <li>Improving the visitor experience.</li>
-          </ul>
-          <p>
-            The actual cookies used may change as the website
-            develops. We will update this policy when our
-            practices materially change.
-          </p>
-        </section>
+    <section>
+      <h2>4. Analytics and Performance</h2>
+      <p>Analytics technologies, if introduced, may help us understand general website activity, such as popular pages, performance issues and visitor interactions.</p>
+      <p>If non-essential analytics cookies are used, we will provide appropriate information and obtain consent where required by applicable law.</p>
+    </section>
 
-        <section class="legal-section" id="types">
-          <h2>3. Types of Cookies</h2>
+    <section>
+      <h2>5. Third-Party Services</h2>
+      <p>Some website features may link to or rely on third-party services such as WhatsApp, Telegram, hosting providers or embedded content platforms.</p>
+      <p>Those services may use their own cookies and tracking technologies according to their respective policies. PAXORA does not control their cookie practices.</p>
+    </section>
 
-          <p><strong>Essential cookies</strong></p>
-          <p>
-            These may be necessary for core website functionality,
-            security or services explicitly requested by a visitor.
-          </p>
+    <section>
+      <h2>6. Managing Cookies</h2>
+      <p>You can usually manage or delete cookies through your browser settings. Most browsers allow you to block cookies, remove stored cookies or receive notifications when cookies are created.</p>
+      <p>Blocking certain technologies may affect how some website features operate.</p>
+    </section>
 
-          <p><strong>Preference cookies</strong></p>
-          <p>
-            These may remember choices such as language,
-            appearance or other website preferences.
-          </p>
+    <section>
+      <h2>7. Your Consent</h2>
+      <p>Where consent is required for non-essential cookies or similar technologies, we will seek your permission before using them.</p>
+      <p>You should be able to withdraw or change your consent where applicable.</p>
+    </section>
 
-          <p><strong>Analytics cookies</strong></p>
-          <p>
-            If analytics tools are implemented, these cookies
-            may help us understand visitor activity, traffic
-            patterns and website performance.
-          </p>
+    <section>
+      <h2>8. Updates to This Policy</h2>
+      <p>We may update this Cookie Policy when website features, technologies or legal requirements change. The latest version will be published here with its updated date.</p>
+    </section>
 
-          <p><strong>Marketing cookies</strong></p>
-          <p>
-            If advertising or marketing technologies are used,
-            these may help measure campaigns or deliver
-            relevant promotional content.
-          </p>
-        </section>
-
-        <section class="legal-section" id="third-party">
-          <h2>4. Third-Party Cookies</h2>
-          <p>
-            Some website features may rely on third-party
-            services such as hosting providers, embedded content,
-            analytics platforms or external communication tools.
-          </p>
-          <p>
-            Those providers may use their own cookies or similar
-            technologies according to their respective policies.
-          </p>
-          <p>
-            PAXORA does not control the independent privacy
-            practices of third-party services. Visitors should
-            review the relevant provider's privacy information.
-          </p>
-        </section>
-
-        <section class="legal-section" id="control">
-          <h2>5. Managing Cookies</h2>
-          <p>
-            Most modern browsers allow you to view, block,
-            restrict or delete cookies through their settings.
-          </p>
-          <p>
-            You can usually find cookie controls under your
-            browser's privacy or security settings.
-          </p>
-          <ul>
-            <li>Block cookies from selected websites.</li>
-            <li>Delete cookies already stored on your device.</li>
-            <li>Restrict third-party cookies.</li>
-            <li>Configure browser notifications about cookies.</li>
-          </ul>
-          <p>
-            Please be aware that disabling certain cookies
-            may affect some website features or functionality.
-          </p>
-          <div class="notice">
-            <p>
-              <strong>Your choice matters.</strong>
-              Where applicable, PAXORA will seek consent before
-              using non-essential cookies that require consent.
-              Browser controls remain available for managing
-              stored cookies.
-            </p>
-          </div>
-        </section>
-
-        <section class="legal-section" id="retention">
-          <h2>6. Cookie Duration</h2>
-          <p>
-            Cookies may be temporary or persistent.
-          </p>
-          <ul>
-            <li><strong>Session cookies:</strong> Usually expire when you close your browser.</li>
-            <li><strong>Persistent cookies:</strong> May remain on your device for a defined period or until deleted.</li>
-          </ul>
-          <p>
-            The duration depends on the purpose of the cookie
-            and the settings of the service that creates it.
-          </p>
-        </section>
-
-        <section class="legal-section" id="changes">
-          <h2>7. Changes to This Policy</h2>
-          <p>
-            PAXORA may update this Cookie Policy as website
-            features, technologies and legal requirements evolve.
-          </p>
-          <p>
-            Changes will be published on this page with an
-            updated revision date.
-          </p>
-        </section>
-
-        <section class="legal-section" id="contact">
-          <h2>8. Contact Us</h2>
-          <p>
-            If you have questions about this Cookie Policy
-            or how cookies may be used on our website,
-            contact PAXORA.
-          </p>
-
-          <div class="notice">
-            <p>
-              <strong>Get in touch</strong><br>
-              Telegram:
-              <a href="https://t.me/thepaxora?direct" style="color:#53d6c2;">
-                @thepaxora
-              </a><br>
-              WhatsApp:
-              <a href="https://wa.me/2347066281751" style="color:#53d6c2;">
-                Contact PAXORA
-              </a>
-            </p>
-          </div>
-        </section>
-
-        <div class="notice">
-          <p>
-            <strong>Important:</strong> This is a general policy
-            template. Before publishing, confirm which cookies,
-            analytics tools, embedded services and tracking
-            technologies the live PAXORA website actually uses.
-            Review applicable Nigerian privacy requirements
-            and obtain professional advice where necessary.
-          </p>
-        </div>
-      </article>
-    </div>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <a href="index.html" class="logo">PAXORA<span>.</span></a>
-
-      <p>© <span id="year"></span> PAXORA. All rights reserved.</p>
-
-      <div class="footer-links">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="cookies.html">Cookies</a>
-        <a href="faq.html">FAQs</a>
-        <a href="contact.html">Contact</a>
+    <section>
+      <h2>9. Contact Us</h2>
+      <p>If you have questions about cookies or privacy on the PAXORA website, please contact us through our <a href="/contact.html">Contact page</a>.</p>
+      <div class="notice">
+        <p><strong>Important:</strong> This is a general policy template. Before launch, check the actual website code, hosting configuration and third-party integrations to identify any cookies or tracking technologies in use. Add a consent mechanism if required by applicable law.</p>
       </div>
-    </div>
-  </footer>
+    </section>
+  </article>
+</main>
 
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> PAXORA. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="/faq.html">FAQs</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
