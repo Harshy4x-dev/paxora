@@ -7,233 +7,135 @@
   <meta name="theme-color" content="#08121e">
   <meta name="description" content="The page you're looking for could not be found. Return to PAXORA.">
   <title>404 — Page Not Found | PAXORA</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="manifest" href="/site.webmanifest">
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --bg: #08121e;
-      --text: #f5f8fc;
-      --muted: #a7b4c5;
-      --accent: #53d6c2;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      overflow-x: hidden;
-    }
-
-    .ambient {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{--bg:#08121e;--text:#f4f7fa;--muted:#a6b4c2;--accent:#53d6c2}
+    body{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      padding:30px 20px;
+      overflow:hidden;
       background:
-        radial-gradient(ellipse at 20% 25%, rgba(31,130,133,.22), transparent 42%),
-        radial-gradient(ellipse at 85% 75%, rgba(57,91,160,.17), transparent 42%),
+        radial-gradient(ellipse at 50% 35%,rgba(83,214,194,.12),transparent 48%),
         #08121e;
+      color:var(--text);
+      font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      text-align:center;
     }
-
-    .container {
-      width: min(1100px, 90%);
-      margin: auto;
+    .wordmark{
+      position:absolute;
+      top:30px;
+      left:7%;
+      font-size:25px;
+      font-weight:850;
+      letter-spacing:2px;
+      text-decoration:none;
+      color:white;
     }
-
-    header {
-      padding: 25px 0;
+    .wordmark span{color:var(--accent)}
+    .content{max-width:620px;position:relative;z-index:1}
+    .code{
+      font-size:clamp(110px,24vw,210px);
+      line-height:1;
+      font-weight:900;
+      letter-spacing:-12px;
+      background:linear-gradient(140deg,#ffffff 15%,#53d6c2 85%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      filter:drop-shadow(0 15px 45px rgba(83,214,194,.13));
     }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .eyebrow{
+      margin:25px 0 12px;
+      font-size:11px;
+      letter-spacing:4px;
+      color:var(--accent);
+      font-weight:800;
     }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 850;
-      letter-spacing: 3px;
-      color: white;
-      text-decoration: none;
+    h1{font-size:clamp(28px,5vw,42px);letter-spacing:-1.5px}
+    p{
+      margin:15px auto 30px;
+      max-width:460px;
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.8;
     }
-
-    .logo span { color: var(--accent); }
-
-    .glass {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 24px;
-      border: 1px solid rgba(255,255,255,.32);
-      border-radius: 100px;
-      color: white;
-      text-decoration: none;
-      background: rgba(255,255,255,.045);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      backdrop-filter: blur(24px) saturate(180%);
-      box-shadow:
-        inset 0 1px 1px rgba(255,255,255,.22),
-        inset 0 -1px 1px rgba(255,255,255,.06),
-        0 8px 30px rgba(0,0,0,.18);
-      transition: .3s ease;
+    .actions{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:13px;
     }
-
-    .glass::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      background: linear-gradient(
-        125deg,
-        rgba(255,255,255,.2),
-        transparent 40%,
-        transparent 75%,
-        rgba(83,214,194,.12)
-      );
-      z-index: -1;
+    .glass{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:13px 23px;
+      border:1px solid rgba(255,255,255,.25);
+      border-radius:40px;
+      background:rgba(255,255,255,.055);
+      backdrop-filter:blur(20px);
+      -webkit-backdrop-filter:blur(20px);
+      color:white;
+      font-size:13px;
+      font-weight:700;
+      text-decoration:none;
+      transition:.25s;
     }
-
-    .glass:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-      background: rgba(255,255,255,.08);
-      box-shadow: 0 0 28px rgba(83,214,194,.15);
+    .glass.primary{
+      border-color:rgba(83,214,194,.55);
+      background:rgba(83,214,194,.12);
     }
-
-    main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 70px 0 100px;
-      text-align: center;
+    .glass:hover{
+      transform:translateY(-3px);
+      border-color:var(--accent);
+      background:rgba(83,214,194,.16);
     }
-
-    .error-content {
-      max-width: 750px;
+    .footer{
+      position:absolute;
+      bottom:25px;
+      color:#718394;
+      font-size:11px;
     }
-
-    .error-code {
-      font-size: clamp(115px, 25vw, 240px);
-      line-height: .95;
-      font-weight: 900;
-      letter-spacing: -12px;
-      color: transparent;
-      -webkit-text-stroke: 2px rgba(83,214,194,.65);
-      text-shadow: 0 0 55px rgba(83,214,194,.12);
-      margin-bottom: 30px;
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 4px;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: clamp(32px, 5vw, 52px);
-      letter-spacing: -2px;
-      margin-bottom: 18px;
-    }
-
-    .description {
-      color: var(--muted);
-      max-width: 510px;
-      margin: 0 auto 32px;
-      font-size: 15px;
-      line-height: 1.9;
-    }
-
-    .actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    footer {
-      padding: 25px 0;
-      border-top: 1px solid rgba(255,255,255,.09);
-      text-align: center;
-    }
-
-    footer p {
-      color: #8290a1;
-      font-size: 12px;
-    }
-
-    @media(max-width: 500px) {
-      .error-code {
-        letter-spacing: -7px;
-      }
-
-      .description {
-        font-size: 14px;
-      }
+    @media(max-width:500px){
+      .wordmark{top:23px;left:22px}
+      .code{letter-spacing:-7px}
+      .footer{bottom:18px}
     }
   </style>
 </head>
 
 <body>
-  <div class="ambient"></div>
+  <a href="/" class="wordmark">PAX<span>ORA</span></a>
 
-  <header>
-    <div class="container nav">
-      <a href="index.html" class="logo">PAXORA<span>.</span></a>
-      <a href="contact.html" class="glass">Contact ↗</a>
-    </div>
-  </header>
+  <main class="content">
+    <div class="code">404</div>
+    <div class="eyebrow">A LITTLE DETOUR</div>
+    <h1>This page doesn't exist.</h1>
+    <p>
+      Looks like you've wandered somewhere unexpected.
+      The page may have moved, been removed, or the link may be incorrect.
+    </p>
 
-  <main>
-    <div class="container">
-      <div class="error-content">
-
-        <div class="error-code">404</div>
-
-        <div class="eyebrow">LOST IN THE DIGITAL SPACE?</div>
-
-        <h1>This page doesn't exist.</h1>
-
-        <p class="description">
-          The page you're looking for may have moved,
-          been removed, or never existed.
-          Don't worry — there's still somewhere to go.
-        </p>
-
-        <div class="actions">
-          <a href="index.html" class="glass">← Back to Homepage</a>
-          <a href="services.html" class="glass">Explore Our Services ↗</a>
-        </div>
-
-      </div>
+    <div class="actions">
+      <a href="/" class="glass primary">Back to homepage ↗</a>
+      <a href="/contact.html" class="glass">Contact us</a>
     </div>
   </main>
 
-  <footer>
-    <div class="container">
-      <p>© <span id="year"></span> PAXORA. All rights reserved.</p>
-    </div>
-  </footer>
+  <div class="footer">
+    © <span id="year"></span> PAXORA. We Create. We Innovate. We Elevate.
+  </div>
 
   <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
