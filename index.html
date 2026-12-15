@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,6 +20,47 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- PAXORA AUTHENTICATION GATE -->
+  <style>
+    html.paxora-auth-check body {
+      visibility: hidden;
+    }
+  </style>
+
+  <script>
+    document.documentElement.classList.add("paxora-auth-check");
+  </script>
+
+  <script
+    defer
+    crossorigin="anonymous"
+    data-clerk-publishable-key="pk_test_Ymxlc3NlZC1tb2xseS02MC5jbGVyay5hY2NvdW50cy5kZXYk"
+    src="https://blessed-molly-60.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js">
+  </script>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", async () => {
+      try {
+        if (!window.Clerk) {
+          throw new Error("Clerk did not load.");
+        }
+
+        await Clerk.load();
+
+        if (!Clerk.isSignedIn) {
+          window.location.replace("/auth.html");
+          return;
+        }
+
+        document.documentElement.classList.remove("paxora-auth-check");
+
+      } catch (error) {
+        console.error("PAXORA authentication error:", error);
+        window.location.replace("/auth.html");
+      }
+    });
+  </script>
 
 <style>
 :root {
