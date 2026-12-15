@@ -278,7 +278,6 @@
     }
 
     .direct-contact a { flex:1; }
-
     .direct-contact .glass-btn { width:100%; }
 
     .cta {
@@ -394,8 +393,8 @@
 
           <div class="contact-item">
             <small>WhatsApp</small>
-            <a href="https://wa.me/2347066281751" target="_blank" rel="noopener noreferrer">
-              +234 706 628 1751
+            <a href="https://wa.me/message/HFRPYGS5TPT3E1" target="_blank" rel="noopener noreferrer">
+              Message us privately on WhatsApp
             </a>
           </div>
 
@@ -421,8 +420,8 @@
           <div class="eyebrow">Project enquiry</div>
           <h2>Tell us what you need.</h2>
           <p>
-            Complete the details below. Your message will be prepared
-            in WhatsApp so you can review and send it.
+            Complete the details below. Your enquiry will be copied
+            so you can paste it into WhatsApp before sending.
           </p>
 
           <form id="contactForm">
@@ -491,6 +490,18 @@
               </div>
 
               <div class="field full">
+                <label for="offerCode">Coupon, promo or referral code (optional)</label>
+                <input
+                  id="offerCode"
+                  name="offerCode"
+                  type="text"
+                  placeholder="Enter your code if you have one"
+                  autocomplete="off"
+                  maxlength="40"
+                >
+              </div>
+
+              <div class="field full">
                 <label for="details">Tell us about your project *</label>
                 <textarea id="details" name="details" placeholder="What are you trying to build? What features or results do you need?" required></textarea>
               </div>
@@ -499,8 +510,9 @@
 
             <p class="form-note">
               Your information is used to prepare this enquiry.
-              The form opens WhatsApp; it does not store submissions
-              in a PAXORA database.
+              Codes are collected for review and are not automatically
+              validated or discounted yet. The form does not store
+              submissions in a PAXORA database.
             </p>
 
             <button class="glass-btn submit-btn" type="submit">
@@ -509,7 +521,7 @@
           </form>
 
           <div class="direct-contact">
-            <a href="https://wa.me/2347066281751" target="_blank" rel="noopener noreferrer" class="glass-btn">
+            <a href="https://wa.me/message/HFRPYGS5TPT3E1" target="_blank" rel="noopener noreferrer" class="glass-btn">
               WhatsApp
             </a>
             <a href="https://t.me/thepaxora?direct" target="_blank" rel="noopener noreferrer" class="glass-btn">
@@ -530,7 +542,7 @@
             Every great project starts with a conversation.
             Let's make yours count.
           </p>
-          <a href="https://wa.me/2347066281751" target="_blank" rel="noopener noreferrer" class="glass-btn">
+          <a href="https://wa.me/message/HFRPYGS5TPT3E1" target="_blank" rel="noopener noreferrer" class="glass-btn">
             Message Us Directly ↗
           </a>
         </div>
@@ -558,6 +570,8 @@
   </footer>
 
   <script>
+    const WHATSAPP_SHORT_LINK = "https://wa.me/message/HFRPYGS5TPT3E1";
+
     const menuBtn = document.getElementById("menuBtn");
     const navLinks = document.getElementById("navLinks");
 
@@ -592,7 +606,7 @@
       }
     }
 
-    document.getElementById("contactForm").addEventListener("submit", function(event) {
+    document.getElementById("contactForm").addEventListener("submit", async function(event) {
       event.preventDefault();
 
       const name = document.getElementById("name").value.trim();
@@ -600,6 +614,7 @@
       const service = serviceSelect.value;
       const budget = document.getElementById("budget").value || "Not specified";
       const timeline = document.getElementById("timeline").value || "Not specified";
+      const offerCode = document.getElementById("offerCode").value.trim();
       const details = document.getElementById("details").value.trim();
 
       if (!name || !service || !details) {
@@ -617,6 +632,7 @@ Email: ${email || "Not provided"}
 Service: ${service}
 Estimated budget: ${budget}
 Timeline: ${timeline}
+Coupon / Promo / Referral code: ${offerCode || "Not provided"}
 
 Project details:
 ${details}
@@ -625,10 +641,25 @@ I look forward to hearing from you.
 
 Thank you.`;
 
-      const whatsappURL =
-        "https://wa.me/2347066281751?text=" + encodeURIComponent(message);
+      // Open the private WhatsApp short link.
+      // Copy the enquiry so the visitor can paste it into the chat.
+      const whatsappWindow = window.open(
+        WHATSAPP_SHORT_LINK,
+        "_blank",
+        "noopener,noreferrer"
+      );
 
-      window.open(whatsappURL, "_blank", "noopener,noreferrer");
+      try {
+        await navigator.clipboard.writeText(message);
+
+        alert(
+          "Your enquiry has been copied. Paste it into your WhatsApp chat with PAXORA to send."
+        );
+      } catch (error) {
+        alert(
+          "WhatsApp has been opened. Your browser could not copy the enquiry automatically, so please copy your details and paste them into the chat."
+        );
+      }
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
