@@ -5,48 +5,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08121e">
-  <meta name="description" content="PAXORA Collective brings creative minds, technology and ideas together to build meaningful experiences.">
-  <title>PAXORA Collective — Creative Minds. Shared Possibilities.</title>
+  <meta name="description" content="Discover PAXORA Collective, a creative network connecting designers, developers, creators and innovators.">
+  <title>PAXORA Collective | Creative Minds. Shared Possibilities.</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
     :root {
       --bg: #08121e;
+      --surface: #101e2d;
       --text: #f5f8fc;
       --muted: #a7b4c5;
       --accent: #53d6c2;
       --border: rgba(255,255,255,.14);
     }
 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.7;
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
-    .ambient {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 15% 20%, rgba(31,130,133,.2), transparent 42%),
-        radial-gradient(ellipse at 85% 65%, rgba(57,91,160,.17), transparent 42%),
-        #08121e;
-    }
+    button { font: inherit; }
 
     .container {
       width: min(1120px, 90%);
@@ -54,38 +42,52 @@
     }
 
     header {
-      position: absolute;
+      position: sticky;
       top: 0;
-      left: 0;
-      width: 100%;
-      padding: 25px 0;
-      z-index: 10;
+      z-index: 20;
+      background: rgba(8,18,30,.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--border);
     }
 
     nav {
+      min-height: 76px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 20px;
     }
 
-    .logo {
+    .brand {
       font-size: 25px;
       font-weight: 850;
       letter-spacing: 3px;
     }
 
-    .logo span { color: var(--accent); }
+    .brand span { color: var(--accent); }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
-      color: #c7d2df;
+      gap: 25px;
+      color: var(--muted);
       font-size: 13px;
     }
 
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--accent); }
+
+    .menu-btn {
+      display: none;
+      color: white;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 20px;
+      cursor: pointer;
+    }
 
     .glass {
       position: relative;
@@ -95,13 +97,13 @@
       justify-content: center;
       align-items: center;
       gap: 10px;
-      padding: 14px 23px;
+      padding: 13px 23px;
       border: 1px solid rgba(255,255,255,.32);
       border-radius: 100px;
       color: white;
       background: rgba(255,255,255,.045);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
       backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
       box-shadow:
         inset 0 1px 1px rgba(255,255,255,.22),
         inset 0 -1px 1px rgba(255,255,255,.06),
@@ -132,16 +134,25 @@
       box-shadow: 0 0 28px rgba(83,214,194,.13);
     }
 
-    .hero {
-      min-height: 730px;
-      display: flex;
-      align-items: center;
-      padding: 150px 0 100px;
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(31,130,133,.2), transparent 42%),
+        radial-gradient(ellipse at 85% 65%, rgba(57,91,160,.17), transparent 42%),
+        #08121e;
     }
 
-    .hero-content {
-      max-width: 850px;
+    .hero {
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      padding: 130px 0 100px;
     }
+
+    .hero-content { max-width: 850px; }
 
     .eyebrow {
       display: inline-flex;
@@ -185,7 +196,7 @@
       gap: 14px;
     }
 
-    section { padding: 100px 0; }
+    section { padding: 95px 0; }
 
     .section-label {
       color: var(--accent);
@@ -216,32 +227,33 @@
       align-items: center;
     }
 
-    .intro-visual {
+    .intro-panel {
       min-height: 350px;
+      padding: 38px;
       border: 1px solid var(--border);
       border-radius: 28px;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
+      justify-content: space-between;
       background:
-        radial-gradient(circle at center, rgba(83,214,194,.17), transparent 58%),
-        rgba(255,255,255,.025);
-      text-align: center;
+        radial-gradient(circle at 90% 10%, rgba(83,214,194,.17), transparent 38%),
+        linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.015));
     }
 
-    .visual-mark {
-      font-size: clamp(65px, 10vw, 115px);
-      font-weight: 850;
-      letter-spacing: -7px;
+    .intro-panel strong {
+      display: block;
+      font-size: clamp(35px, 5vw, 60px);
+      line-height: 1.1;
+      letter-spacing: -2px;
     }
 
-    .visual-mark span { color: var(--accent); }
+    .intro-panel strong span { color: var(--accent); }
 
-    .visual-caption {
+    .intro-panel small {
       color: var(--muted);
       font-size: 11px;
-      letter-spacing: 4px;
-      margin-top: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
     }
 
     .intro-copy p {
@@ -292,7 +304,8 @@
     .principles {
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 70px 0;
+      padding: 80px 0;
+      background: rgba(255,255,255,.018);
     }
 
     .principle-list {
@@ -318,9 +331,9 @@
       padding: 65px 30px;
       border: 1px solid var(--border);
       border-radius: 28px;
-      background: rgba(255,255,255,.035);
-      -webkit-backdrop-filter: blur(20px);
-      backdrop-filter: blur(20px);
+      background:
+        radial-gradient(circle at 50% 0%,rgba(83,214,194,.12),transparent 65%),
+        rgba(255,255,255,.025);
     }
 
     .join-panel .section-heading {
@@ -332,7 +345,7 @@
     }
 
     footer {
-      padding: 30px 0;
+      padding: 35px 0;
       border-top: 1px solid rgba(255,255,255,.09);
     }
 
@@ -356,26 +369,54 @@
     }
 
     .footer-links a {
-      color: #a7b4c5;
+      color: var(--muted);
       font-size: 12px;
     }
 
     .footer-links a:hover { color: var(--accent); }
 
-    @media (max-width: 760px) {
-      .nav-links { display: none; }
+    @media(max-width:850px) {
+      .menu-btn { display: block; }
 
-      .hero { min-height: 680px; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        background: rgba(8,18,30,.98);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+      }
 
-      h1 { letter-spacing: -2.5px; }
+      .nav-links.open { display: flex; }
 
       .intro-grid { grid-template-columns: 1fr; }
 
-      .disciplines { grid-template-columns: 1fr 1fr; }
+      .disciplines { grid-template-columns: repeat(2,1fr); }
 
       .principle-list { grid-template-columns: 1fr; }
 
-      section { padding: 75px 0; }
+      .hero { min-height: 620px; }
+    }
+
+    @media(max-width:550px) {
+      .hero { min-height: 580px; padding: 100px 0 75px; }
+
+      h1 { letter-spacing: -2px; }
+
+      .hero-description { font-size: 15px; }
+
+      section { padding: 70px 0; }
+
+      .disciplines { grid-template-columns: 1fr; }
+
+      .intro-panel { min-height: 260px; }
+
+      .join-panel { padding: 45px 20px; }
 
       .footer-inner {
         justify-content: center;
@@ -385,16 +426,9 @@
       .footer-links { justify-content: center; }
     }
 
-    @media (max-width: 480px) {
-      .disciplines { grid-template-columns: 1fr; }
-
-      .hero-description { font-size: 15px; }
-
-      .join-panel { padding: 45px 20px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
+    @media(prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+
       *, *::before, *::after {
         transition-duration: .01ms !important;
       }
@@ -408,13 +442,23 @@
   <header>
     <div class="container">
       <nav>
-        <a class="logo" href="index.html">PAXORA<span>.</span></a>
+        <a class="brand" href="index.html">PAX<span>ORA</span></a>
 
-        <div class="nav-links">
+        <button
+          class="menu-btn"
+          id="menuBtn"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >☰</button>
+
+        <div class="nav-links" id="navLinks">
           <a href="index.html">Home</a>
           <a href="services.html">Services</a>
+          <a href="portfolio.html">Portfolio</a>
           <a href="about.html">About</a>
-          <a href="collective.html">Collective</a>
+          <a href="collective.html" class="active">Collective</a>
+          <a href="pricing.html">Pricing</a>
           <a href="contact.html">Contact</a>
         </div>
 
@@ -453,11 +497,13 @@
 
     <section id="about-collective">
       <div class="container intro-grid">
-        <div class="intro-visual">
-          <div>
-            <div class="visual-mark">P<span>.</span></div>
-            <div class="visual-caption">COLLECTIVE</div>
-          </div>
+        <div class="intro-panel">
+          <small>Our philosophy</small>
+          <strong>
+            Ideas become stronger when
+            <span>we work together.</span>
+          </strong>
+          <small>PAXORA COLLECTIVE</small>
         </div>
 
         <div class="intro-copy">
@@ -584,7 +630,12 @@
             who believe in building meaningful things.
           </p>
 
-          <a class="glass" href="https://t.me/thepaxora?direct" target="_blank" rel="noopener noreferrer">
+          <a
+            class="glass"
+            href="https://t.me/thepaxora?direct"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Connect with PAXORA ↗
           </a>
         </div>
@@ -594,13 +645,14 @@
 
   <footer>
     <div class="container footer-inner">
-      <a class="logo" href="index.html">PAXORA<span>.</span></a>
+      <a class="brand" href="index.html">PAX<span>ORA</span></a>
 
       <p>© <span id="year"></span> PAXORA Collective.</p>
 
       <div class="footer-links">
         <a href="index.html">PAXORA</a>
         <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
         <a href="contact.html">Contact</a>
         <a href="https://t.me/thepaxora?direct" target="_blank" rel="noopener noreferrer">Telegram</a>
       </div>
@@ -608,6 +660,29 @@
   </footer>
 
   <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open navigation");
+      });
+    });
+
     document.getElementById("year").textContent =
       new Date().getFullYear();
   </script>
