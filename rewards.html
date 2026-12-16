@@ -13,9 +13,9 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;line-height:1.7}
 a{color:inherit;text-decoration:none}
-button,input,textarea{font:inherit}
+button{font:inherit}
 .container{width:min(1050px,90%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:#08121eeF;border-bottom:1px solid var(--line);backdrop-filter:blur(20px)}
+header{position:sticky;top:0;z-index:10;background:#08121eef;border-bottom:1px solid var(--line);backdrop-filter:blur(20px)}
 nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px}
 .brand{font:800 1.5rem Manrope,sans-serif;letter-spacing:2px}
 .brand span{color:var(--teal)}
@@ -28,7 +28,7 @@ h1{font-size:clamp(2.3rem,7vw,4.5rem);letter-spacing:-2px;margin:15px 0}
 h1 span,.highlight{color:var(--teal)}
 .hero p,.muted{color:var(--muted)}
 .hero p{max-width:650px;margin:auto}
-.section{padding:38px 0}
+.section{padding:35px 0}
 .panel{padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#ffffff10,#ffffff04);box-shadow:inset 0 1px #ffffff20,0 18px 45px #0003}
 .panel h2{font-size:1.5rem;margin-bottom:8px}
 .auth-gate{text-align:center;padding:35px 20px}
@@ -36,41 +36,42 @@ h1 span,.highlight{color:var(--teal)}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border:1px solid #53d6c280;border-radius:30px;background:linear-gradient(135deg,#67e2cf,#43c9b5);color:#07151e;font-weight:800;cursor:pointer}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .secondary{background:#ffffff0c;color:white;border-color:var(--line)}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
-.field{display:grid;gap:7px}
-.field.full{grid-column:1/-1}
-label{font-size:.82rem;font-weight:700;color:#dce6ed}
-input,textarea{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#ffffff09;color:white;outline:none}
-input:focus,textarea:focus{border-color:var(--teal)}
-input::placeholder,textarea::placeholder{color:#8193a3}
-textarea{min-height:100px;resize:vertical}
-.form-actions{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.account-line{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin:15px 0;color:var(--muted);font-size:.85rem}
+.pill{padding:5px 11px;border-radius:20px;background:#ffffff12;color:#dce6ed;font-size:.72rem;font-weight:800}
+.code-box{margin-top:22px;padding:23px;border:1px solid #53d6c255;border-radius:18px;background:linear-gradient(135deg,#53d6c21b,#ffffff05)}
+.code-label{font-size:.75rem;color:var(--muted);font-weight:700}
+.code-value{font:800 clamp(1.8rem,6vw,2.7rem) Manrope,sans-serif;letter-spacing:5px;color:var(--teal);overflow-wrap:anywhere;margin:12px 0}
+.code-actions{display:flex;gap:12px;flex-wrap:wrap}
 .status{display:none;margin-top:15px;padding:13px;border-radius:12px;background:#53d6c21a;color:#bcece4;font-size:.85rem;overflow-wrap:anywhere}
 .status.error{background:#ff55551a;color:#ffb8b8}
-.account-line{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin:15px 0 5px;color:var(--muted);font-size:.85rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.stat{padding:20px;border:1px solid var(--line);border-radius:16px;background:#ffffff07}
+.stat strong{display:block;font:800 1.8rem Manrope,sans-serif;color:var(--teal)}
+.stat span{font-size:.78rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.reward{padding:25px;border:1px solid var(--line);border-radius:18px;background:#ffffff07}
+.reward h3{margin:10px 0}
+.reward-number{font:800 2rem Manrope,sans-serif;color:var(--teal);margin:12px 0}
+.reward p{color:var(--muted);font-size:.88rem}
+.progress-track{height:9px;background:#ffffff15;border-radius:20px;overflow:hidden;margin:15px 0 8px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#43c9b5,#8bf1df);border-radius:20px;transition:width .3s}
+.progress-copy{font-size:.78rem;color:var(--muted)}
 .referral-list{display:grid;gap:12px;margin-top:20px}
 .referral-item{padding:17px;border:1px solid var(--line);border-radius:14px;background:#ffffff06;display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
 .referral-item strong{display:block}
 .referral-item small{color:var(--muted)}
-.pill{padding:5px 11px;border-radius:20px;background:#ffffff12;color:#dce6ed;font-size:.72rem;font-weight:800}
-.pill.pending{color:#f4cf8a;background:#f4cf8a18}
-.pill.approved{color:#75e4c6;background:#53d6c21c}
-.pill.rejected{color:#ffaaaa;background:#ff55551a}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.reward{padding:25px;border:1px solid var(--line);border-radius:18px;background:#ffffff07}
-.reward h3{margin:10px 0}
-.reward-number{font:800 2.2rem Manrope,sans-serif;color:var(--teal);margin:12px 0}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
 .step{padding:20px;border:1px solid var(--line);border-radius:15px;background:#ffffff05}
 .step b{display:block;color:var(--teal);font:800 1.7rem Manrope,sans-serif;margin-bottom:8px}
-.step p,.reward p{color:var(--muted);font-size:.88rem}
+.step p{color:var(--muted);font-size:.88rem}
 .notice{margin-top:20px;padding:15px;border:1px solid #f4cf8a40;border-radius:12px;color:#e5d1aa;background:#f4cf8a0a;font-size:.82rem}
 footer{margin-top:60px;padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
 footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 [hidden]{display:none!important}
 @media(max-width:700px){
  .navlinks{gap:12px;font-size:.75rem}
- .form-grid,.cards,.steps{grid-template-columns:1fr}
+ .cards,.steps{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}
  .panel{padding:21px}
  .hero{padding:55px 0 30px}
 }
@@ -78,7 +79,6 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
 </style>
 </head>
 <body>
-
 <header>
  <div class="container">
   <nav>
@@ -97,63 +97,66 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
 <main>
  <section class="hero">
   <div class="container">
-   <div class="eyebrow">The PAXORA Rewards Programme</div>
-   <h1>Good connections.<br><span>Great rewards.</span></h1>
-   <p>Introduce new clients to PAXORA, track your referrals and earn rewards when they complete qualifying paid projects.</p>
+   <div class="eyebrow">PAXORA Referral & Loyalty Programme</div>
+   <h1>Share opportunities.<br><span>Earn rewards.</span></h1>
+   <p>Invite people to discover PAXORA using your personal referral code. Track new signups and earn rewards when they become qualifying paying clients.</p>
   </div>
  </section>
 
- <section class="section" id="accountSection">
+ <section class="section">
   <div class="container">
    <div class="panel auth-gate" id="loginGate">
-    <h2>Your rewards start with your account.</h2>
-    <p>Sign in to your verified PAXORA account to submit referrals and see your referral history. Your rewards belong to you.</p>
+    <h2>Your personal referral centre</h2>
+    <p>Sign in to your verified PAXORA account to generate your personal referral code and track your rewards.</p>
     <a class="btn" href="auth.html">Sign In / Create Account</a>
    </div>
 
    <div id="memberArea" hidden>
     <div class="panel">
-     <div class="eyebrow">Member referral centre</div>
-     <h2>Submit a referral</h2>
-     <p class="muted">Introduce someone who may need PAXORA's services. We will review the submission and update its status.</p>
+     <div class="eyebrow">Your personal referral code</div>
+     <h2>Invite people to PAXORA</h2>
+     <p class="muted">Your code belongs to your account. Share it with someone who may need our services.</p>
      <div class="account-line">
       <span id="memberEmail"></span>
-      <span class="pill approved">Verified account</span>
+      <span class="pill">Verified member</span>
      </div>
 
-     <form id="referralForm">
-      <div class="form-grid">
-       <div class="field">
-        <label for="clientName">New client's full name *</label>
-        <input id="clientName" maxlength="100" required placeholder="Client's name">
-       </div>
-       <div class="field">
-        <label for="clientEmail">New client's email *</label>
-        <input id="clientEmail" type="email" maxlength="150" required placeholder="client@example.com">
-       </div>
-       <div class="field full">
-        <label for="businessName">Business or organisation (optional)</label>
-        <input id="businessName" maxlength="150" placeholder="Business name">
-       </div>
-       <div class="field full">
-        <label for="referralNote">How do you know this client? (optional)</label>
-        <textarea id="referralNote" maxlength="700" placeholder="A short note to help us identify the introduction"></textarea>
-       </div>
+     <div class="code-box">
+      <div class="code-label">YOUR UNIQUE REFERRAL CODE</div>
+      <div class="code-value" id="referralCode">Not generated</div>
+      <div class="code-actions">
+       <button class="btn" id="generateButton" type="button">Generate My Code</button>
+       <button class="btn secondary" id="copyButton" type="button" disabled>Copy Code</button>
+       <button class="btn secondary" id="shareButton" type="button" disabled>Share Code</button>
       </div>
-      <div class="form-actions">
-       <button class="btn" id="submitReferral" type="submit">Submit Referral</button>
-      </div>
-      <div class="status" id="formStatus" role="status"></div>
-     </form>
+      <div class="status" id="codeStatus" role="status"></div>
+     </div>
     </div>
 
     <div class="section">
      <div class="panel">
-      <div class="eyebrow">Your activity</div>
-      <h2>My referrals</h2>
-      <p class="muted">Only referrals submitted through your account appear here.</p>
-      <div id="referralList" class="referral-list">
-       <p class="muted">Loading your referrals...</p>
+      <div class="eyebrow">Your referral performance</div>
+      <h2>Referral overview</h2>
+      <div class="stats">
+       <div class="stat"><strong id="totalSignups">0</strong><span>Referred signups</span></div>
+       <div class="stat"><strong id="successfulReferrals">0</strong><span>Successful referrals</span></div>
+       <div class="stat"><strong id="rewardsEarned">0</strong><span>Approved rewards</span></div>
+      </div>
+      <div style="margin-top:25px">
+       <h3>Next milestone: Free standard website</h3>
+       <div class="progress-track"><div class="progress-fill" id="milestoneProgress"></div></div>
+       <p class="progress-copy" id="milestoneCopy">0 of 10 successful referrals completed.</p>
+      </div>
+     </div>
+    </div>
+
+    <div class="section">
+     <div class="panel">
+      <div class="eyebrow">People who joined through you</div>
+      <h2>My referral activity</h2>
+      <p class="muted">Signups made using your referral code will appear here. A signup alone does not qualify as a successful referral.</p>
+      <div class="referral-list" id="referralList">
+       <p class="muted">Loading your referral activity...</p>
       </div>
      </div>
     </div>
@@ -163,20 +166,24 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
 
  <section class="section">
   <div class="container">
-   <div class="eyebrow">Earn through introductions</div>
-   <h2>Referral rewards</h2>
-   <div class="cards" style="margin-top:20px">
+   <div class="eyebrow">Your rewards</div>
+   <h2>Reward milestones</h2>
+   <div class="cards">
     <article class="reward">
      <div class="eyebrow">One successful referral</div>
      <div class="reward-number">10% OFF</div>
      <h3>Your next eligible service</h3>
-     <p>Earn 10% off an eligible future PAXORA service after one verified successful referral.</p>
+     <p>Receive 10% off an eligible future PAXORA service after one verified successful referral.</p>
+     <div class="progress-track"><div class="progress-fill" id="discountProgress"></div></div>
+     <p class="progress-copy" id="discountCopy">0 of 1 successful referrals.</p>
     </article>
     <article class="reward">
      <div class="eyebrow">Ten successful referrals</div>
      <div class="reward-number">FREE WEBSITE</div>
      <h3>Standard business website</h3>
      <p>Reach ten verified successful referrals and qualify for one free standard business website.</p>
+     <div class="progress-track"><div class="progress-fill" id="websiteProgress"></div></div>
+     <p class="progress-copy" id="websiteCopy">0 of 10 successful referrals.</p>
     </article>
    </div>
   </div>
@@ -184,14 +191,14 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
 
  <section class="section">
   <div class="container">
-   <div class="eyebrow">The process</div>
-   <h2>How it works</h2>
+   <div class="eyebrow">Simple and transparent</div>
+   <h2>How referrals work</h2>
    <div class="steps">
-    <div class="step"><b>01</b><h3>Submit</h3><p>Sign in and submit the details of the person you introduced.</p></div>
-    <div class="step"><b>02</b><h3>Verification</h3><p>PAXORA reviews the referral and checks that it is genuine and eligible.</p></div>
-    <div class="step"><b>03</b><h3>Get rewarded</h3><p>After the new client completes a qualifying paid project, your reward can be approved.</p></div>
+    <div class="step"><b>01</b><h3>Generate</h3><p>Create your personal referral code from your PAXORA account.</p></div>
+    <div class="step"><b>02</b><h3>Share</h3><p>Share your code with someone who is interested in PAXORA services.</p></div>
+    <div class="step"><b>03</b><h3>Earn</h3><p>When they sign up and complete a qualifying paid project, your referral can be verified for a reward.</p></div>
    </div>
-   <div class="notice">Important: submitting a referral does not automatically earn a reward. The referred client must complete a qualifying paid project, and PAXORA must verify and approve the referral. The referred client does not automatically receive a discount. Promo codes are a separate programme.</div>
+   <div class="notice">Referral codes identify the person who introduced a new member. They are different from promo codes. The person signing up does not automatically receive a reward. Rewards are subject to PAXORA verification and approval. Self-referrals, duplicate accounts and fraudulent referrals are not eligible.</div>
   </div>
  </section>
 
@@ -200,7 +207,7 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
    <div class="panel">
     <div class="eyebrow">Loyalty rewards</div>
     <h2>We appreciate your continued trust.</h2>
-    <p class="muted">Returning clients may qualify for selected offers, service upgrades and milestone appreciation benefits. Specific benefits will be confirmed by PAXORA; they are not automatic discounts.</p>
+    <p class="muted">Returning clients may qualify for selected offers, service upgrades and milestone appreciation benefits. Specific benefits will be confirmed by PAXORA.</p>
    </div>
   </div>
  </section>
@@ -228,7 +235,6 @@ const firebaseConfig={
  appId:"1:830462568125:web:607adb12a531b51157b9d4",
  measurementId:"G-8VJ9B49G2G"
 };
-
 if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
 
 const auth=firebase.auth();
@@ -238,14 +244,107 @@ const $=id=>document.getElementById(id);
 $("year").textContent=new Date().getFullYear();
 
 let currentUser=null;
-let unsubscribeReferrals=null;
-let submittedReferrals=[];
+let currentCode="";
+let unsubscribeActivity=null;
+let referralRecords=[];
 
-function showFormStatus(message,error=false){
- const box=$("formStatus");
+function status(message,error=false){
+ const box=$("codeStatus");
  box.textContent=message;
  box.className="status"+(error?" error":"");
  box.style.display="block";
+}
+
+function makeCode(uid){
+ let hash=2166136261;
+ for(let i=0;i<uid.length;i++){
+  hash^=uid.charCodeAt(i);
+  hash=Math.imul(hash,16777619);
+ }
+ const part=(hash>>>0).toString(36).toUpperCase().padStart(7,"0");
+ return "PAX"+part.slice(-7);
+}
+
+function showCode(code){
+ currentCode=code;
+ $("referralCode").textContent=code;
+ $("copyButton").disabled=false;
+ $("shareButton").disabled=false;
+ $("generateButton").textContent="Code Generated";
+ $("generateButton").disabled=true;
+}
+
+async function generateCode(){
+ if(!currentUser||!currentUser.emailVerified)return;
+ const button=$("generateButton");
+ button.disabled=true;
+ button.textContent="Generating...";
+ try{
+  const code=makeCode(currentUser.uid);
+  const ref=db.collection("referralCodes").doc(code);
+  const existing=await ref.get();
+
+  if(existing.exists){
+   if(existing.data().ownerUid!==currentUser.uid){
+    throw new Error("A code conflict occurred. Please contact PAXORA support.");
+   }
+  }else{
+   await ref.set({
+    ownerUid:currentUser.uid,
+    code:code,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+    active:true
+   });
+  }
+  showCode(code);
+  status("Your personal referral code is ready. You can now copy and share it.");
+ }catch(error){
+  console.error("PAXORA code generation error:",error);
+  status(error.code==="permission-denied"
+   ?"The referral database permissions need updating before codes can be generated."
+   :error.message||"We could not generate your code. Please try again.",true);
+  button.disabled=false;
+  button.textContent="Try Again";
+ }
+}
+
+async function loadCode(user){
+ const code=makeCode(user.uid);
+ try{
+  const doc=await db.collection("referralCodes").doc(code).get();
+  if(doc.exists&&doc.data().ownerUid===user.uid){
+   showCode(code);
+  }
+ }catch(error){
+  console.error("PAXORA referral code lookup:",error);
+  status("Your referral code is not available yet. Please try generating it.",true);
+ }
+}
+
+async function copyCode(){
+ if(!currentCode)return;
+ try{
+  await navigator.clipboard.writeText(currentCode);
+  status("Your referral code has been copied.");
+ }catch(error){
+  status("Copy is unavailable in this browser. Please select and copy the code manually.",true);
+ }
+}
+
+async function shareCode(){
+ if(!currentCode)return;
+ const message="Join me on PAXORA. Use my referral code "+currentCode+" when creating your account: "+location.origin+"/auth.html";
+ if(navigator.share){
+  try{await navigator.share({title:"Join PAXORA",text:message,url:location.origin+"/auth.html"});}
+  catch(error){if(error.name!=="AbortError")status("Sharing was not completed.",true);}
+ }else{
+  try{
+   await navigator.clipboard.writeText(message);
+   status("Your referral invitation has been copied. Share it with your friends.");
+  }catch(error){
+   status("Sharing is unavailable on this browser. Copy your code instead.",true);
+  }
+ }
 }
 
 function escapeText(value){
@@ -254,142 +353,75 @@ function escapeText(value){
  }[char]));
 }
 
-function formatDate(timestamp){
- if(!timestamp||!timestamp.toDate)return "Date pending";
- return timestamp.toDate().toLocaleDateString("en-NG",{
-  day:"numeric",month:"short",year:"numeric"
- });
-}
-
-function renderReferrals(){
+function renderActivity(){
  const list=$("referralList");
-
- if(!submittedReferrals.length){
-  list.innerHTML='<p class="muted">You have not submitted any referrals yet.</p>';
+ if(!referralRecords.length){
+  list.innerHTML='<p class="muted">No new signups have been attributed to your code yet.</p>';
   return;
  }
 
- list.innerHTML=submittedReferrals.map(item=>{
-  const data=item.data;
-  const status=String(data.status||"pending").toLowerCase();
-  const safeStatus=["pending","approved","rejected"].includes(status)?status:"pending";
-
-  return `
-   <article class="referral-item">
-    <div>
-     <strong>${escapeText(data.referredName)}</strong>
-     <small>${escapeText(data.referredEmail)} · Submitted ${formatDate(data.createdAt)}</small>
-    </div>
-    <span class="pill ${safeStatus}">${safeStatus.charAt(0).toUpperCase()+safeStatus.slice(1)}</span>
-   </article>
-  `;
+ list.innerHTML=referralRecords.map(record=>{
+  const data=record.data;
+  const state=data.status==="successful"?"Successful":
+   data.status==="rejected"?"Not eligible":"Signup recorded";
+  const className=data.status==="successful"?"approved":
+   data.status==="rejected"?"rejected":"pending";
+  return `<article class="referral-item">
+   <div><strong>${escapeText(data.referredName||"PAXORA member")}</strong>
+   <small>${escapeText(data.referredEmail||"Email not available")}</small></div>
+   <span class="pill ${className}">${state}</span>
+  </article>`;
  }).join("");
 }
 
-function watchMyReferrals(user){
- if(unsubscribeReferrals)unsubscribeReferrals();
+function renderStats(){
+ const successful=referralRecords.filter(x=>x.data.status==="successful").length;
+ const rewards=referralRecords.filter(x=>x.data.rewardStatus==="approved").length;
+ $("totalSignups").textContent=referralRecords.length;
+ $("successfulReferrals").textContent=successful;
+ $("rewardsEarned").textContent=rewards;
+ const ten=Math.min(100,successful*10);
+ const one=successful>=1?100:0;
+ $("milestoneProgress").style.width=ten+"%";
+ $("milestoneCopy").textContent=successful+" of 10 successful referrals completed.";
+ $("discountProgress").style.width=one+"%";
+ $("discountCopy").textContent=successful>=1?"First referral milestone reached.":" "+successful+" of 1 successful referrals.";
+ $("websiteProgress").style.width=ten+"%";
+ $("websiteCopy").textContent=successful+" of 10 successful referrals.";
+}
 
- unsubscribeReferrals=db.collection("referrals")
+function watchActivity(user){
+ if(unsubscribeActivity)unsubscribeActivity();
+ unsubscribeActivity=db.collection("referralAttributions")
   .where("referrerUid","==",user.uid)
   .onSnapshot(snapshot=>{
-   submittedReferrals=snapshot.docs.map(doc=>({
-    id:doc.id,
-    data:doc.data()
-   })).sort((a,b)=>{
-    const first=a.data.createdAt?.toMillis?.()||0;
-    const second=b.data.createdAt?.toMillis?.()||0;
-    return second-first;
-   });
-   renderReferrals();
+   referralRecords=snapshot.docs.map(doc=>({id:doc.id,data:doc.data()}));
+   renderActivity();
+   renderStats();
   },error=>{
-   console.error("PAXORA referral history error:",error);
-   $("referralList").innerHTML=
-    '<p class="muted">We could not load your referrals. Please refresh and try again.</p>';
+   console.error("PAXORA referral activity error:",error);
+   $("referralList").innerHTML='<p class="muted">Referral tracking permissions are not configured yet. Please try again after setup.</p>';
   });
 }
 
-$("referralForm").addEventListener("submit",async event=>{
- event.preventDefault();
+$("generateButton").addEventListener("click",generateCode);
+$("copyButton").addEventListener("click",copyCode);
+$("shareButton").addEventListener("click",shareCode);
 
- if(!currentUser||!currentUser.emailVerified){
-  showFormStatus("Please sign in with your verified PAXORA account.",true);
-  return;
- }
-
- const referredName=$("clientName").value.trim();
- const referredEmail=$("clientEmail").value.trim().toLowerCase();
- const businessName=$("businessName").value.trim();
- const note=$("referralNote").value.trim();
-
- if(!referredName||!referredEmail){
-  showFormStatus("Please enter the client's name and email.",true);
-  return;
- }
-
- if(referredEmail===String(currentUser.email||"").toLowerCase()){
-  showFormStatus("You cannot refer yourself.",true);
-  return;
- }
-
- const duplicate=submittedReferrals.some(item=>
-  String(item.data.referredEmail||"").toLowerCase()===referredEmail
- );
-
- if(duplicate){
-  showFormStatus("You have already submitted this client's email.",true);
-  return;
- }
-
- const button=$("submitReferral");
- button.disabled=true;
- button.textContent="Submitting...";
-
- try{
-  await db.collection("referrals").add({
-   referrerUid:currentUser.uid,
-   referrerEmail:currentUser.email||"",
-   referrerName:currentUser.displayName||"",
-   referredName,
-   referredEmail,
-   businessName,
-   note,
-   status:"pending",
-   rewardStatus:"not_earned",
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-
-  $("referralForm").reset();
-  showFormStatus("Your referral has been submitted. It is now pending PAXORA review.");
- }catch(error){
-  console.error("PAXORA referral submission error:",error);
-  showFormStatus(
-   error.code==="permission-denied"
-    ?"Your referral database permissions need to be configured. Please contact PAXORA support."
-    :"We could not submit your referral. Please try again.",
-   true
-  );
- }finally{
-  button.disabled=false;
-  button.textContent="Submit Referral";
- }
-});
-
-auth.onAuthStateChanged(user=>{
+auth.onAuthStateChanged(async user=>{
  currentUser=user&&user.emailVerified?user:null;
-
  if(!currentUser){
-  if(unsubscribeReferrals)unsubscribeReferrals();
-  unsubscribeReferrals=null;
-  submittedReferrals=[];
+  if(unsubscribeActivity)unsubscribeActivity();
+  unsubscribeActivity=null;
   $("memberArea").hidden=true;
   $("loginGate").hidden=false;
   return;
  }
-
  $("loginGate").hidden=true;
  $("memberArea").hidden=false;
- $("memberEmail").textContent="Signed in as "+(currentUser.email||"PAXORA member");
- watchMyReferrals(currentUser);
+ $("memberEmail").textContent="Signed in as "+(user.email||"PAXORA member");
+ await loadCode(user);
+ watchActivity(user);
 });
 </script>
 </body>
