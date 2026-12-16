@@ -9,32 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--accent:#53d6c2;--white:#f5f8fb;--muted:#9aaab8}
-body{
- min-height:100vh;min-height:100dvh;display:flex;align-items:center;
- justify-content:center;padding:35px 20px;overflow-x:hidden;color:var(--white);
- font-family:"DM Sans",sans-serif;
- background:radial-gradient(ellipse at 85% 12%,rgba(22,143,145,.2),transparent 35%),
- radial-gradient(ellipse at 8% 90%,rgba(23,107,133,.2),transparent 38%),
- linear-gradient(145deg,#07111c,#0b1c2a 55%,#07131f)
-}
+body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:35px 20px;overflow-x:hidden;color:var(--white);font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 85% 12%,rgba(22,143,145,.2),transparent 35%),radial-gradient(ellipse at 8% 90%,rgba(23,107,133,.2),transparent 38%),linear-gradient(145deg,#07111c,#0b1c2a 55%,#07131f)}
 .ambient{position:fixed;width:280px;height:280px;border-radius:50%;filter:blur(85px);opacity:.2;pointer-events:none;animation:float 9s ease-in-out infinite alternate}
 .ambient.one{top:5%;right:-100px;background:#168f91}
 .ambient.two{bottom:0;left:-120px;background:#176b85;animation-delay:-4s}
 @keyframes float{to{transform:translate3d(-35px,35px,0)}}
 .grid{position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:65px 65px}
-.auth-container{
- position:relative;z-index:2;width:100%;max-width:460px;padding:36px;
- border:1px solid rgba(255,255,255,.34);border-radius:30px;
- background:radial-gradient(circle at 12% 0%,rgba(255,255,255,.17),transparent 38%),
- linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 48%,rgba(83,214,194,.075));
- backdrop-filter:blur(38px) saturate(210%);-webkit-backdrop-filter:blur(38px) saturate(210%);
- box-shadow:0 35px 100px rgba(0,0,0,.36),0 0 55px rgba(83,214,194,.11),inset 0 1.5px 1px rgba(255,255,255,.38);
- animation:cardFloat 6s ease-in-out infinite
-}
+.auth-container{position:relative;z-index:2;width:100%;max-width:460px;padding:36px;border:1px solid rgba(255,255,255,.34);border-radius:30px;background:radial-gradient(circle at 12% 0%,rgba(255,255,255,.17),transparent 38%),linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 48%,rgba(83,214,194,.075));backdrop-filter:blur(38px) saturate(210%);-webkit-backdrop-filter:blur(38px) saturate(210%);box-shadow:0 35px 100px rgba(0,0,0,.36),0 0 55px rgba(83,214,194,.11),inset 0 1.5px 1px rgba(255,255,255,.38);animation:cardFloat 6s ease-in-out infinite}
 @keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .brand{text-align:center;margin-bottom:27px;font:800 34px Manrope,sans-serif;letter-spacing:4px}
 .brand span{color:var(--accent)}
@@ -49,10 +33,8 @@ body{
 .field input{width:100%;padding:15px;border:1px solid rgba(255,255,255,.12);border-radius:13px;outline:none;color:white;background:rgba(255,255,255,.055);font-size:14px}
 .field input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(83,214,194,.08)}
 .field input::placeholder{color:#718394}
-.main-btn,.google-btn,.secondary-btn{
- width:100%;min-height:51px;display:flex;align-items:center;justify-content:center;
- gap:10px;border-radius:14px;font-size:13px;font-weight:800;cursor:pointer;transition:.25s
-}
+.field-note{display:block;margin-top:7px;color:#8fa1b1;font-size:11px;line-height:1.5}
+.main-btn,.google-btn,.secondary-btn{width:100%;min-height:51px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;font-size:13px;font-weight:800;cursor:pointer;transition:.25s}
 .main-btn{margin-top:5px;border:1px solid rgba(83,214,194,.55);color:#07151e;background:linear-gradient(135deg,#67e2cf,#43c9b5)}
 .main-btn:hover,.secondary-btn:hover,.google-btn:hover{transform:translateY(-2px)}
 .main-btn:disabled,.google-btn:disabled,.secondary-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
@@ -69,13 +51,7 @@ body{
 .back-link:hover{color:var(--accent)}
 .fine-print{margin-top:18px;color:#718394;text-align:center;font-size:10px;line-height:1.7}
 #verificationPanel{display:none;text-align:center}
-.mail-icon{
- width:100px;height:100px;margin:5px auto 27px;border-radius:27px;
- display:grid;place-items:center;color:var(--accent);
- background:linear-gradient(145deg,rgba(83,214,194,.18),rgba(255,255,255,.035));
- border:1px solid rgba(83,214,194,.3);
- box-shadow:0 15px 45px rgba(83,214,194,.1),inset 0 1px rgba(255,255,255,.2)
-}
+.mail-icon{width:100px;height:100px;margin:5px auto 27px;border-radius:27px;display:grid;place-items:center;color:var(--accent);background:linear-gradient(145deg,rgba(83,214,194,.18),rgba(255,255,255,.035));border:1px solid rgba(83,214,194,.3);box-shadow:0 15px 45px rgba(83,214,194,.1),inset 0 1px rgba(255,255,255,.2)}
 .mail-icon svg{width:53px;height:53px}
 #verificationPanel h1{font:800 25px Manrope,sans-serif;margin-bottom:14px}
 .verify-copy{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:20px}
@@ -94,7 +70,6 @@ body{
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
-
 <body>
 <div class="ambient one"></div>
 <div class="ambient two"></div>
@@ -118,6 +93,12 @@ body{
    <div class="field" id="nameField">
     <label for="fullName">Full name</label>
     <input id="fullName" type="text" autocomplete="name" maxlength="80" placeholder="Your full name">
+   </div>
+
+   <div class="field" id="referralField">
+    <label for="referralCode">Referral code (optional)</label>
+    <input id="referralCode" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Enter a member's referral code">
+    <span class="field-note">Have someone who introduced you to PAXORA? Enter their personal code here. This rewards the person who referred you, not the new account.</span>
    </div>
 
    <div class="field">
@@ -161,26 +142,17 @@ body{
     <path d="m3.5 6 8.5 7 8.5-7"/>
    </svg>
   </div>
-
   <h1>Verify your email first</h1>
-  <p class="verify-copy">
-   Your PAXORA account isn't activated yet.
-   We've sent a verification link to:
-   <strong id="maskedEmail"></strong>
-   Open the email and tap the verification link to activate your account.
-  </p>
-
+  <p class="verify-copy">Your PAXORA account isn't activated yet. We've sent a verification link to:<strong id="maskedEmail"></strong>Open the email and tap the verification link to activate your account.</p>
   <div class="verify-password">
    <label for="verifyPassword">Your password</label>
    <input id="verifyPassword" type="password" autocomplete="current-password" placeholder="Enter your account password">
   </div>
-
   <div class="verify-actions">
    <button class="main-btn" id="checkVerifiedButton" type="button">I've verified my email</button>
    <button class="secondary-btn" id="resendButton" type="button">Resend verification email</button>
    <button class="secondary-btn" id="backToLoginButton" type="button">Back to sign in</button>
   </div>
-
   <p class="spam-note">Don't forget to check your spam or junk folder too.</p>
   <p id="verificationStatus" role="status" aria-live="polite"></p>
  </section>
@@ -191,6 +163,7 @@ body{
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
 const firebaseConfig={
@@ -207,26 +180,74 @@ const firebaseConfig={
 if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
 
 const auth=firebase.auth();
+const db=firebase.firestore();
 const provider=new firebase.auth.GoogleAuthProvider();
 provider.setCustomParameters({prompt:"select_account"});
 
 const $=id=>document.getElementById(id);
+const PENDING_KEY="paxora_pending_referral_signup";
 
 let mode="signup";
 let busy=false;
 let pendingEmail="";
 let pendingPassword="";
+let verificationFlow=false;
+let redirectHandling=false;
+
+function readPending(){
+ try{return JSON.parse(localStorage.getItem(PENDING_KEY)||"null");}
+ catch(error){return null;}
+}
+
+function savePending(email,code,providerName){
+ if(!code){
+  localStorage.removeItem(PENDING_KEY);
+  return;
+ }
+ localStorage.setItem(PENDING_KEY,JSON.stringify({
+  email:(email||"").trim().toLowerCase(),
+  code:code.trim().toUpperCase(),
+  provider:providerName||"email",
+  createdAt:Date.now()
+ }));
+}
+
+function clearPending(){
+ localStorage.removeItem(PENDING_KEY);
+}
+
+function getReferralCode(){
+ const input=$("referralCode").value.trim().toUpperCase();
+ return input.replace(/[^A-Z0-9]/g,"").slice(0,20);
+}
+
+function codeFromUrl(){
+ const params=new URLSearchParams(window.location.search);
+ return (params.get("ref")||"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,20);
+}
+
+function makeCode(uid){
+ let hash=2166136261;
+ for(let i=0;i<uid.length;i++){
+  hash^=uid.charCodeAt(i);
+  hash=Math.imul(hash,16777619);
+ }
+ const part=(hash>>>0).toString(36).toUpperCase().padStart(7,"0");
+ return "PAX"+part.slice(-7);
+}
 
 function showStatus(message,error=false){
  $("status").textContent=message;
  $("status").style.display="block";
  $("status").classList.toggle("error",error);
 }
+
 function clearStatus(){
  $("status").textContent="";
  $("status").style.display="none";
  $("status").classList.remove("error");
 }
+
 function showVerification(email){
  pendingEmail=email;
  $("maskedEmail").textContent=maskEmail(email);
@@ -236,6 +257,7 @@ function showVerification(email){
  $("verifyPassword").value="";
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function maskEmail(email){
  const parts=email.split("@");
  if(parts.length!==2)return email;
@@ -243,16 +265,20 @@ function maskEmail(email){
  const visible=name.length>2?name.slice(0,1)+"*****"+name.slice(-1):name[0]+"***";
  return visible+"@"+parts[1];
 }
+
 function verificationMessage(message,error=false){
  $("verificationStatus").textContent=message;
  $("verificationStatus").style.display="block";
  $("verificationStatus").classList.toggle("error",error);
 }
+
 function showAccount(){
+ verificationFlow=false;
  $("verificationPanel").style.display="none";
  $("accountPanel").style.display="block";
  showMode("signin");
 }
+
 function setBusy(value){
  busy=value;
  $("submitButton").disabled=value;
@@ -261,6 +287,7 @@ function setBusy(value){
  $("checkVerifiedButton").disabled=value;
  $("submitButton").textContent=value?"Please wait...":mode==="signup"?"Create Account":"Sign In";
 }
+
 function showMode(next){
  mode=next;
  clearStatus();
@@ -268,6 +295,7 @@ function showMode(next){
  $("signupTab").classList.toggle("active",signup);
  $("signinTab").classList.toggle("active",!signup);
  $("nameField").style.display=signup?"block":"none";
+ $("referralField").style.display=signup?"block":"none";
  $("password").autocomplete=signup?"new-password":"current-password";
  $("forgotPassword").style.display=signup?"none":"block";
  $("rememberRow").style.display=signup?"none":"flex";
@@ -275,6 +303,7 @@ function showMode(next){
  $("pageDescription").textContent=signup?"Join PAXORA and unlock your member experience.":"Sign in to continue your PAXORA experience.";
  $("submitButton").textContent=signup?"Create Account":"Sign In";
 }
+
 function friendlyError(error){
  const messages={
   "auth/email-already-in-use":"An account with this email already exists. Please sign in instead.",
@@ -292,7 +321,66 @@ function friendlyError(error){
  return messages[error.code]||error.message||"Something went wrong. Please try again.";
 }
 
+/*
+ * Referral attribution:
+ * The new account is the document ID.
+ * The Firestore rules verify that the code belongs to the referrer.
+ * The new member cannot award themselves a referral.
+ */
+async function recordReferralAttribution(user){
+ const pending=readPending();
+
+ if(!pending||!pending.code)return;
+ if(pending.email&&pending.email!==String(user.email||"").toLowerCase())return;
+
+ const code=pending.code.toUpperCase();
+ const referrerCode=await db.collection("referralCodes").doc(code).get();
+
+ if(!referrerCode.exists){
+  clearPending();
+  console.warn("PAXORA referral code was not found:",code);
+  return;
+ }
+
+ const codeData=referrerCode.data();
+ const referrerUid=codeData.ownerUid;
+
+ if(!referrerUid||referrerUid===user.uid){
+  clearPending();
+  return;
+ }
+
+ const attributionRef=db.collection("referralAttributions").doc(user.uid);
+ const existing=await attributionRef.get();
+
+ if(existing.exists){
+  clearPending();
+  return;
+ }
+
+ await attributionRef.set({
+  referredUid:user.uid,
+  referrerUid:referrerUid,
+  referralCode:code,
+  referredName:user.displayName||"",
+  referredEmail:user.email||"",
+  status:"pending",
+  rewardStatus:"not_earned",
+  createdAt:firebase.firestore.FieldValue.serverTimestamp()
+ });
+
+ clearPending();
+}
+
+/* Referral code entered in the signup field can also be supplied
+   through a shared URL such as /auth.html?ref=PAXXXXXXX. */
+const incomingCode=codeFromUrl();
+if(incomingCode){
+ $("referralCode").value=incomingCode;
+}
+
 showMode("signup");
+
 $("signupTab").addEventListener("click",()=>showMode("signup"));
 $("signinTab").addEventListener("click",()=>showMode("signin"));
 
@@ -303,9 +391,15 @@ $("authForm").addEventListener("submit",async event=>{
  const cleanEmail=$("email").value.trim().toLowerCase();
  const cleanPassword=$("password").value;
  const cleanName=$("fullName").value.trim();
+ const referralCode=getReferralCode();
 
  if(mode==="signup"&&!cleanName){
   showStatus("Please enter your full name.",true);
+  return;
+ }
+
+ if(mode==="signup"&&referralCode&&referralCode.length<5){
+  showStatus("Please check the referral code. It looks incomplete.",true);
   return;
  }
 
@@ -315,30 +409,57 @@ $("authForm").addEventListener("submit",async event=>{
  try{
   if(mode==="signup"){
    const result=await auth.createUserWithEmailAndPassword(cleanEmail,cleanPassword);
+
    await result.user.updateProfile({displayName:cleanName});
+
    pendingEmail=cleanEmail;
    pendingPassword=cleanPassword;
+
+   if(referralCode){
+    savePending(cleanEmail,referralCode,"email");
+   }else{
+    clearPending();
+   }
+
    await result.user.sendEmailVerification();
    await auth.signOut();
+   verificationFlow=true;
    showVerification(cleanEmail);
   }else{
-   await auth.setPersistence($("rememberMe").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
+   await auth.setPersistence(
+    $("rememberMe").checked
+     ?firebase.auth.Auth.Persistence.LOCAL
+     :firebase.auth.Auth.Persistence.SESSION
+   );
+
    const result=await auth.signInWithEmailAndPassword(cleanEmail,cleanPassword);
    await result.user.reload();
 
    if(!result.user.emailVerified){
     pendingEmail=cleanEmail;
     pendingPassword=cleanPassword;
+    verificationFlow=true;
     await auth.signOut();
     showVerification(cleanEmail);
     verificationMessage("Your email is not verified yet. Open the verification email, or request a new link below.",true);
     return;
    }
 
+   // Only a pending referral from a completed new signup is applied.
+   // Normal existing-member logins have no pending referral.
+   await recordReferralAttribution(result.user).catch(error=>{
+    console.error("PAXORA referral attribution:",error);
+   });
+
    window.location.replace("/index.html");
   }
  }catch(error){
   console.error("PAXORA authentication error:",error);
+
+  if(error.code==="auth/email-already-in-use"){
+   clearPending();
+  }
+
   showStatus(friendlyError(error),true);
  }finally{
   setBusy(false);
@@ -402,6 +523,9 @@ $("checkVerifiedButton").addEventListener("click",async()=>{
   if(!user)return;
 
   if(user.emailVerified){
+   await recordReferralAttribution(user);
+   clearPending();
+   verificationFlow=false;
    window.location.replace("/index.html");
    return;
   }
@@ -410,7 +534,12 @@ $("checkVerifiedButton").addEventListener("click",async()=>{
   verificationMessage("Your email is not verified yet. Open the link in your email, then try again.",true);
  }catch(error){
   console.error("PAXORA verification check error:",error);
-  verificationMessage(friendlyError(error),true);
+  verificationMessage(
+   error.code==="permission-denied"
+    ?"Your email is verified, but referral tracking permissions need checking. Please try again later."
+    :friendlyError(error),
+   true
+  );
   if(auth.currentUser)await auth.signOut().catch(()=>{});
  }finally{
   setBusy(false);
@@ -446,7 +575,20 @@ $("googleButton").addEventListener("click",async()=>{
  clearStatus();
 
  try{
-  await auth.setPersistence($("rememberMe").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
+  await auth.setPersistence(
+   $("rememberMe").checked
+    ?firebase.auth.Auth.Persistence.LOCAL
+    :firebase.auth.Auth.Persistence.SESSION
+  );
+
+  if(mode==="signup"){
+   const code=getReferralCode();
+   if(code)savePending("",code,"google");
+   else clearPending();
+  }else{
+   clearPending();
+  }
+
   await auth.signInWithRedirect(provider);
  }catch(error){
   console.error("PAXORA Google sign-in error:",error);
@@ -455,24 +597,48 @@ $("googleButton").addEventListener("click",async()=>{
  }
 });
 
+/* Google redirect result identifies whether this is a new account.
+   Existing Google sign-ins are never credited as new referrals. */
+redirectHandling=true;
 auth.getRedirectResult().then(async result=>{
- if(result&&result.user){
-  await result.user.reload();
-  if(result.user.emailVerified){
-   window.location.replace("/index.html");
+ if(!result||!result.user)return;
+
+ await result.user.reload();
+
+ const isNewUser=!!(
+  result.additionalUserInfo&&
+  result.additionalUserInfo.isNewUser
+ );
+
+ if(result.user.emailVerified){
+  if(isNewUser){
+   try{
+    await recordReferralAttribution(result.user);
+   }catch(error){
+    console.error("PAXORA Google referral attribution:",error);
+   }
   }else{
-   pendingEmail=result.user.email||"";
-   await auth.signOut();
-   showVerification(pendingEmail);
+   clearPending();
   }
+
+  window.location.replace("/index.html");
+ }else{
+  pendingEmail=result.user.email||"";
+  verificationFlow=true;
+  await auth.signOut();
+  showVerification(pendingEmail);
  }
 }).catch(error=>{
  console.error("PAXORA Google redirect error:",error);
  showStatus(friendlyError(error),true);
+}).finally(()=>{
+ redirectHandling=false;
 });
 
+/* Do not redirect while the email-verification flow is recording
+   the referral attribution. */
 auth.onAuthStateChanged(user=>{
- if(user&&user.emailVerified){
+ if(user&&user.emailVerified&&!verificationFlow&&!redirectHandling){
   window.location.replace("/index.html");
  }
 });
