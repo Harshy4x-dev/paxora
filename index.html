@@ -14,40 +14,11 @@
 <meta property="og:title" content="PAXORA | Creative Technology Studio">
 <meta property="og:description" content="We Create. We Innovate. We Elevate.">
 <meta property="og:type" content="website">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- FIREBASE AUTHENTICATION GATE -->
-<style>
-html.paxora-auth-check body{visibility:hidden}
-</style>
-<script>
-document.documentElement.classList.add("paxora-auth-check");
-</script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script>
-const paxoraFirebaseConfig={
-apiKey:"AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",
-authDomain:"paxora-1.firebaseapp.com",
-databaseURL:"https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",
-projectId:"paxora-1",
-storageBucket:"paxora-1.firebasestorage.app",
-messagingSenderId:"830462568125",
-appId:"1:830462568125:web:607adb12a531b51157b9d4",
-measurementId:"G-8VJ9B49G2G"
-};
-if(!firebase.apps.length)firebase.initializeApp(paxoraFirebaseConfig);
-firebase.auth().onAuthStateChanged(user=>{
-if(!user||!user.emailVerified){
-firebase.auth().signOut().finally(()=>window.location.replace("/auth.html"));
-return;
-}
-document.documentElement.classList.remove("paxora-auth-check");
-});
-</script>
+<!-- PUBLIC HOMEPAGE: LOGIN IS ONLY REQUIRED FOR PROTECTED FEATURES -->
 
 <style>
 :root{
@@ -98,6 +69,7 @@ linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
 background-size:70px 70px
 }
 
+/* LIQUID GLASS NAVIGATION */
 .navbar{
 position:fixed;top:0;left:0;width:100%;z-index:100;
 padding:16px 0;
@@ -115,7 +87,7 @@ box-shadow:0 8px 35px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.08)
 .nav-links a:hover{color:var(--accent)}
 .menu-toggle{display:none;background:none;border:0;color:white;font-size:25px}
 
-/* TRUE TRANSPARENT LIQUID GLASS BUTTONS */
+/* TRANSPARENT LIQUID GLASS BUTTONS */
 .glass-btn{
 position:relative;isolation:isolate;overflow:hidden;
 display:inline-flex;align-items:center;justify-content:center;gap:9px;
@@ -220,6 +192,32 @@ background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent)
 @keyframes float{50%{transform:translateY(-12px)}}
 
 section{padding:95px 0}
+
+/* WHY PAXORA LIQUID GLASS CARDS */
+.why-section{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(83,214,194,.035),transparent 75%)}
+.why-section:before{content:"";position:absolute;width:340px;height:340px;right:-170px;top:8%;border:1px solid rgba(83,214,194,.13);border-radius:50%;box-shadow:0 0 80px rgba(83,214,194,.06);pointer-events:none}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why-card{
+position:relative;min-height:245px;padding:25px;
+border:1px solid rgba(255,255,255,.27);border-radius:21px;
+background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 58%,rgba(83,214,194,.07));
+backdrop-filter:blur(30px) saturate(185%);
+-webkit-backdrop-filter:blur(30px) saturate(185%);
+box-shadow:inset 0 1px rgba(255,255,255,.3),0 18px 42px rgba(0,0,0,.14);
+transition:transform .35s,border-color .35s
+}
+.why-card:nth-child(2),.why-card:nth-child(5){transform:translateY(14px)}
+.why-card:hover{transform:translateY(-7px);border-color:rgba(83,214,194,.48)}
+.why-index{color:var(--accent);font-size:9px;font-weight:800;letter-spacing:1.8px}
+.why-icon{
+width:43px;height:43px;display:grid;place-items:center;margin:22px 0 15px;
+border:1px solid rgba(255,255,255,.24);border-radius:14px;
+background:rgba(255,255,255,.09);color:var(--accent);font-size:20px;
+backdrop-filter:blur(20px)
+}
+.why-card h3{font-size:16px;margin-bottom:9px}
+.why-card p{color:var(--muted);font-size:12px;line-height:1.9}
+
 .section-heading{max-width:690px;margin-bottom:42px}
 .section-heading h2,.about-copy h2{font:800 clamp(32px,4.5vw,50px)/1.2 Manrope,sans-serif;letter-spacing:-1.8px;margin:12px 0 16px}
 .section-heading p,.about-copy p{color:var(--muted);font-size:14px;line-height:1.95}
@@ -268,14 +266,6 @@ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)
 .approach-card h3{margin:13px 0 8px}
 .approach-card p{color:var(--muted);font-size:12px;line-height:1.9}
 
-.pricing-panel{
-display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;padding:40px;
-border:1px solid rgba(83,214,194,.2);border-radius:22px;
-background:radial-gradient(circle at 90% 10%,rgba(83,214,194,.12),transparent 45%),rgba(255,255,255,.035);
-backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)
-}
-.pricing-panel h2{font:800 36px/1.25 Manrope,sans-serif;margin:12px 0}
-.pricing-panel p{color:var(--muted);font-size:13px;max-width:600px}
 .collective-panel{
 padding:60px;border:1px solid rgba(83,214,194,.17);border-radius:24px;
 background:radial-gradient(circle at 90% 10%,rgba(83,214,194,.13),transparent 45%),rgba(255,255,255,.035);
@@ -377,10 +367,10 @@ flex-direction:column;align-items:stretch;gap:19px
 .hero-actions .glass-btn{min-height:62px;padding:17px 24px;font-size:14px}
 
 section{padding:75px 0}
-.services-grid,.about-grid,.approach-grid,.capabilities-grid{grid-template-columns:1fr}
+.services-grid,.about-grid,.approach-grid,.capabilities-grid,.why-grid{grid-template-columns:1fr}
+.why-card:nth-child(2),.why-card:nth-child(5){transform:none}
 .service-card{min-height:auto}
 .about-visual{min-height:290px;padding:30px}
-.pricing-panel{grid-template-columns:1fr;padding:28px}
 .collective-panel{padding:35px 25px}
 .cta-box{padding:55px 22px}
 .footer-main{grid-template-columns:1fr 1fr;gap:30px}
@@ -413,6 +403,7 @@ html{scroll-behavior:auto}
 <a href="index.html">Home</a>
 <a href="services.html">Services</a>
 <a href="portfolio.html">Portfolio</a>
+<a href="#why-paxora">Why PAXORA</a>
 <a href="about.html">About</a>
 <a href="collective.html">Collective</a>
 <a href="pricing.html">Pricing</a>
@@ -472,17 +463,36 @@ html{scroll-behavior:auto}
 <section class="about-section">
 <div class="container about-grid">
 <div class="about-visual">
-<span>OUR PHILOSOPHY</span>
-<h3>Ideas become possibilities when creativity meets technology.</h3>
-<p>We combine thoughtful design, innovation and practical solutions to help ideas move forward.</p>
+<span>MORE THAN DIGITAL</span>
+<h3>We see the possibility behind every idea.</h3>
+<p>Creative thinking, connected capabilities and technology with a purpose.</p>
+<div class="glass-btn" style="align-self:flex-start;pointer-events:none">Ideas. Made Possible.</div>
 </div>
 <div class="about-copy">
-<div class="section-label">About PAXORA</div>
-<h2>Beyond ideas.<br>Into <span class="accent">possibilities.</span></h2>
-<p>PAXORA is a creative technology studio focused on building, designing and developing solutions for the digital world.</p>
-<p>We believe great work happens when clear thinking, creative imagination and practical technology come together.</p>
-<p>Whether it is a new brand, a digital product or a business looking to grow, we approach every project with purpose.</p>
+<div class="section-label">The PAXORA Perspective</div>
+<h2>More Than <span class="accent">Digital.</span></h2>
+<p>PAXORA brings creativity, technology and strategic thinking together to help ideas become meaningful experiences and practical solutions.</p>
+<p>We look beyond the brief to understand the people, goals and opportunities behind every project. That helps us create work with purpose—not just something that looks good.</p>
+<p>From shaping a brand to building digital products and supporting business growth, we bring different disciplines together to move ideas forward.</p>
 <a href="about.html" class="glass-btn">Discover PAXORA →</a>
+</div>
+</div>
+</section>
+
+<section class="why-section" id="why-paxora">
+<div class="container">
+<div class="section-heading">
+<div class="section-label">Why PAXORA</div>
+<h2>Good ideas deserve <span class="accent">more.</span></h2>
+<p>Choosing a creative and technology partner is about more than getting a task completed. It is about finding people who understand what you are trying to achieve and care about how you get there.</p>
+</div>
+<div class="why-grid">
+<article class="why-card"><span class="why-index">01 / PURPOSE</span><div class="why-icon">◎</div><h3>Built Around Your Goals</h3><p>We start by understanding your needs, audience and ambitions, then shape solutions around what matters to you.</p></article>
+<article class="why-card"><span class="why-index">02 / THINKING</span><div class="why-icon">✳</div><h3>Creativity With Direction</h3><p>Fresh ideas are valuable when they solve real problems. We pair creative thinking with clear, practical strategy.</p></article>
+<article class="why-card"><span class="why-index">03 / CRAFT</span><div class="why-icon">◇</div><h3>Care in Every Detail</h3><p>From the first interaction to the final finish, we pay attention to usability, quality and the experience people have.</p></article>
+<article class="why-card"><span class="why-index">04 / CONNECTED</span><div class="why-icon">⌘</div><h3>More Than One Discipline</h3><p>Design, technology, branding and digital growth can work better together. We bring the right capabilities into one direction.</p></article>
+<article class="why-card"><span class="why-index">05 / CLARITY</span><div class="why-icon">↗</div><h3>A Clear, Collaborative Process</h3><p>We keep communication open, explain the next steps and work with you throughout the journey.</p></article>
+<article class="why-card"><span class="why-index">06 / FORWARD</span><div class="why-icon">✧</div><h3>Focused on What Comes Next</h3><p>We think about how your solution can grow, adapt and keep creating value beyond its launch.</p></article>
 </div>
 </div>
 </section>
@@ -516,19 +526,6 @@ html{scroll-behavior:auto}
 <article class="approach-card"><div class="approach-number">01</div><h3>Understand</h3><p>We listen, ask the right questions and understand your goals before recommending a solution.</p></article>
 <article class="approach-card"><div class="approach-number">02</div><h3>Create</h3><p>We turn the plan into a purposeful design or digital solution through collaboration and iteration.</p></article>
 <article class="approach-card"><div class="approach-number">03</div><h3>Elevate</h3><p>We refine the result and help you take the next step with confidence.</p></article>
-</div>
-</div>
-</section>
-
-<section>
-<div class="container">
-<div class="pricing-panel">
-<div>
-<div class="section-label">Transparent Options</div>
-<h2>Find the right <span class="accent">starting point.</span></h2>
-<p>Explore our service pricing and discover an option that fits your project, goals and budget.</p>
-</div>
-<a href="pricing.html" class="glass-btn primary-btn">Explore Pricing →</a>
 </div>
 </div>
 </section>
