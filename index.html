@@ -17,20 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<!-- PUBLIC HOMEPAGE: LOGIN IS ONLY REQUIRED FOR PROTECTED FEATURES -->
-
 <style>
-:root{
---bg:#08121e;
---surface:#0d1b29;
---surface2:#102536;
---accent:#53d6c2;
---accent2:#168f91;
---white:#f5f8fb;
---muted:#9aaab8;
---border:rgba(255,255,255,.09);
-}
+:root{--bg:#08121e;--surface:#0d1b29;--surface2:#102536;--accent:#53d6c2;--accent2:#168f91;--white:#f5f8fb;--muted:#9aaab8;--border:rgba(255,255,255,.09)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;line-height:1.7;overflow-x:hidden}
@@ -40,12 +28,7 @@ button,input,textarea{font:inherit}
 button{cursor:pointer}
 .container{width:min(1160px,calc(100% - 40px));margin:auto}
 .accent{color:var(--accent)}
-
-.loader{
-position:fixed;inset:0;z-index:9999;
-display:flex;flex-direction:column;align-items:center;justify-content:center;
-background:var(--bg);transition:opacity .6s,visibility .6s
-}
+.loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);transition:opacity .6s,visibility .6s}
 .loader.hide{opacity:0;visibility:hidden;pointer-events:none}
 .loader-logo{font:800 43px Manrope,sans-serif;letter-spacing:7px;animation:pulse 1.5s infinite}
 .loader-logo span{color:var(--accent)}
@@ -54,31 +37,9 @@ background:var(--bg);transition:opacity .6s,visibility .6s
 .loader-line:after{content:"";display:block;width:40%;height:100%;background:var(--accent);animation:load 1s infinite}
 @keyframes load{from{transform:translateX(-110%)}to{transform:translateX(380%)}}
 @keyframes pulse{50%{opacity:.5}}
-
-.ambient{
-position:fixed;inset:0;z-index:-1;pointer-events:none;
-background:
-radial-gradient(circle at 90% 5%,rgba(22,143,145,.13),transparent 32%),
-radial-gradient(circle at 0% 90%,rgba(23,107,133,.12),transparent 35%)
-}
-.grid-bg{
-position:absolute;inset:0;opacity:.12;
-background-image:
-linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
-linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-background-size:70px 70px
-}
-
-/* LIQUID GLASS NAVIGATION */
-.navbar{
-position:fixed;top:0;left:0;width:100%;z-index:100;
-padding:16px 0;
-background:rgba(8,18,30,.52);
-border-bottom:1px solid rgba(255,255,255,.16);
-backdrop-filter:blur(32px) saturate(185%);
--webkit-backdrop-filter:blur(32px) saturate(185%);
-box-shadow:0 8px 35px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.08)
-}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 90% 5%,rgba(22,143,145,.13),transparent 32%),radial-gradient(circle at 0% 90%,rgba(23,107,133,.12),transparent 35%)}
+.grid-bg{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:70px 70px}
+.navbar{position:fixed;top:0;left:0;width:100%;z-index:100;padding:16px 0;background:rgba(8,18,30,.52);border-bottom:1px solid rgba(255,255,255,.16);backdrop-filter:blur(32px) saturate(185%);-webkit-backdrop-filter:blur(32px) saturate(185%);box-shadow:0 8px 35px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.08)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{font:800 25px Manrope,sans-serif;letter-spacing:2px}
 .brand span{color:var(--accent)}
@@ -86,43 +47,11 @@ box-shadow:0 8px 35px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.08)
 .nav-links a:not(.glass-btn){font-size:13px;color:#b5c2ce}
 .nav-links a:hover{color:var(--accent)}
 .menu-toggle{display:none;background:none;border:0;color:white;font-size:25px}
-
-/* TRANSPARENT LIQUID GLASS BUTTONS */
-.glass-btn{
-position:relative;isolation:isolate;overflow:hidden;
-display:inline-flex;align-items:center;justify-content:center;gap:9px;
-padding:13px 22px;
-border:1px solid rgba(255,255,255,.42);
-border-radius:50px;color:white;
-background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.045) 48%,rgba(83,214,194,.085));
-backdrop-filter:blur(30px) saturate(210%);
--webkit-backdrop-filter:blur(30px) saturate(210%);
-box-shadow:inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.19);
-text-shadow:0 1px 8px rgba(0,0,0,.2);
-font-size:13px;font-weight:700;transition:.3s
-}
-.glass-btn:before{
-content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;
-background:linear-gradient(115deg,rgba(255,255,255,.2),transparent 28%,transparent 65%,rgba(83,214,194,.12));
-pointer-events:none
-}
-.glass-btn:after{
-content:"";position:absolute;top:0;left:12%;width:45%;height:1px;
-background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);
-opacity:.75;pointer-events:none
-}
-.glass-btn:hover{
-transform:translateY(-3px);
-background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 48%,rgba(83,214,194,.14));
-border-color:rgba(255,255,255,.62);
-box-shadow:inset 0 1.5px 1px rgba(255,255,255,.48),0 14px 38px rgba(83,214,194,.14)
-}
-.primary-btn{
-border-color:rgba(83,214,194,.68);
-background:linear-gradient(135deg,rgba(83,214,194,.22),rgba(255,255,255,.055) 48%,rgba(22,143,145,.12))
-}
-
-/* HERO */
+.glass-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border:1px solid rgba(255,255,255,.42);border-radius:50px;color:white;background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.045) 48%,rgba(83,214,194,.085));backdrop-filter:blur(30px) saturate(210%);-webkit-backdrop-filter:blur(30px) saturate(210%);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.19);text-shadow:0 1px 8px rgba(0,0,0,.2);font-size:13px;font-weight:700;transition:.3s}
+.glass-btn:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.2),transparent 28%,transparent 65%,rgba(83,214,194,.12));pointer-events:none}
+.glass-btn:after{content:"";position:absolute;top:0;left:12%;width:45%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);opacity:.75;pointer-events:none}
+.glass-btn:hover{transform:translateY(-3px);background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 48%,rgba(83,214,194,.14));border-color:rgba(255,255,255,.62);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.48),0 14px 38px rgba(83,214,194,.14)}
+.primary-btn{border-color:rgba(83,214,194,.68);background:linear-gradient(135deg,rgba(83,214,194,.22),rgba(255,255,255,.055) 48%,rgba(22,143,145,.12))}
 .hero{min-height:760px;display:flex;align-items:center;padding:145px 0 90px}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px}
 .eyebrow,.section-label{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
@@ -131,103 +60,42 @@ background:linear-gradient(135deg,rgba(83,214,194,.22),rgba(255,255,255,.055) 48
 .hero-description{max-width:590px;color:var(--muted);font-size:15px;line-height:1.95}
 .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
 .hero-note{margin-top:42px;color:#718394;font-size:10px;letter-spacing:2px;text-transform:uppercase}
-
-/* FLOATING GLASS LOGO */
 .hero-visual{position:relative;min-height:460px;display:grid;place-items:center;perspective:1000px}
-.orbit{
-position:absolute;width:390px;height:390px;
-border:1px solid rgba(83,214,194,.24);border-radius:50%;
-filter:drop-shadow(0 0 20px rgba(83,214,194,.06));
-animation:rotate 35s linear infinite
-}
+.orbit{position:absolute;width:390px;height:390px;border:1px solid rgba(83,214,194,.24);border-radius:50%;filter:drop-shadow(0 0 20px rgba(83,214,194,.06));animation:rotate 35s linear infinite}
 .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(83,214,194,.1);border-radius:50%}
 .orbit:before{inset:30px;border-color:rgba(83,214,194,.17)}
 .orbit:after{inset:65px;border-color:rgba(255,255,255,.09)}
 @keyframes rotate{to{transform:rotate(360deg)}}
-
-.core{
-position:relative;z-index:2;width:250px;height:250px;
-display:flex;flex-direction:column;align-items:center;justify-content:center;
-border:1px solid rgba(255,255,255,.34);border-radius:35px;
-background:
-linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.035) 38%,rgba(83,214,194,.13) 72%,rgba(255,255,255,.045)),
-radial-gradient(circle at 25% 15%,rgba(255,255,255,.23),transparent 42%);
-backdrop-filter:blur(34px) saturate(190%);
--webkit-backdrop-filter:blur(34px) saturate(190%);
-box-shadow:inset 0 1.5px 1px rgba(255,255,255,.48),inset 0 -18px 40px rgba(83,214,194,.055),0 30px 75px rgba(0,0,0,.3),0 0 55px rgba(83,214,194,.1);
-animation:coreFloat 6s ease-in-out infinite
-}
-.core:before{
-content:"";position:absolute;inset:0;border-radius:inherit;
-background:linear-gradient(125deg,rgba(255,255,255,.23),transparent 32%,transparent 68%,rgba(83,214,194,.13));
-pointer-events:none
-}
+.core{position:relative;z-index:2;width:250px;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.34);border-radius:35px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.035) 38%,rgba(83,214,194,.13) 72%,rgba(255,255,255,.045)),radial-gradient(circle at 25% 15%,rgba(255,255,255,.23),transparent 42%);backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.48),inset 0 -18px 40px rgba(83,214,194,.055),0 30px 75px rgba(0,0,0,.3),0 0 55px rgba(83,214,194,.1);animation:coreFloat 6s ease-in-out infinite}
+.core:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.23),transparent 32%,transparent 68%,rgba(83,214,194,.13));pointer-events:none}
 .core strong,.core small{position:relative;z-index:1;text-shadow:0 2px 15px rgba(0,0,0,.25)}
 .core strong{font:800 35px Manrope,sans-serif;letter-spacing:3px}
 .core strong span{color:var(--accent)}
 .core small{color:var(--muted);font-size:9px;letter-spacing:2px}
-@keyframes coreFloat{
-0%,100%{translate:0 0;rotate:-6deg}
-50%{translate:0 -12px;rotate:-4deg}
-}
-
-/* FLOATING GLASS INFORMATION CARDS */
-.float-card{
-position:absolute;padding:14px 17px;
-border:1px solid rgba(255,255,255,.34);border-radius:14px;
-background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.035) 55%,rgba(83,214,194,.08));
-backdrop-filter:blur(30px) saturate(190%);
--webkit-backdrop-filter:blur(30px) saturate(190%);
-box-shadow:inset 0 1px rgba(255,255,255,.32),0 15px 40px rgba(0,0,0,.2);
-animation:float 5s ease-in-out infinite
-}
-.float-card:after{
-content:"";position:absolute;top:0;left:14%;width:42%;height:1px;
-background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent)
-}
+@keyframes coreFloat{0%,100%{translate:0 0;rotate:-6deg}50%{translate:0 -12px;rotate:-4deg}}
+.float-card{position:absolute;padding:14px 17px;border:1px solid rgba(255,255,255,.34);border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.035) 55%,rgba(83,214,194,.08));backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);box-shadow:inset 0 1px rgba(255,255,255,.32),0 15px 40px rgba(0,0,0,.2);animation:float 5s ease-in-out infinite}
+.float-card:after{content:"";position:absolute;top:0;left:14%;width:42%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent)}
 .float-card small{display:block;color:var(--muted);font-size:9px}
 .float-card strong{font-size:12px}
 .float-one{top:45px;right:0}
 .float-two{bottom:40px;left:0;animation-delay:-2s}
 @keyframes float{50%{transform:translateY(-12px)}}
-
 section{padding:95px 0}
-
-/* WHY PAXORA LIQUID GLASS CARDS */
 .why-section{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(83,214,194,.035),transparent 75%)}
 .why-section:before{content:"";position:absolute;width:340px;height:340px;right:-170px;top:8%;border:1px solid rgba(83,214,194,.13);border-radius:50%;box-shadow:0 0 80px rgba(83,214,194,.06);pointer-events:none}
 .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.why-card{
-position:relative;min-height:245px;padding:25px;
-border:1px solid rgba(255,255,255,.27);border-radius:21px;
-background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 58%,rgba(83,214,194,.07));
-backdrop-filter:blur(30px) saturate(185%);
--webkit-backdrop-filter:blur(30px) saturate(185%);
-box-shadow:inset 0 1px rgba(255,255,255,.3),0 18px 42px rgba(0,0,0,.14);
-transition:transform .35s,border-color .35s
-}
+.why-card{position:relative;min-height:245px;padding:25px;border:1px solid rgba(255,255,255,.27);border-radius:21px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 58%,rgba(83,214,194,.07));backdrop-filter:blur(30px) saturate(185%);-webkit-backdrop-filter:blur(30px) saturate(185%);box-shadow:inset 0 1px rgba(255,255,255,.3),0 18px 42px rgba(0,0,0,.14);transition:transform .35s,border-color .35s}
 .why-card:nth-child(2),.why-card:nth-child(5){transform:translateY(14px)}
 .why-card:hover{transform:translateY(-7px);border-color:rgba(83,214,194,.48)}
 .why-index{color:var(--accent);font-size:9px;font-weight:800;letter-spacing:1.8px}
-.why-icon{
-width:43px;height:43px;display:grid;place-items:center;margin:22px 0 15px;
-border:1px solid rgba(255,255,255,.24);border-radius:14px;
-background:rgba(255,255,255,.09);color:var(--accent);font-size:20px;
-backdrop-filter:blur(20px)
-}
+.why-icon{width:43px;height:43px;display:grid;place-items:center;margin:22px 0 15px;border:1px solid rgba(255,255,255,.24);border-radius:14px;background:rgba(255,255,255,.09);color:var(--accent);font-size:20px;backdrop-filter:blur(20px)}
 .why-card h3{font-size:16px;margin-bottom:9px}
 .why-card p{color:var(--muted);font-size:12px;line-height:1.9}
-
 .section-heading{max-width:690px;margin-bottom:42px}
 .section-heading h2,.about-copy h2{font:800 clamp(32px,4.5vw,50px)/1.2 Manrope,sans-serif;letter-spacing:-1.8px;margin:12px 0 16px}
 .section-heading p,.about-copy p{color:var(--muted);font-size:14px;line-height:1.95}
 .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.service-card{
-min-height:225px;padding:27px;border:1px solid var(--border);
-border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
-backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
-transition:.3s
-}
+.service-card{min-height:225px;padding:27px;border:1px solid var(--border);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);transition:.3s}
 .service-card:hover{transform:translateY(-6px);border-color:rgba(83,214,194,.4)}
 .service-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:rgba(83,214,194,.1);color:var(--accent);font-size:20px;margin-bottom:19px}
 .service-card h3{font-size:16px;margin-bottom:9px}
@@ -235,52 +103,30 @@ transition:.3s
 .services-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-top:27px;padding-top:23px;border-top:1px solid var(--border)}
 .services-footer p{color:var(--muted);font-size:13px}
 .text-link{color:var(--accent);font-size:13px;font-weight:700}
-
 .about-section{background:rgba(255,255,255,.018);border-top:1px solid rgba(255,255,255,.045);border-bottom:1px solid rgba(255,255,255,.045)}
 .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:65px}
-.about-visual{
-min-height:370px;padding:40px;display:flex;flex-direction:column;justify-content:center;gap:20px;
-border:1px solid rgba(83,214,194,.2);border-radius:24px;
-background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(83,214,194,.045),rgba(255,255,255,.018));
-backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)
-}
+.about-visual{min-height:370px;padding:40px;display:flex;flex-direction:column;justify-content:center;gap:20px;border:1px solid rgba(83,214,194,.2);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(83,214,194,.045),rgba(255,255,255,.018));backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
 .about-visual span{color:var(--accent);font-size:10px;letter-spacing:2px}
 .about-visual h3{font:800 33px/1.35 Manrope,sans-serif}
 .about-visual p{color:var(--muted);font-size:13px}
 .about-copy p{margin-bottom:15px}
 .about-copy .glass-btn{margin-top:10px}
-
 .capabilities-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.capability{
-display:flex;gap:15px;padding:21px;border:1px solid var(--border);
-border-radius:16px;background:rgba(255,255,255,.035);
-backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)
-}
+.capability{display:flex;gap:15px;padding:21px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.035);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .capability-mark{flex:0 0 33px;height:33px;display:grid;place-items:center;background:rgba(83,214,194,.1);color:var(--accent);border-radius:10px}
 .capability h3{font-size:14px;margin-bottom:5px}
 .capability p{color:var(--muted);font-size:12px}
-
 .approach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .approach-card{padding:28px;border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.035);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .approach-number{color:var(--accent);font:800 25px Manrope,sans-serif}
 .approach-card h3{margin:13px 0 8px}
 .approach-card p{color:var(--muted);font-size:12px;line-height:1.9}
-
-.collective-panel{
-padding:60px;border:1px solid rgba(83,214,194,.17);border-radius:24px;
-background:radial-gradient(circle at 90% 10%,rgba(83,214,194,.13),transparent 45%),rgba(255,255,255,.035);
-backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)
-}
+.collective-panel{padding:60px;border:1px solid rgba(83,214,194,.17);border-radius:24px;background:radial-gradient(circle at 90% 10%,rgba(83,214,194,.13),transparent 45%),rgba(255,255,255,.035);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .collective-panel h2{font:800 clamp(34px,5vw,50px)/1.2 Manrope,sans-serif;margin:12px 0}
 .collective-panel p{max-width:650px;color:var(--muted);font-size:14px;margin-bottom:25px}
-.cta-box{
-padding:70px 25px;text-align:center;border:1px solid rgba(83,214,194,.2);border-radius:25px;
-background:radial-gradient(circle at 50% 0%,rgba(83,214,194,.15),transparent 60%),rgba(255,255,255,.035);
-backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)
-}
+.cta-box{padding:70px 25px;text-align:center;border:1px solid rgba(83,214,194,.2);border-radius:25px;background:radial-gradient(circle at 50% 0%,rgba(83,214,194,.15),transparent 60%),rgba(255,255,255,.035);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .cta-box h2{font:800 clamp(34px,5vw,50px)/1.2 Manrope,sans-serif;margin:12px 0}
 .cta-box p{max-width:550px;margin:0 auto 25px;color:var(--muted);font-size:13px}
-
 footer{padding:55px 0 22px;border-top:1px solid var(--border)}
 .footer-main{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;padding-bottom:38px}
 .footer-brand p{max-width:290px;margin-top:13px;color:var(--muted);font-size:12px}
@@ -288,29 +134,9 @@ footer{padding:55px 0 22px;border-top:1px solid var(--border)}
 .footer-links a{display:block;color:var(--muted);font-size:12px;margin:9px 0}
 .footer-links a:hover{color:var(--accent)}
 .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:20px;border-top:1px solid var(--border);color:#718394;font-size:11px}
-
-/* FLOATING AI BUTTON */
-.chat-launcher{
-position:fixed;right:22px;bottom:22px;z-index:500;
-display:flex;align-items:center;gap:10px;padding:14px 19px;
-border:1px solid rgba(255,255,255,.48);border-radius:50px;color:white;
-background:linear-gradient(135deg,rgba(83,214,194,.24),rgba(255,255,255,.09) 55%,rgba(22,143,145,.12));
-backdrop-filter:blur(32px) saturate(210%);
--webkit-backdrop-filter:blur(32px) saturate(210%);
-box-shadow:inset 0 1.5px rgba(255,255,255,.42),0 15px 40px rgba(0,0,0,.24),0 0 28px rgba(83,214,194,.09);
-font-size:13px;font-weight:700;cursor:pointer
-}
+.chat-launcher{position:fixed;right:22px;bottom:22px;z-index:500;display:flex;align-items:center;gap:10px;padding:14px 19px;border:1px solid rgba(255,255,255,.48);border-radius:50px;color:white;background:linear-gradient(135deg,rgba(83,214,194,.24),rgba(255,255,255,.09) 55%,rgba(22,143,145,.12));backdrop-filter:blur(32px) saturate(210%);-webkit-backdrop-filter:blur(32px) saturate(210%);box-shadow:inset 0 1.5px rgba(255,255,255,.42),0 15px 40px rgba(0,0,0,.24),0 0 28px rgba(83,214,194,.09);font-size:13px;font-weight:700;cursor:pointer}
 .chat-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-.chat-window{
-position:fixed;right:22px;bottom:88px;z-index:501;
-width:min(390px,calc(100vw - 28px));height:min(560px,calc(100dvh - 125px));
-display:none;flex-direction:column;overflow:hidden;
-border:1px solid rgba(255,255,255,.35);border-radius:22px;
-background:rgba(8,18,30,.78);
-backdrop-filter:blur(36px) saturate(185%);
--webkit-backdrop-filter:blur(36px) saturate(185%);
-box-shadow:0 20px 70px rgba(0,0,0,.5)
-}
+.chat-window{position:fixed;right:22px;bottom:88px;z-index:501;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100dvh - 125px));display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.35);border-radius:22px;background:rgba(8,18,30,.78);backdrop-filter:blur(36px) saturate(185%);-webkit-backdrop-filter:blur(36px) saturate(185%);box-shadow:0 20px 70px rgba(0,0,0,.5)}
 .chat-window.open{display:flex}
 .chat-header{display:flex;align-items:center;justify-content:space-between;padding:17px 18px;border-bottom:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035)}
 .chat-brand{display:flex;align-items:center;gap:11px}
@@ -330,31 +156,15 @@ box-shadow:0 20px 70px rgba(0,0,0,.5)
 .chat-form button{width:43px;flex:0 0 43px;border:1px solid rgba(83,214,194,.45);border-radius:50%;color:white;background:rgba(83,214,194,.17);font-size:17px}
 .chat-form button:disabled{opacity:.5;cursor:not-allowed}
 .chat-disclaimer{padding:0 14px 10px;color:#748697;text-align:center;font-size:9px}
-
-@media(max-width:950px){
-.nav-links{gap:14px}
-.nav-links a:not(.glass-btn){font-size:12px}
-.about-grid{gap:35px}
-.services-grid{grid-template-columns:repeat(2,1fr)}
-}
-
+@media(max-width:950px){.nav-links{gap:14px}.nav-links a:not(.glass-btn){font-size:12px}.about-grid{gap:35px}.services-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){
 .container{width:min(100% - 34px,1160px)}
 .navbar{padding:14px 0}
 .menu-toggle{display:block}
-.nav-links{
-display:none;position:absolute;top:68px;left:17px;right:17px;
-padding:22px;border:1px solid rgba(255,255,255,.3);
-border-radius:18px;background:rgba(8,18,30,.72);
-backdrop-filter:blur(36px) saturate(200%);
--webkit-backdrop-filter:blur(36px) saturate(200%);
-box-shadow:inset 0 1px rgba(255,255,255,.2),0 18px 45px rgba(0,0,0,.3);
-flex-direction:column;align-items:stretch;gap:19px
-}
+.nav-links{display:none;position:absolute;top:68px;left:17px;right:17px;padding:22px;border:1px solid rgba(255,255,255,.3);border-radius:18px;background:rgba(8,18,30,.72);backdrop-filter:blur(36px) saturate(200%);-webkit-backdrop-filter:blur(36px) saturate(200%);box-shadow:inset 0 1px rgba(255,255,255,.2),0 18px 45px rgba(0,0,0,.3);flex-direction:column;align-items:stretch;gap:19px}
 .nav-links.active{display:flex}
 .nav-links a:not(.glass-btn){font-size:14px}
 .nav-links .glass-btn{align-self:flex-start}
-
 .hero{min-height:unset;padding:132px 0 78px}
 .hero-grid{grid-template-columns:1fr;gap:24px}
 .hero-visual{min-height:420px;margin-top:2px}
@@ -365,7 +175,6 @@ flex-direction:column;align-items:stretch;gap:19px
 .float-two{bottom:32px;left:-2px}
 .hero-actions{gap:14px}
 .hero-actions .glass-btn{min-height:62px;padding:17px 24px;font-size:14px}
-
 section{padding:75px 0}
 .services-grid,.about-grid,.approach-grid,.capabilities-grid,.why-grid{grid-template-columns:1fr}
 .why-card:nth-child(2),.why-card:nth-child(5){transform:none}
@@ -378,23 +187,16 @@ section{padding:75px 0}
 .chat-launcher{right:14px;bottom:14px;padding:16px 21px;border-color:rgba(255,255,255,.5)}
 .chat-window{right:10px;bottom:76px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 100px))}
 }
-
-@media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body class="loading">
 <div class="loader" id="pageLoader" role="status" aria-label="Loading PAXORA">
 <div class="loader-logo">PAX<span>ORA</span></div>
 <p>WE CREATE. WE INNOVATE. WE ELEVATE.</p>
 <div class="loader-line"></div>
 </div>
-
 <div class="ambient"><div class="grid-bg"></div></div>
-
 <header class="navbar">
 <div class="container nav-inner">
 <a href="index.html" class="brand">PAX<span>ORA</span></a>
@@ -407,12 +209,12 @@ html{scroll-behavior:auto}
 <a href="about.html">About</a>
 <a href="collective.html">Collective</a>
 <a href="pricing.html">Pricing</a>
+<a href="rewards.html">Referrals &amp; Rewards</a>
 <a href="auth.html" class="glass-btn primary-btn">Sign In / Join ↗</a>
 <a href="contact.html" class="glass-btn">Let's Talk ↗</a>
 </nav>
 </div>
 </header>
-
 <main>
 <section class="hero">
 <div class="container hero-grid">
@@ -428,16 +230,12 @@ html{scroll-behavior:auto}
 </div>
 <div class="hero-visual">
 <div class="orbit"></div>
-<div class="core">
-<strong>PAX<span>ORA</span></strong>
-<small>Ideas into possibilities</small>
-</div>
+<div class="core"><strong>PAX<span>ORA</span></strong><small>Ideas into possibilities</small></div>
 <div class="float-card float-one"><small>Our focus</small><strong>Creative Innovation</strong></div>
 <div class="float-card float-two"><small>Our approach</small><strong>Design + Technology</strong></div>
 </div>
 </div>
 </section>
-
 <section id="services">
 <div class="container">
 <div class="section-heading">
@@ -453,21 +251,12 @@ html{scroll-behavior:auto}
 <article class="service-card"><div class="service-icon">◎</div><h3>Digital Marketing & Growth</h3><p>Digital campaigns, social media management, content creation and SEO.</p></article>
 <article class="service-card"><div class="service-icon">⌁</div><h3>Automation & IT Solutions</h3><p>Smarter workflows, technology consulting and business-focused digital systems.</p></article>
 </div>
-<div class="services-footer">
-<p>Looking for something specific? Explore our full range of services.</p>
-<a href="services.html" class="text-link">View All Services →</a>
-</div>
+<div class="services-footer"><p>Looking for something specific? Explore our full range of services.</p><a href="services.html" class="text-link">View All Services →</a></div>
 </div>
 </section>
-
 <section class="about-section">
 <div class="container about-grid">
-<div class="about-visual">
-<span>MORE THAN DIGITAL</span>
-<h3>We see the possibility behind every idea.</h3>
-<p>Creative thinking, connected capabilities and technology with a purpose.</p>
-<div class="glass-btn" style="align-self:flex-start;pointer-events:none">Ideas. Made Possible.</div>
-</div>
+<div class="about-visual"><span>MORE THAN DIGITAL</span><h3>We see the possibility behind every idea.</h3><p>Creative thinking, connected capabilities and technology with a purpose.</p><div class="glass-btn" style="align-self:flex-start;pointer-events:none">Ideas. Made Possible.</div></div>
 <div class="about-copy">
 <div class="section-label">The PAXORA Perspective</div>
 <h2>More Than <span class="accent">Digital.</span></h2>
@@ -478,7 +267,6 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </section>
-
 <section class="why-section" id="why-paxora">
 <div class="container">
 <div class="section-heading">
@@ -496,7 +284,6 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </section>
-
 <section>
 <div class="container">
 <div class="section-heading">
@@ -514,7 +301,6 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </section>
-
 <section class="about-section">
 <div class="container">
 <div class="section-heading">
@@ -529,7 +315,6 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </section>
-
 <section>
 <div class="container">
 <div class="collective-panel">
@@ -540,7 +325,6 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </section>
-
 <section>
 <div class="container">
 <div class="cta-box">
@@ -552,14 +336,10 @@ html{scroll-behavior:auto}
 </div>
 </section>
 </main>
-
 <footer>
 <div class="container">
 <div class="footer-main">
-<div class="footer-brand">
-<a href="index.html" class="brand">PAX<span>ORA</span></a>
-<p>We Create. We Innovate. We Elevate. Creative thinking and technology for a world of possibilities.</p>
-</div>
+<div class="footer-brand"><a href="index.html" class="brand">PAX<span>ORA</span></a><p>We Create. We Innovate. We Elevate. Creative thinking and technology for a world of possibilities.</p></div>
 <div class="footer-links">
 <h4>Explore</h4>
 <a href="index.html">Home</a>
@@ -567,6 +347,7 @@ html{scroll-behavior:auto}
 <a href="services.html">Services</a>
 <a href="portfolio.html">Portfolio</a>
 <a href="collective.html">Collective</a>
+<a href="rewards.html">Referrals &amp; Rewards</a>
 </div>
 <div class="footer-links">
 <h4>Information</h4>
@@ -584,24 +365,13 @@ html{scroll-behavior:auto}
 <a href="contact.html">Contact Us</a>
 </div>
 </div>
-<div class="footer-bottom">
-<span>© <span id="currentYear"></span> PAXORA. All rights reserved.</span>
-<span>Designed with purpose. Built for possibilities.</span>
-</div>
+<div class="footer-bottom"><span>© <span id="currentYear"></span> PAXORA. All rights reserved.</span><span>Designed with purpose. Built for possibilities.</span></div>
 </div>
 </footer>
-
-<button class="chat-launcher" id="chatLauncher" type="button" aria-label="Chat with PAXORA AI" aria-expanded="false">
-<span class="chat-dot"></span>
-Ask PAXORA AI
-</button>
-
+<button class="chat-launcher" id="chatLauncher" type="button" aria-label="Chat with PAXORA AI" aria-expanded="false"><span class="chat-dot"></span>Ask PAXORA AI</button>
 <section class="chat-window" id="chatWindow" aria-label="PAXORA AI chat" aria-hidden="true">
 <div class="chat-header">
-<div class="chat-brand">
-<div class="chat-avatar">P</div>
-<div><strong>PAXORA Assistant</strong><small>Here to help you get started</small></div>
-</div>
+<div class="chat-brand"><div class="chat-avatar">P</div><div><strong>PAXORA Assistant</strong><small>Here to help you get started</small></div></div>
 <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
 </div>
 <div class="chat-messages" id="chatMessages" aria-live="polite">
@@ -622,20 +392,11 @@ What would you like to know?</div>
 </form>
 <div class="chat-disclaimer">AI-generated responses may be inaccurate. Confirm project details with our team.</div>
 </section>
-
 <script>
-/* LOADING SCREEN */
 const loader=document.getElementById("pageLoader");
-function hideLoader(){
-if(!loader)return;
-loader.classList.add("hide");
-document.body.classList.remove("loading");
-setTimeout(()=>{if(loader.isConnected)loader.remove()},700);
-}
+function hideLoader(){if(!loader)return;loader.classList.add("hide");document.body.classList.remove("loading");setTimeout(()=>{if(loader.isConnected)loader.remove()},700)}
 window.addEventListener("load",hideLoader,{once:true});
 setTimeout(hideLoader,5000);
-
-/* MOBILE NAVIGATION */
 const menuToggle=document.getElementById("menuToggle");
 const navLinks=document.getElementById("navLinks");
 menuToggle.addEventListener("click",()=>{
@@ -652,11 +413,7 @@ menuToggle.setAttribute("aria-label","Open navigation menu");
 menuToggle.textContent="☰";
 });
 });
-
-/* CURRENT YEAR */
 document.getElementById("currentYear").textContent=new Date().getFullYear();
-
-/* PAXORA AI CHATBOT */
 (()=>{
 const launcher=document.getElementById("chatLauncher");
 const panel=document.getElementById("chatWindow");
@@ -667,77 +424,31 @@ const messagesEl=document.getElementById("chatMessages");
 const send=document.getElementById("chatSend");
 const suggestions=document.getElementById("chatSuggestions");
 if(!launcher||!panel||!close||!form||!input||!messagesEl||!send)return;
-
 const conversation=[];
 let waiting=false;
-
-function toggleChat(open){
-panel.classList.toggle("open",open);
-panel.setAttribute("aria-hidden",String(!open));
-launcher.setAttribute("aria-expanded",String(open));
-if(open)input.focus();
-}
-function addMessage(message,role){
-const bubble=document.createElement("div");
-bubble.className="chat-message "+role;
-bubble.textContent=message;
-messagesEl.appendChild(bubble);
-messagesEl.scrollTop=messagesEl.scrollHeight;
-return bubble;
-}
+function toggleChat(open){panel.classList.toggle("open",open);panel.setAttribute("aria-hidden",String(!open));launcher.setAttribute("aria-expanded",String(open));if(open)input.focus()}
+function addMessage(message,role){const bubble=document.createElement("div");bubble.className="chat-message "+role;bubble.textContent=message;messagesEl.appendChild(bubble);messagesEl.scrollTop=messagesEl.scrollHeight;return bubble}
 async function sendMessage(message){
 const cleanMessage=String(message||"").trim();
 if(!cleanMessage||waiting)return;
-waiting=true;
-input.value="";
-addMessage(cleanMessage,"user");
-conversation.push({role:"user",content:cleanMessage});
-send.disabled=true;
+waiting=true;input.value="";addMessage(cleanMessage,"user");conversation.push({role:"user",content:cleanMessage});send.disabled=true;
 const pending=addMessage("PAXORA is typing…","assistant");
 try{
-const response=await fetch("/api/chat",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({messages:conversation.slice(-12)})
-});
+const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:conversation.slice(-12)})});
 const data=await response.json().catch(()=>({}));
 if(!response.ok)throw new Error(data.error||"Chat request failed");
-const answer=typeof data.reply==="string"&&data.reply.trim()
-?data.reply.trim()
-:"I couldn't prepare a response just now. Please contact our team through the contact page.";
-pending.textContent=answer;
-conversation.push({role:"assistant",content:answer});
-while(conversation.length>12)conversation.shift();
-}catch(error){
-console.error("PAXORA chatbot error:",error);
-pending.textContent="I'm having trouble connecting right now. Please try again shortly or contact our team through the contact page.";
-}finally{
-waiting=false;
-send.disabled=false;
-input.focus();
-messagesEl.scrollTop=messagesEl.scrollHeight;
-}
+const answer=typeof data.reply==="string"&&data.reply.trim()?data.reply.trim():"I couldn't prepare a response just now. Please contact our team through the contact page.";
+pending.textContent=answer;conversation.push({role:"assistant",content:answer});while(conversation.length>12)conversation.shift();
+}catch(error){console.error("PAXORA chatbot error:",error);pending.textContent="I'm having trouble connecting right now. Please try again shortly or contact our team through the contact page."}
+finally{waiting=false;send.disabled=false;input.focus();messagesEl.scrollTop=messagesEl.scrollHeight}
 }
 launcher.addEventListener("click",()=>toggleChat(!panel.classList.contains("open")));
 close.addEventListener("click",()=>toggleChat(false));
-form.addEventListener("submit",event=>{
-event.preventDefault();
-sendMessage(input.value);
-});
-if(suggestions){
-suggestions.addEventListener("click",event=>{
-const button=event.target.closest("button[data-prompt]");
-if(button)sendMessage(button.dataset.prompt);
-});
-}
+form.addEventListener("submit",event=>{event.preventDefault();sendMessage(input.value)});
+if(suggestions)suggestions.addEventListener("click",event=>{const button=event.target.closest("button[data-prompt]");if(button)sendMessage(button.dataset.prompt)});
 })();
 </script>
-
-<!-- SERVICE PRICE REVEAL -->
 <script src="/service-pricing.js"></script>
-
-<!-- PAXORA ACCOUNT STATUS -->
 <script src="/paxora-account.js" defer></script>
-
 </body>
 </html>
