@@ -1,483 +1,565 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08121e">
-  <title>Join PAXORA | Your Account</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08121e">
+<title>Join PAXORA | Your Account</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <style>
-    * { box-sizing:border-box; margin:0; padding:0; }
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
 
-    body {
-      min-height:100vh;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:22px;
-      background:
-        radial-gradient(circle at 90% 10%,rgba(22,143,145,.16),transparent 35%),
-        radial-gradient(circle at 0% 100%,rgba(23,107,133,.13),transparent 35%),
-        #08121e;
-      color:#f5f8fb;
-      font-family:"DM Sans",sans-serif;
-    }
+:root{
+  --bg:#08121e;
+  --surface:#102536;
+  --accent:#53d6c2;
+  --white:#f5f8fb;
+  --muted:#9aaab8;
+}
 
-    .auth-container {
-      width:100%;
-      max-width:460px;
-      padding:35px;
-      border:1px solid rgba(255,255,255,.1);
-      border-radius:25px;
-      background:rgba(13,27,41,.92);
-      box-shadow:0 25px 80px rgba(0,0,0,.35);
-      backdrop-filter:blur(25px);
-    }
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:35px 20px;
+  overflow-x:hidden;
+  color:var(--white);
+  font-family:"DM Sans",sans-serif;
+  background:
+    radial-gradient(ellipse at 85% 12%,rgba(22,143,145,.2),transparent 35%),
+    radial-gradient(ellipse at 8% 90%,rgba(23,107,133,.2),transparent 38%),
+    linear-gradient(145deg,#07111c,#0b1c2a 55%,#07131f);
+}
 
-    .brand {
-      text-align:center;
-      margin-bottom:24px;
-      font:800 30px Manrope,sans-serif;
-      letter-spacing:3px;
-    }
+/* FLOATING BACKGROUND LIGHTS */
+.ambient{
+  position:fixed;
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  filter:blur(85px);
+  opacity:.2;
+  pointer-events:none;
+  animation:ambientFloat 9s ease-in-out infinite alternate;
+}
+.ambient.one{
+  top:5%;
+  right:-100px;
+  background:#168f91;
+}
+.ambient.two{
+  bottom:0;
+  left:-120px;
+  background:#176b85;
+  animation-delay:-4s;
+}
+@keyframes ambientFloat{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-35px,35px,0)}
+}
 
-    .brand span { color:#53d6c2; }
+/* SUBTLE BACKGROUND GRID */
+.grid{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:65px 65px;
+  mask-image:linear-gradient(to bottom,black,transparent);
+}
 
-    .heading { text-align:center; margin-bottom:24px; }
+/* FLOATING GLASS CARD */
+.auth-container{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:460px;
+  padding:36px;
+  border:1px solid rgba(83,214,194,.22);
+  border-radius:30px;
+  background:
+    radial-gradient(circle at 15% 0%,rgba(83,214,194,.12),transparent 45%),
+    linear-gradient(145deg,rgba(19,43,57,.94),rgba(8,22,34,.94));
+  backdrop-filter:blur(30px);
+  -webkit-backdrop-filter:blur(30px);
+  box-shadow:
+    0 35px 100px rgba(0,0,0,.42),
+    0 0 55px rgba(83,214,194,.07),
+    inset 0 1px 1px rgba(255,255,255,.13);
+  animation:cardFloat 6s ease-in-out infinite;
+}
 
-    .heading h1 {
-      font:800 27px Manrope,sans-serif;
-      margin-bottom:9px;
-    }
+.auth-container:before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:30px;
+  padding:1px;
+  background:linear-gradient(
+    135deg,
+    rgba(83,214,194,.42),
+    transparent 35%,
+    rgba(255,255,255,.08) 70%,
+    rgba(83,214,194,.2)
+  );
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
 
-    .heading p {
-      color:#9aaab8;
-      font-size:13px;
-      line-height:1.7;
-    }
+@keyframes cardFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-9px)}
+}
 
-    .tabs {
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:7px;
-      padding:5px;
-      margin-bottom:22px;
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:13px;
-      background:rgba(255,255,255,.035);
-    }
+.brand{
+  text-align:center;
+  margin-bottom:27px;
+  font:800 34px Manrope,sans-serif;
+  letter-spacing:4px;
+}
+.brand span{color:var(--accent)}
 
-    .tab {
-      padding:12px;
-      border:0;
-      border-radius:9px;
-      color:#9aaab8;
-      background:transparent;
-      font-weight:700;
-      font-size:13px;
-      cursor:pointer;
-    }
+.heading{text-align:center;margin-bottom:25px}
+.heading h1{
+  font:800 27px Manrope,sans-serif;
+  margin-bottom:9px;
+}
+.heading p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
 
-    .tab.active {
-      color:#08121e;
-      background:#53d6c2;
-    }
+.tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  padding:5px;
+  margin-bottom:23px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:14px;
+  background:rgba(255,255,255,.035);
+}
+.tab{
+  padding:12px 8px;
+  border:0;
+  border-radius:10px;
+  color:var(--muted);
+  background:transparent;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+  transition:.25s;
+}
+.tab.active{
+  color:#07151e;
+  background:var(--accent);
+  box-shadow:0 4px 18px rgba(83,214,194,.18);
+}
 
-    .field { margin-bottom:15px; }
+.field{margin-bottom:16px}
+.field label{
+  display:block;
+  margin-bottom:8px;
+  color:#c5d0d9;
+  font-size:12px;
+  font-weight:700;
+}
+.field input{
+  width:100%;
+  padding:15px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:13px;
+  outline:none;
+  color:white;
+  background:rgba(255,255,255,.045);
+  font-size:14px;
+  transition:.25s;
+}
+.field input::placeholder{color:#718394}
+.field input:focus{
+  border-color:var(--accent);
+  background:rgba(83,214,194,.045);
+  box-shadow:0 0 0 4px rgba(83,214,194,.08);
+}
 
-    .field label {
-      display:block;
-      margin-bottom:7px;
-      color:#c5d0d9;
-      font-size:12px;
-      font-weight:700;
-    }
+.main-btn,.google-btn{
+  width:100%;
+  min-height:51px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  border-radius:14px;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.25s;
+}
+.main-btn{
+  margin-top:5px;
+  border:1px solid rgba(83,214,194,.55);
+  color:#07151e;
+  background:linear-gradient(135deg,#67e2cf,#43c9b5);
+  box-shadow:0 8px 25px rgba(83,214,194,.13);
+}
+.main-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 30px rgba(83,214,194,.22);
+}
+.main-btn:disabled{opacity:.6;cursor:not-allowed}
 
-    .field input {
-      width:100%;
-      padding:14px 15px;
-      border:1px solid rgba(255,255,255,.12);
-      border-radius:11px;
-      outline:none;
-      color:white;
-      background:rgba(255,255,255,.045);
-      font-size:14px;
-    }
+.google-btn{
+  margin-top:15px;
+  border:1px solid rgba(255,255,255,.15);
+  color:white;
+  background:rgba(255,255,255,.055);
+}
+.google-btn:hover{
+  border-color:rgba(83,214,194,.5);
+  background:rgba(83,214,194,.07);
+}
+.google-icon{width:18px;height:18px;display:block}
 
-    .field input:focus {
-      border-color:#53d6c2;
-      box-shadow:0 0 0 3px rgba(83,214,194,.08);
-    }
+.divider{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:20px 0;
+  color:#718394;
+  font-size:11px;
+}
+.divider:before,.divider:after{
+  content:"";
+  height:1px;
+  flex:1;
+  background:rgba(255,255,255,.1);
+}
 
-    .main-btn,.google-btn {
-      width:100%;
-      min-height:48px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:10px;
-      border-radius:11px;
-      font-size:13px;
-      font-weight:800;
-      cursor:pointer;
-      transition:.2s;
-    }
+.forgot{
+  display:block;
+  margin:0 0 15px;
+  color:var(--accent);
+  text-align:right;
+  font-size:12px;
+  text-decoration:none;
+  cursor:pointer;
+}
 
-    .main-btn {
-      margin-top:5px;
-      border:1px solid rgba(83,214,194,.5);
-      color:#08121e;
-      background:#53d6c2;
-    }
+#status{
+  display:none;
+  margin-top:17px;
+  padding:13px;
+  border:1px solid rgba(83,214,194,.2);
+  border-radius:12px;
+  color:#bcece4;
+  background:rgba(83,214,194,.07);
+  font-size:12px;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+}
+#status.error{
+  border-color:rgba(255,110,110,.25);
+  color:#ffb6b6;
+  background:rgba(255,80,80,.07);
+}
 
-    .main-btn:hover { background:#72e4d2; }
-    .main-btn:disabled { opacity:.6; cursor:not-allowed; }
+.back-link{
+  display:block;
+  margin-top:25px;
+  color:var(--muted);
+  text-align:center;
+  font-size:12px;
+  text-decoration:none;
+  transition:.2s;
+}
+.back-link:hover{color:var(--accent)}
 
-    .google-btn {
-      margin-top:15px;
-      border:1px solid rgba(255,255,255,.15);
-      color:white;
-      background:rgba(255,255,255,.055);
-    }
+.fine-print{
+  margin-top:18px;
+  color:#718394;
+  text-align:center;
+  font-size:10px;
+  line-height:1.7;
+}
 
-    .google-btn:hover { border-color:#53d6c2; }
+@media(max-width:480px){
+  body{padding:25px 16px}
+  .auth-container{padding:29px 21px;border-radius:25px}
+  .brand{font-size:31px}
+  .heading h1{font-size:25px}
+}
 
-    .google-icon {
-      width:18px;
-      height:18px;
-      display:block;
-    }
-
-    .divider {
-      display:flex;
-      align-items:center;
-      gap:12px;
-      margin:19px 0;
-      color:#718394;
-      font-size:11px;
-    }
-
-    .divider:before,.divider:after {
-      content:"";
-      height:1px;
-      flex:1;
-      background:rgba(255,255,255,.1);
-    }
-
-    .forgot {
-      display:block;
-      margin:0 0 15px;
-      color:#53d6c2;
-      text-align:right;
-      font-size:12px;
-      text-decoration:none;
-      cursor:pointer;
-    }
-
-    #status {
-      display:none;
-      margin-top:17px;
-      padding:12px;
-      border:1px solid rgba(83,214,194,.2);
-      border-radius:10px;
-      color:#bcece4;
-      background:rgba(83,214,194,.07);
-      font-size:12px;
-      line-height:1.65;
-      overflow-wrap:anywhere;
-    }
-
-    #status.error {
-      border-color:rgba(255,110,110,.25);
-      color:#ffb6b6;
-      background:rgba(255,80,80,.07);
-    }
-
-    .back-link {
-      display:block;
-      margin-top:24px;
-      color:#9aaab8;
-      text-align:center;
-      font-size:12px;
-      text-decoration:none;
-    }
-
-    .back-link:hover { color:#53d6c2; }
-
-    .fine-print {
-      margin-top:17px;
-      color:#718394;
-      text-align:center;
-      font-size:10px;
-      line-height:1.6;
-    }
-
-    @media(max-width:480px) {
-      .auth-container { padding:27px 19px; }
-    }
-  </style>
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
 </head>
 
 <body>
-  <main class="auth-container">
-    <div class="brand">PAX<span>ORA</span></div>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+<div class="grid"></div>
 
-    <div class="heading">
-      <h1 id="pageHeading">Create your account</h1>
-      <p id="pageDescription">Join PAXORA and unlock your member experience.</p>
+<main class="auth-container">
+  <div class="brand">PAX<span>ORA</span></div>
+
+  <div class="heading">
+    <h1 id="pageHeading">Create your account</h1>
+    <p id="pageDescription">Join PAXORA and unlock your member experience.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" id="signupTab" type="button">Create Account</button>
+    <button class="tab" id="signinTab" type="button">Sign In</button>
+  </div>
+
+  <form id="authForm">
+    <div class="field" id="nameField">
+      <label for="fullName">Full name</label>
+      <input id="fullName" type="text" autocomplete="name" maxlength="80" placeholder="Your full name">
     </div>
 
-    <div class="tabs">
-      <button class="tab active" id="signupTab" type="button">Create Account</button>
-      <button class="tab" id="signinTab" type="button">Sign In</button>
+    <div class="field">
+      <label for="email">Email address</label>
+      <input id="email" type="email" autocomplete="email" maxlength="150" placeholder="you@example.com" required>
     </div>
 
-    <form id="authForm">
-      <div class="field" id="nameField">
-        <label for="fullName">Full name</label>
-        <input id="fullName" type="text" autocomplete="name" maxlength="80" placeholder="Your full name">
-      </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required>
+    </div>
 
-      <div class="field">
-        <label for="email">Email address</label>
-        <input id="email" type="email" autocomplete="email" maxlength="150" placeholder="you@example.com" required>
-      </div>
+    <a class="forgot" id="forgotPassword" href="#">Forgot password?</a>
+    <button class="main-btn" id="submitButton" type="submit">Create Account</button>
+  </form>
 
-      <div class="field">
-        <label for="password">Password</label>
-        <input id="password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required>
-      </div>
+  <div class="divider">OR</div>
 
-      <a class="forgot" id="forgotPassword" href="#">Forgot password?</a>
+  <button class="google-btn" id="googleButton" type="button">
+    <svg class="google-icon" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.98 46.98 31.85 46.98 24.55z"/>
+      <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/>
+      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+    </svg>
+    Continue with Google
+  </button>
 
-      <button class="main-btn" id="submitButton" type="submit">Create Account</button>
-    </form>
+  <p id="status" role="status" aria-live="polite"></p>
 
-    <div class="divider">OR</div>
+  <p class="fine-print">
+    By continuing, you agree to PAXORA's Terms of Service and Privacy Policy.
+  </p>
 
-    <button class="google-btn" id="googleButton" type="button">
-      <svg class="google-icon" viewBox="0 0 48 48" aria-hidden="true">
-        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.98 46.98 31.85 46.98 24.55z"/>
-        <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/>
-        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-      </svg>
-      Continue with Google
-    </button>
+  <a class="back-link" href="index.html">← Back to PAXORA</a>
+</main>
 
-    <p id="status" role="status" aria-live="polite"></p>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
-    <p class="fine-print">
-      By continuing, you agree to PAXORA's Terms of Service and Privacy Policy.
-    </p>
+<script>
+const firebaseConfig={
+  apiKey:"AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",
+  authDomain:"paxora-1.firebaseapp.com",
+  databaseURL:"https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"paxora-1",
+  storageBucket:"paxora-1.firebasestorage.app",
+  messagingSenderId:"830462568125",
+  appId:"1:830462568125:web:607adb12a531b51157b9d4",
+  measurementId:"G-8VJ9B49G2G"
+};
 
-    <a class="back-link" href="index.html">← Back to PAXORA</a>
-  </main>
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
 
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+const auth=firebase.auth();
+const provider=new firebase.auth.GoogleAuthProvider();
+provider.setCustomParameters({prompt:"select_account"});
 
-  <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",
-      authDomain: "paxora-1.firebaseapp.com",
-      databaseURL: "https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "paxora-1",
-      storageBucket: "paxora-1.firebasestorage.app",
-      messagingSenderId: "830462568125",
-      appId: "1:830462568125:web:607adb12a531b51157b9d4",
-      measurementId: "G-8VJ9B49G2G"
-    };
+const form=document.getElementById("authForm");
+const nameField=document.getElementById("nameField");
+const fullName=document.getElementById("fullName");
+const email=document.getElementById("email");
+const password=document.getElementById("password");
+const signupTab=document.getElementById("signupTab");
+const signinTab=document.getElementById("signinTab");
+const heading=document.getElementById("pageHeading");
+const description=document.getElementById("pageDescription");
+const submitButton=document.getElementById("submitButton");
+const googleButton=document.getElementById("googleButton");
+const forgotPassword=document.getElementById("forgotPassword");
+const statusBox=document.getElementById("status");
 
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
+let mode="signup";
+let busy=false;
 
-    const auth = firebase.auth();
-    const provider = new firebase.auth.GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
+function showStatus(message,isError=false){
+  statusBox.textContent=message;
+  statusBox.style.display="block";
+  statusBox.classList.toggle("error",isError);
+}
 
-    const form = document.getElementById("authForm");
-    const nameField = document.getElementById("nameField");
-    const fullName = document.getElementById("fullName");
-    const email = document.getElementById("email");
-    const password = document.getElementById("password");
-    const signupTab = document.getElementById("signupTab");
-    const signinTab = document.getElementById("signinTab");
-    const heading = document.getElementById("pageHeading");
-    const description = document.getElementById("pageDescription");
-    const submitButton = document.getElementById("submitButton");
-    const googleButton = document.getElementById("googleButton");
-    const forgotPassword = document.getElementById("forgotPassword");
-    const statusBox = document.getElementById("status");
+function clearStatus(){
+  statusBox.textContent="";
+  statusBox.style.display="none";
+  statusBox.classList.remove("error");
+}
 
-    let mode = "signup";
-    let busy = false;
+function setBusy(value){
+  busy=value;
+  submitButton.disabled=value;
+  googleButton.disabled=value;
+  submitButton.textContent=value?"Please wait...":mode==="signup"?"Create Account":"Sign In";
+}
 
-    function showStatus(message, isError = false) {
-      statusBox.textContent = message;
-      statusBox.style.display = "block";
-      statusBox.classList.toggle("error", isError);
-    }
+function showMode(nextMode){
+  mode=nextMode;
+  clearStatus();
 
-    function clearStatus() {
-      statusBox.textContent = "";
-      statusBox.style.display = "none";
-      statusBox.classList.remove("error");
-    }
+  const isSignup=mode==="signup";
+  signupTab.classList.toggle("active",isSignup);
+  signinTab.classList.toggle("active",!isSignup);
+  nameField.style.display=isSignup?"block":"none";
+  password.autocomplete=isSignup?"new-password":"current-password";
+  forgotPassword.style.display=isSignup?"none":"block";
 
-    function setBusy(value) {
-      busy = value;
-      submitButton.disabled = value;
-      googleButton.disabled = value;
-      submitButton.textContent = value
-        ? "Please wait..."
-        : mode === "signup" ? "Create Account" : "Sign In";
-    }
+  heading.textContent=isSignup?"Create your account":"Welcome back";
+  description.textContent=isSignup
+    ?"Join PAXORA and unlock your member experience."
+    :"Sign in to continue your PAXORA experience.";
 
-    function showMode(nextMode) {
-      mode = nextMode;
-      clearStatus();
+  submitButton.textContent=isSignup?"Create Account":"Sign In";
+}
 
-      const isSignup = mode === "signup";
-      signupTab.classList.toggle("active", isSignup);
-      signinTab.classList.toggle("active", !isSignup);
-      nameField.style.display = isSignup ? "block" : "none";
-      password.autocomplete = isSignup ? "new-password" : "current-password";
-      forgotPassword.style.display = isSignup ? "none" : "block";
+function friendlyError(error){
+  const messages={
+    "auth/email-already-in-use":"An account with this email already exists. Please sign in instead.",
+    "auth/invalid-email":"Please enter a valid email address.",
+    "auth/weak-password":"Your password must contain at least 6 characters.",
+    "auth/user-not-found":"No account was found with this email address.",
+    "auth/wrong-password":"The password is incorrect. Please try again.",
+    "auth/invalid-credential":"The email or password is incorrect.",
+    "auth/too-many-requests":"Too many attempts. Please wait a little and try again.",
+    "auth/popup-blocked":"The Google sign-in window was blocked. Please allow pop-ups and try again.",
+    "auth/unauthorized-domain":"This website domain has not been authorised in Firebase. Add it in Firebase Authentication settings.",
+    "auth/network-request-failed":"Network error. Check your internet connection and try again.",
+    "auth/operation-not-allowed":"This sign-in method is not enabled in Firebase Authentication."
+  };
+  return messages[error.code]||error.message||"Something went wrong. Please try again.";
+}
 
-      heading.textContent = isSignup ? "Create your account" : "Welcome back";
-      description.textContent = isSignup
-        ? "Join PAXORA and unlock your member experience."
-        : "Sign in to continue your PAXORA experience.";
+signupTab.addEventListener("click",()=>showMode("signup"));
+signinTab.addEventListener("click",()=>showMode("signin"));
 
-      submitButton.textContent = isSignup ? "Create Account" : "Sign In";
-    }
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(busy)return;
 
-    function friendlyError(error) {
-      const messages = {
-        "auth/email-already-in-use": "An account with this email already exists. Please sign in instead.",
-        "auth/invalid-email": "Please enter a valid email address.",
-        "auth/weak-password": "Your password must contain at least 6 characters.",
-        "auth/user-not-found": "No account was found with this email address.",
-        "auth/wrong-password": "The password is incorrect. Please try again.",
-        "auth/invalid-credential": "The email or password is incorrect.",
-        "auth/too-many-requests": "Too many attempts. Please wait a little and try again.",
-        "auth/popup-blocked": "The Google sign-in window was blocked. Please allow pop-ups and try again.",
-        "auth/unauthorized-domain": "This website domain has not been authorised in Firebase. We need to add it in Firebase Authentication settings.",
-        "auth/network-request-failed": "Network error. Check your internet connection and try again.",
-        "auth/operation-not-allowed": "This sign-in method is not enabled in Firebase Authentication."
-      };
+  const cleanEmail=email.value.trim().toLowerCase();
+  const cleanPassword=password.value;
+  const cleanName=fullName.value.trim();
 
-      return messages[error.code] || error.message || "Something went wrong. Please try again.";
-    }
+  if(mode==="signup"&&!cleanName){
+    showStatus("Please enter your full name.",true);
+    return;
+  }
 
-    signupTab.addEventListener("click", () => showMode("signup"));
-    signinTab.addEventListener("click", () => showMode("signin"));
+  setBusy(true);
+  clearStatus();
 
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-      if (busy) return;
+  try{
+    if(mode==="signup"){
+      const result=await auth.createUserWithEmailAndPassword(cleanEmail,cleanPassword);
 
-      const cleanEmail = email.value.trim().toLowerCase();
-      const cleanPassword = password.value;
-      const cleanName = fullName.value.trim();
+      await result.user.updateProfile({displayName:cleanName});
+      await result.user.sendEmailVerification();
+      await auth.signOut();
 
-      if (mode === "signup" && !cleanName) {
-        showStatus("Please enter your full name.", true);
+      password.value="";
+      showMode("signin");
+      showStatus("Your PAXORA account has been created. Check your email and tap the verification link before signing in.");
+    }else{
+      const result=await auth.signInWithEmailAndPassword(cleanEmail,cleanPassword);
+      await result.user.reload();
+
+      if(!result.user.emailVerified){
+        await auth.signOut();
+        showStatus("Please verify your email first. Open the verification link we sent you, then sign in again.",true);
         return;
       }
 
-      setBusy(true);
-      clearStatus();
+      window.location.replace("/index.html");
+    }
+  }catch(error){
+    console.error("PAXORA Firebase authentication error:",error);
+    showStatus(friendlyError(error),true);
+  }finally{
+    setBusy(false);
+  }
+});
 
-      try {
-        if (mode === "signup") {
-          const result = await auth.createUserWithEmailAndPassword(cleanEmail, cleanPassword);
+forgotPassword.addEventListener("click",async event=>{
+  event.preventDefault();
+  const cleanEmail=email.value.trim().toLowerCase();
 
-          await result.user.updateProfile({
-            displayName: cleanName
-          });
+  if(!cleanEmail){
+    showStatus("Enter your email address first. Then tap Forgot password again.",true);
+    email.focus();
+    return;
+  }
 
-          await result.user.sendEmailVerification();
-          await auth.signOut();
+  try{
+    await auth.sendPasswordResetEmail(cleanEmail);
+    showStatus("If an account exists for that email, a password reset link has been sent. Check your inbox.");
+  }catch(error){
+    showStatus(friendlyError(error),true);
+  }
+});
 
-          password.value = "";
-          showMode("signin");
-          showStatus("Your PAXORA account has been created. Check your email and tap the verification link before signing in.");
-        } else {
-          const result = await auth.signInWithEmailAndPassword(cleanEmail, cleanPassword);
+googleButton.addEventListener("click",async()=>{
+  if(busy)return;
+  setBusy(true);
+  clearStatus();
 
-          await result.user.reload();
+  try{
+    await auth.signInWithRedirect(provider);
+  }catch(error){
+    console.error("PAXORA Google sign-in error:",error);
+    showStatus(friendlyError(error),true);
+    setBusy(false);
+  }
+});
 
-          if (!result.user.emailVerified) {
-            await auth.signOut();
-            showStatus("Please verify your email first. Open the verification link we sent you, then sign in again.", true);
-            return;
-          }
+auth.getRedirectResult()
+.then(async result=>{
+  if(result&&result.user){
+    window.location.replace("/index.html");
+  }
+})
+.catch(error=>{
+  console.error("PAXORA Google redirect error:",error);
+  showStatus(friendlyError(error),true);
+});
 
-          window.location.replace("/index.html");
-        }
-      } catch (error) {
-        console.error("PAXORA Firebase authentication error:", error);
-        showStatus(friendlyError(error), true);
-      } finally {
-        setBusy(false);
-      }
-    });
-
-    forgotPassword.addEventListener("click", async event => {
-      event.preventDefault();
-      const cleanEmail = email.value.trim().toLowerCase();
-
-      if (!cleanEmail) {
-        showStatus("Enter your email address first. Then tap Forgot password again.", true);
-        email.focus();
-        return;
-      }
-
-      try {
-        await auth.sendPasswordResetEmail(cleanEmail);
-        showStatus("If an account exists for that email, a password reset link has been sent. Check your inbox.");
-      } catch (error) {
-        showStatus(friendlyError(error), true);
-      }
-    });
-
-    googleButton.addEventListener("click", async () => {
-      if (busy) return;
-      setBusy(true);
-      clearStatus();
-
-      try {
-        await auth.signInWithRedirect(provider);
-      } catch (error) {
-        console.error("PAXORA Google sign-in error:", error);
-        showStatus(friendlyError(error), true);
-        setBusy(false);
-      }
-    });
-
-    auth.getRedirectResult()
-      .then(async result => {
-        if (result && result.user) {
-          window.location.replace("/index.html");
-        }
-      })
-      .catch(error => {
-        console.error("PAXORA Google redirect error:", error);
-        showStatus(friendlyError(error), true);
-      });
-
-    auth.onAuthStateChanged(user => {
-      if (user && user.emailVerified) {
-        window.location.replace("/index.html");
-      }
-    });
-  </script>
+auth.onAuthStateChanged(user=>{
+  if(user&&user.emailVerified){
+    window.location.replace("/index.html");
+  }
+});
+</script>
 </body>
 </html>
