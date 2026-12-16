@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08121e">
+<title>Master Admin | PAXORA</title>
+
+<style>
+:root{
+ --bg:#08121e;
+ --panel:#0e1c2a;
+ --panel2:#132536;
+ --accent:#53d6c2;
+ --text:#f4f7fa;
+ --muted:#91a2b2;
+ --border:rgba(255,255,255,.09);
+ --danger:#ff7777;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ min-height:100vh;
+}
+button,a{font:inherit}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+.layout{min-height:100vh;display:flex}
+.sidebar{
+ width:255px;flex-shrink:0;
+ background:#0b1724;
+ border-right:1px solid var(--border);
+ padding:25px 16px;
+ position:fixed;inset:0 auto 0 0;
+ overflow-y:auto;z-index:20;
+}
+.brand{font-size:25px;font-weight:950;letter-spacing:2px;padding:0 12px}
+.brand span{color:var(--accent)}
+.admin-label{
+ margin:8px 12px 28px;
+ color:var(--muted);font-size:10px;
+ letter-spacing:2px;text-transform:uppercase;
+}
+.nav-label{
+ padding:17px 12px 8px;color:#708394;
+ font-size:10px;font-weight:800;letter-spacing:1.5px;
+ text-transform:uppercase;
+}
+.nav-item{
+ width:100%;display:flex;align-items:center;gap:12px;
+ padding:12px;border-radius:11px;border:0;
+ background:transparent;color:#aab9c6;
+ text-align:left;font-size:13px;margin:2px 0;
+}
+.nav-item:hover,.nav-item.active{
+ color:var(--accent);background:rgba(83,214,194,.09);
+}
+.nav-item .ico{width:22px;text-align:center;font-size:17px}
+.sidebar-bottom{
+ border-top:1px solid var(--border);
+ margin-top:28px;padding:18px 10px 0;
+}
+.account-email{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.main{margin-left:255px;width:calc(100% - 255px);min-width:0}
+.topbar{
+ min-height:75px;padding:15px 30px;
+ border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;gap:15px;
+ background:rgba(8,18,30,.86);backdrop-filter:blur(20px);
+ position:sticky;top:0;z-index:10;
+}
+.top-title{font-size:15px;font-weight:800}
+.top-subtitle{font-size:11px;color:var(--muted);margin-top:3px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.status-pill{
+ padding:7px 11px;border:1px solid rgba(83,214,194,.2);
+ color:var(--accent);background:rgba(83,214,194,.07);
+ border-radius:30px;font-size:10px;font-weight:800;
+}
+.logout{
+ padding:9px 13px;border:1px solid var(--border);
+ border-radius:10px;background:#ffffff08;color:white;font-size:11px;
+}
+.content{padding:30px;max-width:1500px;margin:auto}
+.welcome{margin-bottom:25px}
+.eyebrow{
+ color:var(--accent);font-size:10px;font-weight:900;
+ letter-spacing:2px;text-transform:uppercase;margin-bottom:9px;
+}
+h1{font-size:clamp(25px,4vw,35px);letter-spacing:-1px}
+.welcome p{color:var(--muted);font-size:13px;margin-top:8px}
+.notice{
+ padding:16px 18px;border-radius:13px;
+ border:1px solid rgba(244,207,138,.2);
+ background:rgba(244,207,138,.05);
+ color:#e6d5b5;font-size:12px;margin-bottom:24px;
+}
+.section-title{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;margin:27px 0 15px;
+}
+.section-title h2{font-size:16px}
+.section-title p{font-size:11px;color:var(--muted);margin-top:4px}
+.grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;
+}
+.card{
+ background:linear-gradient(145deg,#ffffff0c,#ffffff04);
+ border:1px solid var(--border);border-radius:16px;padding:19px;
+ min-width:0;
+}
+.card-icon{
+ width:39px;height:39px;display:grid;place-items:center;
+ border-radius:12px;background:rgba(83,214,194,.09);
+ color:var(--accent);font-size:19px;margin-bottom:15px;
+}
+.card h3{font-size:13px;margin-bottom:6px}
+.card p{font-size:11px;line-height:1.6;color:var(--muted)}
+.card button{
+ margin-top:15px;border:0;background:transparent;
+ color:var(--accent);font-size:11px;font-weight:800;
+}
+.card button:hover{text-decoration:underline}
+.module{
+ display:none;
+}
+.module.active{display:block}
+.module-intro{margin-bottom:20px}
+.module-intro h2{font-size:23px}
+.module-intro p{font-size:12px;color:var(--muted);margin-top:6px}
+.module-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
+}
+.module-card{
+ padding:21px;border:1px solid var(--border);
+ background:var(--panel);border-radius:15px;
+}
+.module-card h3{font-size:14px;margin-bottom:7px}
+.module-card p{font-size:12px;color:var(--muted);line-height:1.7}
+.module-tag{
+ display:inline-block;margin-top:13px;padding:5px 9px;
+ border-radius:20px;background:#ffffff0b;color:#a9bac8;font-size:10px;
+}
+.back{
+ border:1px solid var(--border);background:#ffffff08;color:white;
+ border-radius:9px;padding:9px 13px;font-size:11px;margin-bottom:20px;
+}
+.loading{
+ text-align:center;padding:70px 20px;color:var(--muted);
+}
+.loading strong{display:block;color:var(--text);margin-bottom:8px}
+#accessDenied{
+ max-width:560px;margin:80px auto;padding:30px;
+ border:1px solid var(--border);border-radius:20px;
+ background:var(--panel);text-align:center;
+}
+#accessDenied h2{font-size:23px;margin-bottom:10px}
+#accessDenied p{font-size:13px;color:var(--muted);line-height:1.7}
+#accessDenied a{
+ display:inline-block;margin-top:20px;padding:11px 19px;
+ background:var(--accent);color:#07151e;border-radius:30px;
+ font-size:12px;font-weight:900;
+}
+#accessDenied[hidden],#adminApp[hidden]{display:none}
+.mobile-menu{display:none}
+footer{
+ margin-top:40px;padding:20px 0;border-top:1px solid var(--border);
+ color:var(--muted);font-size:11px;
+}
+@media(max-width:1050px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .sidebar{
+  transform:translateX(-100%);
+  transition:transform .25s ease;
+  box-shadow:20px 0 50px #0007;
+ }
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%}
+ .topbar{padding:13px 16px}
+ .content{padding:22px 16px}
+ .mobile-menu{
+  display:block;border:1px solid var(--border);
+  border-radius:9px;background:#ffffff08;color:white;
+  padding:8px 11px;font-size:17px;
+ }
+ .topbar{justify-content:flex-start}
+ .top-actions{margin-left:auto}
+ .status-pill{display:none}
+ .module-grid{grid-template-columns:1fr}
+ .grid{gap:10px}
+ .card{padding:15px}
+}
+@media(max-width:380px){
+ .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loadingScreen" class="loading">
+ <strong>Securing PAXORA Admin</strong>
+ Verifying administrator permissions...
+</div>
+
+<div id="accessDenied" hidden>
+ <div class="eyebrow">Restricted area</div>
+ <h2>Administrator access required</h2>
+ <p id="deniedMessage">
+  This account has not been authorised to access the PAXORA
+  Master Admin Dashboard.
+ </p>
+ <a href="auth.html">Return to sign in</a>
+</div>
+
+<div id="adminApp" hidden>
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+ <a class="brand" href="index.html">PAX<span>ORA</span></a>
+ <div class="admin-label">Master administration</div>
+
+ <button class="nav-item active" data-module="overview">
+  <span class="ico">◈</span> Overview
+ </button>
+
+ <div class="nav-label">Business management</div>
+ <button class="nav-item" data-module="users"><span class="ico">♙</span> Users & Accounts</button>
+ <button class="nav-item" data-module="projects"><span class="ico">▤</span> Projects & Orders</button>
+ <button class="nav-item" data-module="services"><span class="ico">◇</span> Services & Pricing</button>
+ <button class="nav-item" data-module="finance"><span class="ico">₦</span> Finance & Payments</button>
+
+ <div class="nav-label">Growth & rewards</div>
+ <button class="nav-item" data-module="referrals"><span class="ico">↗</span> Referrals</button>
+ <button class="nav-item" data-module="loyalty"><span class="ico">✦</span> Loyalty Rewards</button>
+ <button class="nav-item" data-module="promotions"><span class="ico">%</span> Promo Codes</button>
+ <button class="nav-item" data-module="marketing"><span class="ico">◎</span> Marketing</button>
+
+ <div class="nav-label">Platform management</div>
+ <button class="nav-item" data-module="academy"><span class="ico">▣</span> PAXORA Academy</button>
+ <button class="nav-item" data-module="store"><span class="ico">▧</span> PAXORA Store</button>
+ <button class="nav-item" data-module="careers"><span class="ico">♧</span> Careers</button>
+ <button class="nav-item" data-module="insights"><span class="ico">◷</span> Insights</button>
+ <button class="nav-item" data-module="portal"><span class="ico">▦</span> Business Portal</button>
+ <button class="nav-item" data-module="support"><span class="ico">✉</span> Support Centre</button>
+
+ <div class="nav-label">System</div>
+ <button class="nav-item" data-module="content"><span class="ico">▤</span> Website Content</button>
+ <button class="nav-item" data-module="settings"><span class="ico">⚙</span> Platform Settings</button>
+ <button class="nav-item" data-module="audit"><span class="ico">◉</span> Admin Activity</button>
+
+ <div class="sidebar-bottom">
+  <div class="account-email" id="adminEmail">Administrator</div>
+ </div>
+</aside>
+
+<div class="main">
+ <header class="topbar">
+  <button class="mobile-menu" id="menuButton" aria-label="Open menu">☰</button>
+  <div>
+   <div class="top-title" id="pageTitle">Master Overview</div>
+   <div class="top-subtitle">PAXORA Business Control Centre</div>
+  </div>
+  <div class="top-actions">
+   <span class="status-pill">SECURE ADMIN SESSION</span>
+   <button class="logout" id="logoutButton">Sign out</button>
+  </div>
+ </header>
+
+ <main class="content">
+
+  <section class="module active" id="module-overview">
+   <div class="welcome">
+    <div class="eyebrow">Master control centre</div>
+    <h1>Welcome to PAXORA Admin.</h1>
+    <p>Manage your business operations, customers, projects, rewards and platform from one place.</p>
+   </div>
+
+   <div class="notice">
+    <strong>System connection notice:</strong>
+    The admin interface is being established. Management sections
+    will become operational as their secure backend services are
+    connected. No financial figures or customer records are fabricated.
+   </div>
+
+   <div class="section-title">
+    <div><h2>Business control</h2><p>Choose an area to manage.</p></div>
+   </div>
+
+   <div class="grid">
+    <article class="card">
+     <div class="card-icon">♙</div>
+     <h3>Users & Accounts</h3>
+     <p>Manage customer accounts, access and account status.</p>
+     <button data-open="users">Open management →</button>
+    </article>
+    <article class="card">
+     <div class="card-icon">▤</div>
+     <h3>Projects & Orders</h3>
+     <p>Review enquiries, project progress and completion.</p>
+     <button data-open="projects">Open management →</button>
+    </article>
+    <article class="card">
+     <div class="card-icon">₦</div>
+     <h3>Finance & Payments</h3>
+     <p>Monitor payment records, refunds and business revenue.</p>
+     <button data-open="finance">Open management →</button>
+    </article>
+    <article class="card">
+     <div class="card-icon">✦</div>
+     <h3>Loyalty Rewards</h3>
+     <p>Verify completed projects, award points and review claims.</p>
+     <button data-open="loyalty">Open management →</button>
+    </article>
+    <article class="card">
+     <div class="card-icon">↗</div>
+     <h3>Referral Programme</h3>
+     <p>Review referral activity and reward approvals.</p>
+     <button data-open="referrals">Open management →</button>
+    </article>
+    <article class="card">
+     <div class="card-icon">%</div>
+     <h3>Promo Codes</h3>
+     <p>Create and manage promotional campaigns.</p>
+     <button data-open="promotions">Open management →</button>
+    </article>
+    <article class="card">
+     <div class="card-icon">◇</div>
+     <h3>Services & Pricing</h3>
+     <p>Manage the services and pricing offered by PAXORA.</p>
+     <button data-open="services">Open management →</button>
+    </article>
+    <article class="card">
+     <div class="card-icon">⚙</div>
+     <h3>Platform Settings</h3>
+     <p>Manage platform configuration and administration.</p>
+     <button data-open="settings">Open management →</button>
+    </article>
+   </div>
+
+   <div class="section-title">
+    <div><h2>Expansion management</h2><p>Your six approved PAXORA expansion areas.</p></div>
+   </div>
+
+   <div class="grid">
+    <article class="card"><div class="card-icon">▣</div><h3>PAXORA Academy</h3><p>Courses, learning materials and enrolments.</p><button data-open="academy">Open management →</button></article>
+    <article class="card"><div class="card-icon">▧</div><h3>PAXORA Store</h3><p>Products, orders and store operations.</p><button data-open="store">Open management →</button></article>
+    <article class="card"><div class="card-icon">♧</div><h3>PAXORA Careers</h3><p>Job listings and applications.</p><button data-open="careers">Open management →</button></article>
+    <article class="card"><div class="card-icon">◷</div><h3>PAXORA Insights</h3><p>Articles, updates and publications.</p><button data-open="insights">Open management →</button></article>
+    <article class="card"><div class="card-icon">▦</div><h3>Business Portal</h3><p>Business accounts and portal operations.</p><button data-open="portal">Open management →</button></article>
+    <article class="card"><div class="card-icon">✉</div><h3>Support Centre</h3><p>Support requests and customer complaints.</p><button data-open="support">Open management →</button></article>
+    <article class="card"><div class="card-icon">▤</div><h3>Website Content</h3><p>Website pages, announcements and information.</p><button data-open="content">Open management →</button></article>
+    <article class="card"><div class="card-icon">◉</div><h3>Admin Activity</h3><p>Review administrative actions and audit records.</p><button data-open="audit">Open management →</button></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-users">
+   <div class="module-intro"><h2>Users & Accounts</h2><p>Central customer and account administration.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Customer accounts</h3><p>View customer profiles, account details and account status. Account changes will require secure server-side authorisation.</p><span class="module-tag">Backend connection required</span></article>
+    <article class="module-card"><h3>Account permissions</h3><p>Manage authorised roles and access levels. Only trusted admin operations can grant privileged access.</p><span class="module-tag">Secure role management required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-projects">
+   <div class="module-intro"><h2>Projects & Orders</h2><p>Manage the PAXORA service delivery process.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Project enquiries</h3><p>Review incoming enquiries and convert approved enquiries into projects.</p><span class="module-tag">Project backend required</span></article>
+    <article class="module-card"><h3>Project progress</h3><p>Track project stages, delivery, completion and customer updates.</p><span class="module-tag">Project backend required</span></article>
+    <article class="module-card"><h3>Completion verification</h3><p>Verify completed work before approving loyalty points.</p><span class="module-tag">Admin approval workflow required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-services">
+   <div class="module-intro"><h2>Services & Pricing</h2><p>Manage the services PAXORA offers.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Service catalogue</h3><p>Manage service descriptions, availability and categories.</p><span class="module-tag">Website integration required</span></article>
+    <article class="module-card"><h3>Pricing management</h3><p>Review and manage published service pricing.</p><span class="module-tag">Pricing integration required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-finance">
+   <div class="module-intro"><h2>Finance & Payments</h2><p>Financial oversight for the PAXORA business.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Payment records</h3><p>Review confirmed payment transactions from connected payment providers.</p><span class="module-tag">Payment integration required</span></article>
+    <article class="module-card"><h3>Revenue & refunds</h3><p>Review revenue, refunds and financial adjustments using verified records.</p><span class="module-tag">Finance backend required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-referrals">
+   <div class="module-intro"><h2>Referral Programme</h2><p>Manage referral activity and reward approvals.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Referral records</h3><p>Review referral attributions and their current statuses.</p><span class="module-tag">Existing Firestore records</span></article>
+    <article class="module-card"><h3>Referral approvals</h3><p>Approve eligible referral rewards through a trusted admin process.</p><span class="module-tag">Secure approval backend required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-loyalty">
+   <div class="module-intro"><h2>Loyalty Rewards</h2><p>Manage points, project eligibility and free-service claims.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Points awards</h3><p>Approve 100 points for each verified completed and paid project.</p><span class="module-tag">100 points per qualifying project</span></article>
+    <article class="module-card"><h3>Free-service claims</h3><p>Review customer claims after they reach 1,000 points. Approve the chosen eligible service and deduct points securely.</p><span class="module-tag">1,000 points per free service</span></article>
+    <article class="module-card"><h3>Customer balances</h3><p>Review loyalty account balances and transaction history.</p><span class="module-tag">Loyalty database connection required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-promotions">
+   <div class="module-intro"><h2>Promo Codes</h2><p>Control promotional offers and discount campaigns.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Create promotions</h3><p>Set promo codes, discount values, expiry dates and usage limits.</p><span class="module-tag">Promotion backend required</span></article>
+    <article class="module-card"><h3>Campaign monitoring</h3><p>Review promo code usage and campaign performance.</p><span class="module-tag">Promotion backend required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-marketing">
+   <div class="module-intro"><h2>Marketing</h2><p>Manage PAXORA growth campaigns.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Campaigns</h3><p>Plan and manage marketing campaigns and announcements.</p><span class="module-tag">Integration required</span></article>
+    <article class="module-card"><h3>Performance</h3><p>Review campaign performance when analytics are connected.</p><span class="module-tag">Analytics integration required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-academy">
+   <div class="module-intro"><h2>PAXORA Academy</h2><p>Manage learning products and student activity.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Courses & lessons</h3><p>Manage published learning materials and course information.</p><span class="module-tag">Academy backend required</span></article>
+    <article class="module-card"><h3>Students</h3><p>Manage enrolments and learning access.</p><span class="module-tag">Academy backend required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-store">
+   <div class="module-intro"><h2>PAXORA Store</h2><p>Manage the store and its operations.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Products</h3><p>Manage product listings, descriptions, prices and availability.</p><span class="module-tag">Store backend required</span></article>
+    <article class="module-card"><h3>Store orders</h3><p>Review customer orders and fulfilment progress.</p><span class="module-tag">Store backend required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-careers">
+   <div class="module-intro"><h2>PAXORA Careers</h2><p>Manage recruitment and opportunities.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Job listings</h3><p>Create, update and close career opportunities.</p><span class="module-tag">Careers backend required</span></article>
+    <article class="module-card"><h3>Applications</h3><p>Review applications and recruitment progress.</p><span class="module-tag">Careers backend required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-insights">
+   <div class="module-intro"><h2>PAXORA Insights</h2><p>Manage articles and publications.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Articles</h3><p>Create, edit and publish articles and updates.</p><span class="module-tag">Content backend required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-portal">
+   <div class="module-intro"><h2>Business Portal</h2><p>Manage business accounts and portal access.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Business accounts</h3><p>Review business account details and access.</p><span class="module-tag">Portal backend required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-support">
+   <div class="module-intro"><h2>Support Centre</h2><p>Manage customer assistance and service enquiries.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Support tickets</h3><p>Review customer requests, assign status and record resolutions.</p><span class="module-tag">Support backend required</span></article>
+    <article class="module-card"><h3>Complaints</h3><p>Track complaints and their resolution.</p><span class="module-tag">Support backend required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-content">
+   <div class="module-intro"><h2>Website Content</h2><p>Manage public-facing website information.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Website pages</h3><p>Manage approved content and page information.</p><span class="module-tag">Content management backend required</span></article>
+    <article class="module-card"><h3>Announcements</h3><p>Publish important website announcements.</p><span class="module-tag">Content management backend required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-settings">
+   <div class="module-intro"><h2>Platform Settings</h2><p>Central configuration and administration.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Admin access</h3><p>Manage authorised administrators through trusted Firebase custom claims. Never grant access from this browser page.</p><span class="module-tag">Server-side security required</span></article>
+    <article class="module-card"><h3>Platform configuration</h3><p>Manage integrations and platform settings through authorised backend operations.</p><span class="module-tag">Backend connection required</span></article>
+   </div>
+  </section>
+
+  <section class="module" id="module-audit">
+   <div class="module-intro"><h2>Admin Activity</h2><p>Administrative accountability and audit records.</p></div>
+   <div class="module-grid">
+    <article class="module-card"><h3>Activity history</h3><p>Review records of administrative approvals, account changes and other privileged actions.</p><span class="module-tag">Audit log backend required</span></article>
+   </div>
+  </section>
+
+  <footer>© <span id="year"></span> PAXORA · Master Administration</footer>
+ </main>
+</div>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig={
+ apiKey:"AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",
+ authDomain:"paxora-1.firebaseapp.com",
+ databaseURL:"https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",
+ projectId:"paxora-1",
+ storageBucket:"paxora-1.firebasestorage.app",
+ messagingSenderId:"830462568125",
+ appId:"1:830462568125:web:607adb12a531b51157b9d4",
+ measurementId:"G-8VJ9B49G2G"
+};
+
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+
+const auth=firebase.auth();
+
+const loading=document.getElementById("loadingScreen");
+const denied=document.getElementById("accessDenied");
+const app=document.getElementById("adminApp");
+
+function showDenied(message){
+ loading.hidden=true;
+ app.hidden=true;
+ denied.hidden=false;
+ document.getElementById("deniedMessage").textContent=message;
+}
+
+auth.onAuthStateChanged(async user=>{
+ if(!user){
+  location.replace("auth.html");
+  return;
+ }
+
+ try{
+  await user.getIdToken(true);
+  const token=await user.getIdTokenResult();
+
+  if(token.claims.admin!==true){
+   showDenied(
+    "Your account is signed in, but Firebase has not granted it the secure administrator permission. Contact the authorised PAXORA administrator."
+   );
+   return;
+  }
+
+  loading.hidden=true;
+  denied.hidden=true;
+  app.hidden=false;
+  document.getElementById("adminEmail").textContent=user.email||"Admin account";
+
+ }catch(error){
+  console.error("Admin permission check failed:",error);
+  showDenied("We could not verify administrator permissions. Please try signing in again.");
+ }
+});
+
+const titles={
+ overview:"Master Overview",
+ users:"Users & Accounts",
+ projects:"Projects & Orders",
+ services:"Services & Pricing",
+ finance:"Finance & Payments",
+ referrals:"Referral Programme",
+ loyalty:"Loyalty Rewards",
+ promotions:"Promo Codes",
+ marketing:"Marketing",
+ academy:"PAXORA Academy",
+ store:"PAXORA Store",
+ careers:"PAXORA Careers",
+ insights:"PAXORA Insights",
+ portal:"Business Portal",
+ support:"Support Centre",
+ content:"Website Content",
+ settings:"Platform Settings",
+ audit:"Admin Activity"
+};
+
+function openModule(name){
+ if(!titles[name])return;
+
+ document.querySelectorAll(".module").forEach(el=>el.classList.remove("active"));
+ document.querySelectorAll(".nav-item").forEach(el=>el.classList.remove("active"));
+
+ const section=document.getElementById("module-"+name);
+ if(section)section.classList.add("active");
+
+ const nav=document.querySelector('.nav-item[data-module="'+name+'"]');
+ if(nav)nav.classList.add("active");
+
+ document.getElementById("pageTitle").textContent=titles[name];
+ document.getElementById("sidebar").classList.remove("open");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll("[data-module]").forEach(button=>{
+ button.addEventListener("click",()=>openModule(button.dataset.module));
+});
+
+document.querySelectorAll("[data-open]").forEach(button=>{
+ button.addEventListener("click",()=>openModule(button.dataset.open));
+});
+
+document.getElementById("menuButton").addEventListener("click",()=>{
+ document.getElementById("sidebar").classList.toggle("open");
+});
+
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+ try{
+  await auth.signOut();
+  location.replace("auth.html");
+ }catch(error){
+  alert("Unable to sign out. Please try again.");
+ }
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
