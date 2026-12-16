@@ -3,258 +3,394 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08121e">
-<meta name="description" content="Discover PAXORA Referral and Loyalty Rewards. Get rewarded for referring new clients and staying with PAXORA.">
 <title>Referrals & Loyalty Rewards | PAXORA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#08121e;--panel:#102030;--teal:#53d6c2;--white:#f5f8fb;--muted:#a0afbd;--line:rgba(255,255,255,.12)}
+:root{--bg:#08121e;--panel:#102030;--teal:#53d6c2;--white:#f5f8fb;--muted:#a0afbd;--line:#ffffff20}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;line-height:1.7;overflow-x:hidden}
+body{background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;line-height:1.7}
 a{color:inherit;text-decoration:none}
-button{font:inherit}
-.container{width:min(1120px,90%);margin:auto}
-header{position:sticky;top:0;z-index:20;background:rgba(8,18,30,.78);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--line)}
-.nav{min-height:75px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.brand{font:800 1.55rem Manrope,sans-serif;letter-spacing:2px}
+button,input,textarea{font:inherit}
+.container{width:min(1050px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#08121eeF;border-bottom:1px solid var(--line);backdrop-filter:blur(20px)}
+nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font:800 1.5rem Manrope,sans-serif;letter-spacing:2px}
 .brand span{color:var(--teal)}
-.navlinks{display:flex;align-items:center;gap:23px;color:var(--muted);font-size:.85rem}
+.navlinks{display:flex;gap:20px;align-items:center;color:var(--muted);font-size:.85rem}
 .navlinks a:hover{color:var(--teal)}
-.menu{display:none;background:transparent;color:white;border:1px solid var(--line);padding:9px 13px;border-radius:10px}
-.glass{display:inline-flex;align-items:center;justify-content:center;padding:13px 23px;border:1px solid rgba(255,255,255,.25);border-radius:30px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.035));backdrop-filter:blur(20px);box-shadow:inset 0 1px rgba(255,255,255,.2),0 10px 30px rgba(0,0,0,.15);transition:.25s;cursor:pointer}
-.glass:hover{border-color:var(--teal);transform:translateY(-3px);background:rgba(83,214,194,.12)}
-.hero{position:relative;text-align:center;padding:110px 0 85px;overflow:hidden}
-.glow{position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(83,214,194,.12);filter:blur(110px);top:-220px;left:50%;transform:translateX(-50%);pointer-events:none}
-.eyebrow{color:var(--teal);font-size:.73rem;letter-spacing:3px;text-transform:uppercase;font-weight:800}
-h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.2}
-h1{font-size:clamp(2.8rem,7vw,5.2rem);letter-spacing:-3px;margin:22px 0}
+.hero{text-align:center;padding:75px 0 45px}
+.eyebrow{color:var(--teal);font-size:.72rem;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.25}
+h1{font-size:clamp(2.3rem,7vw,4.5rem);letter-spacing:-2px;margin:15px 0}
 h1 span,.highlight{color:var(--teal)}
-.hero p{max-width:680px;margin:0 auto 27px;color:var(--muted);font-size:1.03rem}
-.hero-actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
-.section{padding:75px 0}
-.section-head{text-align:center;max-width:700px;margin:0 auto 40px}
-.section-head h2{font-size:clamp(2rem,4vw,3rem);margin:14px 0}
-.section-head p{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.card{position:relative;padding:30px;border:1px solid var(--line);border-radius:23px;background:radial-gradient(circle at 10% 0%,rgba(83,214,194,.1),transparent 45%),linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.015));backdrop-filter:blur(20px);box-shadow:inset 0 1px rgba(255,255,255,.12),0 18px 45px rgba(0,0,0,.15)}
-.icon{width:55px;height:55px;display:grid;place-items:center;border:1px solid rgba(83,214,194,.3);border-radius:17px;background:rgba(83,214,194,.1);color:var(--teal);font-size:1.5rem;margin-bottom:23px}
-.card h3{font-size:1.45rem;margin-bottom:12px}
-.card p{color:var(--muted);font-size:.92rem}
-.reward-number{font:800 2.4rem Manrope,sans-serif;color:var(--teal);margin:15px 0 5px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.step{padding:25px;border:1px solid var(--line);border-radius:19px;background:rgba(255,255,255,.035)}
-.step-number{font:800 2rem Manrope,sans-serif;color:var(--teal);margin-bottom:15px}
-.step h3{font-size:1.05rem;margin-bottom:9px}
-.step p{color:var(--muted);font-size:.87rem}
-.reward-highlight{border:1px solid rgba(83,214,194,.3);background:radial-gradient(circle at 80% 10%,rgba(83,214,194,.13),transparent 40%),rgba(255,255,255,.035);border-radius:25px;padding:42px;text-align:center}
-.reward-highlight h2{font-size:clamp(1.8rem,4vw,2.8rem);margin:12px 0}
-.reward-highlight p{color:var(--muted);max-width:650px;margin:0 auto 22px}
-.rule-list{display:grid;gap:13px;max-width:800px;margin:auto}
-.rule{display:flex;gap:13px;padding:17px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
-.check{color:var(--teal);font-weight:900}
-.rule p{color:var(--muted);font-size:.9rem}
-.faq{max-width:800px;margin:auto;display:grid;gap:12px}
-details{padding:19px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035)}
-summary{font-weight:700;cursor:pointer}
-details p{margin-top:12px;color:var(--muted);font-size:.9rem}
-.cta{text-align:center;padding:55px 25px;border:1px solid var(--line);border-radius:25px;background:radial-gradient(circle at 50% 0%,rgba(83,214,194,.12),transparent 65%)}
-.cta h2{font-size:clamp(2rem,4vw,3rem);margin:13px 0}
-.cta p{color:var(--muted);max-width:570px;margin:0 auto 22px}
-.notice{margin-top:25px;padding:17px;border:1px solid rgba(255,190,100,.2);border-radius:13px;color:#d9c6a6;background:rgba(255,190,100,.05);font-size:.82rem}
-footer{margin-top:80px;border-top:1px solid var(--line);padding:35px 0}
-.footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;color:var(--muted);font-size:.84rem}
-.footerlinks{display:flex;gap:18px;flex-wrap:wrap}
-.footerlinks a:hover{color:var(--teal)}
-@media(max-width:780px){
-.menu{display:block}
-.navlinks{display:none;position:absolute;top:75px;left:0;width:100%;padding:25px 5%;background:#0a1927;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
-.navlinks.open{display:flex}
-.steps{grid-template-columns:1fr}
-.grid{grid-template-columns:1fr}
-.hero{padding:85px 0 65px}
+.hero p,.muted{color:var(--muted)}
+.hero p{max-width:650px;margin:auto}
+.section{padding:38px 0}
+.panel{padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#ffffff10,#ffffff04);box-shadow:inset 0 1px #ffffff20,0 18px 45px #0003}
+.panel h2{font-size:1.5rem;margin-bottom:8px}
+.auth-gate{text-align:center;padding:35px 20px}
+.auth-gate p{color:var(--muted);margin:10px auto 20px;max-width:500px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border:1px solid #53d6c280;border-radius:30px;background:linear-gradient(135deg,#67e2cf,#43c9b5);color:#07151e;font-weight:800;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.secondary{background:#ffffff0c;color:white;border-color:var(--line)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.field{display:grid;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:.82rem;font-weight:700;color:#dce6ed}
+input,textarea{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#ffffff09;color:white;outline:none}
+input:focus,textarea:focus{border-color:var(--teal)}
+input::placeholder,textarea::placeholder{color:#8193a3}
+textarea{min-height:100px;resize:vertical}
+.form-actions{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.status{display:none;margin-top:15px;padding:13px;border-radius:12px;background:#53d6c21a;color:#bcece4;font-size:.85rem;overflow-wrap:anywhere}
+.status.error{background:#ff55551a;color:#ffb8b8}
+.account-line{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin:15px 0 5px;color:var(--muted);font-size:.85rem}
+.referral-list{display:grid;gap:12px;margin-top:20px}
+.referral-item{padding:17px;border:1px solid var(--line);border-radius:14px;background:#ffffff06;display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+.referral-item strong{display:block}
+.referral-item small{color:var(--muted)}
+.pill{padding:5px 11px;border-radius:20px;background:#ffffff12;color:#dce6ed;font-size:.72rem;font-weight:800}
+.pill.pending{color:#f4cf8a;background:#f4cf8a18}
+.pill.approved{color:#75e4c6;background:#53d6c21c}
+.pill.rejected{color:#ffaaaa;background:#ff55551a}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.reward{padding:25px;border:1px solid var(--line);border-radius:18px;background:#ffffff07}
+.reward h3{margin:10px 0}
+.reward-number{font:800 2.2rem Manrope,sans-serif;color:var(--teal);margin:12px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
+.step{padding:20px;border:1px solid var(--line);border-radius:15px;background:#ffffff05}
+.step b{display:block;color:var(--teal);font:800 1.7rem Manrope,sans-serif;margin-bottom:8px}
+.step p,.reward p{color:var(--muted);font-size:.88rem}
+.notice{margin-top:20px;padding:15px;border:1px solid #f4cf8a40;border-radius:12px;color:#e5d1aa;background:#f4cf8a0a;font-size:.82rem}
+footer{margin-top:60px;padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:700px){
+ .navlinks{gap:12px;font-size:.75rem}
+ .form-grid,.cards,.steps{grid-template-columns:1fr}
+ .panel{padding:21px}
+ .hero{padding:55px 0 30px}
 }
-@media(max-width:500px){
-h1{letter-spacing:-1.5px}
-.card{padding:24px}
-.reward-highlight{padding:30px 20px}
-.footer{align-items:flex-start;flex-direction:column}
-}
+@media(max-width:430px){.navlinks a:nth-child(2),.navlinks a:nth-child(3){display:none}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="container nav">
-<a href="index.html" class="brand">PAX<span>ORA</span></a>
-<button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
-<nav class="navlinks" id="navlinks">
-<a href="index.html">Home</a>
-<a href="services.html">Services</a>
-<a href="pricing.html">Pricing</a>
-<a href="portfolio.html">Portfolio</a>
-<a href="contact.html">Contact</a>
-<a href="auth.html" class="glass">My Account</a>
-</nav>
-</div>
+ <div class="container">
+  <nav>
+   <a class="brand" href="index.html">PAX<span>ORA</span></a>
+   <div class="navlinks">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="contact.html">Contact</a>
+    <a href="auth.html">My Account</a>
+   </div>
+  </nav>
+ </div>
 </header>
 
 <main>
-<section class="hero">
-<div class="glow"></div>
-<div class="container">
-<div class="eyebrow">The PAXORA Rewards Programme</div>
-<h1>Good connections.<br><span>Great rewards.</span></h1>
-<p>We believe loyalty deserves recognition. Refer new clients to PAXORA and earn rewards when their projects are successfully completed. Keep coming back and enjoy being part of our journey.</p>
-<div class="hero-actions">
-<a href="#referrals" class="glass">Explore Referral Rewards</a>
-<a href="contact.html" class="glass">Work With PAXORA</a>
-</div>
-</div>
-</section>
+ <section class="hero">
+  <div class="container">
+   <div class="eyebrow">The PAXORA Rewards Programme</div>
+   <h1>Good connections.<br><span>Great rewards.</span></h1>
+   <p>Introduce new clients to PAXORA, track your referrals and earn rewards when they complete qualifying paid projects.</p>
+  </div>
+ </section>
 
-<section class="section" id="referrals">
-<div class="container">
-<div class="section-head">
-<div class="eyebrow">Share the opportunity</div>
-<h2>Referral Rewards</h2>
-<p>When you introduce a new paying client to PAXORA, you are the one who gets rewarded.</p>
-</div>
-<div class="grid">
-<article class="card">
-<div class="icon">↗</div>
-<h3>Refer someone</h3>
-<p>Introduce a friend, entrepreneur, organisation or business to PAXORA. They can contact us directly and mention your name or referral details.</p>
-</article>
-<article class="card">
-<div class="icon">★</div>
-<h3>Earn your reward</h3>
-<div class="reward-number">10% OFF</div>
-<p>Earn a 10% discount on an eligible future PAXORA service after one successful referral.</p>
-</article>
-</div>
-<div class="section-head" style="margin-top:55px;margin-bottom:25px">
-<h2>How it works</h2>
-</div>
-<div class="steps">
-<div class="step"><div class="step-number">01</div><h3>Make an introduction</h3><p>Tell someone about PAXORA and connect them with our team.</p></div>
-<div class="step"><div class="step-number">02</div><h3>They complete a project</h3><p>Your referral becomes successful when the new client completes a qualifying paid project with PAXORA.</p></div>
-<div class="step"><div class="step-number">03</div><h3>You receive your reward</h3><p>Once verified, your 10% referral reward is recorded for an eligible future service.</p></div>
-</div>
-</div>
-</section>
+ <section class="section" id="accountSection">
+  <div class="container">
+   <div class="panel auth-gate" id="loginGate">
+    <h2>Your rewards start with your account.</h2>
+    <p>Sign in to your verified PAXORA account to submit referrals and see your referral history. Your rewards belong to you.</p>
+    <a class="btn" href="auth.html">Sign In / Create Account</a>
+   </div>
 
-<section class="section">
-<div class="container">
-<div class="reward-highlight">
-<div class="eyebrow">Milestone reward</div>
-<h2>Refer 10 successful clients.<br><span class="highlight">Get a free standard business website.</span></h2>
-<p>Reach ten qualifying completed referrals and earn one standard business website from PAXORA. It's our way of saying thank you for helping us grow.</p>
-<a href="contact.html" class="glass">Talk to PAXORA</a>
-</div>
-</div>
-</section>
+   <div id="memberArea" hidden>
+    <div class="panel">
+     <div class="eyebrow">Member referral centre</div>
+     <h2>Submit a referral</h2>
+     <p class="muted">Introduce someone who may need PAXORA's services. We will review the submission and update its status.</p>
+     <div class="account-line">
+      <span id="memberEmail"></span>
+      <span class="pill approved">Verified account</span>
+     </div>
 
-<section class="section" id="loyalty">
-<div class="container">
-<div class="section-head">
-<div class="eyebrow">We appreciate your trust</div>
-<h2>Loyalty Rewards</h2>
-<p>Our relationship doesn't end when a project is delivered. We want to recognise customers who continue building with PAXORA.</p>
-</div>
-<div class="grid">
-<article class="card">
-<div class="icon">◆</div>
-<h3>Returning Client Recognition</h3>
-<p>Returning customers can receive priority consideration for selected offers, service upgrades and exclusive promotions.</p>
-</article>
-<article class="card">
-<div class="icon">✦</div>
-<h3>Milestone Appreciation</h3>
-<p>Long-term clients and customers with multiple completed projects may qualify for special appreciation benefits announced by PAXORA.</p>
-</article>
-</div>
-<p style="text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px">Specific loyalty benefits will be published as the programme develops. They are not automatic discounts unless confirmed by PAXORA.</p>
-</div>
-</section>
+     <form id="referralForm">
+      <div class="form-grid">
+       <div class="field">
+        <label for="clientName">New client's full name *</label>
+        <input id="clientName" maxlength="100" required placeholder="Client's name">
+       </div>
+       <div class="field">
+        <label for="clientEmail">New client's email *</label>
+        <input id="clientEmail" type="email" maxlength="150" required placeholder="client@example.com">
+       </div>
+       <div class="field full">
+        <label for="businessName">Business or organisation (optional)</label>
+        <input id="businessName" maxlength="150" placeholder="Business name">
+       </div>
+       <div class="field full">
+        <label for="referralNote">How do you know this client? (optional)</label>
+        <textarea id="referralNote" maxlength="700" placeholder="A short note to help us identify the introduction"></textarea>
+       </div>
+      </div>
+      <div class="form-actions">
+       <button class="btn" id="submitReferral" type="submit">Submit Referral</button>
+      </div>
+      <div class="status" id="formStatus" role="status"></div>
+     </form>
+    </div>
 
-<section class="section">
-<div class="container">
-<div class="section-head">
-<div class="eyebrow">Programme guidelines</div>
-<h2>Fair rewards. Clear rules.</h2>
-</div>
-<div class="rule-list">
-<div class="rule"><span class="check">✓</span><p>Only the person who makes the successful referral receives the referral reward. The referred customer does not automatically receive a discount.</p></div>
-<div class="rule"><span class="check">✓</span><p>A referral counts only after the new customer completes a qualifying paid project or service with PAXORA.</p></div>
-<div class="rule"><span class="check">✓</span><p>Self-referrals, duplicate referrals, fake enquiries and fraudulent activity do not qualify.</p></div>
-<div class="rule"><span class="check">✓</span><p>Referral rewards are non-cash and are intended for eligible PAXORA services. They cannot be exchanged for cash.</p></div>
-<div class="rule"><span class="check">✓</span><p>The free standard business website milestone requires ten verified successful referrals.</p></div>
-<div class="rule"><span class="check">✓</span><p>Referral and loyalty rewards are subject to verification and confirmation by PAXORA.</p></div>
-</div>
-<div class="notice">Programme status: The rewards and eligibility rules are published here for customers. Referral tracking, reward balances and automatic redemption are not yet connected to customer accounts. Contact PAXORA to have a referral recorded and verified.</div>
-</div>
-</section>
+    <div class="section">
+     <div class="panel">
+      <div class="eyebrow">Your activity</div>
+      <h2>My referrals</h2>
+      <p class="muted">Only referrals submitted through your account appear here.</p>
+      <div id="referralList" class="referral-list">
+       <p class="muted">Loading your referrals...</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
 
-<section class="section">
-<div class="container">
-<div class="section-head">
-<div class="eyebrow">Frequently asked questions</div>
-<h2>Good to know.</h2>
-</div>
-<div class="faq">
-<details><summary>Does the person I refer get a discount?</summary><p>No. The referral reward belongs to the person who made the referral. The referred customer does not automatically receive a reward.</p></details>
-<details><summary>When does a referral count?</summary><p>When the person you introduced completes a qualifying paid project or service with PAXORA and the referral is verified.</p></details>
-<details><summary>What do I get for one successful referral?</summary><p>You earn 10% off an eligible future PAXORA service.</p></details>
-<details><summary>What happens after ten successful referrals?</summary><p>You qualify for one free standard business website from PAXORA, subject to verification and confirmation.</p></details>
-<details><summary>Can I receive cash instead?</summary><p>No. Referral rewards are non-cash and can only be used for eligible PAXORA services.</p></details>
-<details><summary>Are promo codes the same as referral rewards?</summary><p>No. Promo codes are separate promotional offers. Referral rewards belong to the person who successfully refers a new paying client.</p></details>
-</div>
-</div>
-</section>
+ <section class="section">
+  <div class="container">
+   <div class="eyebrow">Earn through introductions</div>
+   <h2>Referral rewards</h2>
+   <div class="cards" style="margin-top:20px">
+    <article class="reward">
+     <div class="eyebrow">One successful referral</div>
+     <div class="reward-number">10% OFF</div>
+     <h3>Your next eligible service</h3>
+     <p>Earn 10% off an eligible future PAXORA service after one verified successful referral.</p>
+    </article>
+    <article class="reward">
+     <div class="eyebrow">Ten successful referrals</div>
+     <div class="reward-number">FREE WEBSITE</div>
+     <h3>Standard business website</h3>
+     <p>Reach ten verified successful referrals and qualify for one free standard business website.</p>
+    </article>
+   </div>
+  </div>
+ </section>
 
-<section class="section">
-<div class="container">
-<div class="cta">
-<div class="eyebrow">Let's grow together</div>
-<h2>Your connections have value.</h2>
-<p>Know someone who needs a website, digital product or creative solution? Introduce them to PAXORA and let your referrals count.</p>
-<a href="contact.html" class="glass">Contact PAXORA ↗</a>
-</div>
-</div>
-</section>
+ <section class="section">
+  <div class="container">
+   <div class="eyebrow">The process</div>
+   <h2>How it works</h2>
+   <div class="steps">
+    <div class="step"><b>01</b><h3>Submit</h3><p>Sign in and submit the details of the person you introduced.</p></div>
+    <div class="step"><b>02</b><h3>Verification</h3><p>PAXORA reviews the referral and checks that it is genuine and eligible.</p></div>
+    <div class="step"><b>03</b><h3>Get rewarded</h3><p>After the new client completes a qualifying paid project, your reward can be approved.</p></div>
+   </div>
+   <div class="notice">Important: submitting a referral does not automatically earn a reward. The referred client must complete a qualifying paid project, and PAXORA must verify and approve the referral. The referred client does not automatically receive a discount. Promo codes are a separate programme.</div>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="container">
+   <div class="panel">
+    <div class="eyebrow">Loyalty rewards</div>
+    <h2>We appreciate your continued trust.</h2>
+    <p class="muted">Returning clients may qualify for selected offers, service upgrades and milestone appreciation benefits. Specific benefits will be confirmed by PAXORA; they are not automatic discounts.</p>
+   </div>
+  </div>
+ </section>
 </main>
 
 <footer>
-<div class="container footer">
-<a href="index.html" class="brand">PAX<span>ORA</span></a>
-<div class="footerlinks">
-<a href="about.html">About</a>
-<a href="services.html">Services</a>
-<a href="pricing.html">Pricing</a>
-<a href="contact.html">Contact</a>
-<a href="privacy.html">Privacy</a>
-<a href="terms.html">Terms</a>
-</div>
-<p>© <span id="year"></span> PAXORA. All rights reserved.</p>
-</div>
+ <div class="container">
+  <a class="brand" href="index.html">PAX<span>ORA</span></a>
+  <span>© <span id="year"></span> PAXORA. All rights reserved.</span>
+  <a href="contact.html">Contact PAXORA</a>
+ </div>
 </footer>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
-const menu=document.getElementById("menu");
-const nav=document.getElementById("navlinks");
-menu.addEventListener("click",()=>{
-nav.classList.toggle("open");
-menu.textContent=nav.classList.contains("open")?"✕":"☰";
+const firebaseConfig={
+ apiKey:"AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",
+ authDomain:"paxora-1.firebaseapp.com",
+ databaseURL:"https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",
+ projectId:"paxora-1",
+ storageBucket:"paxora-1.firebasestorage.app",
+ messagingSenderId:"830462568125",
+ appId:"1:830462568125:web:607adb12a531b51157b9d4",
+ measurementId:"G-8VJ9B49G2G"
+};
+
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+
+const auth=firebase.auth();
+const db=firebase.firestore();
+const $=id=>document.getElementById(id);
+
+$("year").textContent=new Date().getFullYear();
+
+let currentUser=null;
+let unsubscribeReferrals=null;
+let submittedReferrals=[];
+
+function showFormStatus(message,error=false){
+ const box=$("formStatus");
+ box.textContent=message;
+ box.className="status"+(error?" error":"");
+ box.style.display="block";
+}
+
+function escapeText(value){
+ return String(value||"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+}
+
+function formatDate(timestamp){
+ if(!timestamp||!timestamp.toDate)return "Date pending";
+ return timestamp.toDate().toLocaleDateString("en-NG",{
+  day:"numeric",month:"short",year:"numeric"
+ });
+}
+
+function renderReferrals(){
+ const list=$("referralList");
+
+ if(!submittedReferrals.length){
+  list.innerHTML='<p class="muted">You have not submitted any referrals yet.</p>';
+  return;
+ }
+
+ list.innerHTML=submittedReferrals.map(item=>{
+  const data=item.data;
+  const status=String(data.status||"pending").toLowerCase();
+  const safeStatus=["pending","approved","rejected"].includes(status)?status:"pending";
+
+  return `
+   <article class="referral-item">
+    <div>
+     <strong>${escapeText(data.referredName)}</strong>
+     <small>${escapeText(data.referredEmail)} · Submitted ${formatDate(data.createdAt)}</small>
+    </div>
+    <span class="pill ${safeStatus}">${safeStatus.charAt(0).toUpperCase()+safeStatus.slice(1)}</span>
+   </article>
+  `;
+ }).join("");
+}
+
+function watchMyReferrals(user){
+ if(unsubscribeReferrals)unsubscribeReferrals();
+
+ unsubscribeReferrals=db.collection("referrals")
+  .where("referrerUid","==",user.uid)
+  .onSnapshot(snapshot=>{
+   submittedReferrals=snapshot.docs.map(doc=>({
+    id:doc.id,
+    data:doc.data()
+   })).sort((a,b)=>{
+    const first=a.data.createdAt?.toMillis?.()||0;
+    const second=b.data.createdAt?.toMillis?.()||0;
+    return second-first;
+   });
+   renderReferrals();
+  },error=>{
+   console.error("PAXORA referral history error:",error);
+   $("referralList").innerHTML=
+    '<p class="muted">We could not load your referrals. Please refresh and try again.</p>';
+  });
+}
+
+$("referralForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ if(!currentUser||!currentUser.emailVerified){
+  showFormStatus("Please sign in with your verified PAXORA account.",true);
+  return;
+ }
+
+ const referredName=$("clientName").value.trim();
+ const referredEmail=$("clientEmail").value.trim().toLowerCase();
+ const businessName=$("businessName").value.trim();
+ const note=$("referralNote").value.trim();
+
+ if(!referredName||!referredEmail){
+  showFormStatus("Please enter the client's name and email.",true);
+  return;
+ }
+
+ if(referredEmail===String(currentUser.email||"").toLowerCase()){
+  showFormStatus("You cannot refer yourself.",true);
+  return;
+ }
+
+ const duplicate=submittedReferrals.some(item=>
+  String(item.data.referredEmail||"").toLowerCase()===referredEmail
+ );
+
+ if(duplicate){
+  showFormStatus("You have already submitted this client's email.",true);
+  return;
+ }
+
+ const button=$("submitReferral");
+ button.disabled=true;
+ button.textContent="Submitting...";
+
+ try{
+  await db.collection("referrals").add({
+   referrerUid:currentUser.uid,
+   referrerEmail:currentUser.email||"",
+   referrerName:currentUser.displayName||"",
+   referredName,
+   referredEmail,
+   businessName,
+   note,
+   status:"pending",
+   rewardStatus:"not_earned",
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  $("referralForm").reset();
+  showFormStatus("Your referral has been submitted. It is now pending PAXORA review.");
+ }catch(error){
+  console.error("PAXORA referral submission error:",error);
+  showFormStatus(
+   error.code==="permission-denied"
+    ?"Your referral database permissions need to be configured. Please contact PAXORA support."
+    :"We could not submit your referral. Please try again.",
+   true
+  );
+ }finally{
+  button.disabled=false;
+  button.textContent="Submit Referral";
+ }
 });
-nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
-nav.classList.remove("open");
-menu.textContent="☰";
-}));
-document.getElementById("year").textContent=new Date().getFullYear();
+
+auth.onAuthStateChanged(user=>{
+ currentUser=user&&user.emailVerified?user:null;
+
+ if(!currentUser){
+  if(unsubscribeReferrals)unsubscribeReferrals();
+  unsubscribeReferrals=null;
+  submittedReferrals=[];
+  $("memberArea").hidden=true;
+  $("loginGate").hidden=false;
+  return;
+ }
+
+ $("loginGate").hidden=true;
+ $("memberArea").hidden=false;
+ $("memberEmail").textContent="Signed in as "+(currentUser.email||"PAXORA member");
+ watchMyReferrals(currentUser);
+});
 </script>
-<script src="/paxora-account.js" defer></script>
 </body>
 </html>
