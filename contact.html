@@ -9,6 +9,11 @@
 <title>Let's Talk | PAXORA</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
 <style>
 :root{--bg:#08121e;--teal:#53d6c2;--white:#f4f7fa;--muted:#a3b1bf;--line:rgba(255,255,255,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -25,6 +30,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(8,18,30,.78);backdrop-fi
 .nav-links a:hover,.nav-links a.active{color:var(--teal)}
 .glass-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:30px;border:1px solid rgba(255,255,255,.25);background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));color:white;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 8px 25px rgba(0,0,0,.15);transition:.25s;cursor:pointer}
 .glass-btn:hover{border-color:var(--teal);background:rgba(83,214,194,.12);transform:translateY(-2px)}
+button:disabled{opacity:.6;cursor:not-allowed;transform:none}
 .menu-btn{display:none;background:transparent;border:1px solid var(--line);color:white;padding:9px 13px;border-radius:12px;font-size:1.2rem}
 .hero{padding:100px 0 60px;text-align:center;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;width:430px;height:430px;background:rgba(83,214,194,.09);filter:blur(110px);border-radius:50%;top:-240px;left:50%;transform:translateX(-50%);pointer-events:none}
@@ -61,6 +67,9 @@ select option{background:#0c1927}
 textarea{min-height:145px;resize:vertical}
 .form-note{color:var(--muted);font-size:.78rem;margin:14px 0 20px}
 .submit-btn{width:100%;padding:15px;font-size:.95rem}
+.form-status{display:none;margin:0 0 17px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font-size:.88rem;overflow-wrap:anywhere}
+.form-status.success{display:block;border-color:rgba(83,214,194,.5);color:#8ce8d9;background:rgba(83,214,194,.06)}
+.form-status.error{display:block;border-color:rgba(255,130,130,.5);color:#ffaaaa;background:rgba(255,130,130,.05)}
 .direct-contact{margin-top:25px;display:flex;gap:12px;flex-wrap:wrap}
 .direct-contact a{flex:1}
 .direct-contact .glass-btn{width:100%}
@@ -87,6 +96,7 @@ h1{letter-spacing:-1.5px}
 }
 </style>
 </head>
+
 <body>
 <header>
 <div class="container nav">
@@ -115,6 +125,7 @@ h1{letter-spacing:-1.5px}
 
 <section class="contact-section">
 <div class="container contact-grid">
+
 <aside class="contact-info">
 <div class="eyebrow">Get in touch</div>
 <h2>Let's connect.</h2>
@@ -124,22 +135,18 @@ h1{letter-spacing:-1.5px}
 <small>Business email</small>
 <a href="mailto:Paxora@zohomail.com">Paxora@zohomail.com ↗</a>
 </div>
-
 <div class="contact-item">
 <small>WhatsApp</small>
 <a href="https://wa.me/message/HFRPYGS5TPT3E1" target="_blank" rel="noopener noreferrer">Message us privately on WhatsApp ↗</a>
 </div>
-
 <div class="contact-item">
 <small>Telegram</small>
 <a href="https://t.me/thepaxora" target="_blank" rel="noopener noreferrer">@thepaxora ↗</a>
 </div>
-
 <div class="contact-item">
 <small>Our approach</small>
 <strong>Understand. Plan. Create. Deliver.</strong>
 </div>
-
 <div class="contact-item">
 <small>Who we work with</small>
 <strong>Individuals, startups and businesses.</strong>
@@ -160,18 +167,21 @@ h1{letter-spacing:-1.5px}
 <div class="form-panel">
 <div class="eyebrow">Project enquiry</div>
 <h2>Tell us what you need.</h2>
-<p>Complete the details below. Your enquiry will be copied so you can paste it into WhatsApp before sending.</p>
+<p>Complete the details below. Your enquiry will be saved securely for our team to review. You can also continue to WhatsApp.</p>
 
 <form id="contactForm">
 <div class="form-grid">
+
 <div class="field">
 <label for="name">Your name *</label>
-<input id="name" name="name" type="text" placeholder="Enter your name" required>
+<input id="name" name="name" type="text" maxlength="100" placeholder="Enter your name" required>
 </div>
+
 <div class="field">
 <label for="email">Email address</label>
-<input id="email" name="email" type="email" placeholder="you@example.com">
+<input id="email" name="email" type="email" maxlength="254" placeholder="you@example.com">
 </div>
+
 <div class="field">
 <label for="service">What do you need? *</label>
 <select id="service" name="service" required>
@@ -197,6 +207,7 @@ h1{letter-spacing:-1.5px}
 <option>Other / Multiple Services</option>
 </select>
 </div>
+
 <div class="field">
 <label for="budget">Estimated budget</label>
 <select id="budget" name="budget">
@@ -210,6 +221,7 @@ h1{letter-spacing:-1.5px}
 <option>Not sure yet</option>
 </select>
 </div>
+
 <div class="field full">
 <label for="timeline">When would you like to start?</label>
 <select id="timeline" name="timeline">
@@ -221,18 +233,23 @@ h1{letter-spacing:-1.5px}
 <option>Just exploring options</option>
 </select>
 </div>
+
 <div class="field full">
 <label for="promoCode">Promo code (optional)</label>
-<input id="promoCode" name="promoCode" type="text" placeholder="Enter your promo code" autocomplete="off" maxlength="40">
+<input id="promoCode" name="promoCode" type="text" maxlength="40" placeholder="Enter your promo code" autocomplete="off">
 </div>
+
 <div class="field full">
 <label for="details">Tell us about your project *</label>
-<textarea id="details" name="details" placeholder="What are you trying to build? What features or results do you need?" required></textarea>
+<textarea id="details" name="details" minlength="10" maxlength="5000" placeholder="What are you trying to build? What features or results do you need?" required></textarea>
 </div>
 </div>
 
-<p class="form-note">Promo codes are collected for review. A discount is not applied automatically through this enquiry form. The form does not store submissions in a PAXORA database.</p>
-<button class="glass-btn submit-btn" type="submit">Continue to WhatsApp ↗</button>
+<p class="form-note">Promo codes are collected for review. Discounts are not applied automatically. Please do not include passwords or sensitive payment information.</p>
+
+<div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+
+<button class="glass-btn submit-btn" id="submitBtn" type="submit">Submit Enquiry & Continue ↗</button>
 </form>
 
 <div class="direct-contact">
@@ -274,64 +291,112 @@ h1{letter-spacing:-1.5px}
 </footer>
 
 <script>
-const WHATSAPP_SHORT_LINK="https://wa.me/message/HFRPYGS5TPT3E1";
-const menuBtn=document.getElementById("menuBtn");
-const navLinks=document.getElementById("navLinks");
+"use strict";
 
-menuBtn.addEventListener("click",()=>{
-navLinks.classList.toggle("open");
-menuBtn.textContent=navLinks.classList.contains("open")?"✕":"☰";
+const WHATSAPP_SHORT_LINK = "https://wa.me/message/HFRPYGS5TPT3E1";
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+const form = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+const submitBtn = document.getElementById("submitBtn");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
 });
 
-navLinks.querySelectorAll("a").forEach(link=>{
-link.addEventListener("click",()=>{
-navLinks.classList.remove("open");
-menuBtn.textContent="☰";
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
 });
-});
 
-const params=new URLSearchParams(window.location.search);
-const selectedService=params.get("service");
-const serviceSelect=document.getElementById("service");
+// Preserve service selection passed from other PAXORA pages.
+const params = new URLSearchParams(window.location.search);
+const selectedService = params.get("service");
+const serviceSelect = document.getElementById("service");
 
-if(selectedService){
-const matchingOption=[...serviceSelect.options].find(option=>
-option.text.trim().toLowerCase()===selectedService.trim().toLowerCase()
-);
-if(matchingOption){
-serviceSelect.value=matchingOption.value;
-}else{
-serviceSelect.value="Other / Multiple Services";
-document.getElementById("details").value="I'm interested in: "+selectedService+"\n\n";
-}
-}
+if (selectedService) {
+  const matchingOption = [...serviceSelect.options].find(option =>
+    option.text.trim().toLowerCase() === selectedService.trim().toLowerCase()
+  );
 
-document.getElementById("contactForm").addEventListener("submit",async function(event){
-event.preventDefault();
-
-const name=document.getElementById("name").value.trim();
-const email=document.getElementById("email").value.trim();
-const service=serviceSelect.value;
-const budget=document.getElementById("budget").value||"Not specified";
-const timeline=document.getElementById("timeline").value||"Not specified";
-const promoCode=document.getElementById("promoCode").value.trim();
-const details=document.getElementById("details").value.trim();
-
-if(!name||!service||!details){
-alert("Please complete all required fields.");
-return;
+  if (matchingOption) {
+    serviceSelect.value = matchingOption.value;
+  } else {
+    serviceSelect.value = "Other / Multiple Services";
+    document.getElementById("details").value =
+      "I'm interested in: " + selectedService + "\n\n";
+  }
 }
 
-const message=`Hello PAXORA,
+function showStatus(message, type) {
+  formStatus.textContent = message;
+  formStatus.className = "form-status " + type;
+}
+
+function getSignedInUser() {
+  return new Promise(resolve => {
+    const auth = firebase.auth();
+
+    if (auth.currentUser) {
+      resolve(auth.currentUser);
+      return;
+    }
+
+    let unsubscribe = null;
+
+    unsubscribe = auth.onAuthStateChanged(user => {
+      if (unsubscribe) unsubscribe();
+      resolve(user || null);
+    }, () => resolve(null));
+  });
+}
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const service = serviceSelect.value.trim();
+  const budget = document.getElementById("budget").value || "Not specified";
+  const timeline = document.getElementById("timeline").value || "Not specified";
+  const promoCode = document.getElementById("promoCode").value.trim();
+  const details = document.getElementById("details").value.trim();
+
+  if (!name || !service || details.length < 10) {
+    showStatus("Please complete your name, service and project details. Details must contain at least 10 characters.", "error");
+    return;
+  }
+
+  if (name.length > 100 || email.length > 254 ||
+      service.length > 120 || budget.length > 100 ||
+      timeline.length > 100 || promoCode.length > 40 ||
+      details.length > 5000) {
+    showStatus("Some information is too long. Please review the form and try again.", "error");
+    return;
+  }
+
+  if (!firebase.apps.length || !firebase.firestore) {
+    showStatus("The enquiry service is currently unavailable. Please try again later or contact us directly.", "error");
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Saving your enquiry…";
+  showStatus("Saving your enquiry. Please wait…", "success");
+
+  const message = `Hello PAXORA,
 
 I'd like to make a project enquiry.
 
 Name: ${name}
-Email: ${email||"Not provided"}
+Email: ${email || "Not provided"}
 Service: ${service}
 Estimated budget: ${budget}
 Timeline: ${timeline}
-Promo code: ${promoCode||"Not provided"}
+Promo code: ${promoCode || "Not provided"}
 
 Project details:
 ${details}
@@ -340,18 +405,51 @@ I look forward to hearing from you.
 
 Thank you.`;
 
-window.open(WHATSAPP_SHORT_LINK,"_blank","noopener,noreferrer");
+  try {
+    const user = await getSignedInUser();
 
-try{
-await navigator.clipboard.writeText(message);
-alert("Your enquiry has been copied. Paste it into your WhatsApp chat with PAXORA to send.");
-}catch(error){
-alert("WhatsApp has been opened. Your browser could not copy the enquiry automatically, so please copy your details and paste them into the chat.");
-}
+    await firebase.firestore().collection("projectEnquiries").add({
+      customerUid: user ? user.uid : null,
+      customerName: name,
+      customerEmail: email,
+      service: service,
+      budget: budget,
+      timeline: timeline,
+      promoCode: promoCode,
+      details: details,
+      status: "new",
+      source: "website",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    showStatus("Your enquiry has been saved successfully! You can now continue to WhatsApp.", "success");
+    submitBtn.textContent = "Enquiry Saved ✓";
+
+    try {
+      await navigator.clipboard.writeText(message);
+    } catch (copyError) {
+      console.warn("Clipboard unavailable:", copyError);
+    }
+
+    window.open(WHATSAPP_SHORT_LINK, "_blank", "noopener,noreferrer");
+
+  } catch (error) {
+    console.error("PAXORA enquiry save failed:", error);
+
+    showStatus(
+      "We couldn't save your enquiry. Please check your connection and try again. You can also contact us directly at Paxora@zohomail.com.",
+      "error"
+    );
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Try Again";
+  }
 });
 
-document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+
 <script src="/paxora-account.js" defer></script>
 </body>
 </html>
