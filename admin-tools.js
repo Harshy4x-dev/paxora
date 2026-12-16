@@ -16,9 +16,7 @@
   const dateText = value => {
     if (!value) return "Date unavailable";
     const date = value.toDate ? value.toDate() : new Date(value);
-    return Number.isNaN(date.getTime())
-      ? "Date unavailable"
-      : date.toLocaleString("en-NG");
+    return Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleString("en-NG");
   };
 
   function showMessage(id, message, error = false) {
@@ -30,158 +28,66 @@
 
   function addStyles() {
     if ($("adminToolsStyles")) return;
-
     const style = document.createElement("style");
     style.id = "adminToolsStyles";
     style.textContent = `
       .admin-tools{margin-top:20px}
-      .admin-tools-panel{
-        background:#0e1c2a;border:1px solid rgba(255,255,255,.1);
-        border-radius:15px;padding:18px;margin-bottom:15px
-      }
+      .admin-tools-panel{background:#0e1c2a;border:1px solid rgba(255,255,255,.1);border-radius:15px;padding:18px;margin-bottom:15px}
       .admin-tools-panel h3{font-size:15px;margin-bottom:12px}
       .admin-tools-panel p{font-size:12px;color:#91a2b2;line-height:1.6}
       .admin-tools-form{display:grid;gap:12px;margin-top:15px}
-      .admin-tools-form input,.admin-tools-form select,
-      .admin-tools-form textarea{
-        width:100%;padding:13px;border-radius:9px;
-        border:1px solid #ffffff20;background:#08121e;color:white;
-        min-width:0
-      }
+      .admin-tools-form input,.admin-tools-form select,.admin-tools-form textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #ffffff20;background:#08121e;color:white;min-width:0}
       .admin-tools-form textarea{min-height:100px;resize:vertical}
       .admin-tools-form label{font-size:12px;color:#c2d0dc}
-      .admin-tools button{
-        padding:10px 13px;border:1px solid #53d6c255;
-        border-radius:9px;background:#53d6c218;color:#53d6c2;
-        font-size:12px;font-weight:800;cursor:pointer
-      }
+      .admin-tools button{padding:10px 13px;border:1px solid #53d6c255;border-radius:9px;background:#53d6c218;color:#53d6c2;font-size:12px;font-weight:800;cursor:pointer}
       .admin-tools button:disabled{opacity:.45;cursor:not-allowed}
-      .admin-tools .danger{
-        color:#ff9999;border-color:#ff999955;background:#ff777710
-      }
-      .admin-tools .success{
-        color:#53d6c2;border-color:#53d6c255
-      }
+      .admin-tools .danger{color:#ff9999;border-color:#ff999955;background:#ff777710}
+      .admin-tools .success{color:#53d6c2;border-color:#53d6c255}
       .admin-tools .table-wrap{overflow-x:auto}
       .admin-tools table{width:100%;border-collapse:collapse;min-width:700px}
-      .admin-tools th,.admin-tools td{
-        padding:12px 10px;text-align:left;
-        border-bottom:1px solid #ffffff12;font-size:11px;
-        vertical-align:top
-      }
+      .admin-tools th,.admin-tools td{padding:12px 10px;text-align:left;border-bottom:1px solid #ffffff12;font-size:11px;vertical-align:top}
       .admin-tools th{color:#91a2b2;font-weight:800}
       .admin-tools td{color:#e7edf2}
       .admin-tools .muted{color:#91a2b2}
       .admin-tools .actions{display:flex;gap:7px;flex-wrap:wrap}
-      .admin-tools .message{
-        display:none;padding:12px;border-radius:9px;
-        margin:12px 0;font-size:12px;line-height:1.5;
-        background:#53d6c215;color:#a8eee3
-      }
-      .admin-tools .message.error{
-        display:block;background:#ff777715;color:#ffaaaa
-      }
+      .admin-tools .message{display:none;padding:12px;border-radius:9px;margin:12px 0;font-size:12px;line-height:1.5;background:#53d6c215;color:#a8eee3}
+      .admin-tools .message.error{display:block;background:#ff777715;color:#ffaaaa}
       .admin-tools .message.show{display:block}
-      .admin-tools .checkline{
-        display:flex;align-items:flex-start;gap:9px;
-        font-size:12px;line-height:1.5;color:#c2d0dc
-      }
+      .admin-tools .checkline{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.5;color:#c2d0dc}
       .admin-tools .checkline input{margin-top:3px}
-      .admin-tools .toolbar{
-        display:flex;justify-content:space-between;
-        align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px
-      }
-      .admin-tools .detail-cell{
-        max-width:300px;white-space:normal;overflow-wrap:anywhere
-      }
-      .admin-tools .status-pill{
-        display:inline-block;padding:4px 8px;border-radius:20px;
-        background:#ffffff12;color:#cbd8e2;font-size:10px
-      }
-      .admin-tools .project-status{
-        min-width:125px;padding:8px;border-radius:8px;
-        background:#08121e;color:white;border:1px solid #ffffff25
-      }
-      .admin-tools .store-form-grid{
-        display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
-      }
+      .admin-tools .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+      .admin-tools .detail-cell{max-width:300px;white-space:normal;overflow-wrap:anywhere}
+      .admin-tools .status-pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#ffffff12;color:#cbd8e2;font-size:10px}
+      .admin-tools .project-status{min-width:125px;padding:8px;border-radius:8px;background:#08121e;color:white;border:1px solid #ffffff25}
+      .admin-tools .store-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
       .admin-tools .store-form-grid .full{grid-column:1/-1}
-      @media(max-width:600px){
-        .admin-tools-panel{padding:14px}
-        .admin-tools .toolbar{align-items:flex-start}
-        .admin-tools .store-form-grid{grid-template-columns:1fr}
-        .admin-tools .store-form-grid .full{grid-column:auto}
-      }
+      @media(max-width:600px){.admin-tools-panel{padding:14px}.admin-tools .toolbar{align-items:flex-start}.admin-tools .store-form-grid{grid-template-columns:1fr}.admin-tools .store-form-grid .full{grid-column:auto}}
     `;
     document.head.appendChild(style);
   }
 
-  // --------------------------------------------------
-  // PROJECTS AND ORDERS
-  // --------------------------------------------------
-
+  // PROJECTS & ORDERS
   function projectsMarkup() {
     const section = $("module-projects");
     if (!section) return;
-
     section.innerHTML = `
-      <div class="module-intro">
-        <h2>Projects & Orders</h2>
-        <p>Review incoming enquiries, approve projects and track delivery.</p>
-      </div>
-
+      <div class="module-intro"><h2>Projects & Orders</h2><p>Review incoming enquiries, approve projects and track delivery.</p></div>
       <div class="admin-tools">
         <div class="admin-tools-panel">
-          <div class="toolbar">
-            <div>
-              <h3>Incoming project enquiries</h3>
-              <p>Submissions from the PAXORA contact form.</p>
-            </div>
-            <button id="refreshEnquiries">Refresh enquiries</button>
-          </div>
+          <div class="toolbar"><div><h3>Incoming project enquiries</h3><p>Submissions from the PAXORA contact form.</p></div><button id="refreshEnquiries">Refresh enquiries</button></div>
           <div id="enquiryMessage" class="message"></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr>
-                <th>Customer</th><th>Service</th><th>Budget / Timeline</th>
-                <th>Details</th><th>Promo code</th><th>Status</th><th>Actions</th>
-              </tr></thead>
-              <tbody id="enquiryRows">
-                <tr><td colspan="7">Loading enquiries...</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Service</th><th>Budget / Timeline</th><th>Details</th><th>Promo code</th><th>Status</th><th>Actions</th></tr></thead><tbody id="enquiryRows"><tr><td colspan="7">Loading enquiries...</td></tr></tbody></table></div>
         </div>
-
         <div class="admin-tools-panel">
-          <div class="toolbar">
-            <div>
-              <h3>Active projects</h3>
-              <p>Projects created after an enquiry is accepted.</p>
-            </div>
-            <button id="refreshProjects">Refresh projects</button>
-          </div>
+          <div class="toolbar"><div><h3>Active projects</h3><p>Projects created after an enquiry is accepted.</p></div><button id="refreshProjects">Refresh projects</button></div>
           <div id="projectMessage" class="message"></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr>
-                <th>Reference</th><th>Customer</th><th>Service</th>
-                <th>Created</th><th>Status</th><th>Update status</th>
-              </tr></thead>
-              <tbody id="projectRows">
-                <tr><td colspan="6">Loading projects...</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Customer</th><th>Service</th><th>Created</th><th>Status</th><th>Update status</th></tr></thead><tbody id="projectRows"><tr><td colspan="6">Loading projects...</td></tr></tbody></table></div>
         </div>
-      </div>
-    `;
-
+      </div>`;
     $("refreshEnquiries").addEventListener("click", loadEnquiries);
     $("refreshProjects").addEventListener("click", loadProjects);
     $("enquiryRows").addEventListener("click", handleEnquiryAction);
     $("projectRows").addEventListener("change", handleProjectStatusChange);
-
     loadEnquiries();
     loadProjects();
   }
@@ -189,824 +95,336 @@
   async function loadEnquiries() {
     const rows = $("enquiryRows");
     if (!rows) return;
-
     rows.innerHTML = `<tr><td colspan="7">Loading enquiries...</td></tr>`;
-
     try {
       const snapshot = await db.collection("projectEnquiries").get();
-      const records = snapshot.docs.map(doc => ({
-        id: doc.id, ...doc.data()
-      }));
-
-      records.sort((a, b) =>
-        (b.createdAt?.toMillis?.() || 0) -
-        (a.createdAt?.toMillis?.() || 0)
-      );
-
+      const records = snapshot.docs.map(doc => ({id:doc.id,...doc.data()}));
+      records.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
       if (!records.length) {
         rows.innerHTML = `<tr><td colspan="7">No enquiries received yet.</td></tr>`;
-        showMessage("enquiryMessage", "No enquiries have been submitted yet.");
+        showMessage("enquiryMessage","No enquiries have been submitted yet.");
         return;
       }
-
       rows.innerHTML = records.map(record => {
         const status = record.status || "new";
-        let actions = "";
-
-        if (["new", "reviewing"].includes(status)) {
-          actions = `
-            <button class="success" data-enquiry-action="accept"
-              data-id="${escapeHTML(record.id)}">Accept & create project</button>
-            ${status === "new" ? `
-              <button data-enquiry-action="reviewing"
-                data-id="${escapeHTML(record.id)}">Mark reviewing</button>` : ""}
-            <button class="danger" data-enquiry-action="rejected"
-              data-id="${escapeHTML(record.id)}">Reject</button>
-          `;
-        } else {
-          actions = `<span class="muted">No actions</span>`;
-        }
-
-        return `
-          <tr>
-            <td>
-              <strong>${escapeHTML(record.customerName || "Customer")}</strong><br>
-              <span class="muted">${escapeHTML(record.customerEmail || "")}</span>
-            </td>
-            <td>${escapeHTML(record.service || "—")}</td>
-            <td>
-              ${escapeHTML(record.budget || "Not specified")}<br>
-              <span class="muted">${escapeHTML(record.timeline || "Not specified")}</span>
-            </td>
-            <td class="detail-cell">${escapeHTML(record.details || "")}</td>
-            <td>${escapeHTML(record.promoCode || "—")}</td>
-            <td><span class="status-pill">${escapeHTML(status)}</span></td>
-            <td><div class="actions">${actions}</div></td>
-          </tr>
-        `;
+        const actions = ["new","reviewing"].includes(status) ? `
+          <button class="success" data-enquiry-action="accept" data-id="${escapeHTML(record.id)}">Accept & create project</button>
+          ${status==="new" ? `<button data-enquiry-action="reviewing" data-id="${escapeHTML(record.id)}">Mark reviewing</button>` : ""}
+          <button class="danger" data-enquiry-action="rejected" data-id="${escapeHTML(record.id)}">Reject</button>` : `<span class="muted">No actions</span>`;
+        return `<tr>
+          <td><strong>${escapeHTML(record.customerName||"Customer")}</strong><br><span class="muted">${escapeHTML(record.customerEmail||"")}</span></td>
+          <td>${escapeHTML(record.service||"—")}</td>
+          <td>${escapeHTML(record.budget||"Not specified")}<br><span class="muted">${escapeHTML(record.timeline||"Not specified")}</span></td>
+          <td class="detail-cell">${escapeHTML(record.details||"")}</td><td>${escapeHTML(record.promoCode||"—")}</td>
+          <td><span class="status-pill">${escapeHTML(status)}</span></td><td><div class="actions">${actions}</div></td></tr>`;
       }).join("");
-
-      showMessage("enquiryMessage", `${records.length} enquiry record(s) loaded.`);
-    } catch (error) {
-      console.error(error);
-      rows.innerHTML = `<tr><td colspan="7">Unable to load enquiries.</td></tr>`;
-      showMessage("enquiryMessage", error.message || "Could not load enquiries.", true);
+      showMessage("enquiryMessage",`${records.length} enquiry record(s) loaded.`);
+    } catch(error) {
+      console.error(error); rows.innerHTML=`<tr><td colspan="7">Unable to load enquiries.</td></tr>`;
+      showMessage("enquiryMessage",error.message||"Could not load enquiries.",true);
     }
   }
 
   async function handleEnquiryAction(event) {
-    const button = event.target.closest("[data-enquiry-action]");
-    if (!button) return;
-
-    const id = button.dataset.id;
-    const action = button.dataset.enquiryAction;
-
-    if (!id || !["accept", "reviewing", "rejected"].includes(action)) return;
-
-    if (action !== "accept") {
-      const label = action === "reviewing" ? "mark this enquiry as reviewing" : "reject this enquiry";
-      if (!confirm(`Are you sure you want to ${label}?`)) return;
-
-      button.disabled = true;
-
+    const button=event.target.closest("[data-enquiry-action]");
+    if(!button)return;
+    const id=button.dataset.id, action=button.dataset.enquiryAction;
+    if(!id||!["accept","reviewing","rejected"].includes(action))return;
+    if(action!=="accept"){
+      if(!confirm(action==="reviewing"?"Mark this enquiry as reviewing?":"Reject this enquiry?"))return;
+      button.disabled=true;
       try {
-        await db.collection("projectEnquiries").doc(id).update({
-          status: action,
-          updatedAt: timestamp(),
-          reviewedBy: auth.currentUser.uid,
-          reviewedAt: timestamp()
-        });
+        await db.collection("projectEnquiries").doc(id).update({status:action,updatedAt:timestamp(),reviewedBy:auth.currentUser.uid,reviewedAt:timestamp()});
         await loadEnquiries();
-      } catch (error) {
-        showMessage("enquiryMessage", error.message || "Could not update enquiry.", true);
-        button.disabled = false;
-      }
+      } catch(error){showMessage("enquiryMessage",error.message||"Could not update enquiry.",true);button.disabled=false;}
       return;
     }
-
-    if (!confirm("Accept this enquiry and create a project?")) return;
-
-    button.disabled = true;
-    button.textContent = "Creating...";
-
+    if(!confirm("Accept this enquiry and create a project?"))return;
+    button.disabled=true;button.textContent="Creating...";
     try {
-      const enquiryRef = db.collection("projectEnquiries").doc(id);
-      const projectRef = db.collection("projects").doc();
-      const projectCode = "PX-" +
-        new Date().toISOString().slice(0, 10).replace(/-/g, "") +
-        "-" + projectRef.id.slice(0, 6).toUpperCase();
-
-      await db.runTransaction(async transaction => {
-        const snapshot = await transaction.get(enquiryRef);
-        if (!snapshot.exists) throw new Error("Enquiry no longer exists.");
-
-        const enquiry = snapshot.data();
-
-        if (enquiry.status === "accepted" || enquiry.projectId) {
-          throw new Error("This enquiry has already been converted.");
-        }
-
-        if (!["new", "reviewing"].includes(enquiry.status)) {
-          throw new Error("Only new or reviewing enquiries can be accepted.");
-        }
-
-        transaction.set(projectRef, {
-          projectReference: projectCode,
-          enquiryId: id,
-          customerUid: enquiry.customerUid || null,
-          customerName: enquiry.customerName || "",
-          customerEmail: enquiry.customerEmail || "",
-          service: enquiry.service || "",
-          budget: enquiry.budget || "",
-          timeline: enquiry.timeline || "",
-          promoCode: enquiry.promoCode || "",
-          details: enquiry.details || "",
-          status: "pending",
-          createdAt: timestamp(),
-          updatedAt: timestamp(),
-          createdBy: auth.currentUser.uid
+      const enquiryRef=db.collection("projectEnquiries").doc(id), projectRef=db.collection("projects").doc();
+      const projectCode="PX-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+projectRef.id.slice(0,6).toUpperCase();
+      await db.runTransaction(async transaction=>{
+        const snapshot=await transaction.get(enquiryRef);
+        if(!snapshot.exists)throw new Error("Enquiry no longer exists.");
+        const enquiry=snapshot.data();
+        if(enquiry.status==="accepted"||enquiry.projectId)throw new Error("This enquiry has already been converted.");
+        if(!["new","reviewing"].includes(enquiry.status))throw new Error("Only new or reviewing enquiries can be accepted.");
+        transaction.set(projectRef,{
+          projectReference:projectCode,enquiryId:id,customerUid:enquiry.customerUid||null,
+          customerName:enquiry.customerName||"",customerEmail:enquiry.customerEmail||"",
+          service:enquiry.service||"",budget:enquiry.budget||"",timeline:enquiry.timeline||"",
+          promoCode:enquiry.promoCode||"",details:enquiry.details||"",status:"pending",
+          createdAt:timestamp(),updatedAt:timestamp(),createdBy:auth.currentUser.uid
         });
-
-        transaction.update(enquiryRef, {
-          status: "accepted",
-          projectId: projectRef.id,
-          projectReference: projectCode,
-          updatedAt: timestamp(),
-          reviewedBy: auth.currentUser.uid,
-          reviewedAt: timestamp()
-        });
+        transaction.update(enquiryRef,{status:"accepted",projectId:projectRef.id,projectReference:projectCode,updatedAt:timestamp(),reviewedBy:auth.currentUser.uid,reviewedAt:timestamp()});
       });
-
-      showMessage("enquiryMessage", `Project ${projectCode} created.`);
-      await Promise.all([loadEnquiries(), loadProjects()]);
-    } catch (error) {
-      showMessage("enquiryMessage", error.message || "Could not create project.", true);
-      button.disabled = false;
-      button.textContent = "Accept & create project";
-    }
+      showMessage("enquiryMessage",`Project ${projectCode} created.`);
+      await Promise.all([loadEnquiries(),loadProjects()]);
+    } catch(error){showMessage("enquiryMessage",error.message||"Could not create project.",true);button.disabled=false;button.textContent="Accept & create project";}
   }
 
   async function loadProjects() {
-    const rows = $("projectRows");
-    if (!rows) return;
-
-    rows.innerHTML = `<tr><td colspan="6">Loading projects...</td></tr>`;
-
+    const rows=$("projectRows");if(!rows)return;
+    rows.innerHTML=`<tr><td colspan="6">Loading projects...</td></tr>`;
     try {
-      const snapshot = await db.collection("projects").get();
-      const projects = snapshot.docs.map(doc => ({
-        id: doc.id, ...doc.data()
-      }));
-
-      projects.sort((a, b) =>
-        (b.createdAt?.toMillis?.() || 0) -
-        (a.createdAt?.toMillis?.() || 0)
-      );
-
-      if (!projects.length) {
-        rows.innerHTML = `<tr><td colspan="6">No projects created yet.</td></tr>`;
-        showMessage("projectMessage", "Projects appear here after enquiries are accepted.");
-        return;
-      }
-
-      const statuses = [
-        ["pending", "Pending"],
-        ["in_progress", "In progress"],
-        ["review", "Under review"],
-        ["completed", "Completed"],
-        ["cancelled", "Cancelled"]
-      ];
-
-      rows.innerHTML = projects.map(project => `
-        <tr>
-          <td>
-            <strong>${escapeHTML(project.projectReference || project.id)}</strong><br>
-            <span class="muted">${escapeHTML(project.id)}</span>
-          </td>
-          <td>
-            ${escapeHTML(project.customerName || "Customer")}<br>
-            <span class="muted">${escapeHTML(project.customerEmail || "")}</span>
-          </td>
-          <td>${escapeHTML(project.service || "—")}</td>
-          <td>${escapeHTML(dateText(project.createdAt))}</td>
-          <td><span class="status-pill">${escapeHTML(project.status || "pending")}</span></td>
-          <td>
-            <select class="project-status" data-project-status="${escapeHTML(project.id)}">
-              ${statuses.map(([value, label]) => `
-                <option value="${value}" ${
-                  (project.status || "pending") === value ? "selected" : ""
-                }>${label}</option>
-              `).join("")}
-            </select>
-          </td>
-        </tr>
-      `).join("");
-
-      showMessage("projectMessage", `${projects.length} project(s) loaded.`);
-    } catch (error) {
-      console.error(error);
-      rows.innerHTML = `<tr><td colspan="6">Unable to load projects.</td></tr>`;
-      showMessage("projectMessage", error.message || "Could not load projects.", true);
-    }
+      const snapshot=await db.collection("projects").get();
+      const projects=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
+      projects.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+      if(!projects.length){rows.innerHTML=`<tr><td colspan="6">No projects created yet.</td></tr>`;showMessage("projectMessage","Projects appear here after enquiries are accepted.");return;}
+      const statuses=[["pending","Pending"],["in_progress","In progress"],["review","Under review"],["completed","Completed"],["cancelled","Cancelled"]];
+      rows.innerHTML=projects.map(project=>`<tr>
+        <td><strong>${escapeHTML(project.projectReference||project.id)}</strong><br><span class="muted">${escapeHTML(project.id)}</span></td>
+        <td>${escapeHTML(project.customerName||"Customer")}<br><span class="muted">${escapeHTML(project.customerEmail||"")}</span></td>
+        <td>${escapeHTML(project.service||"—")}</td><td>${escapeHTML(dateText(project.createdAt))}</td>
+        <td><span class="status-pill">${escapeHTML(project.status||"pending")}</span></td>
+        <td><select class="project-status" data-project-status="${escapeHTML(project.id)}">${statuses.map(([value,label])=>`<option value="${value}" ${(project.status||"pending")===value?"selected":""}>${label}</option>`).join("")}</select></td>
+      </tr>`).join("");
+      showMessage("projectMessage",`${projects.length} project(s) loaded.`);
+    } catch(error){console.error(error);rows.innerHTML=`<tr><td colspan="6">Unable to load projects.</td></tr>`;showMessage("projectMessage",error.message||"Could not load projects.",true);}
   }
 
   async function handleProjectStatusChange(event) {
-    const select = event.target.closest("[data-project-status]");
-    if (!select) return;
-
-    const id = select.dataset.projectStatus;
-    const status = select.value;
-    const allowed = ["pending", "in_progress", "review", "completed", "cancelled"];
-
-    if (!id || !allowed.includes(status)) return;
-
-    if (!confirm(`Update project status to "${status}"?`)) {
-      await loadProjects();
-      return;
-    }
-
-    select.disabled = true;
-
+    const select=event.target.closest("[data-project-status]");if(!select)return;
+    const id=select.dataset.projectStatus,status=select.value,allowed=["pending","in_progress","review","completed","cancelled"];
+    if(!id||!allowed.includes(status))return;
+    if(!confirm(`Update project status to "${status}"?`)){await loadProjects();return;}
+    select.disabled=true;
     try {
-      await db.collection("projects").doc(id).update({
-        status,
-        updatedAt: timestamp(),
-        lastUpdatedBy: auth.currentUser.uid
-      });
-
-      showMessage(
-        "projectMessage",
-        "Project status updated. Completion status alone does not verify payment or award loyalty points."
-      );
+      await db.collection("projects").doc(id).update({status,updatedAt:timestamp(),lastUpdatedBy:auth.currentUser.uid});
+      showMessage("projectMessage","Project status updated. Completion status alone does not verify payment or award loyalty points.");
       await loadProjects();
-    } catch (error) {
-      showMessage("projectMessage", error.message || "Could not update project.", true);
-      select.disabled = false;
-    }
+    } catch(error){showMessage("projectMessage",error.message||"Could not update project.",true);select.disabled=false;}
   }
 
-  // --------------------------------------------------
   // REFERRALS
-  // --------------------------------------------------
-
   function referralMarkup() {
-    const section = $("module-referrals");
-    if (!section) return;
-
-    section.innerHTML = `
-      <div class="module-intro">
-        <h2>Referral Programme</h2>
-        <p>Review and manage PAXORA referral records.</p>
-      </div>
-      <div class="admin-tools">
-        <div class="admin-tools-panel">
-          <div class="toolbar">
-            <div>
-              <h3>Referral signups</h3>
-              <p>Review signups attributed to member referral codes.</p>
-            </div>
-            <button id="refreshReferrals">Refresh records</button>
-          </div>
-          <div id="referralMessage" class="message"></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr>
-                <th>Referred member</th><th>Referral code</th>
-                <th>Status</th><th>Date</th><th>Actions</th>
-              </tr></thead>
-              <tbody id="referralRows">
-                <tr><td colspan="5">Loading referrals...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    `;
-
-    $("refreshReferrals").addEventListener("click", loadReferrals);
-    $("referralRows").addEventListener("click", handleReferralAction);
+    const section=$("module-referrals");if(!section)return;
+    section.innerHTML=`
+      <div class="module-intro"><h2>Referral Programme</h2><p>Review and manage PAXORA referral records.</p></div>
+      <div class="admin-tools"><div class="admin-tools-panel">
+        <div class="toolbar"><div><h3>Referral signups</h3><p>Review signups attributed to member referral codes.</p></div><button id="refreshReferrals">Refresh records</button></div>
+        <div id="referralMessage" class="message"></div>
+        <div class="table-wrap"><table><thead><tr><th>Referred member</th><th>Referral code</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="referralRows"><tr><td colspan="5">Loading referrals...</td></tr></tbody></table></div>
+      </div></div>`;
+    $("refreshReferrals").addEventListener("click",loadReferrals);
+    $("referralRows").addEventListener("click",handleReferralAction);
     loadReferrals();
   }
 
   async function loadReferrals() {
-    const rows = $("referralRows");
-    if (!rows) return;
-
-    rows.innerHTML = `<tr><td colspan="5">Loading records...</td></tr>`;
-
+    const rows=$("referralRows");if(!rows)return;rows.innerHTML=`<tr><td colspan="5">Loading records...</td></tr>`;
     try {
-      const snapshot = await db.collection("referralAttributions").get();
-      const records = snapshot.docs.map(doc => ({
-        id: doc.id, ...doc.data()
-      }));
-
-      records.sort((a, b) =>
-        (b.createdAt?.toMillis?.() || 0) -
-        (a.createdAt?.toMillis?.() || 0)
-      );
-
-      if (!records.length) {
-        rows.innerHTML = `<tr><td colspan="5">No referral signups found.</td></tr>`;
-        return;
-      }
-
-      rows.innerHTML = records.map(record => {
-        const status = record.status || "pending";
-        const actions = status === "pending" ? `
-          <button class="success" data-referral-action="successful"
-            data-id="${escapeHTML(record.id)}">Approve</button>
-          <button class="danger" data-referral-action="rejected"
-            data-id="${escapeHTML(record.id)}">Reject</button>
-        ` : `<span class="muted">Reviewed</span>`;
-
-        return `
-          <tr>
-            <td>
-              <strong>${escapeHTML(record.referredName || "PAXORA member")}</strong><br>
-              <span class="muted">${escapeHTML(record.referredEmail || "")}</span>
-            </td>
-            <td>${escapeHTML(record.referralCode || "—")}</td>
-            <td>${escapeHTML(status)}</td>
-            <td>${escapeHTML(dateText(record.createdAt))}</td>
-            <td><div class="actions">${actions}</div></td>
-          </tr>
-        `;
+      const snapshot=await db.collection("referralAttributions").get();
+      const records=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
+      records.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+      if(!records.length){rows.innerHTML=`<tr><td colspan="5">No referral signups found.</td></tr>`;return;}
+      rows.innerHTML=records.map(record=>{
+        const status=record.status||"pending";
+        const actions=status==="pending"?`<button class="success" data-referral-action="successful" data-id="${escapeHTML(record.id)}">Approve</button><button class="danger" data-referral-action="rejected" data-id="${escapeHTML(record.id)}">Reject</button>`:`<span class="muted">Reviewed</span>`;
+        return `<tr><td><strong>${escapeHTML(record.referredName||"PAXORA member")}</strong><br><span class="muted">${escapeHTML(record.referredEmail||"")}</span></td><td>${escapeHTML(record.referralCode||"—")}</td><td>${escapeHTML(status)}</td><td>${escapeHTML(dateText(record.createdAt))}</td><td><div class="actions">${actions}</div></td></tr>`;
       }).join("");
-
-      showMessage("referralMessage", `${records.length} referral record(s) loaded.`);
-    } catch (error) {
-      console.error(error);
-      rows.innerHTML = `<tr><td colspan="5">Unable to load referrals.</td></tr>`;
-      showMessage("referralMessage", error.message || "Could not load referrals.", true);
-    }
+      showMessage("referralMessage",`${records.length} referral record(s) loaded.`);
+    } catch(error){console.error(error);rows.innerHTML=`<tr><td colspan="5">Unable to load referrals.</td></tr>`;showMessage("referralMessage",error.message||"Could not load referrals.",true);}
   }
 
   async function handleReferralAction(event) {
-    const button = event.target.closest("[data-referral-action]");
-    if (!button) return;
-
-    const id = button.dataset.id;
-    const status = button.dataset.referralAction;
-    if (!id || !["successful", "rejected"].includes(status)) return;
-
-    const question = status === "successful"
-      ? "Confirm this referral is genuine and eligible?"
-      : "Reject this referral?";
-
-    if (!confirm(question)) return;
-
-    button.disabled = true;
-
+    const button=event.target.closest("[data-referral-action]");if(!button)return;
+    const id=button.dataset.id,status=button.dataset.referralAction;
+    if(!id||!["successful","rejected"].includes(status))return;
+    if(!confirm(status==="successful"?"Confirm this referral is genuine and eligible?":"Reject this referral?"))return;
+    button.disabled=true;
     try {
-      await db.collection("referralAttributions").doc(id).update({
-        status,
-        reviewedAt: timestamp(),
-        reviewedBy: auth.currentUser.uid
-      });
+      await db.collection("referralAttributions").doc(id).update({status,reviewedAt:timestamp(),reviewedBy:auth.currentUser.uid});
       await loadReferrals();
-    } catch (error) {
-      showMessage("referralMessage", error.message || "Could not update referral.", true);
-      button.disabled = false;
-    }
+    } catch(error){showMessage("referralMessage",error.message||"Could not update referral.",true);button.disabled=false;}
   }
 
-  // --------------------------------------------------
-  // LOYALTY REWARDS
-  // --------------------------------------------------
-
+  // LOYALTY
   function loyaltyMarkup() {
-    const section = $("module-loyalty");
-    if (!section) return;
-
-    section.innerHTML = `
-      <div class="module-intro">
-        <h2>Loyalty Rewards</h2>
-        <p>Review customer balances and award verified project points.</p>
-      </div>
-
+    const section=$("module-loyalty");if(!section)return;
+    section.innerHTML=`
+      <div class="module-intro"><h2>Loyalty Rewards</h2><p>Review customer balances and award verified project points.</p></div>
       <div class="admin-tools">
-        <div class="admin-tools-panel">
-          <h3>Award project points</h3>
-          <p>
-            Award exactly 100 points after independently confirming
-            that the customer's project is completed and payment has cleared.
-          </p>
+        <div class="admin-tools-panel"><h3>Award project points</h3>
+          <p>Award exactly 100 points after independently confirming that the customer's project is completed and payment has cleared.</p>
           <div id="loyaltyMessage" class="message"></div>
           <form id="awardPointsForm" class="admin-tools-form">
-            <label>Customer Firebase UID
-              <input id="awardUserUid" required minlength="10"
-                placeholder="Customer Firebase UID">
-            </label>
-            <label>Project reference
-              <input id="awardProjectRef" required minlength="3" maxlength="60"
-                placeholder="Unique project or invoice reference">
-            </label>
-            <label class="checkline">
-              <input id="awardVerified" type="checkbox" required>
-              I confirm the project is completed and payment has been verified.
-            </label>
+            <label>Customer Firebase UID<input id="awardUserUid" required minlength="10" placeholder="Customer Firebase UID"></label>
+            <label>Project reference<input id="awardProjectRef" required minlength="3" maxlength="60" placeholder="Unique project or invoice reference"></label>
+            <label class="checkline"><input id="awardVerified" type="checkbox" required>I confirm the project is completed and payment has been verified.</label>
             <button type="submit" id="awardPointsButton">Award 100 points</button>
           </form>
         </div>
-
-        <div class="admin-tools-panel">
-          <div class="toolbar">
-            <div>
-              <h3>Customer loyalty accounts</h3>
-              <p>Balances and lifetime points in Firestore.</p>
-            </div>
-            <button id="refreshLoyalty">Refresh accounts</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr>
-                <th>Customer UID</th><th>Available points</th>
-                <th>Lifetime points</th><th>Completed projects</th>
-              </tr></thead>
-              <tbody id="loyaltyRows">
-                <tr><td colspan="4">Loading accounts...</td></tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="admin-tools-panel"><div class="toolbar"><div><h3>Customer loyalty accounts</h3><p>Balances and lifetime points in Firestore.</p></div><button id="refreshLoyalty">Refresh accounts</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Customer UID</th><th>Available points</th><th>Lifetime points</th><th>Completed projects</th></tr></thead><tbody id="loyaltyRows"><tr><td colspan="4">Loading accounts...</td></tr></tbody></table></div>
         </div>
-      </div>
-    `;
-
-    $("awardPointsForm").addEventListener("submit", awardPoints);
-    $("refreshLoyalty").addEventListener("click", loadLoyaltyAccounts);
+      </div>`;
+    $("awardPointsForm").addEventListener("submit",awardPoints);
+    $("refreshLoyalty").addEventListener("click",loadLoyaltyAccounts);
     loadLoyaltyAccounts();
   }
 
   async function awardPoints(event) {
     event.preventDefault();
-
-    const uid = $("awardUserUid").value.trim();
-    const projectRef = $("awardProjectRef").value.trim();
-    const verified = $("awardVerified").checked;
-    const button = $("awardPointsButton");
-
-    if (!uid || !projectRef || !verified) {
-      showMessage("loyaltyMessage", "Complete all fields and confirm verification.", true);
-      return;
-    }
-
-    if (uid === ADMIN_UID) {
-      showMessage("loyaltyMessage", "Use a customer UID, not the admin UID.", true);
-      return;
-    }
-
-    const safeUid = uid.replace(/[^a-zA-Z0-9_-]/g, "-").slice(0, 70);
-    const safeRef = projectRef.replace(/[^a-zA-Z0-9_-]/g, "-").slice(0, 60);
-    const transactionId = "admin_award_" + safeUid + "_" + safeRef;
-
-    const accountRef = db.collection("loyaltyAccounts").doc(uid);
-    const transactionRef = db.collection("loyaltyTransactions").doc(transactionId);
-
-    if (!confirm(`Award 100 points to ${uid} for project ${projectRef}?`)) return;
-
-    button.disabled = true;
-    button.textContent = "Processing...";
-
+    const uid=$("awardUserUid").value.trim(),projectRef=$("awardProjectRef").value.trim(),verified=$("awardVerified").checked,button=$("awardPointsButton");
+    if(!uid||!projectRef||!verified){showMessage("loyaltyMessage","Complete all fields and confirm verification.",true);return;}
+    if(uid===ADMIN_UID){showMessage("loyaltyMessage","Use a customer UID, not the admin UID.",true);return;}
+    const safeUid=uid.replace(/[^a-zA-Z0-9_-]/g,"-").slice(0,70),safeRef=projectRef.replace(/[^a-zA-Z0-9_-]/g,"-").slice(0,60);
+    const transactionId="admin_award_"+safeUid+"_"+safeRef;
+    const accountRef=db.collection("loyaltyAccounts").doc(uid),transactionRef=db.collection("loyaltyTransactions").doc(transactionId);
+    if(!confirm(`Award 100 points to ${uid} for project ${projectRef}?`))return;
+    button.disabled=true;button.textContent="Processing...";
     try {
-      await db.runTransaction(async transaction => {
-        const existing = await transaction.get(transactionRef);
-        if (existing.exists) {
-          throw new Error("This project has already received a points award.");
-        }
-
-        const accountSnapshot = await transaction.get(accountRef);
-        const account = accountSnapshot.exists ? accountSnapshot.data() : {};
-
-        transaction.set(accountRef, {
-          pointsBalance: Math.max(0, Number(account.pointsBalance) || 0) + 100,
-          lifetimePoints: Math.max(0, Number(account.lifetimePoints) || 0) + 100,
-          completedProjects: Math.max(0, Number(account.completedProjects) || 0) + 1,
-          updatedAt: timestamp()
-        }, { merge: true });
-
-        transaction.set(transactionRef, {
-          userUid: uid,
-          points: 100,
-          type: "project_completion_award",
-          description: "100 points for verified completed and paid project",
-          projectReference: projectRef,
-          createdAt: timestamp(),
-          createdBy: auth.currentUser.uid
-        });
+      await db.runTransaction(async transaction=>{
+        const existing=await transaction.get(transactionRef);if(existing.exists)throw new Error("This project has already received a points award.");
+        const accountSnapshot=await transaction.get(accountRef),account=accountSnapshot.exists?accountSnapshot.data():{};
+        transaction.set(accountRef,{
+          pointsBalance:Math.max(0,Number(account.pointsBalance)||0)+100,
+          lifetimePoints:Math.max(0,Number(account.lifetimePoints)||0)+100,
+          completedProjects:Math.max(0,Number(account.completedProjects)||0)+1,
+          updatedAt:timestamp()
+        },{merge:true});
+        transaction.set(transactionRef,{userUid:uid,points:100,type:"project_completion_award",description:"100 points for verified completed and paid project",projectReference:projectRef,createdAt:timestamp(),createdBy:auth.currentUser.uid});
       });
-
-      showMessage("loyaltyMessage", "100 points awarded and recorded.");
-      $("awardPointsForm").reset();
-      await loadLoyaltyAccounts();
-    } catch (error) {
-      console.error(error);
-      showMessage("loyaltyMessage", error.message || "Could not award points.", true);
-    } finally {
-      button.disabled = false;
-      button.textContent = "Award 100 points";
-    }
+      showMessage("loyaltyMessage","100 points awarded and recorded.");$("awardPointsForm").reset();await loadLoyaltyAccounts();
+    } catch(error){console.error(error);showMessage("loyaltyMessage",error.message||"Could not award points.",true);}
+    finally{button.disabled=false;button.textContent="Award 100 points";}
   }
 
   async function loadLoyaltyAccounts() {
-    const rows = $("loyaltyRows");
-    if (!rows) return;
-
-    rows.innerHTML = `<tr><td colspan="4">Loading accounts...</td></tr>`;
-
+    const rows=$("loyaltyRows");if(!rows)return;rows.innerHTML=`<tr><td colspan="4">Loading accounts...</td></tr>`;
     try {
-      const snapshot = await db.collection("loyaltyAccounts").get();
-
-      if (snapshot.empty) {
-        rows.innerHTML = `<tr><td colspan="4">No loyalty accounts found.</td></tr>`;
-        return;
-      }
-
-      const accounts = snapshot.docs.map(doc => ({
-        uid: doc.id, ...doc.data()
-      }));
-
-      accounts.sort((a, b) =>
-        (Number(b.pointsBalance) || 0) - (Number(a.pointsBalance) || 0)
-      );
-
-      rows.innerHTML = accounts.map(account => `
-        <tr>
-          <td>${escapeHTML(account.uid)}</td>
-          <td>${(Number(account.pointsBalance) || 0).toLocaleString()}</td>
-          <td>${(Number(account.lifetimePoints) || 0).toLocaleString()}</td>
-          <td>${(Number(account.completedProjects) || 0).toLocaleString()}</td>
-        </tr>
-      `).join("");
-    } catch (error) {
-      console.error(error);
-      rows.innerHTML = `<tr><td colspan="4">Unable to load accounts.</td></tr>`;
-    }
+      const snapshot=await db.collection("loyaltyAccounts").get();
+      if(snapshot.empty){rows.innerHTML=`<tr><td colspan="4">No loyalty accounts found.</td></tr>`;return;}
+      const accounts=snapshot.docs.map(doc=>({uid:doc.id,...doc.data()}));
+      accounts.sort((a,b)=>(Number(b.pointsBalance)||0)-(Number(a.pointsBalance)||0));
+      rows.innerHTML=accounts.map(account=>`<tr><td>${escapeHTML(account.uid)}</td><td>${(Number(account.pointsBalance)||0).toLocaleString()}</td><td>${(Number(account.lifetimePoints)||0).toLocaleString()}</td><td>${(Number(account.completedProjects)||0).toLocaleString()}</td></tr>`).join("");
+    } catch(error){console.error(error);rows.innerHTML=`<tr><td colspan="4">Unable to load accounts.</td></tr>`;}
   }
 
-  // --------------------------------------------------
   // PAXORA STORE
-  // --------------------------------------------------
-
+  // Public product details and private download references are saved separately.
   function storeMarkup() {
-    const section = $("module-store");
-    if (!section) return;
-
-    section.innerHTML = `
-      <div class="module-intro">
-        <h2>PAXORA Store</h2>
-        <p>Create and manage the digital products sold through PAXORA.</p>
-      </div>
-
+    const section=$("module-store");if(!section)return;
+    section.innerHTML=`
+      <div class="module-intro"><h2>PAXORA Store</h2><p>Create and manage the digital products sold through PAXORA.</p></div>
       <div class="admin-tools">
         <div class="admin-tools-panel">
           <h3>Add a digital product</h3>
-          <p>
-            Add the product details and a private file reference.
-            Do not paste a public download URL here.
-          </p>
+          <p>Product details are stored separately from private download references. Do not paste a public download URL here.</p>
           <div id="storeMessage" class="message"></div>
-
           <form id="storeProductForm" class="admin-tools-form">
             <div class="store-form-grid">
-              <label>Product name
-                <input id="storeTitle" required maxlength="120"
-                  placeholder="e.g. Business Starter Blueprint">
-              </label>
-
-              <label>Category
-                <select id="storeCategory" required>
-                  <option value="">Choose category</option>
-                  <option value="Business Resources">Business Resources</option>
-                  <option value="Marketing Resources">Marketing Resources</option>
-                  <option value="Productivity Tools">Productivity Tools</option>
-                  <option value="Design Resources">Design Resources</option>
-                </select>
-              </label>
-
-              <label>Price in NGN
-                <input id="storePrice" type="number" required min="1" step="1"
-                  placeholder="2500">
-              </label>
-
-              <label>Price in USD (optional)
-                <input id="storeUsdPrice" type="number" min="0" step="0.01"
-                  placeholder="3.99">
-              </label>
-
-              <label class="full">Product description
-                <textarea id="storeDescription" required maxlength="2000"
-                  placeholder="Describe what the customer receives..."></textarea>
-              </label>
-
-              <label class="full">Private file reference (optional)
-                <input id="storeFileRef" maxlength="500"
-                  placeholder="Example: products/business-starter.pdf">
-              </label>
+              <label>Product name<input id="storeTitle" required maxlength="120" placeholder="e.g. Business Starter Blueprint"></label>
+              <label>Category<select id="storeCategory" required><option value="">Choose category</option><option value="Business Resources">Business Resources</option><option value="Marketing Resources">Marketing Resources</option><option value="Productivity Tools">Productivity Tools</option><option value="Design Resources">Design Resources</option></select></label>
+              <label>Price in NGN<input id="storePrice" type="number" required min="1" step="1" placeholder="2500"></label>
+              <label>Price in USD (optional)<input id="storeUsdPrice" type="number" min="0" step="0.01" placeholder="3.99"></label>
+              <label class="full">Product description<textarea id="storeDescription" required maxlength="2000" placeholder="Describe what the customer receives..."></textarea></label>
+              <label class="full">Private file reference (optional)<input id="storeFileRef" maxlength="500" placeholder="Example: products/business-starter.pdf"></label>
             </div>
-
             <button type="submit" id="saveStoreProduct">Save product as draft</button>
           </form>
         </div>
-
         <div class="admin-tools-panel">
-          <div class="toolbar">
-            <div>
-              <h3>Store catalogue</h3>
-              <p>Review, publish, unpublish or delete products.</p>
-            </div>
-            <button id="refreshStore">Refresh products</button>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead><tr>
-                <th>Product</th><th>Category</th><th>Price</th>
-                <th>Status</th><th>Created</th><th>Actions</th>
-              </tr></thead>
-              <tbody id="storeProductRows">
-                <tr><td colspan="6">Loading products...</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <div class="toolbar"><div><h3>Store catalogue</h3><p>Review, publish, unpublish or delete products.</p></div><button id="refreshStore">Refresh products</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead><tbody id="storeProductRows"><tr><td colspan="6">Loading products...</td></tr></tbody></table></div>
         </div>
-      </div>
-    `;
-
-    $("storeProductForm").addEventListener("submit", saveStoreProduct);
-    $("refreshStore").addEventListener("click", loadStoreProducts);
-    $("storeProductRows").addEventListener("click", handleStoreAction);
-
+      </div>`;
+    $("storeProductForm").addEventListener("submit",saveStoreProduct);
+    $("refreshStore").addEventListener("click",loadStoreProducts);
+    $("storeProductRows").addEventListener("click",handleStoreAction);
     loadStoreProducts();
   }
 
   async function saveStoreProduct(event) {
     event.preventDefault();
-
-    const button = $("saveStoreProduct");
-    const title = $("storeTitle").value.trim();
-    const category = $("storeCategory").value;
-    const description = $("storeDescription").value.trim();
-    const price = Number($("storePrice").value);
-    const usdValue = $("storeUsdPrice").value.trim();
-    const fileRef = $("storeFileRef").value.trim();
-
-    if (!title || !category || !description || !Number.isFinite(price) || price <= 0) {
-      showMessage("storeMessage", "Enter a valid name, category, description and NGN price.", true);
-      return;
-    }
-
-    if (usdValue && (!Number.isFinite(Number(usdValue)) || Number(usdValue) < 0)) {
-      showMessage("storeMessage", "Enter a valid USD price or leave it empty.", true);
-      return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Saving...";
-
+    const button=$("saveStoreProduct"),title=$("storeTitle").value.trim(),category=$("storeCategory").value;
+    const description=$("storeDescription").value.trim(),price=Number($("storePrice").value);
+    const usdValue=$("storeUsdPrice").value.trim(),fileRef=$("storeFileRef").value.trim();
+    if(!title||!category||!description||!Number.isFinite(price)||price<=0){showMessage("storeMessage","Enter a valid name, category, description and NGN price.",true);return;}
+    if(usdValue&&(!Number.isFinite(Number(usdValue))||Number(usdValue)<0)){showMessage("storeMessage","Enter a valid USD price or leave it empty.",true);return;}
+    button.disabled=true;button.textContent="Saving...";
     try {
-      await db.collection("storeProducts").add({
-        title,
-        category,
-        description,
-        priceNGN: price,
-        priceUSD: usdValue ? Number(usdValue) : null,
-        fileRef: fileRef || null,
-        status: "draft",
-        createdAt: timestamp(),
-        updatedAt: timestamp(),
-        createdBy: auth.currentUser.uid
-      });
-
+      const productRef=db.collection("storeProducts").doc();
+      const batch=db.batch();
+      const publicProduct={
+        title,category,description,priceNGN:price,priceUSD:usdValue?Number(usdValue):null,
+        hasPrivateFile:Boolean(fileRef),status:"draft",
+        createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+        updatedAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:auth.currentUser.uid
+      };
+      batch.set(productRef,publicProduct);
+      if(fileRef){
+        const privateFileRef=db.collection("storeProductFiles").doc(productRef.id);
+        batch.set(privateFileRef,{
+          productId:productRef.id,fileRef,
+          createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
+          createdBy:auth.currentUser.uid
+        });
+      }
+      await batch.commit();
       $("storeProductForm").reset();
-      showMessage("storeMessage", "Product saved as a draft.");
+      showMessage("storeMessage","Product saved as a draft. Its private file reference is stored in the admin-only collection.");
       await loadStoreProducts();
-    } catch (error) {
-      console.error(error);
-      showMessage("storeMessage", error.message || "Could not save product.", true);
-    } finally {
-      button.disabled = false;
-      button.textContent = "Save product as draft";
-    }
+    } catch(error){console.error(error);showMessage("storeMessage",error.message||"Could not save product.",true);}
+    finally{button.disabled=false;button.textContent="Save product as draft";}
   }
 
   async function loadStoreProducts() {
-    const rows = $("storeProductRows");
-    if (!rows) return;
-
-    rows.innerHTML = `<tr><td colspan="6">Loading products...</td></tr>`;
-
+    const rows=$("storeProductRows");if(!rows)return;rows.innerHTML=`<tr><td colspan="6">Loading products...</td></tr>`;
     try {
-      const snapshot = await db.collection("storeProducts").get();
-      const products = snapshot.docs.map(doc => ({
-        id: doc.id, ...doc.data()
-      }));
-
-      products.sort((a, b) =>
-        (b.createdAt?.toMillis?.() || 0) -
-        (a.createdAt?.toMillis?.() || 0)
-      );
-
-      if (!products.length) {
-        rows.innerHTML = `<tr><td colspan="6">No products added yet.</td></tr>`;
-        return;
-      }
-
-      rows.innerHTML = products.map(product => {
-        const status = product.status || "draft";
-        const toggleAction = status === "published" ? "draft" : "published";
-        const toggleLabel = status === "published" ? "Unpublish" : "Publish";
-
-        return `
-          <tr>
-            <td>
-              <strong>${escapeHTML(product.title || "Untitled product")}</strong><br>
-              <span class="muted">${escapeHTML(product.id)}</span>
-            </td>
-            <td>${escapeHTML(product.category || "—")}</td>
-            <td>₦${(Number(product.priceNGN) || 0).toLocaleString("en-NG")}</td>
-            <td><span class="status-pill">${escapeHTML(status)}</span></td>
-            <td>${escapeHTML(dateText(product.createdAt))}</td>
-            <td>
-              <div class="actions">
-                <button class="success"
-                  data-store-action="${toggleAction}"
-                  data-id="${escapeHTML(product.id)}">${toggleLabel}</button>
-                <button class="danger"
-                  data-store-action="delete"
-                  data-id="${escapeHTML(product.id)}">Delete</button>
-              </div>
-            </td>
-          </tr>
-        `;
+      const snapshot=await db.collection("storeProducts").get();
+      const products=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
+      products.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+      if(!products.length){rows.innerHTML=`<tr><td colspan="6">No products added yet.</td></tr>`;return;}
+      rows.innerHTML=products.map(product=>{
+        const status=product.status||"draft",toggleAction=status==="published"?"draft":"published",toggleLabel=status==="published"?"Unpublish":"Publish";
+        return `<tr><td><strong>${escapeHTML(product.title||"Untitled product")}</strong><br><span class="muted">${escapeHTML(product.id)}</span>${product.hasPrivateFile?`<br><span class="muted">Private file attached</span>`:""}</td>
+          <td>${escapeHTML(product.category||"—")}</td><td>₦${(Number(product.priceNGN)||0).toLocaleString("en-NG")}</td>
+          <td><span class="status-pill">${escapeHTML(status)}</span></td><td>${escapeHTML(dateText(product.createdAt))}</td>
+          <td><div class="actions"><button class="success" data-store-action="${toggleAction}" data-id="${escapeHTML(product.id)}">${toggleLabel}</button><button class="danger" data-store-action="delete" data-id="${escapeHTML(product.id)}">Delete</button></div></td></tr>`;
       }).join("");
-
-      showMessage("storeMessage", `${products.length} product(s) loaded.`);
-    } catch (error) {
-      console.error(error);
-      rows.innerHTML = `<tr><td colspan="6">Unable to load products.</td></tr>`;
-      showMessage("storeMessage", error.message || "Could not load products.", true);
-    }
+      showMessage("storeMessage",`${products.length} product(s) loaded.`);
+    } catch(error){console.error(error);rows.innerHTML=`<tr><td colspan="6">Unable to load products.</td></tr>`;showMessage("storeMessage",error.message||"Could not load products.",true);}
   }
 
   async function handleStoreAction(event) {
-    const button = event.target.closest("[data-store-action]");
-    if (!button) return;
-
-    const id = button.dataset.id;
-    const action = button.dataset.storeAction;
-
-    if (!id || !["published", "draft", "delete"].includes(action)) return;
-
-    if (action === "delete") {
-      if (!confirm("Permanently delete this product record?")) return;
-    } else {
-      const label = action === "published" ? "publish" : "unpublish";
-      if (!confirm(`Are you sure you want to ${label} this product?`)) return;
-    }
-
-    button.disabled = true;
-
+    const button=event.target.closest("[data-store-action]");if(!button)return;
+    const id=button.dataset.id,action=button.dataset.storeAction;
+    if(!id||!["published","draft","delete"].includes(action))return;
+    if(action==="delete"){
+      if(!confirm("Permanently delete this product and its private file reference? The actual stored file will not be deleted."))return;
+    } else if(!confirm(`Are you sure you want to ${action==="published"?"publish":"unpublish"} this product?`))return;
+    button.disabled=true;
     try {
-      const productRef = db.collection("storeProducts").doc(id);
-
-      if (action === "delete") {
-        await productRef.delete();
-        showMessage("storeMessage", "Product record deleted.");
+      const productRef=db.collection("storeProducts").doc(id);
+      if(action==="delete"){
+        const batch=db.batch();
+        batch.delete(productRef);
+        batch.delete(db.collection("storeProductFiles").doc(id));
+        await batch.commit();
+        showMessage("storeMessage","Product record and private file reference deleted. The actual file, if uploaded, remains in storage.");
       } else {
-        await productRef.update({
-          status: action,
-          updatedAt: timestamp(),
-          updatedBy: auth.currentUser.uid
-        });
-        showMessage("storeMessage", `Product ${action === "published" ? "published" : "unpublished"}.`);
+        await productRef.update({status:action,updatedAt:timestamp(),updatedBy:auth.currentUser.uid});
+        showMessage("storeMessage",`Product ${action==="published"?"published":"unpublished"}.`);
       }
-
       await loadStoreProducts();
-    } catch (error) {
-      console.error(error);
-      showMessage("storeMessage", error.message || "Could not update product.", true);
-      button.disabled = false;
-    }
+    } catch(error){console.error(error);showMessage("storeMessage",error.message||"Could not update product.",true);button.disabled=false;}
   }
 
-  // --------------------------------------------------
-  // INITIALIZE ADMIN TOOLS
-  // --------------------------------------------------
-
   function initialize() {
-    if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) return;
-
+    if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
     addStyles();
-
     projectsMarkup();
     referralMarkup();
     loyaltyMarkup();
     storeMarkup();
   }
 
-  auth.onAuthStateChanged(user => {
-    if (!user || user.uid !== ADMIN_UID) return;
+  auth.onAuthStateChanged(user=>{
+    if(!user||user.uid!==ADMIN_UID)return;
     initialize();
   });
-
 })();
