@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08121e">
+<title>Loyalty Rewards | PAXORA</title>
+
+<style>
+:root{
+ --bg:#08121e;--surface:#0d1b29;--accent:#53d6c2;
+ --white:#f5f8fb;--muted:#9aaab8;--border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;color:var(--white);
+ background:radial-gradient(circle at 10% 5%,rgba(83,214,194,.12),transparent 30%),
+ radial-gradient(circle at 90% 30%,rgba(22,143,145,.12),transparent 30%),var(--bg);
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1100px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(8,18,30,.82);border-bottom:1px solid var(--border);backdrop-filter:blur(22px)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-size:24px;font-weight:900;letter-spacing:2px}
+.brand span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:22px;font-size:13px;color:var(--muted)}
+.nav-links a:hover{color:var(--accent)}
+.logout{padding:9px 16px;border:1px solid var(--border);border-radius:30px;color:white;background:#ffffff08;cursor:pointer}
+main{padding:55px 0 80px}
+.hero{margin-bottom:32px}
+.eyebrow{display:inline-block;padding:7px 13px;margin-bottom:17px;border:1px solid rgba(83,214,194,.25);border-radius:30px;background:rgba(83,214,194,.07);color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:clamp(32px,6vw,53px);line-height:1.12;letter-spacing:-1.5px}
+h1 span{color:var(--accent)}
+.hero p{max-width:650px;margin-top:15px;color:var(--muted);font-size:15px}
+.panel{padding:27px;border:1px solid var(--border);border-radius:23px;background:linear-gradient(145deg,#ffffff10,#ffffff04);box-shadow:inset 0 1px #ffffff12,0 18px 45px #0002;backdrop-filter:blur(20px)}
+.balance-panel{position:relative;overflow:hidden;background:radial-gradient(circle at 90% 10%,rgba(83,214,194,.18),transparent 38%),linear-gradient(145deg,#102b37,#0d1b29);border-color:rgba(83,214,194,.22)}
+.balance-label{color:#b8c8d1;font-size:13px}
+.balance-number{margin:9px 0 4px;font-size:clamp(43px,9vw,68px);font-weight:900;letter-spacing:-2px}
+.balance-number small{font-size:17px;letter-spacing:0;color:var(--accent)}
+.balance-note{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:18px 0 28px}
+.stat{padding:20px;border:1px solid var(--border);border-radius:17px;background:#ffffff06}
+.stat strong{display:block;font-size:27px;color:var(--accent)}
+.stat span{font-size:12px;color:var(--muted)}
+.reward-panel{margin:22px 0;border-color:rgba(83,214,194,.25);background:linear-gradient(130deg,rgba(83,214,194,.12),rgba(255,255,255,.025))}
+.reward-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.reward-panel h2{font-size:22px}
+.reward-panel p{margin-top:7px;color:var(--muted);font-size:13px}
+.reward-number{font-size:36px;font-weight:900;color:var(--accent)}
+.progress-track{height:11px;margin:20px 0 9px;border-radius:20px;background:#ffffff12;overflow:hidden}
+.progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#168f91,#53d6c2);transition:width .4s ease}
+.progress-caption{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}
+.reward-status{margin-top:15px;color:var(--accent);font-size:13px;font-weight:700}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.section-heading h2{font-size:20px}
+.section-heading p{font-size:12px;color:var(--muted)}
+.transaction-list{display:grid;gap:11px}
+.transaction{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;border:1px solid var(--border);border-radius:15px;background:#ffffff05}
+.transaction-left{display:flex;align-items:center;gap:13px;min-width:0}
+.transaction-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;color:var(--accent);background:rgba(83,214,194,.1);font-size:19px}
+.transaction-info{min-width:0}
+.transaction-info strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.transaction-info small{display:block;color:var(--muted);font-size:11px}
+.points{font-size:14px;font-weight:900;white-space:nowrap;color:var(--accent)}
+.points.negative{color:#ff9b9b}
+.empty{padding:30px 15px;text-align:center;border:1px dashed #ffffff20;border-radius:15px;color:var(--muted);font-size:13px}
+.empty-icon{font-size:28px;margin-bottom:8px}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:17px}
+.how-card{padding:20px;border:1px solid var(--border);border-radius:16px;background:#ffffff05}
+.how-card b{display:block;color:var(--accent);font-size:21px;margin-bottom:8px}
+.how-card h3{font-size:14px;margin-bottom:6px}
+.how-card p{font-size:12px;color:var(--muted)}
+.notice{margin-top:20px;padding:16px;border:1px solid rgba(244,207,138,.2);border-radius:13px;background:rgba(244,207,138,.045);color:#e5d1aa;font-size:12px}
+#status{display:none;margin:0 0 18px;padding:13px 15px;border:1px solid rgba(83,214,194,.2);border-radius:12px;background:rgba(83,214,194,.08);color:#bcece4;font-size:12px;overflow-wrap:anywhere}
+#status.error{border-color:rgba(255,110,110,.25);color:#ffb6b6;background:rgba(255,80,80,.07)}
+.login-gate{max-width:570px;margin:30px auto;text-align:center}
+.login-gate p{margin:12px 0 20px;color:var(--muted);font-size:14px}
+.primary-btn{display:inline-flex;justify-content:center;align-items:center;padding:13px 23px;border:1px solid #53d6c280;border-radius:30px;background:linear-gradient(135deg,#67e2cf,#43c9b5);color:#07151e;font-weight:900;font-size:13px}
+footer{padding:27px 0;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:650px){
+ .nav{min-height:65px}.nav-links{gap:12px;font-size:11px}.nav-links a:first-child{display:none}
+ main{padding:38px 0 60px}.panel{padding:21px}
+ .stats{grid-template-columns:1fr;gap:10px}
+ .stat{display:flex;justify-content:space-between;align-items:center}
+ .stat strong{font-size:23px}.how-grid{grid-template-columns:1fr}
+ .transaction{padding:13px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="container nav">
+  <a class="brand" href="index.html">PAX<span>ORA</span></a>
+  <nav class="nav-links">
+   <a href="index.html">Home</a>
+   <a href="rewards.html">Referrals</a>
+   <a href="contact.html">Contact</a>
+  </nav>
+  <button class="logout" id="logoutButton" hidden>Sign out</button>
+ </div>
+</header>
+
+<main class="container">
+ <section class="hero">
+  <div class="eyebrow">PAXORA Loyalty Programme</div>
+  <h1>Your loyalty.<br><span>Your free service.</span></h1>
+  <p>
+   Work with PAXORA, earn loyalty points and unlock a free service
+   of your choice when your balance reaches 1,000 points.
+  </p>
+ </section>
+
+ <div id="status"></div>
+
+ <section class="login-gate panel" id="loginGate" hidden>
+  <div class="eyebrow">Member access</div>
+  <h2>Sign in to view your points</h2>
+  <p>Your PAXORA loyalty balance and points history are available through your verified member account.</p>
+  <a class="primary-btn" href="auth.html">Sign in to PAXORA</a>
+ </section>
+
+ <div id="memberArea" hidden>
+  <section class="panel balance-panel">
+   <div class="balance-label">Your available loyalty points</div>
+   <div class="balance-number"><span id="pointsBalance">0</span> <small>PTS</small></div>
+   <div class="balance-note"><span id="memberEmail"></span></div>
+  </section>
+
+  <section class="stats">
+   <div class="stat"><strong id="lifetimePoints">0</strong><span>Lifetime points earned</span></div>
+   <div class="stat"><strong id="completedProjects">0</strong><span>Completed projects</span></div>
+   <div class="stat"><strong>1,000</strong><span>Points needed for a free service</span></div>
+  </section>
+
+  <section class="panel reward-panel">
+   <div class="reward-top">
+    <div>
+     <div class="eyebrow">Your next reward</div>
+     <h2>Unlock a free PAXORA service</h2>
+     <p>Choose any eligible PAXORA service when you reach 1,000 redeemable points.</p>
+    </div>
+    <div class="reward-number">1,000 PTS</div>
+   </div>
+
+   <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+   </div>
+   <div class="progress-caption">
+    <span id="progressCurrent">0 points earned towards your reward</span>
+    <span>1,000 points</span>
+   </div>
+   <div class="reward-status" id="rewardStatus">
+    Keep going. Your free service is waiting!
+   </div>
+  </section>
+
+  <section class="panel">
+   <div class="section-heading">
+    <div>
+     <h2>Points activity</h2>
+     <p>Your latest loyalty transactions</p>
+    </div>
+   </div>
+   <div class="transaction-list" id="transactionList">
+    <div class="empty"><div class="empty-icon">✦</div>Your points activity will appear here.</div>
+   </div>
+  </section>
+
+  <section style="margin-top:28px">
+   <div class="section-heading">
+    <div>
+     <h2>How to earn your free service</h2>
+     <p>Simple, transparent loyalty rewards.</p>
+    </div>
+   </div>
+
+   <div class="how-grid">
+    <article class="how-card">
+     <b>01</b>
+     <h3>Start a project</h3>
+     <p>Choose a PAXORA service and submit your project enquiry.</p>
+    </article>
+    <article class="how-card">
+     <b>02</b>
+     <h3>Complete and pay</h3>
+     <p>Your project must be completed and its payment confirmed by PAXORA.</p>
+    </article>
+    <article class="how-card">
+     <b>03</b>
+     <h3>Earn 100 points</h3>
+     <p>Once verified, 100 points will be credited to your account. Reach 1,000 points to unlock one free service of your choice.</p>
+    </article>
+   </div>
+
+   <div class="notice">
+    Points are not awarded for enquiries, unpaid projects, cancelled
+    projects or incomplete work. Each qualifying project must be
+    verified by PAXORA. A free service can only be claimed after
+    PAXORA confirms your eligibility. Redeeming a reward uses 1,000
+    points from your available balance; lifetime points remain recorded.
+   </div>
+  </section>
+ </div>
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <a class="brand" href="index.html">PAX<span>ORA</span></a>
+  <span>© <span id="year"></span> PAXORA. All rights reserved.</span>
+  <a href="contact.html">Contact PAXORA</a>
+ </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig={
+ apiKey:"AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",
+ authDomain:"paxora-1.firebaseapp.com",
+ databaseURL:"https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",
+ projectId:"paxora-1",
+ storageBucket:"paxora-1.firebasestorage.app",
+ messagingSenderId:"830462568125",
+ appId:"1:830462568125:web:607adb12a531b51157b9d4",
+ measurementId:"G-8VJ9B49G2G"
+};
+
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+
+const auth=firebase.auth();
+const db=firebase.firestore();
+const $=id=>document.getElementById(id);
+const REWARD_TARGET=1000;
+let unsubscribeTransactions=null;
+
+$("year").textContent=new Date().getFullYear();
+
+function showStatus(message,error=false){
+ const box=$("status");
+ box.textContent=message;
+ box.className=error?"error":"";
+ box.style.display="block";
+}
+function hideStatus(){$("status").style.display="none"}
+
+function safeNumber(value){
+ const number=Number(value);
+ return Number.isFinite(number)&&number>=0?number:0;
+}
+
+function formatDate(value){
+ if(!value)return "Date unavailable";
+ const date=value.toDate?value.toDate():new Date(value);
+ if(Number.isNaN(date.getTime()))return "Date unavailable";
+ return date.toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"});
+}
+
+function escapeText(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+}
+
+function updateRewardProgress(balance){
+ const points=safeNumber(balance);
+ const progress=Math.min((points/REWARD_TARGET)*100,100);
+ $("progressFill").style.width=progress+"%";
+
+ $("progressCurrent").textContent=
+  Math.min(points,REWARD_TARGET).toLocaleString()+
+  " / 1,000 points";
+
+ if(points>=REWARD_TARGET){
+  $("rewardStatus").textContent=
+   "You have reached 1,000 points! Contact PAXORA to claim your free service.";
+ }else{
+  $("rewardStatus").textContent=
+   (REWARD_TARGET-points).toLocaleString()+
+   " more points until you unlock your free service.";
+ }
+}
+
+async function loadLoyaltyAccount(user){
+ try{
+  const account=await db.collection("loyaltyAccounts").doc(user.uid).get();
+
+  if(!account.exists){
+   $("pointsBalance").textContent="0";
+   $("lifetimePoints").textContent="0";
+   $("completedProjects").textContent="0";
+   updateRewardProgress(0);
+   showStatus("Your loyalty account is ready, but no verified project points have been recorded yet.");
+   return;
+  }
+
+  const data=account.data();
+  const balance=safeNumber(data.pointsBalance);
+
+  $("pointsBalance").textContent=balance.toLocaleString();
+  $("lifetimePoints").textContent=safeNumber(data.lifetimePoints).toLocaleString();
+  $("completedProjects").textContent=safeNumber(data.completedProjects).toLocaleString();
+  updateRewardProgress(balance);
+
+ }catch(error){
+  console.error("PAXORA loyalty account error:",error);
+  if(error.code==="permission-denied"){
+   showStatus("Loyalty account permissions are not configured yet. Please contact PAXORA support.",true);
+  }else{
+   showStatus("We could not load your loyalty account. Please refresh and try again.",true);
+  }
+ }
+}
+
+function renderTransactions(records){
+ const list=$("transactionList");
+
+ if(!records.length){
+  list.innerHTML=`
+   <div class="empty">
+    <div class="empty-icon">✦</div>
+    No loyalty transactions yet. Your points history will appear here
+    after your first qualifying project.
+   </div>`;
+  return;
+ }
+
+ list.innerHTML=records.map(record=>{
+  const data=record.data||{};
+  const points=Number(data.points)||0;
+  const positive=points>=0;
+  const description=escapeText(data.description||"Loyalty points transaction");
+
+  return `
+   <article class="transaction">
+    <div class="transaction-left">
+     <div class="transaction-icon">${positive?"✦":"↘"}</div>
+     <div class="transaction-info">
+      <strong>${description}</strong>
+      <small>${formatDate(data.createdAt)}</small>
+     </div>
+    </div>
+    <div class="points ${positive?"":"negative"}">
+     ${positive?"+":""}${points.toLocaleString()} pts
+    </div>
+   </article>`;
+ }).join("");
+}
+
+function watchTransactions(user){
+ if(unsubscribeTransactions)unsubscribeTransactions();
+
+ unsubscribeTransactions=db.collection("loyaltyTransactions")
+  .where("userUid","==",user.uid)
+  .onSnapshot(snapshot=>{
+   const records=snapshot.docs.map(doc=>({id:doc.id,data:doc.data()}));
+   records.sort((a,b)=>{
+    const first=a.data.createdAt?.toMillis?.()||0;
+    const second=b.data.createdAt?.toMillis?.()||0;
+    return second-first;
+   });
+   renderTransactions(records.slice(0,30));
+  },error=>{
+   console.error("PAXORA loyalty history error:",error);
+   $("transactionList").innerHTML=
+    '<div class="empty">Your points history is temporarily unavailable.</div>';
+
+   if(error.code==="permission-denied"){
+    showStatus("Loyalty history permissions are not configured yet. Your points have not been changed.",true);
+   }
+  });
+}
+
+auth.onAuthStateChanged(async user=>{
+ hideStatus();
+
+ if(!user||!user.emailVerified){
+  if(unsubscribeTransactions){
+   unsubscribeTransactions();
+   unsubscribeTransactions=null;
+  }
+  $("memberArea").hidden=true;
+  $("loginGate").hidden=false;
+  $("logoutButton").hidden=true;
+  return;
+ }
+
+ $("loginGate").hidden=true;
+ $("memberArea").hidden=false;
+ $("logoutButton").hidden=false;
+ $("memberEmail").textContent=user.email||"Verified PAXORA member";
+
+ await loadLoyaltyAccount(user);
+ watchTransactions(user);
+});
+
+$("logoutButton").addEventListener("click",async()=>{
+ try{
+  await auth.signOut();
+  location.href="auth.html";
+ }catch(error){
+  showStatus("We could not sign you out. Please try again.",true);
+ }
+});
+</script>
+</body>
+</html>
