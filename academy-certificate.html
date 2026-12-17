@@ -1,0 +1,958 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Certificates | PAXORA Academy</title>
+  <meta name="theme-color" content="#111827">
+
+  <style>
+    :root {
+      --orange: #f97316;
+      --dark: #111827;
+      --text: #374151;
+      --muted: #6b7280;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --border: #e5e7eb;
+      --green: #16a34a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: var(--dark);
+      color: white;
+      padding: 25px 18px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .brand span {
+      color: var(--orange);
+    }
+
+    .academy-label {
+      font-size: 11px;
+      color: #9ca3af;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 8px 0 35px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 13px;
+      color: #d1d5db;
+      border-radius: 10px;
+      margin-bottom: 7px;
+      font-size: 14px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(249, 115, 22, .16);
+      color: #fb923c;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid #374151;
+    }
+
+    .user-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      background: var(--orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .user-mini strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .user-mini small {
+      color: #9ca3af;
+      font-size: 11px;
+    }
+
+    .logout {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #374151;
+      border-radius: 9px;
+      background: transparent;
+      color: white;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 35px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .topbar h1 {
+      color: var(--dark);
+      font-size: 27px;
+      letter-spacing: -1px;
+    }
+
+    .topbar p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 7px;
+    }
+
+    .browse-btn {
+      background: var(--orange);
+      color: white;
+      padding: 12px 17px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .intro {
+      background: linear-gradient(120deg, #111827, #263449);
+      color: white;
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+
+    .intro small {
+      color: #fb923c;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+    }
+
+    .intro h2 {
+      font-size: 25px;
+      margin: 12px 0;
+    }
+
+    .intro p {
+      color: #d1d5db;
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 550px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .stat {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 22px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--dark);
+      font-size: 29px;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section-title {
+      color: var(--dark);
+      font-size: 21px;
+      margin-bottom: 20px;
+    }
+
+    .certificate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .certificate-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 20px;
+    }
+
+    .certificate-preview {
+      background: #fffdf7;
+      border: 3px double #d6a84f;
+      padding: 25px 15px;
+      text-align: center;
+      margin-bottom: 20px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .certificate-preview .logo {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--dark);
+      letter-spacing: -1px;
+    }
+
+    .certificate-preview .logo span {
+      color: var(--orange);
+    }
+
+    .certificate-preview small {
+      color: #a07822;
+      font-size: 9px;
+      letter-spacing: 2px;
+      margin-top: 12px;
+    }
+
+    .certificate-preview h3 {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      color: #9a7628;
+      margin: 12px 0;
+    }
+
+    .certificate-preview p {
+      font-size: 11px;
+      color: #6b7280;
+      line-height: 1.6;
+    }
+
+    .certificate-card h3 {
+      color: var(--dark);
+      font-size: 16px;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .certificate-card .date {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+
+    .print-btn {
+      width: 100%;
+      background: var(--dark);
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .print-btn:hover {
+      background: var(--orange);
+    }
+
+    .empty {
+      background: white;
+      border: 1px dashed #d1d5db;
+      border-radius: 15px;
+      padding: 45px 20px;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+
+    .empty .icon {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
+
+    .empty h3 {
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .empty p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 850px) {
+      .certificate-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 18px;
+      }
+
+      .academy-label {
+        margin-bottom: 18px;
+      }
+
+      .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+      }
+
+      .nav-link {
+        white-space: nowrap;
+        margin: 0;
+        padding: 10px 12px;
+      }
+
+      .sidebar-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .user-mini {
+        margin: 0;
+      }
+
+      .logout {
+        width: auto;
+      }
+
+      .main {
+        padding: 22px 15px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .topbar h1 {
+        font-size: 24px;
+      }
+
+      .intro {
+        padding: 23px;
+      }
+
+      .intro h2 {
+        font-size: 22px;
+      }
+
+      .stats {
+        gap: 10px;
+      }
+
+      .stat {
+        padding: 16px;
+      }
+
+      .stat strong {
+        font-size: 24px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .sidebar,
+      .topbar,
+      .intro,
+      .stats,
+      .section-title,
+      .certificate-card,
+      .footer {
+        display: none !important;
+      }
+
+      .layout,
+      .main {
+        display: block;
+        padding: 0;
+        margin: 0;
+      }
+
+      #printCertificate {
+        display: block !important;
+      }
+
+      #printCertificate .certificate-paper {
+        display: flex !important;
+      }
+    }
+
+    #printCertificate {
+      display: none;
+    }
+
+    .certificate-paper {
+      width: 100%;
+      min-height: 95vh;
+      border: 12px double #c6a04c;
+      padding: 50px;
+      background: #fffdf7;
+      text-align: center;
+      flex-direction: column;
+      justify-content: center;
+      color: #1f2937;
+    }
+
+    .certificate-paper .logo {
+      font-size: 35px;
+      font-weight: 900;
+      letter-spacing: -2px;
+    }
+
+    .certificate-paper .logo span {
+      color: var(--orange);
+    }
+
+    .certificate-paper .subtitle {
+      letter-spacing: 4px;
+      color: #a07822;
+      font-size: 12px;
+      margin: 35px 0;
+    }
+
+    .certificate-paper h1 {
+      font-family: Georgia, serif;
+      font-size: 42px;
+      color: #9a7628;
+      margin-bottom: 30px;
+    }
+
+    .certificate-paper .student {
+      font-family: Georgia, serif;
+      font-size: 35px;
+      font-weight: bold;
+      border-bottom: 2px solid #c6a04c;
+      padding-bottom: 12px;
+      margin: 25px auto;
+      max-width: 700px;
+    }
+
+    .certificate-paper .course-name {
+      font-size: 26px;
+      font-weight: bold;
+      margin: 20px auto;
+      max-width: 750px;
+    }
+
+    .certificate-paper p {
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .certificate-signature {
+      margin-top: 60px;
+      display: flex;
+      justify-content: space-around;
+      gap: 30px;
+    }
+
+    .certificate-signature div {
+      min-width: 180px;
+      border-top: 1px solid #9ca3af;
+      padding-top: 12px;
+      font-size: 13px;
+    }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 10mm;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="brand">PAX<span>ORA</span></div>
+      <div class="academy-label">Academy</div>
+
+      <nav>
+        <a href="academy-student.html" class="nav-link">
+          ◈ My Learning
+        </a>
+
+        <a href="academy.html" class="nav-link">
+          ▦ Explore Courses
+        </a>
+
+        <a href="academy-certificate.html" class="nav-link active">
+          ♜ Certificates
+        </a>
+
+        <a href="index.html" class="nav-link">
+          ⌂ Main Website
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="user-mini">
+          <div class="avatar" id="userAvatar">P</div>
+          <div>
+            <strong id="userName">Student</strong>
+            <small>Academy Student</small>
+          </div>
+        </div>
+
+        <button class="logout" id="logoutBtn">Sign Out ↗</button>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <div>
+          <h1>My Certificates 🎓</h1>
+          <p>Your achievements and completed courses.</p>
+        </div>
+
+        <a href="academy.html" class="browse-btn">
+          Explore More Courses
+        </a>
+      </header>
+
+      <section class="intro">
+        <small>YOUR ACHIEVEMENTS</small>
+        <h2>Every achievement deserves recognition.</h2>
+        <p>
+          Complete your courses, celebrate your progress,
+          and print your PAXORA Academy certificates.
+        </p>
+      </section>
+
+      <section class="stats">
+        <div class="stat">
+          <strong id="certificateCount">0</strong>
+          <span>Certificates Earned</span>
+        </div>
+
+        <div class="stat">
+          <strong id="completedCount">0</strong>
+          <span>Completed Courses</span>
+        </div>
+      </section>
+
+      <h2 class="section-title">My Achievements</h2>
+
+      <section class="certificate-grid" id="certificateGrid">
+        <div class="empty">
+          <div class="icon">🎓</div>
+          <h3>Loading certificates...</h3>
+          <p>Please wait while we check your achievements.</p>
+        </div>
+      </section>
+
+      <div id="printCertificate"></div>
+
+      <footer class="footer">
+        © <span id="year"></span> PAXORA Academy. Learn. Build. Grow.
+      </footer>
+
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    import {
+      getFirestore,
+      collection,
+      query,
+      where,
+      getDocs,
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Replace with the exact Firebase config used in academy.html.
+
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_FIREBASE_AUTH_DOMAIN",
+      projectId: "YOUR_FIREBASE_PROJECT_ID",
+      storageBucket: "YOUR_FIREBASE_STORAGE_BUCKET",
+      messagingSenderId: "YOUR_FIREBASE_MESSAGING_SENDER_ID",
+      appId: "YOUR_FIREBASE_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const certificateGrid =
+      document.getElementById("certificateGrid");
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    function escapeHTML(value = "") {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function studentName(user) {
+      return user.displayName ||
+        user.email?.split("@")[0] ||
+        "PAXORA Student";
+    }
+
+    function showStudent(user) {
+      const name = studentName(user);
+
+      document.getElementById("userName").textContent = name;
+
+      document.getElementById("userAvatar").textContent =
+        name.charAt(0).toUpperCase();
+    }
+
+    async function loadCertificates(user) {
+      try {
+        const enrollmentsQuery = query(
+          collection(db, "academyEnrollments"),
+          where("studentUid", "==", user.uid),
+          where("status", "==", "active")
+        );
+
+        const enrollmentsSnapshot =
+          await getDocs(enrollmentsQuery);
+
+        const certificates = [];
+
+        for (const enrollmentDoc of enrollmentsSnapshot.docs) {
+          const enrollment = enrollmentDoc.data();
+          const courseId = enrollment.courseId;
+
+          if (!courseId) continue;
+
+          const courseSnapshot = await getDoc(
+            doc(db, "academyCourses", courseId)
+          );
+
+          if (!courseSnapshot.exists()) continue;
+
+          const course = courseSnapshot.data();
+
+          const progressSnapshot = await getDoc(
+            doc(db, "academyProgress", `${user.uid}_${courseId}`)
+          );
+
+          if (!progressSnapshot.exists()) continue;
+
+          const progress = progressSnapshot.data();
+
+          const lessons = Array.isArray(course.lessons)
+            ? course.lessons
+            : [];
+
+          const completedLessonIds =
+            Array.isArray(progress.completedLessonIds)
+              ? progress.completedLessonIds
+              : [];
+
+          const isCompleted =
+            progress.completed === true ||
+            (
+              lessons.length > 0 &&
+              completedLessonIds.length >= lessons.length
+            );
+
+          if (!isCompleted) continue;
+
+          certificates.push({
+            courseId,
+            title: course.title || "Completed Course",
+            completedAt: progress.completedAt ||
+              progress.updatedAt ||
+              enrollment.createdAt ||
+              null
+          });
+        }
+
+        renderCertificates(user, certificates);
+
+      } catch (error) {
+        console.error("Certificate loading error:", error);
+
+        certificateGrid.innerHTML = `
+          <div class="empty">
+            <div class="icon">⚠️</div>
+            <h3>Unable to load achievements</h3>
+            <p>
+              Please refresh the page or check your connection.
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    function formatDate(value) {
+      if (!value) return "Date not available";
+
+      let date;
+
+      if (typeof value === "string") {
+        date = new Date(value);
+      } else if (value.toDate) {
+        date = value.toDate();
+      } else {
+        date = new Date(value);
+      }
+
+      if (isNaN(date.getTime())) {
+        return "Date not available";
+      }
+
+      return date.toLocaleDateString("en-NG", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function renderCertificates(user, certificates) {
+      document.getElementById("certificateCount").textContent =
+        certificates.length;
+
+      document.getElementById("completedCount").textContent =
+        certificates.length;
+
+      if (!certificates.length) {
+        certificateGrid.innerHTML = `
+          <div class="empty">
+            <div class="icon">🏆</div>
+            <h3>No certificates yet</h3>
+            <p>
+              Finish all lessons in an enrolled course to earn
+              your certificate.
+              Keep learning — your first achievement is waiting!
+            </p>
+            <a href="academy-student.html" class="browse-btn">
+              Continue Learning
+            </a>
+          </div>
+        `;
+
+        return;
+      }
+
+      certificateGrid.innerHTML = certificates.map((certificate, index) => {
+        const title = escapeHTML(certificate.title);
+        const date = escapeHTML(formatDate(certificate.completedAt));
+
+        return `
+          <article class="certificate-card">
+            <div class="certificate-preview">
+              <div class="logo">PAX<span>ORA</span></div>
+              <small>ACADEMY CERTIFICATE</small>
+              <h3>Certificate of Completion</h3>
+              <p>
+                Awarded to ${escapeHTML(studentName(user))}
+                for completing
+              </p>
+              <p><strong>${title}</strong></p>
+            </div>
+
+            <h3>${title}</h3>
+
+            <div class="date">
+              Completed: ${date}
+            </div>
+
+            <button
+              class="print-btn"
+              data-index="${index}"
+            >
+              Print Certificate ↗
+            </button>
+          </article>
+        `;
+      }).join("");
+
+      certificateGrid.querySelectorAll(".print-btn").forEach(button => {
+        button.addEventListener("click", () => {
+          const index = Number(button.dataset.index);
+          printCertificate(user, certificates[index]);
+        });
+      });
+    }
+
+    function printCertificate(user, certificate) {
+      const name = escapeHTML(studentName(user));
+      const title = escapeHTML(certificate.title);
+      const date = escapeHTML(formatDate(certificate.completedAt));
+
+      const certificateId = escapeHTML(
+        `PAX-${user.uid.slice(0, 8).toUpperCase()}-${certificate.courseId}`
+      );
+
+      document.getElementById("printCertificate").innerHTML = `
+        <div class="certificate-paper">
+          <div class="logo">PAX<span>ORA</span></div>
+
+          <div class="subtitle">PAXORA DIGITAL PRESENTS</div>
+
+          <h1>Certificate of Completion</h1>
+
+          <p>This certificate is proudly awarded to</p>
+
+          <div class="student">${name}</div>
+
+          <p>
+            in recognition of successfully completing the course
+          </p>
+
+          <div class="course-name">${title}</div>
+
+          <p>
+            at PAXORA Academy.
+          </p>
+
+          <div class="certificate-signature">
+            <div>
+              <strong>PAXORA Academy</strong>
+              <br>Academy
+            </div>
+
+            <div>
+              <strong>${date}</strong>
+              <br>Date of Completion
+            </div>
+          </div>
+
+          <p style="margin-top:30px;font-size:11px;color:#6b7280">
+            Certificate Reference: ${certificateId}
+          </p>
+        </div>
+      `;
+
+      window.print();
+    }
+
+    onAuthStateChanged(auth, async user => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      if (!user.emailVerified) {
+        alert("Please verify your email before accessing certificates.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      showStudent(user);
+      await loadCertificates(user);
+    });
+
+    document.getElementById("logoutBtn").addEventListener(
+      "click",
+      async () => {
+        try {
+          await signOut(auth);
+          window.location.href = "login.html";
+        } catch (error) {
+          alert("Unable to sign out. Please try again.");
+        }
+      }
+    );
+  </script>
+
+</body>
+</html>
