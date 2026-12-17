@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,66 +5,193 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08121e">
 <title>Master Admin | PAXORA</title>
+
 <style>
-:root{--bg:#08121e;--panel:#0e1c2a;--panel2:#132536;--accent:#53d6c2;--text:#f4f7fa;--muted:#91a2b2;--border:rgba(255,255,255,.09)}
+:root{
+--bg:#08121e;
+--panel:#0e1c2a;
+--panel2:#132536;
+--accent:#53d6c2;
+--text:#f4f7fa;
+--muted:#91a2b2;
+--border:rgba(255,255,255,.09)
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-button,a{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+min-height:100vh
+}
+button,a{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
 .layout{min-height:100vh;display:flex}
-.sidebar{width:255px;flex-shrink:0;background:#0b1724;border-right:1px solid var(--border);padding:25px 16px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:20}
-.brand{font-size:25px;font-weight:950;letter-spacing:2px;padding:0 12px}.brand span{color:var(--accent)}
-.admin-label{margin:8px 12px 25px;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase}
-.nav-label{padding:17px 12px 8px;color:#708394;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
-.nav-item{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border:0;border-radius:11px;background:transparent;color:#aab9c6;text-align:left;font-size:13px;margin:2px 0}
+.sidebar{
+width:255px;flex-shrink:0;background:#0b1724;
+border-right:1px solid var(--border);
+padding:25px 16px;position:fixed;inset:0 auto 0 0;
+overflow-y:auto;z-index:20
+}
+.brand{font-size:25px;font-weight:950;letter-spacing:2px;padding:0 12px}
+.brand span{color:var(--accent)}
+.admin-label{
+margin:8px 12px 25px;color:var(--muted);
+font-size:10px;letter-spacing:2px;text-transform:uppercase
+}
+.nav-label{
+padding:17px 12px 8px;color:#708394;font-size:10px;
+font-weight:800;letter-spacing:1.5px;text-transform:uppercase
+}
+.nav-item{
+width:100%;display:flex;align-items:center;gap:12px;
+padding:12px;border:0;border-radius:11px;background:transparent;
+color:#aab9c6;text-align:left;font-size:13px;margin:2px 0
+}
 .nav-item:hover,.nav-item.active{color:var(--accent);background:#53d6c218}
 .ico{width:22px;text-align:center;font-size:17px}
 .sidebar-bottom{border-top:1px solid var(--border);margin-top:25px;padding:18px 10px 0}
 .account-email{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+
 .main{margin-left:255px;width:calc(100% - 255px);min-width:0}
-.topbar{min-height:75px;padding:15px 30px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:15px;background:#08121eeF;backdrop-filter:blur(20px);position:sticky;top:0;z-index:10}
-.top-title{font-size:15px;font-weight:800}.top-subtitle{font-size:11px;color:var(--muted);margin-top:3px}
+.topbar{
+min-height:75px;padding:15px 30px;border-bottom:1px solid var(--border);
+display:flex;align-items:center;justify-content:space-between;gap:15px;
+background:#08121eeF;backdrop-filter:blur(20px);
+position:sticky;top:0;z-index:10
+}
+.top-title{font-size:15px;font-weight:800}
+.top-subtitle{font-size:11px;color:var(--muted);margin-top:3px}
 .top-actions{display:flex;align-items:center;gap:10px}
-.status-pill{padding:7px 11px;border:1px solid #53d6c233;color:var(--accent);background:#53d6c211;border-radius:30px;font-size:10px;font-weight:800}
-.logout,.back{padding:9px 13px;border:1px solid var(--border);border-radius:10px;background:#ffffff08;color:white;font-size:11px}
+.status-pill{
+padding:7px 11px;border:1px solid #53d6c233;color:var(--accent);
+background:#53d6c211;border-radius:30px;font-size:10px;font-weight:800
+}
+.logout,.back{
+padding:9px 13px;border:1px solid var(--border);
+border-radius:10px;background:#ffffff08;color:white;font-size:11px
+}
 .content{padding:30px;max-width:1500px;margin:auto}
-.welcome{margin-bottom:25px}.eyebrow{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}
+.welcome{margin-bottom:25px}
+.eyebrow{
+color:var(--accent);font-size:10px;font-weight:900;
+letter-spacing:2px;text-transform:uppercase;margin-bottom:9px
+}
 h1{font-size:clamp(25px,4vw,35px);letter-spacing:-1px}
-.welcome p,.module-intro p{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.6}
-.notice{padding:16px 18px;border-radius:13px;border:1px solid #f4cf8a33;background:#f4cf8a0d;color:#e6d5b5;font-size:12px;line-height:1.6;margin-bottom:24px}
-.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:27px 0 15px}
-.section-title h2{font-size:16px}.section-title p{font-size:11px;color:var(--muted);margin-top:4px}
+.welcome p,.module-intro p{
+color:var(--muted);font-size:13px;margin-top:8px;line-height:1.6
+}
+.notice{
+padding:16px 18px;border-radius:13px;border:1px solid #f4cf8a33;
+background:#f4cf8a0d;color:#e6d5b5;font-size:12px;
+line-height:1.6;margin-bottom:24px
+}
+.section-title{
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;margin:27px 0 15px
+}
+.section-title h2{font-size:16px}
+.section-title p{font-size:11px;color:var(--muted);margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.card{background:linear-gradient(145deg,#ffffff0c,#ffffff04);border:1px solid var(--border);border-radius:16px;padding:19px;min-width:0}
-.card-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#53d6c218;color:var(--accent);font-size:19px;margin-bottom:15px}
-.card h3{font-size:13px;margin-bottom:6px}.card p{font-size:11px;line-height:1.6;color:var(--muted)}
-.card button{margin-top:15px;border:0;background:transparent;color:var(--accent);font-size:11px;font-weight:800}
-.module{display:none}.module.active{display:block}
-.module-intro{margin-bottom:20px}.module-intro h2{font-size:23px}
+.card{
+background:linear-gradient(145deg,#ffffff0c,#ffffff04);
+border:1px solid var(--border);border-radius:16px;
+padding:19px;min-width:0
+}
+.card-icon{
+width:39px;height:39px;display:grid;place-items:center;
+border-radius:12px;background:#53d6c218;color:var(--accent);
+font-size:19px;margin-bottom:15px
+}
+.card h3{font-size:13px;margin-bottom:6px}
+.card p{font-size:11px;line-height:1.6;color:var(--muted)}
+.card button{
+margin-top:15px;border:0;background:transparent;
+color:var(--accent);font-size:11px;font-weight:800
+}
+.module{display:none}
+.module.active{display:block}
 .module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.module-card{padding:21px;border:1px solid var(--border);background:var(--panel);border-radius:15px}
-.module-card h3{font-size:14px;margin-bottom:7px}.module-card p{font-size:12px;color:var(--muted);line-height:1.7}
-.module-tag{display:inline-block;margin-top:13px;padding:5px 9px;border-radius:20px;background:#ffffff0b;color:#a9bac8;font-size:10px}
+.module-card{
+padding:21px;border:1px solid var(--border);
+background:var(--panel);border-radius:15px
+}
+.module-card h3{font-size:14px;margin-bottom:7px}
+.module-card p{font-size:12px;color:var(--muted);line-height:1.7}
+.module-tag{
+display:inline-block;margin-top:13px;padding:5px 9px;
+border-radius:20px;background:#ffffff0b;color:#a9bac8;font-size:10px
+}
 .loading{text-align:center;padding:70px 20px;color:var(--muted)}
 .loading strong{display:block;color:var(--text);margin-bottom:8px}
-#accessDenied{max-width:560px;margin:80px auto;padding:30px;border:1px solid var(--border);border-radius:20px;background:var(--panel);text-align:center}
-#accessDenied h2{font-size:23px;margin-bottom:10px}
-#accessDenied p{font-size:13px;color:var(--muted);line-height:1.7}
-#accessDenied a{display:inline-block;margin-top:20px;padding:11px 19px;background:var(--accent);color:#07151e;border-radius:30px;font-size:12px;font-weight:900}
-#accessDenied[hidden],#adminApp[hidden],#loadingScreen[hidden]{display:none}
+
+#accessDenied,#reauthGate{
+max-width:560px;margin:60px auto;padding:30px;
+border:1px solid var(--border);border-radius:20px;
+background:var(--panel);text-align:center
+}
+#accessDenied h2,#reauthGate h2{font-size:23px;margin-bottom:10px}
+#accessDenied p,#reauthGate p{
+font-size:13px;color:var(--muted);line-height:1.7
+}
+#accessDenied a{
+display:inline-block;margin-top:20px;padding:11px 19px;
+background:var(--accent);color:#07151e;border-radius:30px;
+font-size:12px;font-weight:900
+}
+#reauthGate input{
+display:block;width:100%;margin:20px 0 12px;
+padding:14px;background:#08121e;color:white;
+border:1px solid var(--border);border-radius:12px;
+font-size:14px;outline:none
+}
+#reauthGate input:focus{border-color:var(--accent)}
+#reauthGate button{
+width:100%;padding:13px;border:0;border-radius:12px;
+background:var(--accent);color:#07151e;font-weight:900
+}
+#reauthError{
+display:none;margin:12px 0;color:#ff8585!important;
+font-size:12px!important
+}
+#accessDenied[hidden],#reauthGate[hidden],
+#adminApp[hidden],#loadingScreen[hidden]{display:none}
+
 .mobile-menu{display:none}
-footer{margin-top:40px;padding:20px 0;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
-@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{
+margin-top:40px;padding:20px 0;border-top:1px solid var(--border);
+color:var(--muted);font-size:11px
+}
+
+@media(max-width:1050px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:700px){
-.sidebar{transform:translateX(-100%);transition:transform .25s ease;box-shadow:20px 0 50px #0007}
-.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}
-.topbar{padding:13px 16px;justify-content:flex-start}.content{padding:22px 16px}
-.mobile-menu{display:block;border:1px solid var(--border);border-radius:9px;background:#ffffff08;color:white;padding:8px 11px;font-size:17px}
-.top-actions{margin-left:auto}.status-pill{display:none}.module-grid{grid-template-columns:1fr}
-.grid{gap:10px}.card{padding:15px}
+.sidebar{
+transform:translateX(-100%);transition:transform .25s ease;
+box-shadow:20px 0 50px #0007
+}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0;width:100%}
+.topbar{padding:13px 16px;justify-content:flex-start}
+.content{padding:22px 16px}
+.mobile-menu{
+display:block;border:1px solid var(--border);
+border-radius:9px;background:#ffffff08;color:white;
+padding:8px 11px;font-size:17px
+}
+.top-actions{margin-left:auto}
+.status-pill{display:none}
+.module-grid{grid-template-columns:1fr}
+.grid{gap:10px}
+.card{padding:15px}
+#reauthGate,#accessDenied{margin:30px 16px;padding:24px}
 }
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
+
 <body>
 
 <div id="loadingScreen" class="loading">
@@ -76,16 +202,46 @@ Verifying administrator permissions...
 <div id="accessDenied" hidden>
 <div class="eyebrow">Restricted area</div>
 <h2>Administrator access required</h2>
-<p id="deniedMessage">This account is not authorised to access the PAXORA Master Admin Dashboard.</p>
+<p id="deniedMessage">
+This account is not authorised to access the PAXORA Master Admin Dashboard.
+</p>
 <a href="auth.html">Return to sign in</a>
+</div>
+
+<div id="reauthGate" hidden>
+<div class="eyebrow">Master administrator verification</div>
+<h2>Confirm your identity</h2>
+<p>
+For security, enter your account password again before opening the PAXORA Master Admin Dashboard.
+</p>
+
+<form id="reauthForm">
+<input
+id="adminPassword"
+type="password"
+autocomplete="current-password"
+placeholder="Enter your account password"
+required
+>
+<p id="reauthError" role="alert"></p>
+<button id="verifyButton" type="submit">Verify & Open Dashboard</button>
+</form>
+
+<a href="auth.html" style="display:inline-block;margin-top:18px;color:var(--muted);font-size:12px">
+Return to sign in
+</a>
 </div>
 
 <div id="adminApp" hidden>
 <div class="layout">
+
 <aside class="sidebar" id="sidebar">
 <a class="brand" href="index.html">PAX<span>ORA</span></a>
 <div class="admin-label">Master administration</div>
-<button class="nav-item active" data-module="overview"><span class="ico">◈</span> Overview</button>
+
+<button class="nav-item active" data-module="overview">
+<span class="ico">◈</span> Overview
+</button>
 
 <div class="nav-label">Business management</div>
 <button class="nav-item" data-module="users"><span class="ico">♙</span> Users & Accounts</button>
@@ -111,16 +267,21 @@ Verifying administrator permissions...
 <button class="nav-item" data-module="content"><span class="ico">▤</span> Website Content</button>
 <button class="nav-item" data-module="settings"><span class="ico">⚙</span> Platform Settings</button>
 <button class="nav-item" data-module="audit"><span class="ico">◉</span> Admin Activity</button>
-<div class="sidebar-bottom"><div class="account-email" id="adminEmail">Administrator</div></div>
+
+<div class="sidebar-bottom">
+<div class="account-email" id="adminEmail">Administrator</div>
+</div>
 </aside>
 
 <div class="main">
 <header class="topbar">
 <button class="mobile-menu" id="menuButton" aria-label="Open menu">☰</button>
+
 <div>
 <div class="top-title" id="pageTitle">Master Overview</div>
 <div class="top-subtitle">PAXORA Business Control Centre</div>
 </div>
+
 <div class="top-actions">
 <span class="status-pill">SECURE ADMIN SESSION</span>
 <button class="logout" id="logoutButton">Sign out</button>
@@ -128,32 +289,64 @@ Verifying administrator permissions...
 </header>
 
 <main class="content">
+
 <section class="module active" id="module-overview">
 <div class="welcome">
 <div class="eyebrow">Master control centre</div>
 <h1>Welcome to PAXORA Admin.</h1>
 <p>Manage your business operations, customers, projects, rewards and platform from one place.</p>
 </div>
-<div class="notice"><strong>Admin status:</strong> Your master account is verified. Referral reviews and loyalty-point management are connected to Firestore. Other sections will be activated as their backend services are connected. No financial figures or customer records are fabricated.</div>
-<div class="section-title"><div><h2>Business control</h2><p>Choose an area to manage.</p></div></div>
+
+<div class="notice">
+<strong>Admin status:</strong> Your master account is verified.
+Referral reviews and loyalty-point management are connected to Firestore.
+Other sections will be activated as their backend services are connected.
+No financial figures or customer records are fabricated.
+</div>
+
+<div class="section-title">
+<div><h2>Business control</h2><p>Choose an area to manage.</p></div>
+</div>
+
 <div class="grid" id="mainCards"></div>
-<div class="section-title"><div><h2>Expansion management</h2><p>Your six approved PAXORA expansion areas.</p></div></div>
+
+<div class="section-title">
+<div><h2>Expansion management</h2><p>Your six approved PAXORA expansion areas.</p></div>
+</div>
+
 <div class="grid" id="expansionCards"></div>
 </section>
 
 <div id="otherModules"></div>
+
 <section class="module" id="module-referrals">
-<div class="module-intro"><h2>Referral Programme</h2><p>Review referral activity and reward approvals.</p></div>
+<div class="module-intro">
+<h2>Referral Programme</h2>
+<p>Review referral activity and reward approvals.</p>
+</div>
 <div class="module-grid">
-<article class="module-card"><h3>Referral records</h3><p>Review referral attributions and their current statuses.</p><span class="module-tag">Existing Firestore records</span></article>
+<article class="module-card">
+<h3>Referral records</h3>
+<p>Review referral attributions and their current statuses.</p>
+<span class="module-tag">Existing Firestore records</span>
+</article>
 </div>
 </section>
+
 <section class="module" id="module-loyalty">
-<div class="module-intro"><h2>Loyalty Rewards</h2><p>Manage points, project eligibility and free-service claims.</p></div>
+<div class="module-intro">
+<h2>Loyalty Rewards</h2>
+<p>Manage points, project eligibility and free-service claims.</p>
+</div>
 <div class="module-grid">
-<article class="module-card"><h3>Points awards</h3><p>100 points for each verified completed and paid project.</p><span class="module-tag">100 points per qualifying project</span></article>
+<article class="module-card">
+<h3>Points awards</h3>
+<p>100 points for each verified completed and paid project.</p>
+<span class="module-tag">100 points per qualifying project</span>
+</article>
 </div>
 </section>
+
 <footer>© <span id="year"></span> PAXORA · Master Administration</footer>
 </main>
 </div>
@@ -185,13 +378,36 @@ if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const loading = document.getElementById("loadingScreen");
 const denied = document.getElementById("accessDenied");
+const reauthGate = document.getElementById("reauthGate");
 const adminApp = document.getElementById("adminApp");
+
+let masterAdminUser = null;
+let verificationInProgress = false;
 
 function showDenied(message) {
   loading.hidden = true;
+  reauthGate.hidden = true;
   adminApp.hidden = true;
   denied.hidden = false;
   document.getElementById("deniedMessage").textContent = message;
+}
+
+function showReauth() {
+  loading.hidden = true;
+  denied.hidden = true;
+  adminApp.hidden = true;
+  reauthGate.hidden = false;
+  document.getElementById("adminPassword").value = "";
+  document.getElementById("reauthError").style.display = "none";
+}
+
+function showDashboard(user) {
+  loading.hidden = true;
+  denied.hidden = true;
+  reauthGate.hidden = true;
+  adminApp.hidden = false;
+  document.getElementById("adminEmail").textContent =
+    user.email || "Master Administrator";
 }
 
 const moduleInfo = {
@@ -214,11 +430,19 @@ const moduleInfo = {
   audit:["Admin Activity","◉","Review administrative approvals and audit records.","Audit log backend required"]
 };
 
-const mainCardIds = ["users","projects","finance","loyalty","referrals","promotions","services","settings"];
-const expansionCardIds = ["academy","store","careers","insights","portal","support","content","audit"];
+const mainCardIds = [
+  "users","projects","finance","loyalty",
+  "referrals","promotions","services","settings"
+];
+
+const expansionCardIds = [
+  "academy","store","careers","insights",
+  "portal","support","content","audit"
+];
 
 function makeCard(id) {
   const item = moduleInfo[id];
+
   return `<article class="card">
     <div class="card-icon">${item[1]}</div>
     <h3>${item[0]}</h3>
@@ -227,40 +451,65 @@ function makeCard(id) {
   </article>`;
 }
 
-document.getElementById("mainCards").innerHTML = mainCardIds.map(makeCard).join("");
-document.getElementById("expansionCards").innerHTML = expansionCardIds.map(makeCard).join("");
+document.getElementById("mainCards").innerHTML =
+  mainCardIds.map(makeCard).join("");
 
-const otherIds = Object.keys(moduleInfo).filter(id => !["referrals","loyalty"].includes(id));
-document.getElementById("otherModules").innerHTML = otherIds.map(id => {
-  const item = moduleInfo[id];
-  return `<section class="module" id="module-${id}">
-    <div class="module-intro"><h2>${item[0]}</h2><p>${item[2]}</p></div>
-    <div class="module-grid">
-      <article class="module-card">
-        <h3>${item[0]} management</h3>
-        <p>${item[2]} This area will display real records once its backend is connected.</p>
-        <span class="module-tag">${item[3]}</span>
-      </article>
-    </div>
-  </section>`;
-}).join("");
+document.getElementById("expansionCards").innerHTML =
+  expansionCardIds.map(makeCard).join("");
+
+const otherIds = Object.keys(moduleInfo).filter(
+  id => !["referrals","loyalty"].includes(id)
+);
+
+document.getElementById("otherModules").innerHTML =
+  otherIds.map(id => {
+    const item = moduleInfo[id];
+
+    return `<section class="module" id="module-${id}">
+      <div class="module-intro">
+        <h2>${item[0]}</h2>
+        <p>${item[2]}</p>
+      </div>
+      <div class="module-grid">
+        <article class="module-card">
+          <h3>${item[0]} management</h3>
+          <p>${item[2]} This area will display real records once its backend is connected.</p>
+          <span class="module-tag">${item[3]}</span>
+        </article>
+      </div>
+    </section>`;
+  }).join("");
 
 const titles = {overview:"Master Overview"};
-Object.keys(moduleInfo).forEach(id => titles[id] = moduleInfo[id][0]);
+
+Object.keys(moduleInfo).forEach(
+  id => titles[id] = moduleInfo[id][0]
+);
 
 function openModule(name) {
   if (!titles[name]) return;
-  document.querySelectorAll(".module").forEach(el => el.classList.remove("active"));
-  document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+
+  document.querySelectorAll(".module").forEach(
+    el => el.classList.remove("active")
+  );
+
+  document.querySelectorAll(".nav-item").forEach(
+    el => el.classList.remove("active")
+  );
 
   const section = document.getElementById("module-" + name);
   if (section) section.classList.add("active");
 
-  const nav = document.querySelector('.nav-item[data-module="' + name + '"]');
+  const nav = document.querySelector(
+    '.nav-item[data-module="' + name + '"]'
+  );
+
   if (nav) nav.classList.add("active");
 
   document.getElementById("pageTitle").textContent = titles[name];
+
   document.getElementById("sidebar").classList.remove("open");
+
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -288,6 +537,94 @@ document.getElementById("logoutButton").addEventListener("click", async () => {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
+document.getElementById("reauthForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!masterAdminUser || verificationInProgress) return;
+
+  const password = document.getElementById("adminPassword").value;
+  const errorBox = document.getElementById("reauthError");
+  const verifyButton = document.getElementById("verifyButton");
+
+  if (!password) {
+    errorBox.textContent = "Please enter your password.";
+    errorBox.style.display = "block";
+    return;
+  }
+
+  verificationInProgress = true;
+  verifyButton.disabled = true;
+  verifyButton.textContent = "Verifying...";
+
+  try {
+    const credential = firebase.auth.EmailAuthProvider.credential(
+      masterAdminUser.email,
+      password
+    );
+
+    await masterAdminUser.reauthenticateWithCredential(credential);
+
+    if (masterAdminUser.uid !== MASTER_ADMIN_UID) {
+      showDenied("This account is not authorised to access the master administrator dashboard.");
+      return;
+    }
+
+    if (!firebase.firestore) {
+      throw new Error("Firestore could not be loaded.");
+    }
+
+    showDashboard(masterAdminUser);
+
+    // Load admin tools only after password re-verification.
+    if (!document.getElementById("adminToolsScript")) {
+      const toolsScript = document.createElement("script");
+      toolsScript.id = "adminToolsScript";
+      toolsScript.src = "admin-tools.js";
+
+      toolsScript.onload = () => {
+        console.log("PAXORA admin tools loaded.");
+      };
+
+      toolsScript.onerror = () => {
+        console.error("Could not load admin-tools.js");
+        alert(
+          "The dashboard opened, but admin-tools.js could not be loaded. Check that the file exists in the repository root."
+        );
+      };
+
+      document.body.appendChild(toolsScript);
+    }
+
+  } catch (error) {
+    console.error("Password verification error:", error);
+
+    if (
+      error.code === "auth/wrong-password" ||
+      error.code === "auth/invalid-credential" ||
+      error.code === "auth/invalid-login-credentials"
+    ) {
+      errorBox.textContent = "Incorrect password. Please try again.";
+    } else if (error.code === "auth/too-many-requests") {
+      errorBox.textContent =
+        "Too many attempts. Please wait before trying again.";
+    } else if (error.code === "auth/network-request-failed") {
+      errorBox.textContent =
+        "Network error. Check your internet connection.";
+    } else {
+      errorBox.textContent =
+        "Verification failed. Please check your password and try again.";
+    }
+
+    errorBox.style.display = "block";
+
+  } finally {
+    verificationInProgress = false;
+    verifyButton.disabled = false;
+    verifyButton.textContent = "Verify & Open Dashboard";
+    document.getElementById("adminPassword").value = "";
+  }
+});
+
 auth.onAuthStateChanged(async user => {
   if (!user) {
     location.replace("auth.html");
@@ -298,34 +635,30 @@ auth.onAuthStateChanged(async user => {
     await user.getIdToken(true);
 
     if (user.uid !== MASTER_ADMIN_UID) {
-      showDenied("This account is not the authorised PAXORA master administrator account. Sign in with your master administrator account.");
+      showDenied(
+        "This account is not the authorised PAXORA master administrator account. Sign in with your master administrator account."
+      );
       return;
     }
 
     if (!firebase.firestore) {
-      throw new Error("Firestore could not be loaded. Refresh the page and try again.");
+      throw new Error("Firestore could not be loaded.");
     }
 
-    loading.hidden = true;
-    denied.hidden = true;
-    adminApp.hidden = false;
-    document.getElementById("adminEmail").textContent = user.email || "Master Administrator";
+    masterAdminUser = user;
 
-    // Load the separate admin management tools only after admin verification.
-    const toolsScript = document.createElement("script");
-    toolsScript.src = "admin-tools.js";
-    toolsScript.onload = () => console.log("PAXORA admin tools loaded.");
-    toolsScript.onerror = () => {
-      console.error("Could not load admin-tools.js");
-      alert("The dashboard opened, but admin-tools.js could not be loaded. Check that the file exists in the repository root.");
-    };
-    document.body.appendChild(toolsScript);
+    // Do not open the dashboard before password re-verification.
+    showReauth();
 
   } catch (error) {
     console.error("Admin verification error:", error);
-    showDenied("We could not verify your administrator access or connect to Firestore. Please refresh and sign in again.");
+
+    showDenied(
+      "We could not verify your administrator access or connect to Firestore. Please refresh and sign in again."
+    );
   }
 });
 </script>
+
 </body>
 </html>
