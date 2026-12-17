@@ -1,0 +1,1044 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Player | PAXORA Academy</title>
+  <meta name="theme-color" content="#111827">
+
+  <style>
+    :root {
+      --orange: #f97316;
+      --dark: #111827;
+      --text: #374151;
+      --muted: #6b7280;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --border: #e5e7eb;
+      --green: #16a34a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .header {
+      background: var(--dark);
+      color: white;
+      padding: 17px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .brand span {
+      color: var(--orange);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .back-link {
+      color: #d1d5db;
+      font-size: 13px;
+    }
+
+    .back-link:hover {
+      color: var(--orange);
+    }
+
+    .header-user {
+      font-size: 12px;
+      color: #d1d5db;
+    }
+
+    .progress-top {
+      height: 4px;
+      background: #374151;
+    }
+
+    .progress-top-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--orange);
+      transition: width .3s;
+    }
+
+    .page {
+      max-width: 1450px;
+      margin: auto;
+      padding: 28px;
+    }
+
+    .course-heading {
+      margin-bottom: 25px;
+    }
+
+    .course-heading small {
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .course-heading h1 {
+      color: var(--dark);
+      font-size: 28px;
+      margin: 10px 0;
+      letter-spacing: -1px;
+    }
+
+    .course-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .learning-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 350px;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .player-column {
+      min-width: 0;
+    }
+
+    .video-container {
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-container video,
+    .video-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-placeholder {
+      text-align: center;
+      padding: 25px;
+      color: white;
+    }
+
+    .video-placeholder .icon {
+      font-size: 55px;
+      color: var(--orange);
+      margin-bottom: 15px;
+    }
+
+    .video-placeholder h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .video-placeholder p {
+      color: #9ca3af;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .lesson-details {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 25px;
+      margin-top: 20px;
+    }
+
+    .lesson-meta {
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .lesson-details h2 {
+      color: var(--dark);
+      font-size: 23px;
+      margin-bottom: 15px;
+    }
+
+    .lesson-description {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
+
+    .lesson-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .previous-btn {
+      background: #f3f4f6;
+      color: var(--dark);
+    }
+
+    .complete-btn {
+      background: var(--orange);
+      color: white;
+    }
+
+    .complete-btn:hover {
+      background: #ea580c;
+    }
+
+    .complete-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .sidebar {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      position: sticky;
+      top: 20px;
+    }
+
+    .sidebar-header {
+      padding: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-header h2 {
+      color: var(--dark);
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-header p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .progress-bar {
+      height: 7px;
+      background: #e5e7eb;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      width: 0%;
+      transition: width .3s;
+    }
+
+    .lesson-list {
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .lesson-item {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 17px 20px;
+      border: none;
+      border-bottom: 1px solid #f3f4f6;
+      background: white;
+      text-align: left;
+      transition: .2s;
+    }
+
+    .lesson-item:hover {
+      background: #fff7ed;
+    }
+
+    .lesson-item.active {
+      background: #fff7ed;
+      border-left: 3px solid var(--orange);
+    }
+
+    .lesson-item.completed .lesson-number {
+      background: #dcfce7;
+      color: var(--green);
+    }
+
+    .lesson-number {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #f3f4f6;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .lesson-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lesson-text strong {
+      display: block;
+      color: var(--dark);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 5px;
+    }
+
+    .lesson-text small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .empty {
+      padding: 30px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .status-message {
+      margin-top: 15px;
+      font-size: 12px;
+      color: var(--green);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 950px) {
+      .learning-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .lesson-list {
+        max-height: 400px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        padding: 15px;
+      }
+
+      .brand {
+        font-size: 21px;
+      }
+
+      .header-user {
+        display: none;
+      }
+
+      .page {
+        padding: 20px 14px;
+      }
+
+      .course-heading h1 {
+        font-size: 23px;
+      }
+
+      .lesson-details {
+        padding: 18px;
+      }
+
+      .lesson-details h2 {
+        font-size: 20px;
+      }
+
+      .lesson-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .action-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="brand">PAX<span>ORA</span></div>
+
+    <div class="header-actions">
+      <span class="header-user" id="studentEmail">Student</span>
+      <a href="academy-student.html" class="back-link">← My Learning</a>
+    </div>
+  </header>
+
+  <div class="progress-top">
+    <div class="progress-top-fill" id="topProgress"></div>
+  </div>
+
+  <main class="page">
+
+    <section class="course-heading">
+      <small>PAXORA ACADEMY / COURSE PLAYER</small>
+      <h1 id="courseTitle">Loading course...</h1>
+      <p id="courseDescription">
+        Your course content will appear here.
+      </p>
+    </section>
+
+    <div class="learning-layout">
+
+      <section class="player-column">
+
+        <div class="video-container" id="videoContainer">
+          <div class="video-placeholder">
+            <div class="icon">▶</div>
+            <h3>Loading lesson</h3>
+            <p>Please wait while your course loads.</p>
+          </div>
+        </div>
+
+        <article class="lesson-details">
+          <div class="lesson-meta" id="lessonMeta">
+            LESSON 1
+          </div>
+
+          <h2 id="lessonTitle">Select a lesson</h2>
+
+          <div class="lesson-description" id="lessonDescription">
+            Lesson information will appear here.
+          </div>
+
+          <div class="lesson-actions">
+            <button class="action-btn previous-btn" id="previousBtn">
+              ← Previous Lesson
+            </button>
+
+            <button class="action-btn complete-btn" id="completeBtn">
+              Mark as Complete ✓
+            </button>
+          </div>
+
+          <div class="status-message" id="statusMessage"></div>
+        </article>
+
+      </section>
+
+      <aside class="sidebar">
+
+        <div class="sidebar-header">
+          <h2>Course Content</h2>
+          <p id="lessonCount">Loading lessons...</p>
+
+          <div class="progress-label">
+            <span>Your Progress</span>
+            <strong id="progressPercent">0%</strong>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="lesson-list" id="lessonList">
+          <div class="empty">Loading lessons...</div>
+        </div>
+
+      </aside>
+
+    </div>
+
+    <footer class="footer">
+      © <span id="year"></span> PAXORA Academy. Learn. Build. Grow.
+    </footer>
+
+  </main>
+
+  <script type="module">
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+    import {
+      getAuth,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      getDocs,
+      collection,
+      query,
+      where,
+      setDoc,
+      arrayUnion
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Replace with the exact Firebase config used in academy.html.
+
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_FIREBASE_AUTH_DOMAIN",
+      projectId: "YOUR_FIREBASE_PROJECT_ID",
+      storageBucket: "YOUR_FIREBASE_STORAGE_BUCKET",
+      messagingSenderId: "YOUR_FIREBASE_MESSAGING_SENDER_ID",
+      appId: "YOUR_FIREBASE_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const params = new URLSearchParams(window.location.search);
+    const courseId = params.get("courseId");
+
+    let currentUser = null;
+    let courseData = null;
+    let lessons = [];
+    let completedLessonIds = [];
+    let currentLessonIndex = 0;
+    let isSaving = false;
+
+    const videoContainer =
+      document.getElementById("videoContainer");
+
+    const lessonList =
+      document.getElementById("lessonList");
+
+    const completeBtn =
+      document.getElementById("completeBtn");
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    function escapeHTML(value = "") {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function getProgressId() {
+      return `${currentUser.uid}_${courseId}`;
+    }
+
+    function getCurrentLesson() {
+      return lessons[currentLessonIndex];
+    }
+
+    function lessonId(lesson, index) {
+      return lesson.id || String(index);
+    }
+
+    function isLessonComplete(lesson, index) {
+      return completedLessonIds.includes(
+        lessonId(lesson, index)
+      );
+    }
+
+    function updateProgress() {
+      const total = lessons.length;
+
+      const completed = lessons.filter(
+        (lesson, index) => isLessonComplete(lesson, index)
+      ).length;
+
+      const percent = total
+        ? Math.round((completed / total) * 100)
+        : 0;
+
+      document.getElementById("progressPercent").textContent =
+        `${percent}%`;
+
+      document.getElementById("progressFill").style.width =
+        `${percent}%`;
+
+      document.getElementById("topProgress").style.width =
+        `${percent}%`;
+
+      document.getElementById("lessonCount").textContent =
+        `${completed} of ${total} lessons completed`;
+
+      if (total > 0 && completed === total) {
+        completeBtn.textContent = "Course Completed ✓";
+        completeBtn.disabled = true;
+      }
+    }
+
+    function renderLessonList() {
+      if (!lessons.length) {
+        lessonList.innerHTML = `
+          <div class="empty">
+            No lessons have been added to this course yet.
+          </div>
+        `;
+        return;
+      }
+
+      lessonList.innerHTML = lessons.map((lesson, index) => {
+        const title = escapeHTML(
+          lesson.title || `Lesson ${index + 1}`
+        );
+
+        const completed = isLessonComplete(lesson, index);
+
+        const active = index === currentLessonIndex;
+
+        return `
+          <button
+            class="lesson-item
+              ${active ? "active" : ""}
+              ${completed ? "completed" : ""}"
+            data-index="${index}"
+          >
+            <span class="lesson-number">
+              ${completed ? "✓" : index + 1}
+            </span>
+
+            <span class="lesson-text">
+              <strong>${title}</strong>
+              <small>
+                ${completed ? "Completed" : "Lesson"}
+                ${lesson.duration
+                  ? " · " + escapeHTML(lesson.duration)
+                  : ""}
+              </small>
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      lessonList.querySelectorAll(".lesson-item").forEach(button => {
+        button.addEventListener("click", () => {
+          const index = Number(button.dataset.index);
+          showLesson(index);
+        });
+      });
+    }
+
+    function getYouTubeEmbed(url) {
+      try {
+        const parsed = new URL(url);
+
+        if (parsed.hostname.includes("youtu.be")) {
+          const id = parsed.pathname.substring(1);
+          return id ? `https://www.youtube.com/embed/${id}` : null;
+        }
+
+        if (parsed.hostname.includes("youtube.com")) {
+          if (parsed.pathname === "/watch") {
+            const id = parsed.searchParams.get("v");
+            return id
+              ? `https://www.youtube.com/embed/${id}`
+              : null;
+          }
+
+          if (parsed.pathname.startsWith("/embed/")) {
+            return url;
+          }
+        }
+      } catch (error) {
+        return null;
+      }
+
+      return null;
+    }
+
+    function showVideo(lesson) {
+      const videoUrl = lesson.videoUrl || lesson.video || "";
+
+      if (!videoUrl) {
+        videoContainer.innerHTML = `
+          <div class="video-placeholder">
+            <div class="icon">▶</div>
+            <h3>${escapeHTML(lesson.title || "Lesson")}</h3>
+            <p>
+              No video has been added to this lesson.
+              Read the lesson content below.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const youtubeEmbed = getYouTubeEmbed(videoUrl);
+
+      if (youtubeEmbed) {
+        videoContainer.innerHTML = `
+          <iframe
+            src="${escapeHTML(youtubeEmbed)}"
+            title="${escapeHTML(lesson.title || "Course lesson")}"
+            allow="accelerometer; autoplay; clipboard-write;
+              encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        `;
+        return;
+      }
+
+      if (videoUrl.endsWith(".mp4") ||
+          videoUrl.endsWith(".webm") ||
+          videoUrl.includes(".mp4?")) {
+        videoContainer.innerHTML = `
+          <video controls playsinline>
+            <source src="${escapeHTML(videoUrl)}">
+            Your browser does not support video playback.
+          </video>
+        `;
+        return;
+      }
+
+      videoContainer.innerHTML = `
+        <div class="video-placeholder">
+          <div class="icon">▶</div>
+          <h3>Lesson Video</h3>
+          <p>
+            This video format is not directly supported here.
+          </p>
+          <a href="${escapeHTML(videoUrl)}"
+             target="_blank"
+             rel="noopener noreferrer"
+             style="color:#fb923c;display:inline-block;margin-top:15px">
+            Open Video →
+          </a>
+        </div>
+      `;
+    }
+
+    function showLesson(index) {
+      if (index < 0 || index >= lessons.length) return;
+
+      currentLessonIndex = index;
+
+      const lesson = getCurrentLesson();
+
+      document.getElementById("lessonMeta").textContent =
+        `LESSON ${index + 1} OF ${lessons.length}`;
+
+      document.getElementById("lessonTitle").textContent =
+        lesson.title || `Lesson ${index + 1}`;
+
+      document.getElementById("lessonDescription").textContent =
+        lesson.content ||
+        lesson.description ||
+        "No written content has been added to this lesson yet.";
+
+      document.getElementById("statusMessage").textContent = "";
+
+      const completed = isLessonComplete(lesson, index);
+
+      completeBtn.disabled = completed || isSaving;
+
+      completeBtn.textContent = completed
+        ? "Lesson Completed ✓"
+        : "Mark as Complete ✓";
+
+      document.getElementById("previousBtn").disabled =
+        index === 0;
+
+      document.getElementById("previousBtn").style.opacity =
+        index === 0 ? ".5" : "1";
+
+      showVideo(lesson);
+      renderLessonList();
+      updateProgress();
+    }
+
+    async function markLessonComplete() {
+      if (!currentUser || !getCurrentLesson() || isSaving) return;
+
+      const lesson = getCurrentLesson();
+      const id = lessonId(lesson, currentLessonIndex);
+
+      if (completedLessonIds.includes(id)) return;
+
+      isSaving = true;
+      completeBtn.disabled = true;
+      completeBtn.textContent = "Saving...";
+
+      try {
+        const progressRef = doc(
+          db,
+          "academyProgress",
+          getProgressId()
+        );
+
+        await setDoc(progressRef, {
+          studentUid: currentUser.uid,
+          courseId: courseId,
+          completedLessonIds: arrayUnion(id),
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+
+        completedLessonIds.push(id);
+
+        document.getElementById("statusMessage").textContent =
+          "✓ Your lesson progress has been saved.";
+
+        renderLessonList();
+        updateProgress();
+
+        if (currentLessonIndex < lessons.length - 1) {
+          completeBtn.disabled = false;
+          completeBtn.textContent = "Next Lesson →";
+
+          completeBtn.onclick = () => {
+            completeBtn.onclick = null;
+            showLesson(currentLessonIndex + 1);
+          };
+        }
+
+      } catch (error) {
+        console.error("Progress save error:", error);
+
+        document.getElementById("statusMessage").textContent =
+          "Unable to save progress. Please try again.";
+
+        completeBtn.disabled = false;
+        completeBtn.textContent = "Try Again ✓";
+
+      } finally {
+        isSaving = false;
+      }
+    }
+
+    async function loadCourse() {
+      if (!courseId) {
+        document.getElementById("courseTitle").textContent =
+          "Course Not Found";
+
+        lessonList.innerHTML = `
+          <div class="empty">
+            No course ID was provided.
+            Return to My Learning and open a course.
+          </div>
+        `;
+
+        return;
+      }
+
+      try {
+        // Check that the student is actively enrolled.
+
+        const enrollmentQuery = query(
+          collection(db, "academyEnrollments"),
+          where("studentUid", "==", currentUser.uid),
+          where("courseId", "==", courseId),
+          where("status", "==", "active")
+        );
+
+        const enrollmentSnapshot =
+          await getDocs(enrollmentQuery);
+
+        if (enrollmentSnapshot.empty) {
+          document.getElementById("courseTitle").textContent =
+            "Access Restricted";
+
+          document.getElementById("courseDescription").textContent =
+            "You are not enrolled in this course.";
+
+          lessonList.innerHTML = `
+            <div class="empty">
+              You need an active enrollment to access this course.
+              <br><br>
+              <a href="academy.html" style="color:#f97316">
+                Browse Academy
+              </a>
+            </div>
+          `;
+
+          videoContainer.innerHTML = `
+            <div class="video-placeholder">
+              <div class="icon">🔒</div>
+              <h3>Course Locked</h3>
+              <p>Enroll in this course to begin learning.</p>
+            </div>
+          `;
+
+          return;
+        }
+
+        const courseRef = doc(db, "academyCourses", courseId);
+        const courseSnapshot = await getDoc(courseRef);
+
+        if (!courseSnapshot.exists()) {
+          throw new Error("Course does not exist.");
+        }
+
+        courseData = courseSnapshot.data();
+
+        if (courseData.status !== "published") {
+          throw new Error("This course is not currently published.");
+        }
+
+        document.getElementById("courseTitle").textContent =
+          courseData.title || "PAXORA Academy Course";
+
+        document.getElementById("courseDescription").textContent =
+          courseData.description || "";
+
+        lessons = Array.isArray(courseData.lessons)
+          ? courseData.lessons
+          : [];
+
+        const progressRef = doc(
+          db,
+          "academyProgress",
+          getProgressId()
+        );
+
+        const progressSnapshot = await getDoc(progressRef);
+
+        if (progressSnapshot.exists()) {
+          const progressData = progressSnapshot.data();
+
+          completedLessonIds =
+            Array.isArray(progressData.completedLessonIds)
+              ? progressData.completedLessonIds
+              : [];
+        }
+
+        if (!lessons.length) {
+          lessonList.innerHTML = `
+            <div class="empty">
+              Lessons have not been added to this course yet.
+            </div>
+          `;
+
+          document.getElementById("lessonTitle").textContent =
+            "No Lessons Available";
+
+          document.getElementById("lessonDescription").textContent =
+            "The course instructor has not added lesson content yet.";
+
+          return;
+        }
+
+        showLesson(0);
+
+      } catch (error) {
+        console.error("Course loading error:", error);
+
+        document.getElementById("courseTitle").textContent =
+          "Unable to Load Course";
+
+        document.getElementById("courseDescription").textContent =
+          error.message || "Please try again later.";
+
+        lessonList.innerHTML = `
+          <div class="empty">
+            Unable to load course content.
+            <br><br>
+            <a href="academy-student.html" style="color:#f97316">
+              Return to My Learning
+            </a>
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("previousBtn").addEventListener(
+      "click",
+      () => showLesson(currentLessonIndex - 1)
+    );
+
+    completeBtn.addEventListener(
+      "click",
+      markLessonComplete
+    );
+
+    onAuthStateChanged(auth, async user => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      if (!user.emailVerified) {
+        alert("Please verify your email before accessing your courses.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      currentUser = user;
+
+      document.getElementById("studentEmail").textContent =
+        user.email || "Student";
+
+      await loadCourse();
+    });
+  </script>
+
+</body>
+</html>
