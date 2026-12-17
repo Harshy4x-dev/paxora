@@ -1,18 +1,23 @@
 
-const { getFirebaseAdmin, getFirestore } = require("./_lib/firebase-admin");
+const {
+  getFirebaseAdmin,
+  getFirestore
+} = require("./_lib/firebase-admin");
+
 const crypto = require("crypto");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
-    return res.status(405).json({ error: "Method not allowed" });
+    return res.status(405).json({
+      error: "Method not allowed"
+    });
   }
 
   try {
     const admin = getFirebaseAdmin();
     const db = getFirestore();
 
-    // Authenticate the signed-in PAXORA customer.
     const authHeader = req.headers.authorization || "";
     const token = authHeader.startsWith("Bearer ")
       ? authHeader.slice(7)
@@ -28,9 +33,9 @@ module.exports = async function handler(req, res) {
     const uid = decoded.uid;
     const email = decoded.email;
 
-    if (!email) {
+    if (!email || !decoded.email_verified) {
       return res.status(400).json({
-        error: "Your account needs a verified email address"
+        error: "Please verify your email address first"
       });
     }
 
@@ -56,10 +61,12 @@ module.exports = async function handler(req, res) {
     }
 
     const validNin =
-      typeof nin === "string" && /^[0-9]{11}$/.test(nin);
+      typeof nin === "string" &&
+      /^[0-9]{11}$/.test(nin);
 
     const validBvn =
-      typeof bvn === "string" && /^[0-9]{11}$/.test(bvn);
+      typeof bvn === "string" &&
+      /^[0-9]{11}$/.test(bvn);
 
     if (!validNin && !validBvn) {
       return res.status(400).json({
@@ -70,7 +77,6 @@ module.exports = async function handler(req, res) {
     const walletRef = db.collection("wallets").doc(uid);
     const walletSnapshot = await walletRef.get();
 
-    // Reuse the customer's existing permanent account.
     if (walletSnapshot.exists) {
       const existing = walletSnapshot.data();
 
@@ -136,15 +142,21 @@ module.exports = async function handler(req, res) {
     const account = {
       accountNumber: result.data.account_number,
       bankName: result.data.bank_name,
-      reference: result.data.flw_ref,
+      txRef,
+      reference: result.data.flw_ref || null,
       createdAt: new Date().toISOString()
     };
+
+    const currentWallet = await walletRef.get();
+    const currentBalance = currentWallet.exists
+      ? Number(currentWallet.data().balance || 0)
+      : 0;
 
     await walletRef.set(
       {
         uid,
         currency: "NGN",
-        balance: 0,
+        balance: currentBalance,
         virtualAccount: account,
         updatedAt: admin.firestore.FieldValue.serverTimestamp()
       },
