@@ -480,7 +480,6 @@ if (!firebase.apps.length) {
 
 const db = firebase.firestore();
 const auth = firebase.auth();
-
 const grid = document.getElementById("courseGrid");
 
 let allCourses = [];
@@ -502,19 +501,26 @@ const money = value =>
     maximumFractionDigits:0
   });
 
-async function purchaseCourse(courseId) {
+function requireUser() {
   const user = auth.currentUser;
 
   if (!user) {
     window.location.href = "auth.html";
-    return;
+    return null;
   }
 
   if (!user.emailVerified) {
     alert("Please verify your email before enrolling.");
     window.location.href = "auth.html";
-    return;
+    return null;
   }
+
+  return user;
+}
+
+async function purchaseCourse(courseId) {
+  const user = requireUser();
+  if (!user) return;
 
   try {
     const token = await user.getIdToken();
@@ -545,6 +551,39 @@ async function purchaseCourse(courseId) {
   }
 }
 
+async function enrollFreeCourse(courseId) {
+  const user = requireUser();
+  if (!user) return;
+
+  try {
+    const token = await user.getIdToken();
+
+    const response = await fetch("/api/academy-enroll-free", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: JSON.stringify({ courseId })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.error || "Unable to enroll in this free course."
+      );
+    }
+
+    alert(result.message || "Enrollment successful!");
+
+    window.location.href = "academy-student.html";
+
+  } catch (error) {
+    alert(error.message || "Enrollment failed. Please try again.");
+  }
+}
+
 function courseCard(course) {
   const title = escapeHTML(course.title || "PAXORA Course");
   const category = escapeHTML(course.category || "General");
@@ -562,12 +601,14 @@ function courseCard(course) {
         '" alt="' + title + ' course cover" loading="lazy">'
       : "✦";
 
-  const isFree = course.isFree || Number(course.price) === 0;
+  const isFree =
+    course.isFree === true ||
+    Number(course.price || 0) === 0;
 
   const price = isFree ? "Free" : money(course.price);
 
   const buttonLabel = isFree
-    ? "Free course — sign in"
+    ? "Enroll for free →"
     : "Enroll now →";
 
   return `
@@ -645,32 +686,38 @@ document.getElementById("filters").addEventListener("click", event => {
   renderCourses();
 });
 
-grid.addEventListener("click", event => {
+grid.addEventListener("click", async event => {
   const button = event.target.closest("[data-course-id]");
   if (!button) return;
 
   const courseId = button.dataset.courseId;
   const isFree = button.dataset.free === "true";
 
-  if (isFree) {
-    window.location.href = "auth.html";
-    return;
-  }
-
   button.disabled = true;
-  button.textContent = "Opening checkout…";
+  button.textContent = isFree
+    ? "Enrolling…"
+    : "Opening checkout…";
 
-  purchaseCourse(courseId).finally(() => {
+  try {
+    if (isFree) {
+      await enrollFreeCourse(courseId);
+    } else {
+      await purchaseCourse(courseId);
+    }
+  } finally {
     button.disabled = false;
-    button.textContent = "Enroll now →";
-  });
+    button.textContent = isFree
+      ? "Enroll for free →"
+      : "Enroll now →";
+  }
 });
 
 document.getElementById("menuButton").addEventListener("click", () => {
   document.getElementById("navLinks").classList.toggle("open");
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
 db.collection("academyCourses")
   .where("status", "==", "published")
@@ -681,7 +728,7 @@ db.collection("academyCourses")
         id: doc.id,
         ...doc.data()
       }))
-      .sort((a,b) =>
+      .sort((a, b) =>
         (a.sortOrder ?? 999) - (b.sortOrder ?? 999)
       );
 
@@ -697,7 +744,6 @@ db.collection("academyCourses")
       </div>
     `;
   });
-
 </script>
 
 </body>
