@@ -1,11 +1,10 @@
-
 (() => {
   "use strict";
 
   const ADMIN_UID = "ZhH0ahUDdgTppa7l1aimdDO89nx1";
+
   const auth = firebase.auth();
   const db = firebase.firestore();
-
   const $ = id => document.getElementById(id);
 
   const esc = value =>
@@ -35,7 +34,10 @@
     section.innerHTML = `
       <div class="module-intro">
         <h2>PAXORA Store</h2>
-        <p>Create and manage your digital product catalogue.</p>
+        <p>
+          Create and manage digital products.
+          Files upload to your existing private Vercel Blob store.
+        </p>
       </div>
 
       <div class="admin-tools">
@@ -44,11 +46,11 @@
           <h3>Add a digital product</h3>
 
           <p>
-            New products are saved as drafts.
-            Publishing does not activate checkout or downloads.
+            Products save as drafts.
+            Uploading a file does not activate checkout or downloads.
           </p>
 
-          <div id="storeAdminMessage" class="message"></div>
+          <div id="storeAdminMessage" class="message" role="status"></div>
 
           <form id="storeProductForm" class="admin-tools-form">
 
@@ -106,16 +108,19 @@
             </label>
 
             <label>
-              Private file reference (optional)
+              Digital product file
               <input
                 id="spFile"
-                maxlength="300"
-                placeholder="Private storage reference"
+                type="file"
+                accept=".pdf,.zip,.txt,.png,.jpg,.jpeg,.docx,.pptx,.xlsx"
+                required
               >
             </label>
 
+            <p id="spUploadProgress" class="muted" aria-live="polite"></p>
+
             <button id="spSave" type="submit">
-              Save as draft
+              Upload file & save draft
             </button>
 
           </form>
@@ -176,6 +181,84 @@
     loadProducts();
   }
 
+  async function uploadPrivateFile(file) {
+    if (!file) {
+      throw new Error("Choose a digital product file first.");
+    }
+
+    const user = auth.currentUser;
+
+    if (!user || user.uid !== ADMIN_UID) {
+      throw new Error(
+        "Master Admin authentication is required to upload."
+      );
+    }
+
+    const allowedTypes = new Set([
+      "application/pdf",
+      "application/zip",
+      "text/plain",
+      "image/png",
+      "image/jpeg",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ]);
+
+    if (!allowedTypes.has(file.type)) {
+      throw new Error(
+        "Unsupported file type. Choose PDF, ZIP, TXT, PNG, JPG, DOCX, PPTX or XLSX."
+      );
+    }
+
+    const blobClient = await import(
+      "https://esm.sh/@vercel/blob@2.3.1/client"
+    );
+
+    const firebaseIdToken = await user.getIdToken(true);
+
+    const safeName = file.name.replace(
+      /[^a-zA-Z0-9._-]/g,
+      "_"
+    );
+
+    const pathname =
+      `paxora-store/${user.uid}/${Date.now()}-${safeName}`;
+
+    const result = await blobClient.upload(
+      pathname,
+      file,
+      {
+        access: "private",
+
+        handleUploadUrl: "/api/store-upload",
+
+        clientPayload: JSON.stringify({
+          firebaseIdToken
+        }),
+
+        onUploadProgress: progress => {
+          const progressEl = $("spUploadProgress");
+
+          if (progressEl) {
+            progressEl.textContent =
+              `Uploading file: ${Math.round(
+                progress.percentage || 0
+              )}%`;
+          }
+        }
+      }
+    );
+
+    return {
+      blobUrl: result.url,
+      pathname: result.pathname,
+      contentType: file.type,
+      fileName: file.name,
+      size: file.size
+    };
+  }
+
   async function createProduct(event) {
     event.preventDefault();
 
@@ -188,6 +271,8 @@
     const priceUSD = $("spUSD").value.trim()
       ? Number($("spUSD").value)
       : null;
+
+    const file = $("spFile").files[0];
 
     if (
       !title ||
@@ -203,15 +288,21 @@
         "Please check the product details and prices.",
         true
       );
+
       return;
     }
 
     const button = $("spSave");
 
     button.disabled = true;
-    button.textContent = "Saving...";
+    button.textContent = "Uploading & saving...";
+
+    $("spUploadProgress").textContent =
+      "Preparing secure upload...";
 
     try {
+      const uploadedFile = await uploadPrivateFile(file);
+
       await db.collection("storeProducts").add({
         title,
         description,
@@ -219,7 +310,8 @@
         priceNGN,
         priceUSD,
 
-        fileRef: $("spFile").value.trim() || null,
+        fileRef: uploadedFile.pathname,
+        file: uploadedFile,
 
         status: "draft",
         currency: "NGN",
@@ -232,8 +324,10 @@
 
       $("storeProductForm").reset();
 
+      $("spUploadProgress").textContent = "";
+
       showMessage(
-        "Product saved as a draft. It is not available for purchase yet."
+        "File uploaded to private Blob storage and product saved as a draft. Checkout and customer downloads are not enabled yet."
       );
 
       await loadProducts();
@@ -242,13 +336,14 @@
       console.error(error);
 
       showMessage(
-        error.message || "Could not save product. Check Firestore rules.",
+        error.message ||
+        "Could not upload or save product. Check the upload endpoint and Firestore rules.",
         true
       );
 
     } finally {
       button.disabled = false;
-      button.textContent = "Save as draft";
+      button.textContent = "Upload file & save draft";
     }
   }
 
@@ -282,11 +377,13 @@
             </td>
           </tr>
         `;
+
         return;
       }
 
       rows.innerHTML = products.map(product => `
         <tr>
+
           <td>
             <strong>${esc(product.title)}</strong>
             <br>
@@ -344,6 +441,7 @@
 
             </div>
           </td>
+
         </tr>
       `).join("");
 
@@ -381,9 +479,14 @@
     }
 
     const question = {
-      delete: "Permanently delete this product record?",
-      publish: "Mark this product as published? Checkout and secure downloads are not active yet.",
-      draft: "Move this product back to draft?"
+      delete:
+        "Permanently delete this product record? This does not remove the uploaded Blob file.",
+
+      publish:
+        "Mark this product as published? Checkout and secure customer downloads are not active yet.",
+
+      draft:
+        "Move this product back to draft?"
     };
 
     if (!confirm(question[action])) return;
@@ -397,7 +500,9 @@
       if (action === "delete") {
         await productRef.delete();
 
-        showMessage("Product record deleted.");
+        showMessage(
+          "Product record deleted. The uploaded file remains in Blob storage."
+        );
 
       } else {
         await productRef.update({
@@ -411,7 +516,7 @@
 
         showMessage(
           action === "publish"
-            ? "Product marked published in the database. Storefront connection is still required."
+            ? "Product marked published in Firestore. Storefront checkout and secure downloads still need connecting."
             : "Product moved back to draft."
         );
       }
@@ -422,7 +527,8 @@
       console.error(error);
 
       showMessage(
-        error.message || "Could not update product. Check Firestore rules.",
+        error.message ||
+        "Could not update product. Check Firestore rules.",
         true
       );
 
