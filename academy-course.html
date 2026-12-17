@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,14 +30,8 @@
       color: var(--text);
     }
 
-    a {
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-    }
+    a { text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
 
     .header {
       background: var(--dark);
@@ -56,9 +49,7 @@
       letter-spacing: -1px;
     }
 
-    .brand span {
-      color: var(--orange);
-    }
+    .brand span { color: var(--orange); }
 
     .header-actions {
       display: flex;
@@ -71,9 +62,7 @@
       font-size: 13px;
     }
 
-    .back-link:hover {
-      color: var(--orange);
-    }
+    .back-link:hover { color: var(--orange); }
 
     .header-user {
       font-size: 12px;
@@ -98,9 +87,7 @@
       padding: 28px;
     }
 
-    .course-heading {
-      margin-bottom: 25px;
-    }
+    .course-heading { margin-bottom: 25px; }
 
     .course-heading small {
       color: var(--orange);
@@ -130,9 +117,7 @@
       align-items: start;
     }
 
-    .player-column {
-      min-width: 0;
-    }
+    .player-column { min-width: 0; }
 
     .video-container {
       background: #000;
@@ -232,9 +217,7 @@
       color: white;
     }
 
-    .complete-btn:hover {
-      background: #ea580c;
-    }
+    .complete-btn:hover { background: #ea580c; }
 
     .complete-btn:disabled {
       opacity: .6;
@@ -307,9 +290,7 @@
       transition: .2s;
     }
 
-    .lesson-item:hover {
-      background: #fff7ed;
-    }
+    .lesson-item:hover { background: #fff7ed; }
 
     .lesson-item.active {
       background: #fff7ed;
@@ -375,62 +356,31 @@
     }
 
     @media (max-width: 950px) {
-      .learning-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar {
-        position: static;
-      }
-
-      .lesson-list {
-        max-height: 400px;
-      }
+      .learning-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .lesson-list { max-height: 400px; }
     }
 
     @media (max-width: 600px) {
-      .header {
-        padding: 15px;
-      }
-
-      .brand {
-        font-size: 21px;
-      }
-
-      .header-user {
-        display: none;
-      }
-
-      .page {
-        padding: 20px 14px;
-      }
-
-      .course-heading h1 {
-        font-size: 23px;
-      }
-
-      .lesson-details {
-        padding: 18px;
-      }
-
-      .lesson-details h2 {
-        font-size: 20px;
-      }
+      .header { padding: 15px; }
+      .brand { font-size: 21px; }
+      .header-user { display: none; }
+      .page { padding: 20px 14px; }
+      .course-heading h1 { font-size: 23px; }
+      .lesson-details { padding: 18px; }
+      .lesson-details h2 { font-size: 20px; }
 
       .lesson-actions {
         flex-direction: column;
         align-items: stretch;
       }
 
-      .action-btn {
-        width: 100%;
-      }
+      .action-btn { width: 100%; }
     }
   </style>
 </head>
 
 <body>
-
   <header class="header">
     <div class="brand">PAX<span>ORA</span></div>
 
@@ -445,19 +395,14 @@
   </div>
 
   <main class="page">
-
     <section class="course-heading">
       <small>PAXORA ACADEMY / COURSE PLAYER</small>
       <h1 id="courseTitle">Loading course...</h1>
-      <p id="courseDescription">
-        Your course content will appear here.
-      </p>
+      <p id="courseDescription">Your course content will appear here.</p>
     </section>
 
     <div class="learning-layout">
-
       <section class="player-column">
-
         <div class="video-container" id="videoContainer">
           <div class="video-placeholder">
             <div class="icon">▶</div>
@@ -467,10 +412,7 @@
         </div>
 
         <article class="lesson-details">
-          <div class="lesson-meta" id="lessonMeta">
-            LESSON 1
-          </div>
-
+          <div class="lesson-meta" id="lessonMeta">LESSON 1</div>
           <h2 id="lessonTitle">Select a lesson</h2>
 
           <div class="lesson-description" id="lessonDescription">
@@ -489,11 +431,9 @@
 
           <div class="status-message" id="statusMessage"></div>
         </article>
-
       </section>
 
       <aside class="sidebar">
-
         <div class="sidebar-header">
           <h2>Course Content</h2>
           <p id="lessonCount">Loading lessons...</p>
@@ -511,15 +451,12 @@
         <div class="lesson-list" id="lessonList">
           <div class="empty">Loading lessons...</div>
         </div>
-
       </aside>
-
     </div>
 
     <footer class="footer">
       © <span id="year"></span> PAXORA Academy. Learn. Build. Grow.
     </footer>
-
   </main>
 
   <script type="module">
@@ -543,15 +480,15 @@
       arrayUnion
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Replace with the exact Firebase config used in academy.html.
-
     const firebaseConfig = {
-      apiKey: "YOUR_FIREBASE_API_KEY",
-      authDomain: "YOUR_FIREBASE_AUTH_DOMAIN",
-      projectId: "YOUR_FIREBASE_PROJECT_ID",
-      storageBucket: "YOUR_FIREBASE_STORAGE_BUCKET",
-      messagingSenderId: "YOUR_FIREBASE_MESSAGING_SENDER_ID",
-      appId: "YOUR_FIREBASE_APP_ID"
+      apiKey: "AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",
+      authDomain: "paxora-1.firebaseapp.com",
+      databaseURL: "https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "paxora-1",
+      storageBucket: "paxora-1.firebasestorage.app",
+      messagingSenderId: "830462568125",
+      appId: "1:830462568125:web:607adb12a531b51157b9d4",
+      measurementId: "G-8VJ9B49G2G"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -568,14 +505,9 @@
     let currentLessonIndex = 0;
     let isSaving = false;
 
-    const videoContainer =
-      document.getElementById("videoContainer");
-
-    const lessonList =
-      document.getElementById("lessonList");
-
-    const completeBtn =
-      document.getElementById("completeBtn");
+    const videoContainer = document.getElementById("videoContainer");
+    const lessonList = document.getElementById("lessonList");
+    const completeBtn = document.getElementById("completeBtn");
 
     document.getElementById("year").textContent =
       new Date().getFullYear();
@@ -603,16 +535,14 @@
     }
 
     function isLessonComplete(lesson, index) {
-      return completedLessonIds.includes(
-        lessonId(lesson, index)
-      );
+      return completedLessonIds.includes(lessonId(lesson, index));
     }
 
     function updateProgress() {
       const total = lessons.length;
 
-      const completed = lessons.filter(
-        (lesson, index) => isLessonComplete(lesson, index)
+      const completed = lessons.filter((lesson, index) =>
+        isLessonComplete(lesson, index)
       ).length;
 
       const percent = total
@@ -630,11 +560,6 @@
 
       document.getElementById("lessonCount").textContent =
         `${completed} of ${total} lessons completed`;
-
-      if (total > 0 && completed === total) {
-        completeBtn.textContent = "Course Completed ✓";
-        completeBtn.disabled = true;
-      }
     }
 
     function renderLessonList() {
@@ -648,21 +573,15 @@
       }
 
       lessonList.innerHTML = lessons.map((lesson, index) => {
-        const title = escapeHTML(
-          lesson.title || `Lesson ${index + 1}`
-        );
-
+        const title = escapeHTML(lesson.title || `Lesson ${index + 1}`);
         const completed = isLessonComplete(lesson, index);
-
         const active = index === currentLessonIndex;
 
         return `
-          <button
-            class="lesson-item
-              ${active ? "active" : ""}
-              ${completed ? "completed" : ""}"
-            data-index="${index}"
-          >
+          <button class="lesson-item
+            ${active ? "active" : ""}
+            ${completed ? "completed" : ""}"
+            data-index="${index}">
             <span class="lesson-number">
               ${completed ? "✓" : index + 1}
             </span>
@@ -682,8 +601,7 @@
 
       lessonList.querySelectorAll(".lesson-item").forEach(button => {
         button.addEventListener("click", () => {
-          const index = Number(button.dataset.index);
-          showLesson(index);
+          showLesson(Number(button.dataset.index));
         });
       });
     }
@@ -700,16 +618,14 @@
         if (parsed.hostname.includes("youtube.com")) {
           if (parsed.pathname === "/watch") {
             const id = parsed.searchParams.get("v");
-            return id
-              ? `https://www.youtube.com/embed/${id}`
-              : null;
+            return id ? `https://www.youtube.com/embed/${id}` : null;
           }
 
           if (parsed.pathname.startsWith("/embed/")) {
             return url;
           }
         }
-      } catch (error) {
+      } catch {
         return null;
       }
 
@@ -724,10 +640,7 @@
           <div class="video-placeholder">
             <div class="icon">▶</div>
             <h3>${escapeHTML(lesson.title || "Lesson")}</h3>
-            <p>
-              No video has been added to this lesson.
-              Read the lesson content below.
-            </p>
+            <p>No video has been added to this lesson. Read the lesson content below.</p>
           </div>
         `;
         return;
@@ -740,10 +653,9 @@
           <iframe
             src="${escapeHTML(youtubeEmbed)}"
             title="${escapeHTML(lesson.title || "Course lesson")}"
-            allow="accelerometer; autoplay; clipboard-write;
-              encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
         `;
         return;
       }
@@ -764,9 +676,7 @@
         <div class="video-placeholder">
           <div class="icon">▶</div>
           <h3>Lesson Video</h3>
-          <p>
-            This video format is not directly supported here.
-          </p>
+          <p>This video format is not directly supported here.</p>
           <a href="${escapeHTML(videoUrl)}"
              target="_blank"
              rel="noopener noreferrer"
@@ -781,7 +691,6 @@
       if (index < 0 || index >= lessons.length) return;
 
       currentLessonIndex = index;
-
       const lesson = getCurrentLesson();
 
       document.getElementById("lessonMeta").textContent =
@@ -800,14 +709,13 @@
       const completed = isLessonComplete(lesson, index);
 
       completeBtn.disabled = completed || isSaving;
-
       completeBtn.textContent = completed
         ? "Lesson Completed ✓"
         : "Mark as Complete ✓";
 
-      document.getElementById("previousBtn").disabled =
-        index === 0;
+      completeBtn.onclick = markLessonComplete;
 
+      document.getElementById("previousBtn").disabled = index === 0;
       document.getElementById("previousBtn").style.opacity =
         index === 0 ? ".5" : "1";
 
@@ -829,15 +737,11 @@
       completeBtn.textContent = "Saving...";
 
       try {
-        const progressRef = doc(
-          db,
-          "academyProgress",
-          getProgressId()
-        );
+        const progressRef = doc(db, "academyProgress", getProgressId());
 
         await setDoc(progressRef, {
           studentUid: currentUser.uid,
-          courseId: courseId,
+          courseId,
           completedLessonIds: arrayUnion(id),
           updatedAt: new Date().toISOString()
         }, { merge: true });
@@ -855,9 +759,11 @@
           completeBtn.textContent = "Next Lesson →";
 
           completeBtn.onclick = () => {
-            completeBtn.onclick = null;
             showLesson(currentLessonIndex + 1);
           };
+        } else {
+          completeBtn.disabled = true;
+          completeBtn.textContent = "Course Completed ✓";
         }
 
       } catch (error) {
@@ -885,13 +791,10 @@
             Return to My Learning and open a course.
           </div>
         `;
-
         return;
       }
 
       try {
-        // Check that the student is actively enrolled.
-
         const enrollmentQuery = query(
           collection(db, "academyEnrollments"),
           where("studentUid", "==", currentUser.uid),
@@ -899,8 +802,7 @@
           where("status", "==", "active")
         );
 
-        const enrollmentSnapshot =
-          await getDocs(enrollmentQuery);
+        const enrollmentSnapshot = await getDocs(enrollmentQuery);
 
         if (enrollmentSnapshot.empty) {
           document.getElementById("courseTitle").textContent =
@@ -926,7 +828,6 @@
               <p>Enroll in this course to begin learning.</p>
             </div>
           `;
-
           return;
         }
 
@@ -953,12 +854,7 @@
           ? courseData.lessons
           : [];
 
-        const progressRef = doc(
-          db,
-          "academyProgress",
-          getProgressId()
-        );
-
+        const progressRef = doc(db, "academyProgress", getProgressId());
         const progressSnapshot = await getDoc(progressRef);
 
         if (progressSnapshot.exists()) {
@@ -1009,25 +905,19 @@
       }
     }
 
-    document.getElementById("previousBtn").addEventListener(
-      "click",
-      () => showLesson(currentLessonIndex - 1)
-    );
-
-    completeBtn.addEventListener(
-      "click",
-      markLessonComplete
-    );
+    document.getElementById("previousBtn").addEventListener("click", () => {
+      showLesson(currentLessonIndex - 1);
+    });
 
     onAuthStateChanged(auth, async user => {
       if (!user) {
-        window.location.href = "login.html";
+        window.location.href = "auth.html";
         return;
       }
 
       if (!user.emailVerified) {
         alert("Please verify your email before accessing your courses.");
-        window.location.href = "login.html";
+        window.location.href = "auth.html";
         return;
       }
 
@@ -1039,6 +929,5 @@
       await loadCourse();
     });
   </script>
-
 </body>
 </html>
