@@ -1,0 +1,1317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academy Admin | PAXORA</title>
+  <meta name="theme-color" content="#111827">
+
+  <style>
+    :root {
+      --orange: #f97316;
+      --dark: #111827;
+      --text: #374151;
+      --muted: #6b7280;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --border: #e5e7eb;
+      --green: #16a34a;
+      --red: #dc2626;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 245px;
+      background: var(--dark);
+      color: white;
+      padding: 25px 18px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .brand span {
+      color: var(--orange);
+    }
+
+    .sidebar-label {
+      font-size: 11px;
+      color: #9ca3af;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 8px 0 35px;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 0 12px 12px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 13px;
+      color: #d1d5db;
+      border-radius: 10px;
+      margin-bottom: 7px;
+      font-size: 14px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(249, 115, 22, .16);
+      color: #fb923c;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid #374151;
+    }
+
+    .admin-info {
+      margin-bottom: 15px;
+      font-size: 12px;
+      color: #d1d5db;
+      overflow-wrap: anywhere;
+    }
+
+    .admin-info strong {
+      display: block;
+      color: white;
+      margin-bottom: 5px;
+    }
+
+    .logout {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #374151;
+      border-radius: 9px;
+      background: transparent;
+      color: white;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 32px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .topbar h1 {
+      color: var(--dark);
+      font-size: 27px;
+      letter-spacing: -1px;
+    }
+
+    .topbar p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 7px;
+    }
+
+    .primary-btn {
+      background: var(--orange);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 17px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .primary-btn:hover {
+      background: #ea580c;
+    }
+
+    .secondary-btn {
+      background: #f3f4f6;
+      color: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 15px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .danger-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 9px;
+      padding: 11px 15px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+      margin-bottom: 30px;
+    }
+
+    .stat {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 22px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--dark);
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .content-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 25px;
+    }
+
+    .card-header {
+      padding: 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .card-header h2 {
+      color: var(--dark);
+      font-size: 18px;
+    }
+
+    .search {
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      width: 240px;
+      max-width: 100%;
+      outline: none;
+    }
+
+    .search:focus,
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--orange);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 16px 20px;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 13px;
+    }
+
+    th {
+      background: #f9fafb;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    td strong {
+      color: var(--dark);
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .status.published {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .status.draft {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .small-btn {
+      border: none;
+      border-radius: 7px;
+      padding: 8px 11px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .edit-btn {
+      background: #fff7ed;
+      color: #c2410c;
+    }
+
+    .delete-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .empty {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .form-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+
+    .form-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .form-header h2 {
+      color: var(--dark);
+      font-size: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: var(--dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: white;
+      color: var(--text);
+      outline: none;
+      font-size: 13px;
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .field small {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .message {
+      margin-bottom: 20px;
+      padding: 13px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .message.success {
+      background: #dcfce7;
+      color: #166534;
+      display: block;
+    }
+
+    .message.error {
+      background: #fee2e2;
+      color: #991b1b;
+      display: block;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 35px;
+    }
+
+    #adminContent {
+      display: none;
+    }
+
+    #accessMessage {
+      max-width: 500px;
+      margin: 100px auto;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    #accessMessage h2 {
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 750px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 18px;
+      }
+
+      .sidebar-label {
+        margin-bottom: 18px;
+      }
+
+      .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+      }
+
+      .nav-label {
+        display: none;
+      }
+
+      .nav-link {
+        white-space: nowrap;
+        margin: 0;
+        padding: 10px 12px;
+      }
+
+      .sidebar-bottom {
+        margin-top: 18px;
+      }
+
+      .main {
+        padding: 22px 15px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .topbar h1 {
+        font-size: 24px;
+      }
+
+      .stats {
+        gap: 10px;
+      }
+
+      .stat {
+        padding: 15px;
+      }
+
+      .stat strong {
+        font-size: 23px;
+      }
+
+      .stat span {
+        font-size: 11px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="brand">PAX<span>ORA</span></div>
+      <div class="sidebar-label">Academy Admin</div>
+
+      <nav>
+        <div class="nav-label">Management</div>
+
+        <a href="academy-admin.html" class="nav-link active">
+          ◈ Course Manager
+        </a>
+
+        <a href="academy.html" class="nav-link">
+          ▦ View Academy
+        </a>
+
+        <a href="academy-student.html" class="nav-link">
+          ◷ Student Portal
+        </a>
+
+        <a href="admin.html" class="nav-link">
+          ⌂ Main Admin
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="admin-info">
+          <strong>Academy Administrator</strong>
+          <span id="adminEmail">Checking access...</span>
+        </div>
+
+        <button class="logout" id="logoutBtn">
+          Sign Out ↗
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <div id="accessMessage">
+        <h2>Checking administrator access...</h2>
+        <p>Please wait.</p>
+      </div>
+
+      <div id="adminContent">
+
+        <header class="topbar">
+          <div>
+            <h1>Academy Course Manager</h1>
+            <p>Create, edit, and publish PAXORA Academy courses.</p>
+          </div>
+
+          <button class="primary-btn" id="newCourseBtn">
+            + Create Course
+          </button>
+        </header>
+
+        <section class="stats">
+          <div class="stat">
+            <strong id="totalCourses">0</strong>
+            <span>Total Courses</span>
+          </div>
+
+          <div class="stat">
+            <strong id="publishedCourses">0</strong>
+            <span>Published Courses</span>
+          </div>
+
+          <div class="stat">
+            <strong id="draftCourses">0</strong>
+            <span>Draft Courses</span>
+          </div>
+        </section>
+
+        <div class="message" id="message"></div>
+
+        <section class="form-card" id="courseFormCard" style="display:none">
+
+          <div class="form-header">
+            <h2 id="formTitle">Create New Course</h2>
+            <button class="secondary-btn" id="closeFormBtn">
+              Close
+            </button>
+          </div>
+
+          <form id="courseForm">
+
+            <div class="form-grid">
+
+              <div class="field full">
+                <label for="courseTitle">Course Title *</label>
+                <input
+                  type="text"
+                  id="courseTitle"
+                  required
+                  maxlength="150"
+                  placeholder="e.g. Web Development Fundamentals"
+                >
+              </div>
+
+              <div class="field full">
+                <label for="courseDescription">
+                  Course Description *
+                </label>
+                <textarea
+                  id="courseDescription"
+                  required
+                  maxlength="5000"
+                  placeholder="Describe what students will learn..."
+                ></textarea>
+              </div>
+
+              <div class="field">
+                <label for="coursePrice">Course Price (₦) *</label>
+                <input
+                  type="number"
+                  id="coursePrice"
+                  required
+                  min="0"
+                  step="1"
+                  value="0"
+                >
+                <small>Enter 0 for a free course.</small>
+              </div>
+
+              <div class="field">
+                <label for="courseStatus">Course Status *</label>
+                <select id="courseStatus" required>
+                  <option value="draft">Draft</option>
+                  <option value="published">Published</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="courseThumbnail">Thumbnail Image URL</label>
+                <input
+                  type="url"
+                  id="courseThumbnail"
+                  placeholder="https://..."
+                >
+              </div>
+
+              <div class="field full">
+                <label for="courseLessons">Course Lessons (JSON) *</label>
+                <textarea
+                  id="courseLessons"
+                  required
+                  style="min-height:300px;font-family:monospace"
+                  placeholder="Paste lessons JSON here..."
+                ></textarea>
+
+                <small>
+                  Each lesson should contain an id, title, content,
+                  videoUrl (optional), and duration (optional).
+                  The value must be a valid JSON array.
+                </small>
+              </div>
+
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-btn" id="saveCourseBtn">
+                Save Course
+              </button>
+
+              <button type="button" class="secondary-btn" id="cancelBtn">
+                Cancel
+              </button>
+            </div>
+
+          </form>
+        </section>
+
+        <section class="content-card">
+
+          <div class="card-header">
+            <h2>All Academy Courses</h2>
+
+            <input
+              type="search"
+              class="search"
+              id="searchInput"
+              placeholder="Search courses..."
+            >
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Course</th>
+                  <th>Price</th>
+                  <th>Lessons</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="coursesTable">
+                <tr>
+                  <td colspan="5" class="empty">
+                    Loading courses...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+        <footer class="footer">
+          © <span id="year"></span> PAXORA Digital — Academy Administration
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      doc,
+      getDoc,
+      setDoc,
+      deleteDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Replace with your actual Firebase configuration.
+
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_FIREBASE_AUTH_DOMAIN",
+      projectId: "YOUR_FIREBASE_PROJECT_ID",
+      storageBucket: "YOUR_FIREBASE_STORAGE_BUCKET",
+      messagingSenderId: "YOUR_FIREBASE_MESSAGING_SENDER_ID",
+      appId: "YOUR_FIREBASE_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const courseForm = document.getElementById("courseForm");
+    const formCard = document.getElementById("courseFormCard");
+    const coursesTable = document.getElementById("coursesTable");
+    const messageBox = document.getElementById("message");
+    const accessMessage = document.getElementById("accessMessage");
+    const adminContent = document.getElementById("adminContent");
+
+    let currentAdmin = null;
+    let allCourses = [];
+    let editingCourseId = null;
+    let saving = false;
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    function escapeHTML(value = "") {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function showMessage(text, type = "success") {
+      messageBox.textContent = text;
+      messageBox.className = `message ${type}`;
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    function hideMessage() {
+      messageBox.textContent = "";
+      messageBox.className = "message";
+    }
+
+    function showAccessError(title, description) {
+      accessMessage.innerHTML = `
+        <h2>${escapeHTML(title)}</h2>
+        <p>${escapeHTML(description)}</p>
+        <br>
+        <a href="admin.html" style="color:#f97316;font-weight:700">
+          Return to Admin Dashboard
+        </a>
+      `;
+    }
+
+    async function verifyAdmin(user) {
+      const tokenResult = await user.getIdTokenResult(true);
+
+      // Admin privilege must be assigned through Firebase Admin SDK
+      // on a trusted backend. Never grant it from browser code.
+
+      return tokenResult.claims.admin === true;
+    }
+
+    async function loadCourses() {
+      coursesTable.innerHTML = `
+        <tr>
+          <td colspan="5" class="empty">Loading courses...</td>
+        </tr>
+      `;
+
+      try {
+        const snapshot = await getDocs(
+          collection(db, "academyCourses")
+        );
+
+        allCourses = snapshot.docs.map(courseDoc => ({
+          id: courseDoc.id,
+          ...courseDoc.data()
+        }));
+
+        updateStats();
+        renderCourses(allCourses);
+
+      } catch (error) {
+        console.error("Course loading error:", error);
+
+        coursesTable.innerHTML = `
+          <tr>
+            <td colspan="5" class="empty">
+              Unable to load courses.
+              Check your Firestore rules and connection.
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    function updateStats() {
+      const total = allCourses.length;
+
+      const published = allCourses.filter(
+        course => course.status === "published"
+      ).length;
+
+      document.getElementById("totalCourses").textContent = total;
+      document.getElementById("publishedCourses").textContent =
+        published;
+
+      document.getElementById("draftCourses").textContent =
+        total - published;
+    }
+
+    function renderCourses(courses) {
+      if (!courses.length) {
+        coursesTable.innerHTML = `
+          <tr>
+            <td colspan="5" class="empty">
+              No courses found. Create your first Academy course.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      coursesTable.innerHTML = courses.map(course => {
+        const title = escapeHTML(course.title || "Untitled Course");
+
+        const price = Number(course.price || 0);
+
+        const lessons = Array.isArray(course.lessons)
+          ? course.lessons.length
+          : 0;
+
+        const status = course.status === "published"
+          ? "published"
+          : "draft";
+
+        return `
+          <tr>
+            <td>
+              <strong>${title}</strong>
+            </td>
+
+            <td>
+              ${price === 0
+                ? "Free"
+                : "₦" + price.toLocaleString("en-NG")}
+            </td>
+
+            <td>${lessons}</td>
+
+            <td>
+              <span class="status ${status}">
+                ${status}
+              </span>
+            </td>
+
+            <td>
+              <div class="row-actions">
+                <button
+                  class="small-btn edit-btn"
+                  data-action="edit"
+                  data-id="${escapeHTML(course.id)}"
+                >
+                  Edit
+                </button>
+
+                <button
+                  class="small-btn delete-btn"
+                  data-action="delete"
+                  data-id="${escapeHTML(course.id)}"
+                >
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      coursesTable.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", async () => {
+          const id = button.dataset.id;
+          const action = button.dataset.action;
+
+          if (action === "edit") {
+            editCourse(id);
+          }
+
+          if (action === "delete") {
+            await deleteCourse(id);
+          }
+        });
+      });
+    }
+
+    function openForm() {
+      formCard.style.display = "block";
+
+      formCard.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+
+    function closeForm() {
+      formCard.style.display = "none";
+      courseForm.reset();
+      editingCourseId = null;
+
+      document.getElementById("formTitle").textContent =
+        "Create New Course";
+
+      document.getElementById("saveCourseBtn").textContent =
+        "Save Course";
+
+      document.getElementById("coursePrice").value = "0";
+
+      document.getElementById("courseLessons").value =
+        JSON.stringify([
+          {
+            id: "lesson-1",
+            title: "Introduction",
+            content: "Welcome to this course.",
+            videoUrl: "",
+            duration: "10 minutes"
+          }
+        ], null, 2);
+    }
+
+    function editCourse(courseId) {
+      const course = allCourses.find(
+        item => item.id === courseId
+      );
+
+      if (!course) return;
+
+      editingCourseId = courseId;
+
+      document.getElementById("formTitle").textContent =
+        "Edit Course";
+
+      document.getElementById("saveCourseBtn").textContent =
+        "Update Course";
+
+      document.getElementById("courseTitle").value =
+        course.title || "";
+
+      document.getElementById("courseDescription").value =
+        course.description || "";
+
+      document.getElementById("coursePrice").value =
+        Number(course.price || 0);
+
+      document.getElementById("courseStatus").value =
+        course.status || "draft";
+
+      document.getElementById("courseThumbnail").value =
+        course.thumbnail || course.image || "";
+
+      document.getElementById("courseLessons").value =
+        JSON.stringify(course.lessons || [], null, 2);
+
+      openForm();
+    }
+
+    async function deleteCourse(courseId) {
+      const course = allCourses.find(
+        item => item.id === courseId
+      );
+
+      if (!course) return;
+
+      const confirmed = confirm(
+        `Delete "${course.title || "this course"}"?\n\n` +
+        "This deletes the course document only. " +
+        "It does not remove student enrollment or progress records."
+      );
+
+      if (!confirmed) return;
+
+      try {
+        await deleteDoc(
+          doc(db, "academyCourses", courseId)
+        );
+
+        showMessage("Course document deleted successfully.");
+        await loadCourses();
+
+      } catch (error) {
+        console.error("Course deletion error:", error);
+
+        showMessage(
+          "Unable to delete this course. Check your permissions.",
+          "error"
+        );
+      }
+    }
+
+    courseForm.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      if (!currentAdmin || saving) return;
+
+      hideMessage();
+
+      const title =
+        document.getElementById("courseTitle").value.trim();
+
+      const description =
+        document.getElementById("courseDescription").value.trim();
+
+      const price = Number(
+        document.getElementById("coursePrice").value
+      );
+
+      const status =
+        document.getElementById("courseStatus").value;
+
+      const thumbnail =
+        document.getElementById("courseThumbnail").value.trim();
+
+      let lessons;
+
+      try {
+        lessons = JSON.parse(
+          document.getElementById("courseLessons").value
+        );
+
+        if (!Array.isArray(lessons)) {
+          throw new Error("Lessons must be a JSON array.");
+        }
+
+        for (const lesson of lessons) {
+          if (!lesson.title || typeof lesson.title !== "string") {
+            throw new Error(
+              "Every lesson must have a title."
+            );
+          }
+        }
+
+      } catch (error) {
+        showMessage(
+          "Invalid lessons JSON: " + error.message,
+          "error"
+        );
+        return;
+      }
+
+      if (!title || !description) {
+        showMessage(
+          "Please complete the course title and description.",
+          "error"
+        );
+        return;
+      }
+
+      if (!Number.isFinite(price) || price < 0) {
+        showMessage(
+          "Please enter a valid course price.",
+          "error"
+        );
+        return;
+      }
+
+      if (!["draft", "published"].includes(status)) {
+        showMessage(
+          "Please select a valid course status.",
+          "error"
+        );
+        return;
+      }
+
+      saving = true;
+
+      const saveButton =
+        document.getElementById("saveCourseBtn");
+
+      saveButton.disabled = true;
+      saveButton.textContent = "Saving...";
+
+      try {
+        const courseId = editingCourseId ||
+          doc(collection(db, "academyCourses")).id;
+
+        const existingCourse = allCourses.find(
+          course => course.id === courseId
+        );
+
+        const courseData = {
+          title,
+          description,
+          price,
+          status,
+          thumbnail,
+          lessons,
+          updatedAt: serverTimestamp()
+        };
+
+        if (!existingCourse) {
+          courseData.createdAt = serverTimestamp();
+          courseData.createdBy = currentAdmin.uid;
+        }
+
+        await setDoc(
+          doc(db, "academyCourses", courseId),
+          courseData,
+          { merge: true }
+        );
+
+        showMessage(
+          editingCourseId
+            ? "Course updated successfully."
+            : "Course created successfully."
+        );
+
+        closeForm();
+        await loadCourses();
+
+      } catch (error) {
+        console.error("Course saving error:", error);
+
+        showMessage(
+          "Unable to save course. Check your Firebase permissions.",
+          "error"
+        );
+
+      } finally {
+        saving = false;
+        saveButton.disabled = false;
+
+        saveButton.textContent = editingCourseId
+          ? "Update Course"
+          : "Save Course";
+      }
+    });
+
+    document.getElementById("newCourseBtn").addEventListener(
+      "click",
+      () => {
+        closeForm();
+        openForm();
+      }
+    );
+
+    document.getElementById("closeFormBtn").addEventListener(
+      "click",
+      closeForm
+    );
+
+    document.getElementById("cancelBtn").addEventListener(
+      "click",
+      closeForm
+    );
+
+    document.getElementById("searchInput").addEventListener(
+      "input",
+      event => {
+        const searchTerm =
+          event.target.value.toLowerCase().trim();
+
+        const filtered = allCourses.filter(course =>
+          (course.title || "").toLowerCase().includes(searchTerm)
+        );
+
+        renderCourses(filtered);
+      }
+    );
+
+    document.getElementById("logoutBtn").addEventListener(
+      "click",
+      async () => {
+        try {
+          await signOut(auth);
+          window.location.href = "login.html";
+        } catch (error) {
+          alert("Unable to sign out. Please try again.");
+        }
+      }
+    );
+
+    onAuthStateChanged(auth, async user => {
+      if (!user) {
+        showAccessError(
+          "Sign In Required",
+          "Please sign in with your administrator account."
+        );
+
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 1500);
+
+        return;
+      }
+
+      try {
+        const isAdmin = await verifyAdmin(user);
+
+        if (!isAdmin) {
+          showAccessError(
+            "Access Denied",
+            "Your account does not have Academy administrator privileges."
+          );
+
+          return;
+        }
+
+        currentAdmin = user;
+
+        document.getElementById("adminEmail").textContent =
+          user.email || "Administrator";
+
+        accessMessage.style.display = "none";
+        adminContent.style.display = "block";
+
+        closeForm();
+        await loadCourses();
+
+      } catch (error) {
+        console.error("Admin verification error:", error);
+
+        showAccessError(
+          "Unable to Verify Access",
+          "Please try signing in again."
+        );
+      }
+    });
+  </script>
+
+</body>
+</html>
