@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--bg:#08121e;--surface:#0d1b29;--surface2:#102536;--accent:#53d6c2;--accent2:#168f91;--white:#f5f8fb;--muted:#9aaab8;--border:rgba(255,255,255,.09)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -52,6 +53,27 @@ button{cursor:pointer}
 .glass-btn:after{content:"";position:absolute;top:0;left:12%;width:45%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);opacity:.75;pointer-events:none}
 .glass-btn:hover{transform:translateY(-3px);background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 48%,rgba(83,214,194,.14));border-color:rgba(255,255,255,.62);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.48),0 14px 38px rgba(83,214,194,.14)}
 .primary-btn{border-color:rgba(83,214,194,.68);background:linear-gradient(135deg,rgba(83,214,194,.22),rgba(255,255,255,.055) 48%,rgba(22,143,145,.12))}
+
+/* Store navigation and homepage spotlight */
+.nav-store{padding:9px 15px!important;border:1px solid rgba(83,214,194,.75);border-radius:30px;color:#071a20!important;background:linear-gradient(135deg,#75f0d8,#35cbb6);font-weight:800!important;box-shadow:0 0 22px rgba(83,214,194,.22)}
+.nav-store:hover{color:#071a20!important;transform:translateY(-2px);box-shadow:0 8px 26px rgba(83,214,194,.3)}
+.store-spotlight{position:relative;overflow:hidden;padding:58px 0 72px;background:radial-gradient(ellipse at 82% 40%,rgba(83,214,194,.2),transparent 42%),linear-gradient(110deg,rgba(83,214,194,.09),rgba(255,255,255,.025));border-top:1px solid rgba(83,214,194,.18);border-bottom:1px solid rgba(83,214,194,.18)}
+.store-spotlight:before{content:"";position:absolute;width:330px;height:330px;right:-110px;top:-170px;border:1px solid rgba(83,214,194,.2);border-radius:50%;box-shadow:0 0 0 35px rgba(83,214,194,.025),0 0 0 75px rgba(83,214,194,.02);pointer-events:none}
+.store-layout{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px}
+.store-kicker{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid rgba(83,214,194,.35);border-radius:30px;background:rgba(83,214,194,.09);color:var(--accent);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.store-spotlight h2{font:800 clamp(34px,4.8vw,54px)/1.15 Manrope,sans-serif;letter-spacing:-2px;margin:17px 0 13px}
+.store-spotlight p{max-width:590px;color:var(--muted);font-size:14px;line-height:1.9}
+.store-categories{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:23px 0}
+.store-category{padding:13px 15px;border:1px solid rgba(255,255,255,.15);border-radius:13px;background:rgba(255,255,255,.055);color:#eaf4f5;font-size:12px;font-weight:700}
+.store-category span{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}
+.store-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.store-preview{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:13px;transform:rotate(-2deg)}
+.store-tile{min-height:145px;padding:20px;border:1px solid rgba(255,255,255,.3);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.045) 65%,rgba(83,214,194,.12));backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);box-shadow:inset 0 1px rgba(255,255,255,.3),0 18px 40px rgba(0,0,0,.18)}
+.store-tile:nth-child(2),.store-tile:nth-child(4){transform:translateY(17px)}
+.store-tile small{display:block;color:var(--accent);font-size:9px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:17px}
+.store-tile strong{display:block;font:700 16px/1.35 Manrope,sans-serif}
+.store-tile span{display:block;color:var(--muted);font-size:10px;margin-top:7px}
+
 .hero{min-height:760px;display:flex;align-items:center;padding:145px 0 90px}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px}
 .eyebrow,.section-label{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
@@ -156,7 +178,15 @@ footer{padding:55px 0 22px;border-top:1px solid var(--border)}
 .chat-form button{width:43px;flex:0 0 43px;border:1px solid rgba(83,214,194,.45);border-radius:50%;color:white;background:rgba(83,214,194,.17);font-size:17px}
 .chat-form button:disabled{opacity:.5;cursor:not-allowed}
 .chat-disclaimer{padding:0 14px 10px;color:#748697;text-align:center;font-size:9px}
-@media(max-width:950px){.nav-links{gap:14px}.nav-links a:not(.glass-btn){font-size:12px}.about-grid{gap:35px}.services-grid{grid-template-columns:repeat(2,1fr)}}
+
+@media(max-width:950px){
+.nav-links{gap:14px}
+.nav-links a:not(.glass-btn){font-size:12px}
+.about-grid{gap:35px}
+.services-grid{grid-template-columns:repeat(2,1fr)}
+.nav-store{padding:8px 12px!important}
+.store-layout{gap:20px}
+}
 @media(max-width:650px){
 .container{width:min(100% - 34px,1160px)}
 .navbar{padding:14px 0}
@@ -165,6 +195,7 @@ footer{padding:55px 0 22px;border-top:1px solid var(--border)}
 .nav-links.active{display:flex}
 .nav-links a:not(.glass-btn){font-size:14px}
 .nav-links .glass-btn{align-self:flex-start}
+.nav-links a.nav-store{align-self:flex-start}
 .hero{min-height:unset;padding:132px 0 78px}
 .hero-grid{grid-template-columns:1fr;gap:24px}
 .hero-visual{min-height:420px;margin-top:2px}
@@ -176,6 +207,12 @@ footer{padding:55px 0 22px;border-top:1px solid var(--border)}
 .hero-actions{gap:14px}
 .hero-actions .glass-btn{min-height:62px;padding:17px 24px;font-size:14px}
 section{padding:75px 0}
+.store-spotlight{padding:55px 0 62px}
+.store-layout{grid-template-columns:1fr;gap:30px}
+.store-preview{max-width:430px;margin:0 auto;width:100%;transform:rotate(-1deg)}
+.store-tile{min-height:130px;padding:17px}
+.store-tile strong{font-size:14px}
+.store-actions .glass-btn{min-height:54px}
 .services-grid,.about-grid,.approach-grid,.capabilities-grid,.why-grid{grid-template-columns:1fr}
 .why-card:nth-child(2),.why-card:nth-child(5){transform:none}
 .service-card{min-height:auto}
@@ -190,13 +227,16 @@ section{padding:75px 0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
+
 <body class="loading">
 <div class="loader" id="pageLoader" role="status" aria-label="Loading PAXORA">
 <div class="loader-logo">PAX<span>ORA</span></div>
 <p>WE CREATE. WE INNOVATE. WE ELEVATE.</p>
 <div class="loader-line"></div>
 </div>
+
 <div class="ambient"><div class="grid-bg"></div></div>
+
 <header class="navbar">
 <div class="container nav-inner">
 <a href="index.html" class="brand">PAX<span>ORA</span></a>
@@ -209,12 +249,14 @@ section{padding:75px 0}
 <a href="about.html">About</a>
 <a href="collective.html">Collective</a>
 <a href="pricing.html">Pricing</a>
+<a href="store.html" class="nav-store">PAXORA Store ✦</a>
 <a href="rewards.html">Referrals &amp; Rewards</a>
 <a href="auth.html" class="glass-btn primary-btn">Sign In / Join ↗</a>
 <a href="contact.html" class="glass-btn">Let's Talk ↗</a>
 </nav>
 </div>
 </header>
+
 <main>
 <section class="hero">
 <div class="container hero-grid">
@@ -236,6 +278,37 @@ section{padding:75px 0}
 </div>
 </div>
 </section>
+
+<!-- PROMINENT PAXORA STORE SECTION -->
+<section class="store-spotlight" id="paxora-store">
+<div class="container store-layout">
+<div>
+<div class="store-kicker">✦ The PAXORA Digital Store</div>
+<h2>Useful digital tools.<br><span class="accent">Ready for your next move.</span></h2>
+<p>Discover practical business resources, marketing planners, productivity systems and design tools created to help you work smarter and grow with confidence.</p>
+
+<div class="store-categories">
+<div class="store-category">Business Resources<span>Guides, workbooks &amp; business tools</span></div>
+<div class="store-category">Marketing Resources<span>Campaigns, content &amp; brand strategy</span></div>
+<div class="store-category">Productivity Tools<span>Planners, trackers &amp; workflows</span></div>
+<div class="store-category">Design Resources<span>Creative briefs &amp; design systems</span></div>
+</div>
+
+<div class="store-actions">
+<a href="store.html" class="glass-btn primary-btn">Explore the Store ↗</a>
+<a href="store.html" class="glass-btn">Browse Digital Products</a>
+</div>
+</div>
+
+<div class="store-preview" aria-label="Preview of PAXORA digital product categories">
+<div class="store-tile"><small>01 / Business</small><strong>Build with clarity.</strong><span>Business plans &amp; finance tools</span></div>
+<div class="store-tile"><small>02 / Marketing</small><strong>Grow your reach.</strong><span>Content &amp; campaign planners</span></div>
+<div class="store-tile"><small>03 / Productivity</small><strong>Work smarter.</strong><span>Systems &amp; trackers</span></div>
+<div class="store-tile"><small>04 / Design</small><strong>Create with purpose.</strong><span>Creative resources &amp; briefs</span></div>
+</div>
+</div>
+</section>
+
 <section id="services">
 <div class="container">
 <div class="section-heading">
@@ -244,16 +317,17 @@ section{padding:75px 0}
 <p>We bring creativity and technology together to deliver digital solutions that solve problems, strengthen brands and create opportunities.</p>
 </div>
 <div class="services-grid">
-<article class="service-card"><div class="service-icon">⌘</div><h3>Web & Software Development</h3><p>Modern websites, web applications, e-commerce platforms and custom software.</p></article>
+<article class="service-card"><div class="service-icon">⌘</div><h3>Web &amp; Software Development</h3><p>Modern websites, web applications, e-commerce platforms and custom software.</p></article>
 <article class="service-card"><div class="service-icon">◈</div><h3>Mobile App Development</h3><p>Useful, engaging mobile experiences designed around the needs of your users.</p></article>
-<article class="service-card"><div class="service-icon">✳</div><h3>UI/UX & Product Design</h3><p>Intuitive interfaces, thoughtful user journeys and purposeful product experiences.</p></article>
-<article class="service-card"><div class="service-icon">✦</div><h3>Branding & Graphic Design</h3><p>Visual identities, brand systems, graphics and creative direction.</p></article>
-<article class="service-card"><div class="service-icon">◎</div><h3>Digital Marketing & Growth</h3><p>Digital campaigns, social media management, content creation and SEO.</p></article>
-<article class="service-card"><div class="service-icon">⌁</div><h3>Automation & IT Solutions</h3><p>Smarter workflows, technology consulting and business-focused digital systems.</p></article>
+<article class="service-card"><div class="service-icon">✳</div><h3>UI/UX &amp; Product Design</h3><p>Intuitive interfaces, thoughtful user journeys and purposeful product experiences.</p></article>
+<article class="service-card"><div class="service-icon">✦</div><h3>Branding &amp; Graphic Design</h3><p>Visual identities, brand systems, graphics and creative direction.</p></article>
+<article class="service-card"><div class="service-icon">◎</div><h3>Digital Marketing &amp; Growth</h3><p>Digital campaigns, social media management, content creation and SEO.</p></article>
+<article class="service-card"><div class="service-icon">⌁</div><h3>Automation &amp; IT Solutions</h3><p>Smarter workflows, technology consulting and business-focused digital systems.</p></article>
 </div>
 <div class="services-footer"><p>Looking for something specific? Explore our full range of services.</p><a href="services.html" class="text-link">View All Services →</a></div>
 </div>
 </section>
+
 <section class="about-section">
 <div class="container about-grid">
 <div class="about-visual"><span>MORE THAN DIGITAL</span><h3>We see the possibility behind every idea.</h3><p>Creative thinking, connected capabilities and technology with a purpose.</p><div class="glass-btn" style="align-self:flex-start;pointer-events:none">Ideas. Made Possible.</div></div>
@@ -267,6 +341,7 @@ section{padding:75px 0}
 </div>
 </div>
 </section>
+
 <section class="why-section" id="why-paxora">
 <div class="container">
 <div class="section-heading">
@@ -284,6 +359,7 @@ section{padding:75px 0}
 </div>
 </div>
 </section>
+
 <section>
 <div class="container">
 <div class="section-heading">
@@ -301,6 +377,7 @@ section{padding:75px 0}
 </div>
 </div>
 </section>
+
 <section class="about-section">
 <div class="container">
 <div class="section-heading">
@@ -315,6 +392,7 @@ section{padding:75px 0}
 </div>
 </div>
 </section>
+
 <section>
 <div class="container">
 <div class="collective-panel">
@@ -325,6 +403,7 @@ section{padding:75px 0}
 </div>
 </div>
 </section>
+
 <section>
 <div class="container">
 <div class="cta-box">
@@ -336,6 +415,7 @@ section{padding:75px 0}
 </div>
 </section>
 </main>
+
 <footer>
 <div class="container">
 <div class="footer-main">
@@ -347,6 +427,7 @@ section{padding:75px 0}
 <a href="services.html">Services</a>
 <a href="portfolio.html">Portfolio</a>
 <a href="collective.html">Collective</a>
+<a href="store.html">PAXORA Store</a>
 <a href="rewards.html">Referrals &amp; Rewards</a>
 </div>
 <div class="footer-links">
@@ -368,6 +449,7 @@ section{padding:75px 0}
 <div class="footer-bottom"><span>© <span id="currentYear"></span> PAXORA. All rights reserved.</span><span>Designed with purpose. Built for possibilities.</span></div>
 </div>
 </footer>
+
 <button class="chat-launcher" id="chatLauncher" type="button" aria-label="Chat with PAXORA AI" aria-expanded="false"><span class="chat-dot"></span>Ask PAXORA AI</button>
 <section class="chat-window" id="chatWindow" aria-label="PAXORA AI chat" aria-hidden="true">
 <div class="chat-header">
@@ -392,11 +474,13 @@ What would you like to know?</div>
 </form>
 <div class="chat-disclaimer">AI-generated responses may be inaccurate. Confirm project details with our team.</div>
 </section>
+
 <script>
 const loader=document.getElementById("pageLoader");
 function hideLoader(){if(!loader)return;loader.classList.add("hide");document.body.classList.remove("loading");setTimeout(()=>{if(loader.isConnected)loader.remove()},700)}
 window.addEventListener("load",hideLoader,{once:true});
 setTimeout(hideLoader,5000);
+
 const menuToggle=document.getElementById("menuToggle");
 const navLinks=document.getElementById("navLinks");
 menuToggle.addEventListener("click",()=>{
@@ -414,6 +498,7 @@ menuToggle.textContent="☰";
 });
 });
 document.getElementById("currentYear").textContent=new Date().getFullYear();
+
 (()=>{
 const launcher=document.getElementById("chatLauncher");
 const panel=document.getElementById("chatWindow");
@@ -448,6 +533,7 @@ form.addEventListener("submit",event=>{event.preventDefault();sendMessage(input.
 if(suggestions)suggestions.addEventListener("click",event=>{const button=event.target.closest("button[data-prompt]");if(button)sendMessage(button.dataset.prompt)});
 })();
 </script>
+
 <script src="/service-pricing.js"></script>
 <script src="/paxora-account.js" defer></script>
 </body>
