@@ -26,7 +26,6 @@ min-height:100vh
 button,a{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-
 .layout{min-height:100vh;display:flex}
 .sidebar{
 width:255px;flex-shrink:0;background:#0b1724;
@@ -53,7 +52,6 @@ color:#aab9c6;text-align:left;font-size:13px;margin:2px 0
 .ico{width:22px;text-align:center;font-size:17px}
 .sidebar-bottom{border-top:1px solid var(--border);margin-top:25px;padding:18px 10px 0}
 .account-email{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
-
 .main{margin-left:255px;width:calc(100% - 255px);min-width:0}
 .topbar{
 min-height:75px;padding:15px 30px;border-bottom:1px solid var(--border);
@@ -125,7 +123,6 @@ border-radius:20px;background:#ffffff0b;color:#a9bac8;font-size:10px
 }
 .loading{text-align:center;padding:70px 20px;color:var(--muted)}
 .loading strong{display:block;color:var(--text);margin-bottom:8px}
-
 #accessDenied,#reauthGate{
 max-width:560px;margin:60px auto;padding:30px;
 border:1px solid var(--border);border-radius:20px;
@@ -157,13 +154,11 @@ font-size:12px!important
 }
 #accessDenied[hidden],#reauthGate[hidden],
 #adminApp[hidden],#loadingScreen[hidden]{display:none}
-
 .mobile-menu{display:none}
 footer{
 margin-top:40px;padding:20px 0;border-top:1px solid var(--border);
 color:var(--muted);font-size:11px
 }
-
 @media(max-width:1050px){
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -258,7 +253,6 @@ Return to sign in
 <div class="nav-label">Platform management</div>
 <button class="nav-item" data-module="academy"><span class="ico">▣</span> PAXORA Academy</button>
 <button class="nav-item" data-module="store"><span class="ico">▧</span> PAXORA Store</button>
-<button class="nav-item" data-module="careers"><span class="ico">♧</span> Careers</button>
 <button class="nav-item" data-module="insights"><span class="ico">◷</span> Insights</button>
 <button class="nav-item" data-module="portal"><span class="ico">▦</span> Business Portal</button>
 <button class="nav-item" data-module="support"><span class="ico">✉</span> Support Centre</button>
@@ -311,7 +305,7 @@ No financial figures or customer records are fabricated.
 <div class="grid" id="mainCards"></div>
 
 <div class="section-title">
-<div><h2>Expansion management</h2><p>Your six approved PAXORA expansion areas.</p></div>
+<div><h2>Expansion management</h2><p>Your approved PAXORA expansion areas.</p></div>
 </div>
 
 <div class="grid" id="expansionCards"></div>
@@ -421,7 +415,6 @@ const moduleInfo = {
   marketing:["Marketing","◎","Manage campaigns, announcements and marketing performance.","Marketing integration required"],
   academy:["PAXORA Academy","▣","Manage courses, lessons, learning materials and enrolments.","Academy backend required"],
   store:["PAXORA Store","▧","Manage products, prices, availability and customer orders.","Store backend required"],
-  careers:["PAXORA Careers","♧","Manage job listings, applications and recruitment progress.","Careers backend required"],
   insights:["PAXORA Insights","◷","Manage articles, updates and publications.","Content backend required"],
   portal:["Business Portal","▦","Manage business accounts, portal access and business services.","Portal backend required"],
   support:["Support Centre","✉","Review support requests, customer complaints and resolutions.","Support backend required"],
@@ -436,7 +429,7 @@ const mainCardIds = [
 ];
 
 const expansionCardIds = [
-  "academy","store","careers","insights",
+  "academy","store","insights",
   "portal","support","content","audit"
 ];
 
@@ -510,6 +503,26 @@ function openModule(name) {
 
   document.getElementById("sidebar").classList.remove("open");
 
+  // Load Store Admin when the Store section is opened.
+  if (name === "store" && !document.getElementById("storeAdminScript")) {
+    const storeScript = document.createElement("script");
+    storeScript.id = "storeAdminScript";
+    storeScript.src = "store-admin.js";
+
+    storeScript.onload = () => {
+      console.log("PAXORA Store Admin loaded.");
+    };
+
+    storeScript.onerror = () => {
+      console.error("Could not load store-admin.js");
+      alert(
+        "Store Admin could not be loaded. Check that store-admin.js exists in the repository root."
+      );
+    };
+
+    document.body.appendChild(storeScript);
+  }
+
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -565,7 +578,7 @@ document.getElementById("reauthForm").addEventListener("submit", async event => 
     await masterAdminUser.reauthenticateWithCredential(credential);
 
     if (masterAdminUser.uid !== MASTER_ADMIN_UID) {
-      showDenied("This account is not authorised to access the master administrator dashboard.");
+      showDenied("This account is not the authorised master administrator.");
       return;
     }
 
@@ -647,7 +660,7 @@ auth.onAuthStateChanged(async user => {
 
     masterAdminUser = user;
 
-    // Do not open the dashboard before password re-verification.
+    // Require password re-verification before opening the dashboard.
     showReauth();
 
   } catch (error) {
