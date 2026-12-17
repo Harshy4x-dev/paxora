@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08121e">
+  <title>Academy Payment | PAXORA</title>
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;display:grid;place-items:center;
+      padding:20px;background:#08121e;color:#f5f8fb;
+      font-family:Arial,sans-serif
+    }
+    .card{
+      width:100%;max-width:460px;padding:32px;
+      border:1px solid #ffffff20;border-radius:24px;
+      background:#0e1c2a;text-align:center
+    }
+    .brand{font-size:27px;font-weight:900;letter-spacing:3px}
+    .brand span{color:#53d6c2}
+    h1{font-size:23px;margin-top:28px}
+    p{color:#94a7b7;font-size:14px;line-height:1.7}
+    #status{margin:22px 0;color:#53d6c2;font-weight:bold}
+    a,button{
+      display:inline-block;margin-top:12px;padding:13px 20px;
+      border-radius:12px;border:0;background:#53d6c2;
+      color:#07151e;font-weight:bold;text-decoration:none;
+      cursor:pointer
+    }
+    .secondary{background:#ffffff12;color:white}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">PAX<span>ORA</span></div>
+    <h1 id="heading">Confirming your payment</h1>
+    <p id="description">
+      Please wait while we securely verify your Flutterwave transaction.
+    </p>
+    <div id="status">Checking payment...</div>
+    <a id="learningLink" href="academy-student.html" style="display:none">
+      Go to My Learning
+    </a>
+    <a id="retryLink" href="academy.html" class="secondary" style="display:none">
+      Return to Academy
+    </a>
+    <a href="index.html" class="secondary">Back to PAXORA</a>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",
+      authDomain: "paxora-1.firebaseapp.com",
+      databaseURL: "https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "paxora-1",
+      storageBucket: "paxora-1.firebasestorage.app",
+      messagingSenderId: "830462568125",
+      appId: "1:830462568125:web:607adb12a531b51157b9d4",
+      measurementId: "G-8VJ9B49G2G"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
+    const auth = firebase.auth();
+
+    const heading = document.getElementById("heading");
+    const description = document.getElementById("description");
+    const statusBox = document.getElementById("status");
+    const learningLink = document.getElementById("learningLink");
+    const retryLink = document.getElementById("retryLink");
+
+    function showError(message) {
+      heading.textContent = "Payment not confirmed";
+      description.textContent = message;
+      statusBox.textContent = "Verification unsuccessful";
+      statusBox.style.color = "#ff9292";
+      retryLink.style.display = "inline-block";
+    }
+
+    async function verifyPayment() {
+      const params = new URLSearchParams(window.location.search);
+
+      const txRef = params.get("tx_ref");
+      const transactionId = params.get("transaction_id");
+      const paymentStatus = params.get("status");
+
+      if (paymentStatus === "cancelled") {
+        showError("You cancelled the payment. No course access was granted.");
+        return;
+      }
+
+      if (!txRef || !transactionId) {
+        showError("We couldn't find the transaction details in the return URL.");
+        return;
+      }
+
+      const user = auth.currentUser;
+
+      if (!user) {
+        showError("Please sign in with the same account you used to purchase the course.");
+        return;
+      }
+
+      if (!user.emailVerified) {
+        showError("Please verify your email address before accessing your course.");
+        return;
+      }
+
+      try {
+        const idToken = await user.getIdToken();
+
+        const response = await fetch("/api/academy-verify-payment", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + idToken
+          },
+          body: JSON.stringify({
+            tx_ref: txRef,
+            transaction_id: transactionId
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || "Payment could not be verified.");
+        }
+
+        heading.textContent = "Payment successful!";
+        description.textContent =
+          "Your course payment has been confirmed. Your learning access is now active.";
+        statusBox.textContent = "✓ Course unlocked";
+        statusBox.style.color = "#53d6c2";
+        learningLink.style.display = "inline-block";
+
+      } catch (error) {
+        showError(error.message || "Something went wrong. Please try again.");
+      }
+    }
+
+    auth.onAuthStateChanged(function(user) {
+      if (user) {
+        verifyPayment();
+      } else {
+        showError("Please sign in with your PAXORA account to confirm course access.");
+      }
+    });
+  </script>
+</body>
+</html>
