@@ -6,12 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08121e">
 <title>PAXORA | We Create. We Innovate. We Elevate.</title>
-<meta name="description" content="PAXORA is a creative technology studio delivering web development, mobile apps, branding, design, marketing and digital solutions.">
+<meta name="description" content="PAXORA is a creative technology company offering digital services, learning, digital products, business tools and more.">
 <meta name="author" content="PAXORA">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="apple-touch-icon" href="/icon.svg">
 <link rel="manifest" href="/site.webmanifest">
-<meta property="og:title" content="PAXORA | Creative Technology Studio">
+<meta property="og:title" content="PAXORA | Creative Technology Company">
 <meta property="og:description" content="We Create. We Innovate. We Elevate.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,216 +19,916 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{--bg:#08121e;--surface:#0d1b29;--surface2:#102536;--accent:#53d6c2;--accent2:#168f91;--white:#f5f8fb;--muted:#9aaab8;--border:rgba(255,255,255,.09)}
+:root{
+--bg:#08121e;
+--surface:#0d1b29;
+--surface2:#102536;
+--accent:#53d6c2;
+--accent2:#168f91;
+--white:#f5f8fb;
+--muted:#9aaab8;
+--border:rgba(255,255,255,.1);
+}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;line-height:1.7;overflow-x:hidden}
-body.loading{overflow:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+background:var(--bg);
+color:var(--white);
+font-family:"DM Sans",sans-serif;
+line-height:1.7;
+overflow-x:hidden;
+}
 a{color:inherit;text-decoration:none}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
 .container{width:min(1160px,calc(100% - 40px));margin:auto}
 .accent{color:var(--accent)}
-.loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);transition:opacity .6s,visibility .6s}
+.ambient{
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+background:
+radial-gradient(circle at 90% 5%,rgba(22,143,145,.13),transparent 32%),
+radial-gradient(circle at 0% 90%,rgba(23,107,133,.12),transparent 35%);
+}
+.grid-bg{
+position:absolute;
+inset:0;
+opacity:.12;
+background-image:
+linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+background-size:70px 70px;
+}
+
+/* Loading screen */
+.loader{
+position:fixed;
+inset:0;
+z-index:9999;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:var(--bg);
+transition:opacity .6s,visibility .6s;
+}
 .loader.hide{opacity:0;visibility:hidden;pointer-events:none}
-.loader-logo{font:800 43px Manrope,sans-serif;letter-spacing:7px;animation:pulse 1.5s infinite}
+.loader-logo{
+font:800 43px Manrope,sans-serif;
+letter-spacing:7px;
+animation:pulse 1.5s infinite;
+}
 .loader-logo span{color:var(--accent)}
-.loader p{color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:8px}
-.loader-line{width:150px;height:3px;margin-top:30px;background:rgba(255,255,255,.1);border-radius:20px;overflow:hidden}
-.loader-line:after{content:"";display:block;width:40%;height:100%;background:var(--accent);animation:load 1s infinite}
-@keyframes load{from{transform:translateX(-110%)}to{transform:translateX(380%)}}
+.loader p{
+color:var(--muted);
+font-size:10px;
+letter-spacing:3px;
+margin-top:8px;
+}
+.loader-line{
+width:150px;
+height:3px;
+margin-top:30px;
+background:rgba(255,255,255,.1);
+border-radius:20px;
+overflow:hidden;
+}
+.loader-line:after{
+content:"";
+display:block;
+width:40%;
+height:100%;
+background:var(--accent);
+animation:load 1s infinite;
+}
+@keyframes load{
+from{transform:translateX(-110%)}
+to{transform:translateX(380%)}
+}
 @keyframes pulse{50%{opacity:.5}}
-.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 90% 5%,rgba(22,143,145,.13),transparent 32%),radial-gradient(circle at 0% 90%,rgba(23,107,133,.12),transparent 35%)}
-.grid-bg{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:70px 70px}
-.navbar{position:fixed;top:0;left:0;width:100%;z-index:100;padding:16px 0;background:rgba(8,18,30,.52);border-bottom:1px solid rgba(255,255,255,.16);backdrop-filter:blur(32px) saturate(185%);-webkit-backdrop-filter:blur(32px) saturate(185%);box-shadow:0 8px 35px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.08)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{font:800 25px Manrope,sans-serif;letter-spacing:2px}
+
+/* Navigation */
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:100;
+padding:15px 0;
+background:rgba(8,18,30,.72);
+border-bottom:1px solid rgba(255,255,255,.16);
+backdrop-filter:blur(32px) saturate(185%);
+-webkit-backdrop-filter:blur(32px) saturate(185%);
+box-shadow:0 8px 35px rgba(0,0,0,.12);
+}
+.nav-inner{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+.brand{
+font:800 25px Manrope,sans-serif;
+letter-spacing:2px;
+white-space:nowrap;
+}
 .brand span{color:var(--accent)}
-.nav-links{display:flex;align-items:center;gap:22px}
-.nav-links a:not(.glass-btn){font-size:13px;color:#b5c2ce}
+.nav-links{
+display:flex;
+align-items:center;
+gap:19px;
+}
+.nav-links a:not(.glass-btn){
+font-size:12px;
+color:#b5c2ce;
+}
 .nav-links a:hover{color:var(--accent)}
-.menu-toggle{display:none;background:none;border:0;color:white;font-size:25px}
-.glass-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border:1px solid rgba(255,255,255,.42);border-radius:50px;color:white;background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.045) 48%,rgba(83,214,194,.085));backdrop-filter:blur(30px) saturate(210%);-webkit-backdrop-filter:blur(30px) saturate(210%);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.19);text-shadow:0 1px 8px rgba(0,0,0,.2);font-size:13px;font-weight:700;transition:.3s}
-.glass-btn:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.2),transparent 28%,transparent 65%,rgba(83,214,194,.12));pointer-events:none}
-.glass-btn:after{content:"";position:absolute;top:0;left:12%;width:45%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);opacity:.75;pointer-events:none}
-.glass-btn:hover{transform:translateY(-3px);background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 48%,rgba(83,214,194,.14));border-color:rgba(255,255,255,.62);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.48),0 14px 38px rgba(83,214,194,.14)}
-.primary-btn{border-color:rgba(83,214,194,.68);background:linear-gradient(135deg,rgba(83,214,194,.22),rgba(255,255,255,.055) 48%,rgba(22,143,145,.12))}
+.menu-toggle{
+display:none;
+background:none;
+border:0;
+color:white;
+font-size:25px;
+}
+.glass-btn{
+position:relative;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+padding:13px 22px;
+border:1px solid rgba(255,255,255,.35);
+border-radius:50px;
+color:white;
+background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.045) 48%,rgba(83,214,194,.085));
+backdrop-filter:blur(30px) saturate(210%);
+-webkit-backdrop-filter:blur(30px) saturate(210%);
+box-shadow:inset 0 1.5px 1px rgba(255,255,255,.25),0 12px 32px rgba(0,0,0,.19);
+font-size:13px;
+font-weight:700;
+transition:.3s;
+}
+.glass-btn:hover{
+transform:translateY(-3px);
+border-color:rgba(83,214,194,.7);
+}
+.primary-btn{
+border-color:rgba(83,214,194,.68);
+background:linear-gradient(135deg,rgba(83,214,194,.25),rgba(255,255,255,.055));
+}
+.nav-store{
+padding:9px 14px!important;
+border:1px solid rgba(83,214,194,.75);
+border-radius:30px;
+color:#071a20!important;
+background:linear-gradient(135deg,#75f0d8,#35cbb6);
+font-weight:800!important;
+}
 
-/* Store navigation and homepage spotlight */
-.nav-store{padding:9px 15px!important;border:1px solid rgba(83,214,194,.75);border-radius:30px;color:#071a20!important;background:linear-gradient(135deg,#75f0d8,#35cbb6);font-weight:800!important;box-shadow:0 0 22px rgba(83,214,194,.22)}
-.nav-store:hover{color:#071a20!important;transform:translateY(-2px);box-shadow:0 8px 26px rgba(83,214,194,.3)}
-.store-spotlight{position:relative;overflow:hidden;padding:58px 0 72px;background:radial-gradient(ellipse at 82% 40%,rgba(83,214,194,.2),transparent 42%),linear-gradient(110deg,rgba(83,214,194,.09),rgba(255,255,255,.025));border-top:1px solid rgba(83,214,194,.18);border-bottom:1px solid rgba(83,214,194,.18)}
-.store-spotlight:before{content:"";position:absolute;width:330px;height:330px;right:-110px;top:-170px;border:1px solid rgba(83,214,194,.2);border-radius:50%;box-shadow:0 0 0 35px rgba(83,214,194,.025),0 0 0 75px rgba(83,214,194,.02);pointer-events:none}
-.store-layout{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px}
-.store-kicker{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid rgba(83,214,194,.35);border-radius:30px;background:rgba(83,214,194,.09);color:var(--accent);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.store-spotlight h2{font:800 clamp(34px,4.8vw,54px)/1.15 Manrope,sans-serif;letter-spacing:-2px;margin:17px 0 13px}
-.store-spotlight p{max-width:590px;color:var(--muted);font-size:14px;line-height:1.9}
-.store-categories{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:23px 0}
-.store-category{padding:13px 15px;border:1px solid rgba(255,255,255,.15);border-radius:13px;background:rgba(255,255,255,.055);color:#eaf4f5;font-size:12px;font-weight:700}
-.store-category span{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}
-.store-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.store-preview{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:13px;transform:rotate(-2deg)}
-.store-tile{min-height:145px;padding:20px;border:1px solid rgba(255,255,255,.3);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.045) 65%,rgba(83,214,194,.12));backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);box-shadow:inset 0 1px rgba(255,255,255,.3),0 18px 40px rgba(0,0,0,.18)}
-.store-tile:nth-child(2),.store-tile:nth-child(4){transform:translateY(17px)}
-.store-tile small{display:block;color:var(--accent);font-size:9px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:17px}
-.store-tile strong{display:block;font:700 16px/1.35 Manrope,sans-serif}
-.store-tile span{display:block;color:var(--muted);font-size:10px;margin-top:7px}
+/* General sections */
+section{padding:90px 0}
+.section-label{
+color:var(--accent);
+font-size:10px;
+font-weight:800;
+letter-spacing:2.5px;
+text-transform:uppercase;
+}
+.section-heading{
+max-width:690px;
+margin-bottom:40px;
+}
+.section-heading h2{
+font:800 clamp(32px,4.5vw,50px)/1.2 Manrope,sans-serif;
+letter-spacing:-1.8px;
+margin:12px 0 16px;
+}
+.section-heading p{
+color:var(--muted);
+font-size:14px;
+line-height:1.95;
+}
 
-.hero{min-height:760px;display:flex;align-items:center;padding:145px 0 90px}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px}
-.eyebrow,.section-label{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
-.eyebrow{display:inline-flex;padding:9px 15px;border:1px solid var(--border);border-radius:30px;background:rgba(255,255,255,.035);margin-bottom:25px}
-.hero h1{font:800 clamp(48px,6.5vw,78px)/1.08 Manrope,sans-serif;letter-spacing:-3.5px;margin-bottom:23px}
-.hero-description{max-width:590px;color:var(--muted);font-size:15px;line-height:1.95}
-.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
-.hero-note{margin-top:42px;color:#718394;font-size:10px;letter-spacing:2px;text-transform:uppercase}
-.hero-visual{position:relative;min-height:460px;display:grid;place-items:center;perspective:1000px}
-.orbit{position:absolute;width:390px;height:390px;border:1px solid rgba(83,214,194,.24);border-radius:50%;filter:drop-shadow(0 0 20px rgba(83,214,194,.06));animation:rotate 35s linear infinite}
-.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(83,214,194,.1);border-radius:50%}
-.orbit:before{inset:30px;border-color:rgba(83,214,194,.17)}
+/* Hero */
+.hero{
+min-height:740px;
+display:flex;
+align-items:center;
+padding:145px 0 85px;
+}
+.hero-grid{
+display:grid;
+grid-template-columns:1.15fr .85fr;
+align-items:center;
+gap:45px;
+}
+.eyebrow{
+display:inline-flex;
+padding:9px 15px;
+border:1px solid var(--border);
+border-radius:30px;
+background:rgba(255,255,255,.035);
+color:var(--accent);
+font-size:10px;
+font-weight:800;
+letter-spacing:2px;
+margin-bottom:25px;
+}
+.hero h1{
+font:800 clamp(48px,6.5vw,78px)/1.08 Manrope,sans-serif;
+letter-spacing:-3.5px;
+margin-bottom:23px;
+}
+.hero-description{
+max-width:590px;
+color:var(--muted);
+font-size:15px;
+line-height:1.95;
+}
+.hero-actions{
+display:flex;
+flex-wrap:wrap;
+gap:13px;
+margin-top:30px;
+}
+.hero-note{
+margin-top:38px;
+color:#718394;
+font-size:10px;
+letter-spacing:2px;
+text-transform:uppercase;
+}
+.hero-visual{
+position:relative;
+min-height:430px;
+display:grid;
+place-items:center;
+}
+.orbit{
+position:absolute;
+width:350px;
+height:350px;
+border:1px solid rgba(83,214,194,.24);
+border-radius:50%;
+animation:rotate 35s linear infinite;
+}
+.orbit:before,.orbit:after{
+content:"";
+position:absolute;
+inset:30px;
+border:1px solid rgba(83,214,194,.17);
+border-radius:50%;
+}
 .orbit:after{inset:65px;border-color:rgba(255,255,255,.09)}
 @keyframes rotate{to{transform:rotate(360deg)}}
-.core{position:relative;z-index:2;width:250px;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.34);border-radius:35px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.035) 38%,rgba(83,214,194,.13) 72%,rgba(255,255,255,.045)),radial-gradient(circle at 25% 15%,rgba(255,255,255,.23),transparent 42%);backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.48),inset 0 -18px 40px rgba(83,214,194,.055),0 30px 75px rgba(0,0,0,.3),0 0 55px rgba(83,214,194,.1);animation:coreFloat 6s ease-in-out infinite}
-.core:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.23),transparent 32%,transparent 68%,rgba(83,214,194,.13));pointer-events:none}
-.core strong,.core small{position:relative;z-index:1;text-shadow:0 2px 15px rgba(0,0,0,.25)}
-.core strong{font:800 35px Manrope,sans-serif;letter-spacing:3px}
+.core{
+position:relative;
+z-index:2;
+width:235px;
+height:235px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+border:1px solid rgba(255,255,255,.34);
+border-radius:35px;
+background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.035),rgba(83,214,194,.13));
+backdrop-filter:blur(34px) saturate(190%);
+-webkit-backdrop-filter:blur(34px) saturate(190%);
+box-shadow:inset 0 1.5px 1px rgba(255,255,255,.48),0 30px 75px rgba(0,0,0,.3),0 0 55px rgba(83,214,194,.1);
+animation:coreFloat 6s ease-in-out infinite;
+}
+.core strong{
+font:800 35px Manrope,sans-serif;
+letter-spacing:3px;
+}
 .core strong span{color:var(--accent)}
-.core small{color:var(--muted);font-size:9px;letter-spacing:2px}
-@keyframes coreFloat{0%,100%{translate:0 0;rotate:-6deg}50%{translate:0 -12px;rotate:-4deg}}
-.float-card{position:absolute;padding:14px 17px;border:1px solid rgba(255,255,255,.34);border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.035) 55%,rgba(83,214,194,.08));backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);box-shadow:inset 0 1px rgba(255,255,255,.32),0 15px 40px rgba(0,0,0,.2);animation:float 5s ease-in-out infinite}
-.float-card:after{content:"";position:absolute;top:0;left:14%;width:42%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent)}
+.core small{
+color:var(--muted);
+font-size:9px;
+letter-spacing:2px;
+}
+@keyframes coreFloat{
+0%,100%{transform:translateY(0) rotate(-5deg)}
+50%{transform:translateY(-12px) rotate(-3deg)}
+}
+.float-card{
+position:absolute;
+padding:14px 17px;
+border:1px solid rgba(255,255,255,.34);
+border-radius:14px;
+background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.035),rgba(83,214,194,.08));
+backdrop-filter:blur(30px);
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+animation:float 5s ease-in-out infinite;
+}
 .float-card small{display:block;color:var(--muted);font-size:9px}
 .float-card strong{font-size:12px}
-.float-one{top:45px;right:0}
-.float-two{bottom:40px;left:0;animation-delay:-2s}
+.float-one{top:35px;right:0}
+.float-two{bottom:35px;left:0;animation-delay:-2s}
 @keyframes float{50%{transform:translateY(-12px)}}
-section{padding:95px 0}
-.why-section{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(83,214,194,.035),transparent 75%)}
-.why-section:before{content:"";position:absolute;width:340px;height:340px;right:-170px;top:8%;border:1px solid rgba(83,214,194,.13);border-radius:50%;box-shadow:0 0 80px rgba(83,214,194,.06);pointer-events:none}
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.why-card{position:relative;min-height:245px;padding:25px;border:1px solid rgba(255,255,255,.27);border-radius:21px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 58%,rgba(83,214,194,.07));backdrop-filter:blur(30px) saturate(185%);-webkit-backdrop-filter:blur(30px) saturate(185%);box-shadow:inset 0 1px rgba(255,255,255,.3),0 18px 42px rgba(0,0,0,.14);transition:transform .35s,border-color .35s}
-.why-card:nth-child(2),.why-card:nth-child(5){transform:translateY(14px)}
-.why-card:hover{transform:translateY(-7px);border-color:rgba(83,214,194,.48)}
-.why-index{color:var(--accent);font-size:9px;font-weight:800;letter-spacing:1.8px}
-.why-icon{width:43px;height:43px;display:grid;place-items:center;margin:22px 0 15px;border:1px solid rgba(255,255,255,.24);border-radius:14px;background:rgba(255,255,255,.09);color:var(--accent);font-size:20px;backdrop-filter:blur(20px)}
-.why-card h3{font-size:16px;margin-bottom:9px}
-.why-card p{color:var(--muted);font-size:12px;line-height:1.9}
-.section-heading{max-width:690px;margin-bottom:42px}
-.section-heading h2,.about-copy h2{font:800 clamp(32px,4.5vw,50px)/1.2 Manrope,sans-serif;letter-spacing:-1.8px;margin:12px 0 16px}
-.section-heading p,.about-copy p{color:var(--muted);font-size:14px;line-height:1.95}
-.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.service-card{min-height:225px;padding:27px;border:1px solid var(--border);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);transition:.3s}
-.service-card:hover{transform:translateY(-6px);border-color:rgba(83,214,194,.4)}
-.service-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:rgba(83,214,194,.1);color:var(--accent);font-size:20px;margin-bottom:19px}
+
+/* Store spotlight */
+.store-spotlight{
+position:relative;
+overflow:hidden;
+padding:65px 0 75px;
+background:radial-gradient(ellipse at 82% 40%,rgba(83,214,194,.2),transparent 42%),linear-gradient(110deg,rgba(83,214,194,.09),rgba(255,255,255,.025));
+border-top:1px solid rgba(83,214,194,.18);
+border-bottom:1px solid rgba(83,214,194,.18);
+}
+.store-layout{
+position:relative;
+display:grid;
+grid-template-columns:1.1fr .9fr;
+align-items:center;
+gap:35px;
+}
+.store-kicker{
+display:inline-flex;
+padding:8px 13px;
+border:1px solid rgba(83,214,194,.35);
+border-radius:30px;
+background:rgba(83,214,194,.09);
+color:var(--accent);
+font-size:10px;
+font-weight:800;
+letter-spacing:2px;
+}
+.store-spotlight h2{
+font:800 clamp(34px,4.8vw,54px)/1.15 Manrope,sans-serif;
+letter-spacing:-2px;
+margin:17px 0 13px;
+}
+.store-spotlight p{
+max-width:590px;
+color:var(--muted);
+font-size:14px;
+line-height:1.9;
+}
+.store-categories{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:11px;
+margin:23px 0;
+}
+.store-category{
+padding:13px 15px;
+border:1px solid rgba(255,255,255,.15);
+border-radius:13px;
+background:rgba(255,255,255,.055);
+font-size:12px;
+font-weight:700;
+}
+.store-category span{
+display:block;
+color:var(--muted);
+font-size:10px;
+font-weight:400;
+margin-top:3px;
+}
+.store-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.store-preview{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px;
+transform:rotate(-2deg);
+}
+.store-tile{
+min-height:145px;
+padding:20px;
+border:1px solid rgba(255,255,255,.3);
+border-radius:18px;
+background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.045),rgba(83,214,194,.12));
+backdrop-filter:blur(25px);
+box-shadow:inset 0 1px rgba(255,255,255,.3),0 18px 40px rgba(0,0,0,.18);
+}
+.store-tile:nth-child(2),.store-tile:nth-child(4){transform:translateY(17px)}
+.store-tile small{
+display:block;
+color:var(--accent);
+font-size:9px;
+font-weight:800;
+letter-spacing:1.4px;
+margin-bottom:17px;
+}
+.store-tile strong{display:block;font:700 16px Manrope,sans-serif}
+.store-tile span{display:block;color:var(--muted);font-size:10px;margin-top:7px}
+
+/* Six extensions */
+.extensions-section{
+position:relative;
+overflow:hidden;
+background:linear-gradient(180deg,rgba(83,214,194,.055),rgba(255,255,255,.008));
+border-top:1px solid rgba(83,214,194,.13);
+border-bottom:1px solid rgba(83,214,194,.13);
+}
+.extensions-heading{
+max-width:760px;
+margin-bottom:42px;
+}
+.extensions-heading h2{
+font:800 clamp(34px,5vw,53px)/1.15 Manrope,sans-serif;
+letter-spacing:-2px;
+margin:12px 0 16px;
+}
+.extensions-heading p{
+max-width:650px;
+color:var(--muted);
+font-size:14px;
+line-height:1.9;
+}
+.extensions-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:17px;
+}
+.extension-card{
+position:relative;
+display:flex;
+flex-direction:column;
+min-height:245px;
+padding:26px;
+border:1px solid rgba(255,255,255,.2);
+border-radius:21px;
+background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 65%,rgba(83,214,194,.055));
+backdrop-filter:blur(25px) saturate(170%);
+-webkit-backdrop-filter:blur(25px) saturate(170%);
+box-shadow:inset 0 1px rgba(255,255,255,.2),0 15px 35px rgba(0,0,0,.12);
+transition:transform .3s,border-color .3s;
+}
+.extension-card:hover{
+transform:translateY(-7px);
+border-color:rgba(83,214,194,.6);
+}
+.extension-icon{
+width:46px;
+height:46px;
+display:grid;
+place-items:center;
+border:1px solid rgba(83,214,194,.25);
+border-radius:14px;
+background:rgba(83,214,194,.1);
+color:var(--accent);
+font-size:22px;
+}
+.extension-card h3{
+font:700 18px Manrope,sans-serif;
+margin:18px 0 8px;
+}
+.extension-card p{
+color:var(--muted);
+font-size:12px;
+line-height:1.85;
+flex:1;
+}
+.extension-link{
+display:inline-flex;
+align-items:center;
+gap:8px;
+margin-top:19px;
+color:var(--accent);
+font-size:12px;
+font-weight:800;
+}
+.extension-link:hover{gap:13px}
+
+/* Services */
+.services-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:17px;
+}
+.service-card{
+min-height:225px;
+padding:27px;
+border:1px solid var(--border);
+border-radius:19px;
+background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+backdrop-filter:blur(22px);
+transition:.3s;
+}
+.service-card:hover{
+transform:translateY(-6px);
+border-color:rgba(83,214,194,.4);
+}
+.service-icon{
+width:44px;
+height:44px;
+display:grid;
+place-items:center;
+border-radius:13px;
+background:rgba(83,214,194,.1);
+color:var(--accent);
+font-size:20px;
+margin-bottom:19px;
+}
 .service-card h3{font-size:16px;margin-bottom:9px}
 .service-card p{color:var(--muted);font-size:12px;line-height:1.9}
-.services-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-top:27px;padding-top:23px;border-top:1px solid var(--border)}
+.services-footer{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+margin-top:27px;
+padding-top:23px;
+border-top:1px solid var(--border);
+}
 .services-footer p{color:var(--muted);font-size:13px}
 .text-link{color:var(--accent);font-size:13px;font-weight:700}
-.about-section{background:rgba(255,255,255,.018);border-top:1px solid rgba(255,255,255,.045);border-bottom:1px solid rgba(255,255,255,.045)}
-.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:65px}
-.about-visual{min-height:370px;padding:40px;display:flex;flex-direction:column;justify-content:center;gap:20px;border:1px solid rgba(83,214,194,.2);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(83,214,194,.045),rgba(255,255,255,.018));backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+
+/* About */
+.about-section{
+background:rgba(255,255,255,.018);
+border-top:1px solid rgba(255,255,255,.045);
+border-bottom:1px solid rgba(255,255,255,.045);
+}
+.about-grid{
+display:grid;
+grid-template-columns:.95fr 1.05fr;
+align-items:center;
+gap:65px;
+}
+.about-visual{
+min-height:370px;
+padding:40px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+gap:20px;
+border:1px solid rgba(83,214,194,.2);
+border-radius:24px;
+background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(83,214,194,.045),rgba(255,255,255,.018));
+backdrop-filter:blur(22px);
+}
 .about-visual span{color:var(--accent);font-size:10px;letter-spacing:2px}
 .about-visual h3{font:800 33px/1.35 Manrope,sans-serif}
 .about-visual p{color:var(--muted);font-size:13px}
-.about-copy p{margin-bottom:15px}
-.about-copy .glass-btn{margin-top:10px}
-.capabilities-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.capability{display:flex;gap:15px;padding:21px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.035);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
-.capability-mark{flex:0 0 33px;height:33px;display:grid;place-items:center;background:rgba(83,214,194,.1);color:var(--accent);border-radius:10px}
+.about-copy h2{
+font:800 clamp(32px,4.5vw,50px)/1.2 Manrope,sans-serif;
+letter-spacing:-1.8px;
+margin:12px 0 16px;
+}
+.about-copy p{color:var(--muted);font-size:14px;line-height:1.95;margin-bottom:15px}
+
+/* Why PAXORA */
+.why-section{
+background:linear-gradient(180deg,rgba(83,214,194,.035),transparent 75%);
+}
+.why-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px;
+}
+.why-card{
+min-height:245px;
+padding:25px;
+border:1px solid rgba(255,255,255,.2);
+border-radius:21px;
+background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.025));
+transition:.3s;
+}
+.why-card:hover{transform:translateY(-6px);border-color:rgba(83,214,194,.5)}
+.why-index{color:var(--accent);font-size:9px;font-weight:800;letter-spacing:1.8px}
+.why-icon{
+width:43px;
+height:43px;
+display:grid;
+place-items:center;
+margin:22px 0 15px;
+border:1px solid rgba(255,255,255,.2);
+border-radius:14px;
+background:rgba(255,255,255,.08);
+color:var(--accent);
+font-size:20px;
+}
+.why-card h3{font-size:16px;margin-bottom:9px}
+.why-card p{color:var(--muted);font-size:12px;line-height:1.9}
+
+/* Capabilities */
+.capabilities-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+}
+.capability{
+display:flex;
+gap:15px;
+padding:21px;
+border:1px solid var(--border);
+border-radius:16px;
+background:rgba(255,255,255,.035);
+}
+.capability-mark{
+flex:0 0 33px;
+height:33px;
+display:grid;
+place-items:center;
+background:rgba(83,214,194,.1);
+color:var(--accent);
+border-radius:10px;
+}
 .capability h3{font-size:14px;margin-bottom:5px}
 .capability p{color:var(--muted);font-size:12px}
-.approach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.approach-card{padding:28px;border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.035);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+
+/* Working process */
+.approach-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+.approach-card{
+padding:28px;
+border:1px solid var(--border);
+border-radius:18px;
+background:rgba(255,255,255,.035);
+}
 .approach-number{color:var(--accent);font:800 25px Manrope,sans-serif}
 .approach-card h3{margin:13px 0 8px}
 .approach-card p{color:var(--muted);font-size:12px;line-height:1.9}
-.collective-panel{padding:60px;border:1px solid rgba(83,214,194,.17);border-radius:24px;background:radial-gradient(circle at 90% 10%,rgba(83,214,194,.13),transparent 45%),rgba(255,255,255,.035);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
-.collective-panel h2{font:800 clamp(34px,5vw,50px)/1.2 Manrope,sans-serif;margin:12px 0}
-.collective-panel p{max-width:650px;color:var(--muted);font-size:14px;margin-bottom:25px}
-.cta-box{padding:70px 25px;text-align:center;border:1px solid rgba(83,214,194,.2);border-radius:25px;background:radial-gradient(circle at 50% 0%,rgba(83,214,194,.15),transparent 60%),rgba(255,255,255,.035);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
-.cta-box h2{font:800 clamp(34px,5vw,50px)/1.2 Manrope,sans-serif;margin:12px 0}
-.cta-box p{max-width:550px;margin:0 auto 25px;color:var(--muted);font-size:13px}
+
+/* Collective and CTA */
+.collective-panel{
+padding:60px;
+border:1px solid rgba(83,214,194,.17);
+border-radius:24px;
+background:radial-gradient(circle at 90% 10%,rgba(83,214,194,.13),transparent 45%),rgba(255,255,255,.035);
+}
+.collective-panel h2,.cta-box h2{
+font:800 clamp(34px,5vw,50px)/1.2 Manrope,sans-serif;
+margin:12px 0;
+}
+.collective-panel p{
+max-width:650px;
+color:var(--muted);
+font-size:14px;
+margin-bottom:25px;
+}
+.cta-box{
+padding:70px 25px;
+text-align:center;
+border:1px solid rgba(83,214,194,.2);
+border-radius:25px;
+background:radial-gradient(circle at 50% 0%,rgba(83,214,194,.15),transparent 60%),rgba(255,255,255,.035);
+}
+.cta-box p{
+max-width:550px;
+margin:0 auto 25px;
+color:var(--muted);
+font-size:13px;
+}
+
+/* Footer */
 footer{padding:55px 0 22px;border-top:1px solid var(--border)}
-.footer-main{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;padding-bottom:38px}
-.footer-brand p{max-width:290px;margin-top:13px;color:var(--muted);font-size:12px}
+.footer-main{
+display:grid;
+grid-template-columns:1.5fr 1fr 1fr 1fr;
+gap:30px;
+padding-bottom:38px;
+}
+.footer-brand p{
+max-width:290px;
+margin-top:13px;
+color:var(--muted);
+font-size:12px;
+}
 .footer-links h4{font-size:13px;margin-bottom:13px}
-.footer-links a{display:block;color:var(--muted);font-size:12px;margin:9px 0}
+.footer-links a{
+display:block;
+color:var(--muted);
+font-size:12px;
+margin:9px 0;
+}
 .footer-links a:hover{color:var(--accent)}
-.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:20px;border-top:1px solid var(--border);color:#718394;font-size:11px}
-.chat-launcher{position:fixed;right:22px;bottom:22px;z-index:500;display:flex;align-items:center;gap:10px;padding:14px 19px;border:1px solid rgba(255,255,255,.48);border-radius:50px;color:white;background:linear-gradient(135deg,rgba(83,214,194,.24),rgba(255,255,255,.09) 55%,rgba(22,143,145,.12));backdrop-filter:blur(32px) saturate(210%);-webkit-backdrop-filter:blur(32px) saturate(210%);box-shadow:inset 0 1.5px rgba(255,255,255,.42),0 15px 40px rgba(0,0,0,.24),0 0 28px rgba(83,214,194,.09);font-size:13px;font-weight:700;cursor:pointer}
-.chat-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-.chat-window{position:fixed;right:22px;bottom:88px;z-index:501;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100dvh - 125px));display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.35);border-radius:22px;background:rgba(8,18,30,.78);backdrop-filter:blur(36px) saturate(185%);-webkit-backdrop-filter:blur(36px) saturate(185%);box-shadow:0 20px 70px rgba(0,0,0,.5)}
+.footer-bottom{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:12px;
+padding-top:20px;
+border-top:1px solid var(--border);
+color:#718394;
+font-size:11px;
+}
+
+/* PAXORA AI assistant */
+.chat-launcher{
+position:fixed;
+right:22px;
+bottom:22px;
+z-index:500;
+display:flex;
+align-items:center;
+gap:10px;
+padding:14px 19px;
+border:1px solid rgba(255,255,255,.48);
+border-radius:50px;
+color:white;
+background:linear-gradient(135deg,rgba(83,214,194,.24),rgba(255,255,255,.09));
+backdrop-filter:blur(32px) saturate(210%);
+box-shadow:inset 0 1.5px rgba(255,255,255,.42),0 15px 40px rgba(0,0,0,.24);
+font-size:13px;
+font-weight:700;
+}
+.chat-dot{
+width:9px;
+height:9px;
+border-radius:50%;
+background:var(--accent);
+box-shadow:0 0 12px var(--accent);
+}
+.chat-window{
+position:fixed;
+right:22px;
+bottom:88px;
+z-index:501;
+width:min(390px,calc(100vw - 28px));
+height:min(560px,calc(100dvh - 125px));
+display:none;
+flex-direction:column;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.35);
+border-radius:22px;
+background:rgba(8,18,30,.94);
+backdrop-filter:blur(36px) saturate(185%);
+box-shadow:0 20px 70px rgba(0,0,0,.5);
+}
 .chat-window.open{display:flex}
-.chat-header{display:flex;align-items:center;justify-content:space-between;padding:17px 18px;border-bottom:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035)}
+.chat-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:17px 18px;
+border-bottom:1px solid rgba(255,255,255,.09);
+}
 .chat-brand{display:flex;align-items:center;gap:11px}
-.chat-avatar{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(83,214,194,.4);border-radius:13px;color:var(--accent);background:rgba(83,214,194,.1);font-weight:800}
+.chat-avatar{
+width:38px;
+height:38px;
+display:grid;
+place-items:center;
+border:1px solid rgba(83,214,194,.4);
+border-radius:13px;
+color:var(--accent);
+background:rgba(83,214,194,.1);
+font-weight:800;
+}
 .chat-brand strong{display:block;font-size:13px}
 .chat-brand small{display:block;color:var(--accent);font-size:10px}
-.chat-close{width:34px;height:34px;border:1px solid rgba(255,255,255,.12);border-radius:50%;color:white;background:rgba(255,255,255,.05);font-size:19px}
-.chat-messages{flex:1;overflow-y:auto;padding:17px;display:flex;flex-direction:column;gap:12px}
-.chat-message{max-width:88%;padding:11px 13px;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:rgba(255,255,255,.055);color:#eaf0f5;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.chat-message.user{align-self:flex-end;border-color:rgba(83,214,194,.25);background:rgba(83,214,194,.12)}
-.chat-message.assistant{align-self:flex-start}
-.chat-suggestions{display:flex;flex-wrap:wrap;gap:7px;padding:0 15px 12px}
-.chat-suggestions button{padding:7px 10px;border:1px solid rgba(83,214,194,.25);border-radius:30px;color:#bfece5;background:rgba(83,214,194,.06);font-size:10px;cursor:pointer}
-.chat-form{display:flex;gap:8px;padding:13px;border-top:1px solid rgba(255,255,255,.09)}
-.chat-form input{min-width:0;flex:1;padding:12px 14px;border:1px solid rgba(255,255,255,.13);border-radius:30px;outline:none;color:white;background:rgba(255,255,255,.06);font-size:12px}
-.chat-form input:focus{border-color:rgba(83,214,194,.6)}
-.chat-form button{width:43px;flex:0 0 43px;border:1px solid rgba(83,214,194,.45);border-radius:50%;color:white;background:rgba(83,214,194,.17);font-size:17px}
-.chat-form button:disabled{opacity:.5;cursor:not-allowed}
-.chat-disclaimer{padding:0 14px 10px;color:#748697;text-align:center;font-size:9px}
-
-@media(max-width:950px){
-.nav-links{gap:14px}
-.nav-links a:not(.glass-btn){font-size:12px}
-.about-grid{gap:35px}
-.services-grid{grid-template-columns:repeat(2,1fr)}
-.nav-store{padding:8px 12px!important}
-.store-layout{gap:20px}
+.chat-close{
+width:34px;
+height:34px;
+border:1px solid rgba(255,255,255,.12);
+border-radius:50%;
+color:white;
+background:rgba(255,255,255,.05);
+font-size:19px;
 }
-@media(max-width:650px){
-.container{width:min(100% - 34px,1160px)}
-.navbar{padding:14px 0}
+.chat-messages{
+flex:1;
+overflow-y:auto;
+padding:17px;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+.chat-message{
+max-width:88%;
+padding:11px 13px;
+border:1px solid rgba(255,255,255,.08);
+border-radius:15px;
+background:rgba(255,255,255,.055);
+color:#eaf0f5;
+font-size:12px;
+line-height:1.7;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+}
+.chat-message.user{
+align-self:flex-end;
+border-color:rgba(83,214,194,.25);
+background:rgba(83,214,194,.12);
+}
+.chat-message.assistant{align-self:flex-start}
+.chat-suggestions{
+display:flex;
+flex-wrap:wrap;
+gap:7px;
+padding:0 15px 12px;
+}
+.chat-suggestions button{
+padding:7px 10px;
+border:1px solid rgba(83,214,194,.25);
+border-radius:30px;
+color:#bfece5;
+background:rgba(83,214,194,.06);
+font-size:10px;
+}
+.chat-form{
+display:flex;
+gap:8px;
+padding:13px;
+border-top:1px solid rgba(255,255,255,.09);
+}
+.chat-form input{
+min-width:0;
+flex:1;
+padding:12px 14px;
+border:1px solid rgba(255,255,255,.13);
+border-radius:30px;
+outline:none;
+color:white;
+background:rgba(255,255,255,.06);
+}
+.chat-form button{
+width:43px;
+border:0;
+border-radius:50%;
+color:#071a20;
+background:var(--accent);
+font-size:17px;
+}
+.chat-form button:disabled{opacity:.5}
+.chat-disclaimer{
+padding:0 14px 12px;
+color:#718394;
+font-size:9px;
+text-align:center;
+}
+
+/* Responsive layout */
+@media(max-width:1050px){
+.nav-links{gap:12px}
+.nav-links a:not(.glass-btn){font-size:11px}
+}
+@media(max-width:850px){
+.navbar{padding:13px 0}
 .menu-toggle{display:block}
-.nav-links{display:none;position:absolute;top:68px;left:17px;right:17px;padding:22px;border:1px solid rgba(255,255,255,.3);border-radius:18px;background:rgba(8,18,30,.72);backdrop-filter:blur(36px) saturate(200%);-webkit-backdrop-filter:blur(36px) saturate(200%);box-shadow:inset 0 1px rgba(255,255,255,.2),0 18px 45px rgba(0,0,0,.3);flex-direction:column;align-items:stretch;gap:19px}
+.nav-links{
+display:none;
+position:absolute;
+top:100%;
+left:0;
+right:0;
+padding:20px;
+background:rgba(8,18,30,.97);
+border-bottom:1px solid var(--border);
+flex-direction:column;
+align-items:stretch;
+gap:16px;
+max-height:80vh;
+overflow-y:auto;
+}
 .nav-links.active{display:flex}
-.nav-links a:not(.glass-btn){font-size:14px}
-.nav-links .glass-btn{align-self:flex-start}
-.nav-links a.nav-store{align-self:flex-start}
-.hero{min-height:unset;padding:132px 0 78px}
-.hero-grid{grid-template-columns:1fr;gap:24px}
-.hero-visual{min-height:420px;margin-top:2px}
-.orbit{width:min(78vw,330px);height:min(78vw,330px)}
-.core{width:min(56vw,225px);height:min(56vw,225px);border-radius:32px}
-.core strong{font-size:clamp(29px,8vw,36px)}
-.float-one{top:35px;right:-2px}
-.float-two{bottom:32px;left:-2px}
-.hero-actions{gap:14px}
-.hero-actions .glass-btn{min-height:62px;padding:17px 24px;font-size:14px}
-section{padding:75px 0}
-.store-spotlight{padding:55px 0 62px}
-.store-layout{grid-template-columns:1fr;gap:30px}
-.store-preview{max-width:430px;margin:0 auto;width:100%;transform:rotate(-1deg)}
-.store-tile{min-height:130px;padding:17px}
-.store-tile strong{font-size:14px}
-.store-actions .glass-btn{min-height:54px}
-.services-grid,.about-grid,.approach-grid,.capabilities-grid,.why-grid{grid-template-columns:1fr}
-.why-card:nth-child(2),.why-card:nth-child(5){transform:none}
-.service-card{min-height:auto}
-.about-visual{min-height:290px;padding:30px}
-.collective-panel{padding:35px 25px}
-.cta-box{padding:55px 22px}
-.footer-main{grid-template-columns:1fr 1fr;gap:30px}
+.nav-links a{font-size:14px!important}
+.nav-links .glass-btn{text-align:center}
+.hero-grid{grid-template-columns:1fr}
+.hero-visual{min-height:380px}
+.extensions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.services-grid,.why-grid{grid-template-columns:repeat(2,1fr)}
+.about-grid{grid-template-columns:1fr;gap:35px}
+.footer-main{grid-template-columns:repeat(2,1fr)}
+.store-layout{grid-template-columns:1fr}
+.store-preview{max-width:450px;width:100%;margin:15px auto}
+}
+@media(max-width:560px){
+.container{width:calc(100% - 30px)}
+section{padding:68px 0}
+.hero{min-height:auto;padding:125px 0 55px}
+.hero h1{font-size:47px;letter-spacing:-2px}
+.hero-description{font-size:13px}
+.hero-visual{min-height:310px}
+.orbit{width:270px;height:270px}
+.core{width:185px;height:185px}
+.core strong{font-size:29px}
+.float-one{top:20px;right:0}
+.float-two{bottom:15px;left:0}
+.store-spotlight{padding:55px 0}
+.store-categories{grid-template-columns:1fr 1fr}
+.store-tile{min-height:125px;padding:14px}
+.store-tile strong{font-size:13px}
+.extensions-grid,.services-grid,.why-grid,.approach-grid,.capabilities-grid{grid-template-columns:1fr}
+.extension-card{min-height:205px}
+.about-visual{min-height:280px;padding:27px}
+.collective-panel{padding:35px 24px}
+.cta-box{padding:50px 20px}
+.footer-main{grid-template-columns:1fr 1fr;gap:25px}
 .footer-bottom{flex-direction:column}
-.chat-launcher{right:14px;bottom:14px;padding:16px 21px;border-color:rgba(255,255,255,.5)}
+.chat-launcher{right:14px;bottom:14px}
 .chat-window{right:10px;bottom:76px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 100px))}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 
 <body class="loading">
+
 <div class="loader" id="pageLoader" role="status" aria-label="Loading PAXORA">
 <div class="loader-logo">PAX<span>ORA</span></div>
 <p>WE CREATE. WE INNOVATE. WE ELEVATE.</p>
@@ -239,12 +939,16 @@ section{padding:75px 0}
 
 <header class="navbar">
 <div class="container nav-inner">
+
 <a href="index.html" class="brand">PAX<span>ORA</span></a>
+
 <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+
 <nav class="nav-links" id="navLinks">
 <a href="index.html">Home</a>
 <a href="services.html">Services</a>
 <a href="portfolio.html">Portfolio</a>
+<a href="#paxora-extensions">Explore Platform</a>
 <a href="#why-paxora">Why PAXORA</a>
 <a href="about.html">About</a>
 <a href="collective.html">Collective</a>
@@ -254,38 +958,68 @@ section{padding:75px 0}
 <a href="auth.html" class="glass-btn primary-btn">Sign In / Join ↗</a>
 <a href="contact.html" class="glass-btn">Let's Talk ↗</a>
 </nav>
+
 </div>
 </header>
 
 <main>
+
+<!-- HERO -->
 <section class="hero">
 <div class="container hero-grid">
+
 <div>
-<div class="eyebrow">Creative Technology Studio</div>
+<div class="eyebrow">Creative Technology Company</div>
+
 <h1>We Create.<br>We Innovate.<br>We <span class="accent">Elevate.</span></h1>
-<p class="hero-description">We turn ideas into meaningful digital experiences. From technology and design to branding and digital growth, PAXORA helps businesses and individuals bring their vision to life.</p>
+
+<p class="hero-description">
+We turn ideas into meaningful digital experiences.
+From technology and design to branding and digital growth,
+PAXORA helps businesses and individuals bring their vision to life.
+</p>
+
 <div class="hero-actions">
 <a href="contact.html" class="glass-btn primary-btn">Start a Project ↗</a>
 <a href="#services" class="glass-btn">Explore Our Services ↓</a>
 </div>
+
 <div class="hero-note">Strategy · Creativity · Technology · Growth</div>
 </div>
+
 <div class="hero-visual">
 <div class="orbit"></div>
-<div class="core"><strong>PAX<span>ORA</span></strong><small>Ideas into possibilities</small></div>
-<div class="float-card float-one"><small>Our focus</small><strong>Creative Innovation</strong></div>
-<div class="float-card float-two"><small>Our approach</small><strong>Design + Technology</strong></div>
+<div class="core">
+<strong>PAX<span>ORA</span></strong>
+<small>Ideas into possibilities</small>
 </div>
+<div class="float-card float-one">
+<small>Our focus</small>
+<strong>Creative Innovation</strong>
+</div>
+<div class="float-card float-two">
+<small>Our approach</small>
+<strong>Design + Technology</strong>
+</div>
+</div>
+
 </div>
 </section>
 
-<!-- PROMINENT PAXORA STORE SECTION -->
+<!-- STORE SPOTLIGHT -->
 <section class="store-spotlight" id="paxora-store">
 <div class="container store-layout">
+
 <div>
 <div class="store-kicker">✦ The PAXORA Digital Store</div>
+
 <h2>Useful digital tools.<br><span class="accent">Ready for your next move.</span></h2>
-<p>Discover practical business resources, marketing planners, productivity systems and design tools created to help you work smarter and grow with confidence.</p>
+
+<p>
+Discover practical business resources, marketing planners,
+productivity systems and design tools created to help you
+work smarter and grow with confidence.
+</p>
 
 <div class="store-categories">
 <div class="store-category">Business Resources<span>Guides, workbooks &amp; business tools</span></div>
@@ -300,126 +1034,390 @@ section{padding:75px 0}
 </div>
 </div>
 
-<div class="store-preview" aria-label="Preview of PAXORA digital product categories">
+<div class="store-preview">
 <div class="store-tile"><small>01 / Business</small><strong>Build with clarity.</strong><span>Business plans &amp; finance tools</span></div>
 <div class="store-tile"><small>02 / Marketing</small><strong>Grow your reach.</strong><span>Content &amp; campaign planners</span></div>
 <div class="store-tile"><small>03 / Productivity</small><strong>Work smarter.</strong><span>Systems &amp; trackers</span></div>
 <div class="store-tile"><small>04 / Design</small><strong>Create with purpose.</strong><span>Creative resources &amp; briefs</span></div>
 </div>
+
 </div>
 </section>
 
+<!-- SIX PAXORA EXTENSIONS -->
+<section class="extensions-section" id="paxora-extensions">
+<div class="container">
+
+<div class="extensions-heading">
+<div class="section-label">Explore the PAXORA Platform</div>
+<h2>One platform.<br><span class="accent">Six powerful experiences.</span></h2>
+<p>
+PAXORA is more than a digital agency. Explore our connected
+platforms built to help you learn new skills, access digital
+products, discover opportunities, grow your knowledge,
+manage projects and get assistance.
+</p>
+</div>
+
+<div class="extensions-grid">
+
+<article class="extension-card">
+<div class="extension-icon">⌘</div>
+<h3>PAXORA Academy</h3>
+<p>
+Learn practical digital skills through structured courses,
+guided lessons, assignments, projects and certificates.
+Build knowledge you can put into action.
+</p>
+<a href="academy.html" class="extension-link">Explore Academy <span>↗</span></a>
+</article>
+
+<article class="extension-card">
+<div class="extension-icon">✦</div>
+<h3>PAXORA Store</h3>
+<p>
+Discover useful digital products, business resources,
+templates, creative tools and downloadable materials
+designed to make your work easier.
+</p>
+<a href="store.html" class="extension-link">Visit the Store <span>↗</span></a>
+</article>
+
+<article class="extension-card">
+<div class="extension-icon">↗</div>
+<h3>PAXORA Careers</h3>
+<p>
+Explore opportunities to work, collaborate and grow
+with PAXORA. Discover openings and ways to contribute
+your skills to our journey.
+</p>
+<a href="careers.html" class="extension-link">Explore Careers <span>↗</span></a>
+</article>
+
+<article class="extension-card">
+<div class="extension-icon">◎</div>
+<h3>PAXORA Insights</h3>
+<p>
+Read useful articles, practical guides and fresh perspectives
+on technology, entrepreneurship, design, marketing
+and digital innovation.
+</p>
+<a href="insights.html" class="extension-link">Read Insights <span>↗</span></a>
+</article>
+
+<article class="extension-card">
+<div class="extension-icon">◈</div>
+<h3>Business Portal</h3>
+<p>
+Access your client workspace, track project progress,
+review quotations and invoices, manage deliverables
+and stay connected with your PAXORA team.
+</p>
+<a href="business-portal.html" class="extension-link">Open Business Portal <span>↗</span></a>
+</article>
+
+<article class="extension-card">
+<div class="extension-icon">✧</div>
+<h3>Support Centre</h3>
+<p>
+Get help when you need it. Find answers, explore helpful
+resources, submit support requests and follow up
+on your enquiries.
+</p>
+<a href="support.html" class="extension-link">Visit Support Centre <span>↗</span></a>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- MAIN SERVICES -->
 <section id="services">
 <div class="container">
+
 <div class="section-heading">
 <div class="section-label">What We Do</div>
 <h2>Creative thinking.<br><span class="accent">Powerful solutions.</span></h2>
-<p>We bring creativity and technology together to deliver digital solutions that solve problems, strengthen brands and create opportunities.</p>
+<p>
+We bring creativity and technology together to deliver
+digital solutions that solve problems, strengthen brands
+and create opportunities.
+</p>
 </div>
+
 <div class="services-grid">
-<article class="service-card"><div class="service-icon">⌘</div><h3>Web &amp; Software Development</h3><p>Modern websites, web applications, e-commerce platforms and custom software.</p></article>
-<article class="service-card"><div class="service-icon">◈</div><h3>Mobile App Development</h3><p>Useful, engaging mobile experiences designed around the needs of your users.</p></article>
-<article class="service-card"><div class="service-icon">✳</div><h3>UI/UX &amp; Product Design</h3><p>Intuitive interfaces, thoughtful user journeys and purposeful product experiences.</p></article>
-<article class="service-card"><div class="service-icon">✦</div><h3>Branding &amp; Graphic Design</h3><p>Visual identities, brand systems, graphics and creative direction.</p></article>
-<article class="service-card"><div class="service-icon">◎</div><h3>Digital Marketing &amp; Growth</h3><p>Digital campaigns, social media management, content creation and SEO.</p></article>
-<article class="service-card"><div class="service-icon">⌁</div><h3>Automation &amp; IT Solutions</h3><p>Smarter workflows, technology consulting and business-focused digital systems.</p></article>
+
+<article class="service-card">
+<div class="service-icon">⌘</div>
+<h3>Web &amp; Software Development</h3>
+<p>Modern websites, web applications, e-commerce platforms and custom software.</p>
+</article>
+
+<article class="service-card">
+<div class="service-icon">◈</div>
+<h3>Mobile App Development</h3>
+<p>Useful, engaging mobile experiences designed around the needs of your users.</p>
+</article>
+
+<article class="service-card">
+<div class="service-icon">✳</div>
+<h3>UI/UX &amp; Product Design</h3>
+<p>Intuitive interfaces, thoughtful user journeys and purposeful product experiences.</p>
+</article>
+
+<article class="service-card">
+<div class="service-icon">✦</div>
+<h3>Branding &amp; Graphic Design</h3>
+<p>Visual identities, brand systems, graphics and creative direction.</p>
+</article>
+
+<article class="service-card">
+<div class="service-icon">◎</div>
+<h3>Digital Marketing &amp; Growth</h3>
+<p>Digital campaigns, social media management, content creation and SEO.</p>
+</article>
+
+<article class="service-card">
+<div class="service-icon">⌁</div>
+<h3>Automation &amp; IT Solutions</h3>
+<p>Smarter workflows, technology consulting and business-focused digital systems.</p>
+</article>
+
 </div>
-<div class="services-footer"><p>Looking for something specific? Explore our full range of services.</p><a href="services.html" class="text-link">View All Services →</a></div>
+
+<div class="services-footer">
+<p>Looking for something specific? Explore our full range of services.</p>
+<a href="services.html" class="text-link">View All Services →</a>
+</div>
+
 </div>
 </section>
 
+<!-- ABOUT -->
 <section class="about-section">
 <div class="container about-grid">
-<div class="about-visual"><span>MORE THAN DIGITAL</span><h3>We see the possibility behind every idea.</h3><p>Creative thinking, connected capabilities and technology with a purpose.</p><div class="glass-btn" style="align-self:flex-start;pointer-events:none">Ideas. Made Possible.</div></div>
+
+<div class="about-visual">
+<span>MORE THAN DIGITAL</span>
+<h3>We see the possibility behind every idea.</h3>
+<p>Creative thinking, connected capabilities and technology with a purpose.</p>
+<div class="glass-btn" style="align-self:flex-start;pointer-events:none">Ideas. Made Possible.</div>
+</div>
+
 <div class="about-copy">
 <div class="section-label">The PAXORA Perspective</div>
 <h2>More Than <span class="accent">Digital.</span></h2>
-<p>PAXORA brings creativity, technology and strategic thinking together to help ideas become meaningful experiences and practical solutions.</p>
-<p>We look beyond the brief to understand the people, goals and opportunities behind every project. That helps us create work with purpose—not just something that looks good.</p>
-<p>From shaping a brand to building digital products and supporting business growth, we bring different disciplines together to move ideas forward.</p>
+<p>
+PAXORA brings creativity, technology and strategic thinking
+together to help ideas become meaningful experiences
+and practical solutions.
+</p>
+<p>
+We look beyond the brief to understand the people, goals
+and opportunities behind every project. That helps us
+create work with purpose—not just something that looks good.
+</p>
+<p>
+From shaping a brand to building digital products and
+supporting business growth, we bring different disciplines
+together to move ideas forward.
+</p>
 <a href="about.html" class="glass-btn">Discover PAXORA →</a>
 </div>
+
 </div>
 </section>
 
+<!-- WHY PAXORA -->
 <section class="why-section" id="why-paxora">
 <div class="container">
+
 <div class="section-heading">
 <div class="section-label">Why PAXORA</div>
 <h2>Good ideas deserve <span class="accent">more.</span></h2>
-<p>Choosing a creative and technology partner is about more than getting a task completed. It is about finding people who understand what you are trying to achieve and care about how you get there.</p>
+<p>
+Choosing a creative and technology partner is about more
+than getting a task completed. It is about finding people
+who understand what you are trying to achieve.
+</p>
 </div>
+
 <div class="why-grid">
-<article class="why-card"><span class="why-index">01 / PURPOSE</span><div class="why-icon">◎</div><h3>Built Around Your Goals</h3><p>We start by understanding your needs, audience and ambitions, then shape solutions around what matters to you.</p></article>
-<article class="why-card"><span class="why-index">02 / THINKING</span><div class="why-icon">✳</div><h3>Creativity With Direction</h3><p>Fresh ideas are valuable when they solve real problems. We pair creative thinking with clear, practical strategy.</p></article>
-<article class="why-card"><span class="why-index">03 / CRAFT</span><div class="why-icon">◇</div><h3>Care in Every Detail</h3><p>From the first interaction to the final finish, we pay attention to usability, quality and the experience people have.</p></article>
-<article class="why-card"><span class="why-index">04 / CONNECTED</span><div class="why-icon">⌘</div><h3>More Than One Discipline</h3><p>Design, technology, branding and digital growth can work better together. We bring the right capabilities into one direction.</p></article>
-<article class="why-card"><span class="why-index">05 / CLARITY</span><div class="why-icon">↗</div><h3>A Clear, Collaborative Process</h3><p>We keep communication open, explain the next steps and work with you throughout the journey.</p></article>
-<article class="why-card"><span class="why-index">06 / FORWARD</span><div class="why-icon">✧</div><h3>Focused on What Comes Next</h3><p>We think about how your solution can grow, adapt and keep creating value beyond its launch.</p></article>
+
+<article class="why-card">
+<span class="why-index">01 / PURPOSE</span>
+<div class="why-icon">◎</div>
+<h3>Built Around Your Goals</h3>
+<p>We understand your needs, audience and ambitions, then shape solutions around what matters to you.</p>
+</article>
+
+<article class="why-card">
+<span class="why-index">02 / THINKING</span>
+<div class="why-icon">✳</div>
+<h3>Creativity With Direction</h3>
+<p>We pair creative thinking with clear, practical strategy to solve real problems.</p>
+</article>
+
+<article class="why-card">
+<span class="why-index">03 / CRAFT</span>
+<div class="why-icon">◇</div>
+<h3>Care in Every Detail</h3>
+<p>We pay attention to usability, quality and the experience people have with our work.</p>
+</article>
+
+<article class="why-card">
+<span class="why-index">04 / CONNECTED</span>
+<div class="why-icon">⌘</div>
+<h3>More Than One Discipline</h3>
+<p>Design, technology, branding and digital growth work better when connected.</p>
+</article>
+
+<article class="why-card">
+<span class="why-index">05 / CLARITY</span>
+<div class="why-icon">↗</div>
+<h3>A Collaborative Process</h3>
+<p>We keep communication open, explain the next steps and work with you throughout the journey.</p>
+</article>
+
+<article class="why-card">
+<span class="why-index">06 / FORWARD</span>
+<div class="why-icon">✧</div>
+<h3>Focused on What Comes Next</h3>
+<p>We think about how your solution can grow, adapt and keep creating value beyond launch.</p>
+</article>
+
 </div>
 </div>
 </section>
 
+<!-- CAPABILITIES -->
 <section>
 <div class="container">
+
 <div class="section-heading">
 <div class="section-label">Our Capabilities</div>
 <h2>Everything you need to <span class="accent">move forward.</span></h2>
 <p>Our capabilities extend across the digital landscape, helping ideas grow into complete solutions.</p>
 </div>
+
 <div class="capabilities-grid">
-<div class="capability"><div class="capability-mark">✓</div><div><h3>E-commerce Solutions</h3><p>Online stores, product experiences and digital commerce systems.</p></div></div>
-<div class="capability"><div class="capability-mark">✓</div><div><h3>Social Media Management</h3><p>Content planning, audience engagement and brand consistency.</p></div></div>
-<div class="capability"><div class="capability-mark">✓</div><div><h3>Search Engine Optimization</h3><p>Improve visibility and help the right people discover your brand.</p></div></div>
-<div class="capability"><div class="capability-mark">✓</div><div><h3>Content Creation</h3><p>Creative content that communicates your message effectively.</p></div></div>
-<div class="capability"><div class="capability-mark">✓</div><div><h3>Business Automation</h3><p>Streamline repetitive tasks and improve everyday workflows.</p></div></div>
-<div class="capability"><div class="capability-mark">✓</div><div><h3>IT Consultancy</h3><p>Practical technology guidance for better business decisions.</p></div></div>
+
+<div class="capability">
+<div class="capability-mark">✓</div>
+<div><h3>E-commerce Solutions</h3><p>Online stores, product experiences and digital commerce systems.</p></div>
+</div>
+
+<div class="capability">
+<div class="capability-mark">✓</div>
+<div><h3>Social Media Management</h3><p>Content planning, audience engagement and brand consistency.</p></div>
+</div>
+
+<div class="capability">
+<div class="capability-mark">✓</div>
+<div><h3>Search Engine Optimization</h3><p>Improve visibility and help the right people discover your brand.</p></div>
+</div>
+
+<div class="capability">
+<div class="capability-mark">✓</div>
+<div><h3>Content Creation</h3><p>Creative content that communicates your message effectively.</p></div>
+</div>
+
+<div class="capability">
+<div class="capability-mark">✓</div>
+<div><h3>Business Automation</h3><p>Streamline repetitive tasks and improve everyday workflows.</p></div>
+</div>
+
+<div class="capability">
+<div class="capability-mark">✓</div>
+<div><h3>IT Consultancy</h3><p>Practical technology guidance for better business decisions.</p></div>
+</div>
+
 </div>
 </div>
 </section>
 
+<!-- PROCESS -->
 <section class="about-section">
 <div class="container">
+
 <div class="section-heading">
 <div class="section-label">How We Work</div>
 <h2>A thoughtful process.<br><span class="accent">A better outcome.</span></h2>
 <p>Every project is different. Our approach keeps the process clear, collaborative and focused on what matters.</p>
 </div>
+
 <div class="approach-grid">
-<article class="approach-card"><div class="approach-number">01</div><h3>Understand</h3><p>We listen, ask the right questions and understand your goals before recommending a solution.</p></article>
-<article class="approach-card"><div class="approach-number">02</div><h3>Create</h3><p>We turn the plan into a purposeful design or digital solution through collaboration and iteration.</p></article>
-<article class="approach-card"><div class="approach-number">03</div><h3>Elevate</h3><p>We refine the result and help you take the next step with confidence.</p></article>
+
+<article class="approach-card">
+<div class="approach-number">01</div>
+<h3>Understand</h3>
+<p>We listen, ask the right questions and understand your goals before recommending a solution.</p>
+</article>
+
+<article class="approach-card">
+<div class="approach-number">02</div>
+<h3>Create</h3>
+<p>We turn the plan into a purposeful design or digital solution through collaboration and iteration.</p>
+</article>
+
+<article class="approach-card">
+<div class="approach-number">03</div>
+<h3>Elevate</h3>
+<p>We refine the result and help you take the next step with confidence.</p>
+</article>
+
 </div>
 </div>
 </section>
 
+<!-- COLLECTIVE -->
 <section>
 <div class="container">
+
 <div class="collective-panel">
 <div class="section-label">PAXORA Collective</div>
 <h2>Different talents.<br><span class="accent">One shared vision.</span></h2>
-<p>PAXORA Collective is our wider creative network, bringing different skills, perspectives and ideas together to make bigger things possible.</p>
+<p>
+PAXORA Collective is our wider creative network,
+bringing different skills, perspectives and ideas together
+to make bigger things possible.
+</p>
 <a href="collective.html" class="glass-btn">Explore the Collective →</a>
 </div>
+
 </div>
 </section>
 
+<!-- FINAL CTA -->
 <section>
 <div class="container">
+
 <div class="cta-box">
 <div class="section-label">Your Next Move Starts Here</div>
 <h2>Have an idea?<br><span class="accent">Let's build it.</span></h2>
-<p>Tell us what you have in mind. Let's explore how creativity and technology can bring your vision to life.</p>
+<p>
+Tell us what you have in mind. Let's explore how creativity
+and technology can bring your vision to life.
+</p>
 <a href="contact.html" class="glass-btn primary-btn">Start a Conversation ↗</a>
 </div>
+
 </div>
 </section>
+
 </main>
 
+<!-- FOOTER -->
 <footer>
 <div class="container">
+
 <div class="footer-main">
-<div class="footer-brand"><a href="index.html" class="brand">PAX<span>ORA</span></a><p>We Create. We Innovate. We Elevate. Creative thinking and technology for a world of possibilities.</p></div>
+
+<div class="footer-brand">
+<a href="index.html" class="brand">PAX<span>ORA</span></a>
+<p>We Create. We Innovate. We Elevate. Creative thinking and technology for a world of possibilities.</p>
+</div>
+
 <div class="footer-links">
 <h4>Explore</h4>
 <a href="index.html">Home</a>
@@ -428,67 +1426,108 @@ section{padding:75px 0}
 <a href="portfolio.html">Portfolio</a>
 <a href="collective.html">Collective</a>
 <a href="store.html">PAXORA Store</a>
-<a href="rewards.html">Referrals &amp; Rewards</a>
+<a href="academy.html">PAXORA Academy</a>
+<a href="careers.html">PAXORA Careers</a>
+<a href="insights.html">PAXORA Insights</a>
 </div>
+
 <div class="footer-links">
-<h4>Information</h4>
+<h4>Platform</h4>
+<a href="business-portal.html">Business Portal</a>
+<a href="support.html">Support Centre</a>
+<a href="rewards.html">Referrals &amp; Rewards</a>
 <a href="pricing.html">Pricing</a>
 <a href="faq.html">FAQs</a>
+</div>
+
+<div class="footer-links">
+<h4>Information</h4>
 <a href="privacy.html">Privacy Policy</a>
 <a href="terms.html">Terms</a>
 <a href="cookies.html">Cookies</a>
-</div>
-<div class="footer-links">
-<h4>PAXORA Community</h4>
-<a href="https://t.me/thepaxora" target="_blank" rel="noopener noreferrer">Telegram Channel ↗</a>
-<a href="https://chat.whatsapp.com/DB4Kqnqo7iMJXxXdEQmhvQ?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer">WhatsApp Group ↗</a>
-<a href="https://whatsapp.com/channel/0029VbEEKj61Xqud1Sna2E0I" target="_blank" rel="noopener noreferrer">WhatsApp Channel ↗</a>
 <a href="contact.html">Contact Us</a>
+<a href="https://t.me/thepaxora" target="_blank" rel="noopener noreferrer">Telegram Channel ↗</a>
+<a href="https://whatsapp.com/channel/0029VbEEKj61Xqud1Sna2E0I" target="_blank" rel="noopener noreferrer">WhatsApp Channel ↗</a>
 </div>
+
 </div>
-<div class="footer-bottom"><span>© <span id="currentYear"></span> PAXORA. All rights reserved.</span><span>Designed with purpose. Built for possibilities.</span></div>
+
+<div class="footer-bottom">
+<span>© <span id="currentYear"></span> PAXORA. All rights reserved.</span>
+<span>Designed with purpose. Built for possibilities.</span>
+</div>
+
 </div>
 </footer>
 
-<button class="chat-launcher" id="chatLauncher" type="button" aria-label="Chat with PAXORA AI" aria-expanded="false"><span class="chat-dot"></span>Ask PAXORA AI</button>
+<!-- PAXORA AI CHAT -->
+<button class="chat-launcher" id="chatLauncher" type="button" aria-label="Chat with PAXORA AI" aria-expanded="false">
+<span class="chat-dot"></span>Ask PAXORA AI
+</button>
+
 <section class="chat-window" id="chatWindow" aria-label="PAXORA AI chat" aria-hidden="true">
+
 <div class="chat-header">
-<div class="chat-brand"><div class="chat-avatar">P</div><div><strong>PAXORA Assistant</strong><small>Here to help you get started</small></div></div>
+<div class="chat-brand">
+<div class="chat-avatar">P</div>
+<div>
+<strong>PAXORA Assistant</strong>
+<small>Here to help you get started</small>
+</div>
+</div>
 <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
 </div>
+
 <div class="chat-messages" id="chatMessages" aria-live="polite">
 <div class="chat-message assistant">Hi! Welcome to PAXORA.
 
-I can help you explore our services, understand pricing, learn about promotions or start a project enquiry.
+I can help you explore our services, Academy, Store, Business Portal, pricing or start a project enquiry.
 
 What would you like to know?</div>
 </div>
+
 <div class="chat-suggestions" id="chatSuggestions">
 <button type="button" data-prompt="What services does PAXORA offer?">Our services</button>
+<button type="button" data-prompt="Tell me about PAXORA Academy.">Academy</button>
 <button type="button" data-prompt="How can I get a price estimate?">Pricing</button>
 <button type="button" data-prompt="How do I start a project with PAXORA?">Start a project</button>
 </div>
+
 <form class="chat-form" id="chatForm">
 <input id="chatInput" type="text" maxlength="1500" placeholder="Ask us anything..." autocomplete="off" aria-label="Your message" required>
 <button id="chatSend" type="submit" aria-label="Send message">➤</button>
 </form>
+
 <div class="chat-disclaimer">AI-generated responses may be inaccurate. Confirm project details with our team.</div>
 </section>
 
 <script>
+/* PAGE LOADER */
 const loader=document.getElementById("pageLoader");
-function hideLoader(){if(!loader)return;loader.classList.add("hide");document.body.classList.remove("loading");setTimeout(()=>{if(loader.isConnected)loader.remove()},700)}
+
+function hideLoader(){
+if(!loader)return;
+loader.classList.add("hide");
+document.body.classList.remove("loading");
+setTimeout(()=>{
+if(loader.isConnected)loader.remove();
+},700);
+}
+
 window.addEventListener("load",hideLoader,{once:true});
 setTimeout(hideLoader,5000);
 
+/* MOBILE NAVIGATION */
 const menuToggle=document.getElementById("menuToggle");
 const navLinks=document.getElementById("navLinks");
+
 menuToggle.addEventListener("click",()=>{
 const isOpen=navLinks.classList.toggle("active");
 menuToggle.setAttribute("aria-expanded",String(isOpen));
 menuToggle.setAttribute("aria-label",isOpen?"Close navigation menu":"Open navigation menu");
 menuToggle.textContent=isOpen?"✕":"☰";
 });
+
 document.querySelectorAll(".nav-links a").forEach(link=>{
 link.addEventListener("click",()=>{
 navLinks.classList.remove("active");
@@ -497,8 +1536,11 @@ menuToggle.setAttribute("aria-label","Open navigation menu");
 menuToggle.textContent="☰";
 });
 });
+
+/* FOOTER YEAR */
 document.getElementById("currentYear").textContent=new Date().getFullYear();
 
+/* PAXORA AI CHAT */
 (()=>{
 const launcher=document.getElementById("chatLauncher");
 const panel=document.getElementById("chatWindow");
@@ -508,33 +1550,97 @@ const input=document.getElementById("chatInput");
 const messagesEl=document.getElementById("chatMessages");
 const send=document.getElementById("chatSend");
 const suggestions=document.getElementById("chatSuggestions");
+
 if(!launcher||!panel||!close||!form||!input||!messagesEl||!send)return;
+
 const conversation=[];
 let waiting=false;
-function toggleChat(open){panel.classList.toggle("open",open);panel.setAttribute("aria-hidden",String(!open));launcher.setAttribute("aria-expanded",String(open));if(open)input.focus()}
-function addMessage(message,role){const bubble=document.createElement("div");bubble.className="chat-message "+role;bubble.textContent=message;messagesEl.appendChild(bubble);messagesEl.scrollTop=messagesEl.scrollHeight;return bubble}
+
+function toggleChat(open){
+panel.classList.toggle("open",open);
+panel.setAttribute("aria-hidden",String(!open));
+launcher.setAttribute("aria-expanded",String(open));
+if(open)input.focus();
+}
+
+function addMessage(message,role){
+const bubble=document.createElement("div");
+bubble.className="chat-message "+role;
+bubble.textContent=message;
+messagesEl.appendChild(bubble);
+messagesEl.scrollTop=messagesEl.scrollHeight;
+return bubble;
+}
+
 async function sendMessage(message){
 const cleanMessage=String(message||"").trim();
+
 if(!cleanMessage||waiting)return;
-waiting=true;input.value="";addMessage(cleanMessage,"user");conversation.push({role:"user",content:cleanMessage});send.disabled=true;
+
+waiting=true;
+input.value="";
+addMessage(cleanMessage,"user");
+conversation.push({role:"user",content:cleanMessage});
+send.disabled=true;
+
 const pending=addMessage("PAXORA is typing…","assistant");
+
 try{
-const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:conversation.slice(-12)})});
+const response=await fetch("/api/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({messages:conversation.slice(-12)})
+});
+
 const data=await response.json().catch(()=>({}));
-if(!response.ok)throw new Error(data.error||"Chat request failed");
-const answer=typeof data.reply==="string"&&data.reply.trim()?data.reply.trim():"I couldn't prepare a response just now. Please contact our team through the contact page.";
-pending.textContent=answer;conversation.push({role:"assistant",content:answer});while(conversation.length>12)conversation.shift();
-}catch(error){console.error("PAXORA chatbot error:",error);pending.textContent="I'm having trouble connecting right now. Please try again shortly or contact our team through the contact page."}
-finally{waiting=false;send.disabled=false;input.focus();messagesEl.scrollTop=messagesEl.scrollHeight}
+
+if(!response.ok){
+throw new Error(data.error||"Chat request failed");
 }
-launcher.addEventListener("click",()=>toggleChat(!panel.classList.contains("open")));
+
+const answer=
+typeof data.reply==="string"&&data.reply.trim()
+?data.reply.trim()
+:"I couldn't prepare a response just now. Please contact our team through the contact page.";
+
+pending.textContent=answer;
+conversation.push({role:"assistant",content:answer});
+
+while(conversation.length>12)conversation.shift();
+
+}catch(error){
+console.error("PAXORA chatbot error:",error);
+pending.textContent="I'm having trouble connecting right now. Please try again shortly or contact our team through the contact page.";
+}finally{
+waiting=false;
+send.disabled=false;
+input.focus();
+messagesEl.scrollTop=messagesEl.scrollHeight;
+}
+}
+
+launcher.addEventListener("click",()=>{
+toggleChat(!panel.classList.contains("open"));
+});
+
 close.addEventListener("click",()=>toggleChat(false));
-form.addEventListener("submit",event=>{event.preventDefault();sendMessage(input.value)});
-if(suggestions)suggestions.addEventListener("click",event=>{const button=event.target.closest("button[data-prompt]");if(button)sendMessage(button.dataset.prompt)});
+
+form.addEventListener("submit",event=>{
+event.preventDefault();
+sendMessage(input.value);
+});
+
+if(suggestions){
+suggestions.addEventListener("click",event=>{
+const button=event.target.closest("button[data-prompt]");
+if(button)sendMessage(button.dataset.prompt);
+});
+}
 })();
 </script>
 
 <script src="/service-pricing.js"></script>
 <script src="/paxora-account.js" defer></script>
+
 </body>
 </html>
