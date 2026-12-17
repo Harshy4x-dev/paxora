@@ -1,134 +1,55 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Course Checkout | PAXORA Academy</title>
-
 <style>
-:root {
-  --bg: #080d18;
-  --card: #111a2b;
-  --text: #ffffff;
-  --muted: #9ba8bd;
-  --accent: #00d6b0;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-}
-header {
-  padding: 20px;
-  border-bottom: 1px solid #263247;
-}
-.logo {
-  font-size: 24px;
-  font-weight: bold;
-}
-.logo span { color: var(--accent); }
-.container {
-  max-width: 650px;
-  margin: 45px auto;
-  padding: 20px;
-}
-.card {
-  background: var(--card);
-  padding: 28px;
-  border: 1px solid #263247;
-  border-radius: 18px;
-}
-h1 { margin-top: 0; }
-p { color: var(--muted); line-height: 1.6; }
-label {
-  display: block;
-  margin: 20px 0 8px;
-}
-input {
-  width: 100%;
-  padding: 14px;
-  border-radius: 10px;
-  border: 1px solid #334155;
-  background: #080d18;
-  color: white;
-}
-button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 20px;
-  border: none;
-  border-radius: 10px;
-  background: var(--accent);
-  color: #061018;
-  font-weight: bold;
-  cursor: pointer;
-}
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-.notice {
-  margin-top: 18px;
-  font-size: 13px;
-}
+:root{--bg:#080d18;--card:#111a2b;--text:#fff;--muted:#9ba8bd;--accent:#00d6b0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:20px;border-bottom:1px solid #263247}
+.logo{font-size:24px;font-weight:bold}.logo span{color:var(--accent)}
+.container{max-width:650px;margin:45px auto;padding:20px}
+.card{background:var(--card);padding:28px;border:1px solid #263247;border-radius:18px}
+h1{margin-top:0}p{color:var(--muted);line-height:1.6}
+label{display:block;margin:20px 0 8px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #334155;background:#080d18;color:white}
+button{width:100%;padding:15px;margin-top:20px;border:0;border-radius:10px;background:var(--accent);color:#061018;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.notice{margin-top:18px;font-size:13px}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">PAX<span>ORA</span> ACADEMY</div>
-</header>
-
+<header><div class="logo">PAX<span>ORA</span> ACADEMY</div></header>
 <div class="container">
-  <div class="card">
-    <h1>Course Checkout</h1>
-    <p>Complete your enrollment and unlock your learning experience.</p>
-
-    <div id="courseDetails">
-      <p>Loading course details...</p>
-    </div>
-
-    <label for="email">Account Email</label>
-    <input id="email" type="email" readonly>
-
-    <button id="payButton" disabled>
-      Proceed to Payment
-    </button>
-
-    <p class="notice" id="message">
-      Secure checkout for PAXORA Academy.
-    </p>
-  </div>
+<div class="card">
+<h1>Course Checkout</h1>
+<p>Complete your enrollment and unlock your learning experience.</p>
+<div id="courseDetails"><p>Loading course details...</p></div>
+<label for="email">Account Email</label>
+<input id="email" type="email" readonly>
+<button id="payButton" disabled>Proceed to Payment</button>
+<p class="notice" id="message">Secure checkout for PAXORA Academy.</p>
+</div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 <script>
-/*
- IMPORTANT:
- Paste your EXISTING PAXORA Firebase configuration here.
- Do not create a new Firebase project.
-*/
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
+  apiKey: "YOUR_EXISTING_API_KEY",
   authDomain: "paxora-1.firebaseapp.com",
   projectId: "paxora-1",
-  appId: "YOUR_APP_ID"
+  appId: "YOUR_EXISTING_APP_ID"
 };
 
 firebase.initializeApp(firebaseConfig);
-
 const auth = firebase.auth();
 const db = firebase.firestore();
-
-const params = new URLSearchParams(location.search);
-const courseId = params.get("courseId");
-
+const courseId = new URLSearchParams(location.search).get("courseId");
 const payButton = document.getElementById("payButton");
 const message = document.getElementById("message");
 
@@ -151,14 +72,14 @@ auth.onAuthStateChanged(async user => {
   }
 
   try {
-    const doc = await db.collection("academyCourses").doc(courseId).get();
+    const courseDoc = await db.collection("academyCourses").doc(courseId).get();
 
-    if (!doc.exists) {
+    if (!courseDoc.exists) {
       message.textContent = "Course not found.";
       return;
     }
 
-    selectedCourse = doc.data();
+    selectedCourse = courseDoc.data();
 
     document.getElementById("courseDetails").innerHTML = `
       <h2>${escapeHtml(selectedCourse.title || "Selected Course")}</h2>
@@ -167,32 +88,51 @@ auth.onAuthStateChanged(async user => {
     `;
 
     payButton.disabled = false;
-
   } catch (error) {
     console.error(error);
-    message.textContent = "Unable to load course.";
+    message.textContent = "Unable to load course. Please refresh.";
   }
 });
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[char]);
 }
 
 payButton.addEventListener("click", async () => {
-  if (!currentUser || !selectedCourse) return;
-
-  message.textContent =
-    "Payment integration must be connected to the secure PAXORA payment backend.";
+  if (!currentUser || !selectedCourse || !courseId) return;
 
   payButton.disabled = true;
+  message.textContent = "Preparing your secure payment...";
+
+  try {
+    const idToken = await currentUser.getIdToken();
+
+    const response = await fetch("/api/academy-create-payment", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + idToken
+      },
+      body: JSON.stringify({ courseId })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.status !== "success" || !result.paymentLink) {
+      throw new Error(result.error || "Unable to start payment.");
+    }
+
+    message.textContent = "Redirecting to secure payment...";
+    location.href = result.paymentLink;
+
+  } catch (error) {
+    console.error(error);
+    message.textContent = error.message || "Payment could not be started. Please try again.";
+    payButton.disabled = false;
+  }
 });
 </script>
-
 </body>
 </html>
