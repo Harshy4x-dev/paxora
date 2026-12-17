@@ -1,20 +1,10 @@
 
+const {
+  getFirebaseAdmin,
+  getFirestore
+} = require("./_lib/firebase-admin");
+
 const crypto = require("crypto");
-const { getFirestore } = require("./_lib/firebase-admin");
-
-function safeEqual(a, b) {
-  if (typeof a !== "string" || typeof b !== "string") {
-    return false;
-  }
-
-  const first = Buffer.from(a);
-  const second = Buffer.from(b);
-
-  return (
-    first.length === second.length &&
-    crypto.timingSafeEqual(first, second)
-  );
-}
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
@@ -24,48 +14,80 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  const secretHash = process.env.FLW_WEBHOOK_SECRET_HASH;
-  const signature = req.headers["verif-hash"];
-
-  if (!secretHash || !safeEqual(signature, secretHash)) {
-    return res.status(401).json({
-      error: "Invalid webhook signature"
-    });
-  }
-
   try {
-    const payload = req.body;
-    const event = payload?.event;
-    const data = payload?.data;
+    const webhookSecret =
+      process.env.FLW_WEBHOOK_SECRET_HASH;
 
-    // Only process completed charges.
-    if (event !== "charge.completed") {
+    const secretKey =
+      process.env.FLW_SECRET_KEY;
+
+    if (!webhookSecret || !secretKey) {
+      console.error("Flutterwave webhook environment variables are missing.");
+
+      return res.status(500).json({
+        error: "Webhook configuration is incomplete"
+      });
+    }
+
+    const receivedHash =
+      req.headers["verif-hash"];
+
+    if (
+      typeof receivedHash !== "string" ||
+      receivedHash.length !== webhookSecret.length
+    ) {
+      return res.status(401).json({
+        error: "Invalid webhook signature"
+      });
+    }
+
+    const signatureIsValid =
+      crypto.timingSafeEqual(
+        Buffer.from(receivedHash),
+        Buffer.from(webhookSecret)
+      );
+
+    if (!signatureIsValid) {
+      return res.status(401).json({
+        error: "Invalid webhook signature"
+      });
+    }
+
+    const event = req.body || {};
+
+    if (event.event !== "charge.completed") {
       return res.status(200).json({
         message: "Event ignored"
       });
     }
 
+    const data = event.data || {};
+
     if (
-      !data?.id ||
-      !data?.tx_ref ||
-      data.status !== "successful"
+      String(data.status || "").toLowerCase() !==
+      "successful"
     ) {
       return res.status(200).json({
-        message: "Invalid payment event"
+        message: "Unsuccessful payment ignored"
       });
     }
 
-    const secretKey = process.env.FLW_SECRET_KEY;
-
-    if (!secretKey) {
-      throw new Error("Flutterwave secret key is missing");
+    if (
+      !data.id ||
+      typeof data.tx_ref !== "string" ||
+      !data.tx_ref.trim()
+    ) {
+      return res.status(400).json({
+        error: "Missing transaction details"
+      });
     }
 
-    // Re-verify the transaction directly with Flutterwave.
+    const paymentId = String(data.id);
+    const txRef = data.tx_ref.trim();
+
+    // Verify the transaction directly with Flutterwave.
     const verifyResponse = await fetch(
-      `https://api.flutterwave.com/v3/transactions/${encodeURIComponent(
-        String(data.id)
-      )}/verify`,
+      `https://api.flutterwave.com/v3/transactions/${encodeURIComponent(paymentId)}/verify`,
       {
         method: "GET",
         headers: {
@@ -82,121 +104,145 @@ module.exports = async function handler(req, res) {
       verification.status !== "success" ||
       !verification.data
     ) {
-      throw new Error("Flutterwave verification failed");
-    }
+      console.error("Flutterwave transaction verification failed.");
 
-    const tx = verification.data;
-    const txRef = String(tx.tx_ref || "");
-
-    if (
-      tx.status !== "successful" ||
-      tx.currency !== "NGN" ||
-      txRef !== String(data.tx_ref)
-    ) {
-      return res.status(200).json({
-        message: "Transaction did not pass verification"
+      return res.status(400).json({
+        error: "Transaction verification failed"
       });
     }
 
+    const verified = verification.data;
+
+    if (
+      String(verified.id) !== paymentId ||
+      String(verified.tx_ref) !== txRef ||
+      String(verified.status || "").toLowerCase() !==
+        "successful" ||
+      String(verified.currency || "").toUpperCase() !==
+        "NGN"
+    ) {
+      return res.status(400).json({
+        error: "Transaction details do not match"
+      });
+    }
+
+    if (
+      String(verified.payment_type || "").toLowerCase() !==
+      "bank_transfer"
+    ) {
+      return res.status(200).json({
+        message: "Non-bank-transfer payment ignored"
+      });
+    }
+
+    const amount = Number(verified.amount);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      return res.status(400).json({
+        error: "Invalid transaction amount"
+      });
+    }
+
+    const admin = getFirebaseAdmin();
     const db = getFirestore();
 
-    const paymentRef = db.collection("payments").doc(txRef);
-    const paymentSnapshot = await paymentRef.get();
+    // Find the wallet linked to this permanent account reference.
+    const walletQuery = await db
+      .collection("wallets")
+      .where("virtualAccount.txRef", "==", txRef)
+      .limit(1)
+      .get();
 
-    if (!paymentSnapshot.exists) {
-      return res.status(200).json({
-        message: "Payment record not found"
+    if (walletQuery.empty) {
+      console.error("No wallet found for virtual account reference.");
+
+      return res.status(404).json({
+        error: "Wallet not found"
       });
     }
 
-    const payment = paymentSnapshot.data();
+    const walletDoc = walletQuery.docs[0];
+    const walletRef = walletDoc.ref;
 
-    // This endpoint is only for wallet funding.
-    if (
-      payment.type !== "wallet_funding" ||
-      payment.status !== "pending" ||
-      !payment.uid ||
-      payment.currency !== "NGN"
-    ) {
-      return res.status(200).json({
-        message: "Payment is not eligible for wallet credit"
-      });
-    }
-
-    const expectedAmount = Number(payment.amount);
-    const verifiedAmount = Number(tx.amount);
-
-    if (
-      !Number.isFinite(expectedAmount) ||
-      expectedAmount <= 0 ||
-      verifiedAmount !== expectedAmount
-    ) {
-      return res.status(200).json({
-        message: "Payment amount mismatch"
-      });
-    }
-
-    const uid = payment.uid;
-
-    const walletRef = db.collection("wallets").doc(uid);
+    // A unique Flutterwave transaction ID prevents duplicate credits.
     const ledgerRef = db
       .collection("walletTransactions")
-      .doc(txRef);
+      .doc(`FLW-${paymentId}`);
 
-    await db.runTransaction(async (transaction) => {
-      const freshPayment = await transaction.get(paymentRef);
-      const walletSnapshot = await transaction.get(walletRef);
-      const ledgerSnapshot = await transaction.get(ledgerRef);
+    const result = await db.runTransaction(
+      async (transaction) => {
+        const ledgerSnapshot =
+          await transaction.get(ledgerRef);
 
-      if (
-        !freshPayment.exists ||
-        freshPayment.data().status !== "pending"
-      ) {
-        return;
-      }
+        if (ledgerSnapshot.exists) {
+          return {
+            duplicate: true
+          };
+        }
 
-      // Prevent duplicate credits.
-      if (ledgerSnapshot.exists) {
-        return;
-      }
+        const currentWalletSnapshot =
+          await transaction.get(walletRef);
 
-      const currentBalance = walletSnapshot.exists
-        ? Number(walletSnapshot.data().balance || 0)
-        : 0;
+        if (!currentWalletSnapshot.exists) {
+          throw new Error("Wallet no longer exists");
+        }
 
-      transaction.set(
-        walletRef,
-        {
-          uid,
-          balance: currentBalance + expectedAmount,
+        const wallet =
+          currentWalletSnapshot.data();
+
+        if (
+          wallet.virtualAccount?.txRef !== txRef
+        ) {
+          throw new Error(
+            "Virtual account reference mismatch"
+          );
+        }
+
+        const currentBalance =
+          Number(wallet.balance || 0);
+
+        if (
+          !Number.isFinite(currentBalance) ||
+          currentBalance < 0
+        ) {
+          throw new Error("Invalid wallet balance");
+        }
+
+        const newBalance =
+          currentBalance + amount;
+
+        transaction.update(walletRef, {
+          balance: newBalance,
+          updatedAt:
+            admin.firestore.FieldValue.serverTimestamp()
+        });
+
+        transaction.create(ledgerRef, {
+          uid: wallet.uid,
+          type: "wallet_funding",
+          source: "flutterwave_virtual_account",
+          amount,
           currency: "NGN",
-          updatedAt: new Date()
-        },
-        { merge: true }
-      );
+          transactionId: paymentId,
+          txRef,
+          status: "successful",
+          balanceBefore: currentBalance,
+          balanceAfter: newBalance,
+          createdAt:
+            admin.firestore.FieldValue.serverTimestamp()
+        });
 
-      transaction.create(ledgerRef, {
-        uid,
-        type: "credit",
-        purpose: "wallet_funding",
-        amount: expectedAmount,
-        currency: "NGN",
-        reference: txRef,
-        gateway: "flutterwave",
-        status: "successful",
-        createdAt: new Date()
-      });
-
-      transaction.update(paymentRef, {
-        status: "successful",
-        gateway: "flutterwave",
-        gatewayTransactionId: String(tx.id),
-        verifiedAt: new Date()
-      });
-    });
+        return {
+          duplicate: false,
+          newBalance
+        };
+      }
+    );
 
     return res.status(200).json({
-      message: "Webhook processed"
+      message: result.duplicate
+        ? "Transaction already processed"
+        : "Wallet successfully credited"
     });
   } catch (error) {
     console.error(
@@ -205,7 +251,7 @@ module.exports = async function handler(req, res) {
     );
 
     return res.status(500).json({
-      error: "Webhook processing failed"
+      error: "Unable to process webhook"
     });
   }
 };
