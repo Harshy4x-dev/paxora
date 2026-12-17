@@ -1,11 +1,17 @@
+
 const { getFirebaseAdmin, getFirestore } = require("./_lib/firebase-admin");
 
 const ALLOWED_FIELDS = [
   "title",
+  "category",
+  "level",
+  "shortDescription",
   "description",
+  "thumbnailUrl",
+  "isFree",
   "price",
+  "sortOrder",
   "status",
-  "thumbnail",
   "lessons",
 ];
 
@@ -24,47 +30,76 @@ function cleanCourse(input = {}) {
 
   if (course.title !== undefined) {
     course.title = String(course.title).trim();
+    if (!course.title) throw new Error("Course title is required.");
+    if (course.title.length > 120) throw new Error("Course title is too long.");
+  }
+
+  if (course.category !== undefined) {
+    course.category = String(course.category).trim();
+  }
+
+  if (course.level !== undefined) {
+    course.level = String(course.level).trim();
+  }
+
+  if (course.shortDescription !== undefined) {
+    course.shortDescription = String(course.shortDescription).trim();
   }
 
   if (course.description !== undefined) {
     course.description = String(course.description).trim();
   }
 
-  if (course.thumbnail !== undefined) {
-    course.thumbnail = String(course.thumbnail).trim();
+  if (course.thumbnailUrl !== undefined) {
+    course.thumbnailUrl = String(course.thumbnailUrl).trim();
+
+    if (
+      course.thumbnailUrl &&
+      !/^https:\/\//i.test(course.thumbnailUrl)
+    ) {
+      throw new Error("Course thumbnail must use HTTPS.");
+    }
   }
 
-  if (course.status !== undefined) {
-    course.status = String(course.status).toLowerCase();
+  if (course.isFree !== undefined) {
+    course.isFree = course.isFree === true;
   }
 
   if (course.price !== undefined) {
     course.price = Number(course.price);
+
+    if (!Number.isFinite(course.price) || course.price < 0) {
+      throw new Error("Course price must be a valid non-negative number.");
+    }
+
+    if (course.isFree === true) {
+      course.price = 0;
+    } else if (course.price <= 0) {
+      throw new Error("Paid courses must have a price above zero.");
+    }
   }
 
-  if (course.lessons !== undefined && !Array.isArray(course.lessons)) {
-    throw new Error("Lessons must be an array.");
+  if (course.sortOrder !== undefined) {
+    course.sortOrder = Number(course.sortOrder);
+
+    if (!Number.isFinite(course.sortOrder) || course.sortOrder < 0) {
+      throw new Error("Display order must be a valid non-negative number.");
+    }
   }
 
-  if (course.title !== undefined && !course.title) {
-    throw new Error("Course title is required.");
-  }
+  if (course.status !== undefined) {
+    course.status = String(course.status).toLowerCase();
 
-  if (
-    course.price !== undefined &&
-    (!Number.isFinite(course.price) || course.price < 0)
-  ) {
-    throw new Error("Course price must be a valid non-negative number.");
-  }
-
-  if (
-    course.status !== undefined &&
-    !["draft", "published"].includes(course.status)
-  ) {
-    throw new Error("Status must be draft or published.");
+    if (!["draft", "published"].includes(course.status)) {
+      throw new Error("Status must be draft or published.");
+    }
   }
 
   if (course.lessons !== undefined) {
+    if (!Array.isArray(course.lessons)) {
+      throw new Error("Lessons must be an array.");
+    }
+
     course.lessons = course.lessons.map((lesson, index) => {
       if (!lesson || typeof lesson !== "object") {
         throw new Error(`Lesson ${index + 1} is invalid.`);
@@ -101,7 +136,9 @@ module.exports = async function handler(req, res) {
       : "";
 
     if (!token) {
-      return send(res, 401, { error: "Authentication required." });
+      return send(res, 401, {
+        error: "Authentication required.",
+      });
     }
 
     const admin = getFirebaseAdmin();
@@ -116,7 +153,6 @@ module.exports = async function handler(req, res) {
     const db = getFirestore();
     const coursesRef = db.collection("academyCourses");
 
-    // GET: List courses
     if (req.method === "GET") {
       const snapshot = await coursesRef.get();
 
@@ -128,25 +164,37 @@ module.exports = async function handler(req, res) {
       return send(res, 200, { courses });
     }
 
-    // POST: Create course
     if (req.method === "POST") {
       const course = cleanCourse(req.body);
 
       if (!course.title) {
-        return send(res, 400, { error: "Course title is required." });
+        return send(res, 400, {
+          error: "Course title is required.",
+        });
       }
 
       const newCourse = {
         title: course.title,
+        category: course.category || "",
+        level: course.level || "All levels",
+        shortDescription: course.shortDescription || "",
         description: course.description || "",
-        price: course.price ?? 0,
+        thumbnailUrl: course.thumbnailUrl || "",
+        isFree: course.isFree === true,
+        price: course.isFree === true ? 0 : course.price ?? 0,
+        sortOrder: course.sortOrder ?? 1,
         status: course.status || "draft",
-        thumbnail: course.thumbnail || "",
         lessons: course.lessons || [],
         createdBy: decoded.uid,
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
         updatedAt: admin.firestore.FieldValue.serverTimestamp(),
       };
+
+      if (!newCourse.isFree && newCourse.price <= 0) {
+        return send(res, 400, {
+          error: "Paid courses must have a price above zero.",
+        });
+      }
 
       const docRef = await coursesRef.add(newCourse);
 
@@ -156,29 +204,57 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // PATCH: Update course
     if (req.method === "PATCH") {
       const courseId = String(req.body?.courseId || "").trim();
 
       if (!courseId) {
-        return send(res, 400, { error: "Course ID is required." });
+        return send(res, 400, {
+          error: "Course ID is required.",
+        });
       }
 
       const course = cleanCourse(req.body);
 
       if (Object.keys(course).length === 0) {
-        return send(res, 400, { error: "No course fields provided." });
+        return send(res, 400, {
+          error: "No course fields provided.",
+        });
       }
 
       const docRef = coursesRef.doc(courseId);
       const existing = await docRef.get();
 
       if (!existing.exists) {
-        return send(res, 404, { error: "Course not found." });
+        return send(res, 404, {
+          error: "Course not found.",
+        });
+      }
+
+      const currentCourse = existing.data();
+
+      const finalIsFree =
+        course.isFree !== undefined
+          ? course.isFree
+          : currentCourse.isFree === true;
+
+      const finalPrice =
+        course.price !== undefined
+          ? course.price
+          : Number(currentCourse.price || 0);
+
+      if (!finalIsFree && finalPrice <= 0) {
+        return send(res, 400, {
+          error: "Paid courses must have a price above zero.",
+        });
+      }
+
+      if (finalIsFree) {
+        course.price = 0;
       }
 
       await docRef.update({
         ...course,
+        updatedBy: decoded.uid,
         updatedAt: admin.firestore.FieldValue.serverTimestamp(),
       });
 
@@ -188,19 +264,22 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // DELETE: Delete course
     if (req.method === "DELETE") {
       const courseId = String(req.body?.courseId || "").trim();
 
       if (!courseId) {
-        return send(res, 400, { error: "Course ID is required." });
+        return send(res, 400, {
+          error: "Course ID is required.",
+        });
       }
 
       const docRef = coursesRef.doc(courseId);
       const existing = await docRef.get();
 
       if (!existing.exists) {
-        return send(res, 404, { error: "Course not found." });
+        return send(res, 404, {
+          error: "Course not found.",
+        });
       }
 
       await docRef.delete();
@@ -218,13 +297,13 @@ module.exports = async function handler(req, res) {
       error.code === "auth/invalid-id-token" ||
       error.code === "auth/argument-error"
     ) {
-      return send(res, 401, { error: "Your session is invalid or expired." });
+      return send(res, 401, {
+        error: "Your session is invalid or expired.",
+      });
     }
 
-    if (error.message) {
-      return send(res, 400, { error: error.message });
-    }
-
-    return send(res, 500, { error: "Internal server error." });
+    return send(res, 400, {
+      error: error.message || "Could not process request.",
+    });
   }
 };
