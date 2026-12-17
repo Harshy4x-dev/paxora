@@ -2,878 +2,977 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08121e">
-<title>My Learning | PAXORA Academy</title>
-<meta name="description" content="Your personal PAXORA Academy learning dashboard.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Learning | PAXORA Academy</title>
+  <meta name="description" content="Your personal PAXORA Academy student learning dashboard.">
+  <meta name="theme-color" content="#111827">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #f97316;
+      --primary-dark: #ea580c;
+      --dark: #111827;
+      --text: #374151;
+      --muted: #6b7280;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --green: #16a34a;
+    }
 
-<style>
-:root{
-  --bg:#08121e;
-  --panel:#0e1c2a;
-  --panel2:#122536;
-  --accent:#53d6c2;
-  --white:#f5f8fb;
-  --muted:#94a7b7;
-  --border:#ffffff16;
-  --danger:#ff9292;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);
-  color:var(--white);
-  font-family:"DM Sans",sans-serif;
-  min-height:100vh;
-  line-height:1.6;
-}
-button,a{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-button:disabled{opacity:.5;cursor:not-allowed}
-.topbar{
-  min-height:70px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  padding:12px 5%;
-  border-bottom:1px solid var(--border);
-  background:#08121eea;
-  position:sticky;
-  top:0;
-  z-index:10;
-  backdrop-filter:blur(20px);
-}
-.brand{
-  font:800 23px Manrope,sans-serif;
-  letter-spacing:2px;
-}
-.brand span{color:var(--accent)}
-.nav-actions{display:flex;align-items:center;gap:12px}
-.nav-actions a,.nav-actions button{
-  border:1px solid var(--border);
-  background:#ffffff09;
-  color:white;
-  padding:9px 13px;
-  border-radius:25px;
-  font-size:11px;
-}
-.nav-actions button:hover,.nav-actions a:hover{border-color:var(--accent)}
-.container{width:min(1120px,90%);margin:auto}
-main{padding:38px 0 70px}
-.welcome{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  margin-bottom:28px;
-}
-.eyebrow{
-  color:var(--accent);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-h1,h2,h3{font-family:Manrope,sans-serif}
-h1{font-size:clamp(25px,4vw,37px);margin:7px 0}
-.welcome p{font-size:13px;color:var(--muted)}
-.avatar{
-  width:53px;height:53px;border-radius:50%;
-  display:grid;place-items:center;
-  background:#53d6c21b;
-  border:1px solid #53d6c244;
-  color:var(--accent);
-  font-weight:800;font-size:20px;
-  overflow:hidden;flex-shrink:0;
-}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:13px;margin-bottom:30px;
-}
-.stat{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;padding:19px;
-}
-.stat small{color:var(--muted);font-size:11px}
-.stat strong{display:block;font:800 26px Manrope,sans-serif;margin-top:5px}
-.section-head{
-  display:flex;align-items:end;justify-content:space-between;
-  gap:15px;margin:30px 0 16px;
-}
-.section-head h2{font-size:19px}
-.section-head p{font-size:11px;color:var(--muted)}
-.course-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-}
-.course{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-  overflow:hidden;
-}
-.course-cover{
-  height:145px;
-  background:linear-gradient(135deg,#123342,#152637);
-  display:grid;place-items:center;
-  color:var(--accent);font-size:30px;
-  overflow:hidden;
-}
-.course-cover img{width:100%;height:100%;object-fit:cover}
-.course-body{padding:17px}
-.course-body h3{font-size:15px;margin:7px 0}
-.course-body p{color:var(--muted);font-size:11px;line-height:1.7}
-.meta{
-  display:flex;justify-content:space-between;
-  gap:10px;color:var(--muted);font-size:10px;
-}
-.pill{
-  display:inline-block;padding:4px 9px;
-  border-radius:20px;background:#53d6c21b;
-  color:var(--accent);font-size:10px;
-}
-.progress-track{
-  height:6px;background:#ffffff16;
-  border-radius:20px;overflow:hidden;margin:14px 0 7px;
-}
-.progress-fill{
-  height:100%;width:0;background:var(--accent);
-  border-radius:20px;
-}
-.progress-label{
-  display:flex;justify-content:space-between;
-  font-size:10px;color:var(--muted);
-}
-.primary,.secondary,.danger{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:10px 15px;border-radius:25px;
-  font-size:11px;font-weight:800;border:1px solid transparent;
-}
-.primary{background:var(--accent);color:#07151e}
-.secondary{background:#ffffff0b;border-color:var(--border);color:white}
-.danger{background:#ff777715;border-color:#ff777744;color:var(--danger)}
-.course-actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
-.empty,.notice{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;padding:24px;
-  color:var(--muted);font-size:12px;
-}
-.empty strong{display:block;color:white;font-size:15px;margin-bottom:5px}
-.notice{margin:15px 0;border-color:#53d6c244}
-.notice strong{color:var(--accent)}
-#classroom{display:none;margin-top:30px}
-.classroom-head{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;flex-wrap:wrap;
-  margin-bottom:17px;
-}
-.classroom-head h2{font-size:21px}
-.classroom-layout{
-  display:grid;grid-template-columns:300px 1fr;gap:15px;
-}
-.lesson-list,.lesson-content{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:15px;padding:16px;min-width:0;
-}
-.lesson-list h3{font-size:14px;margin-bottom:12px}
-.lesson-item{
-  width:100%;display:flex;gap:10px;
-  align-items:flex-start;text-align:left;
-  border:1px solid transparent;
-  border-radius:10px;background:transparent;
-  color:white;padding:12px;margin-bottom:5px;
-}
-.lesson-item:hover,.lesson-item.active{
-  background:#53d6c215;border-color:#53d6c244;
-}
-.lesson-number{
-  width:24px;height:24px;flex-shrink:0;
-  display:grid;place-items:center;
-  border-radius:50%;background:#ffffff12;
-  color:var(--accent);font-size:10px;
-}
-.lesson-item strong{display:block;font-size:11px}
-.lesson-item small{color:var(--muted);font-size:9px}
-.lesson-content h3{font-size:19px;margin-bottom:10px}
-.lesson-content p{font-size:13px;color:#c1ced8;white-space:pre-wrap}
-.lesson-video{
-  width:100%;aspect-ratio:16/9;
-  border:0;border-radius:12px;background:#000;
-  margin-bottom:17px;
-}
-.lesson-resource{margin:16px 0}
-.lesson-resource a{color:var(--accent);font-size:12px}
-.lesson-footer{
-  display:flex;justify-content:space-between;
-  gap:10px;flex-wrap:wrap;margin-top:22px;
-  padding-top:15px;border-top:1px solid var(--border);
-}
-.message{
-  display:none;padding:12px;border-radius:10px;
-  background:#53d6c21a;color:#a8eee3;
-  font-size:12px;margin:12px 0;
-}
-.message.show{display:block}
-.message.error{background:#ff77771a;color:#ffaaaa}
-.loading{text-align:center;padding:65px 15px;color:var(--muted);font-size:12px}
-footer{
-  border-top:1px solid var(--border);
-  padding:23px 5%;color:var(--muted);
-  text-align:center;font-size:10px;
-}
-@media(max-width:700px){
-  .welcome{align-items:flex-start}
-  .stats{gap:8px}
-  .stat{padding:13px}
-  .stat strong{font-size:21px}
-  .course-grid{grid-template-columns:1fr}
-  .classroom-layout{grid-template-columns:1fr}
-  .lesson-list{max-height:310px;overflow:auto}
-  .topbar{padding:12px 5%}
-}
-@media(max-width:380px){
-  .nav-actions{gap:5px}
-  .nav-actions a,.nav-actions button{padding:8px;font-size:10px}
-}
-</style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    button, a {
+      font: inherit;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: var(--dark);
+      color: white;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .academy-label {
+      font-size: 11px;
+      color: #9ca3af;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 35px;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      color: #d1d5db;
+      border-radius: 10px;
+      margin-bottom: 7px;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .nav-link.active,
+    .nav-link:hover {
+      background: rgba(249, 115, 22, .16);
+      color: #fb923c;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      border-top: 1px solid #374151;
+      padding-top: 20px;
+    }
+
+    .user-mini {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .user-mini strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .user-mini small {
+      color: #9ca3af;
+      font-size: 11px;
+    }
+
+    .logout {
+      width: 100%;
+      border: 1px solid #374151;
+      background: transparent;
+      color: white;
+      padding: 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .logout:hover {
+      background: #374151;
+    }
+
+    .main {
+      flex: 1;
+      padding: 35px;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 35px;
+    }
+
+    .topbar h1 {
+      font-size: 27px;
+      color: var(--dark);
+      letter-spacing: -1px;
+    }
+
+    .topbar p {
+      color: var(--muted);
+      margin-top: 7px;
+      font-size: 14px;
+    }
+
+    .browse-btn {
+      background: var(--primary);
+      color: white;
+      padding: 12px 19px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .browse-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .welcome {
+      background: linear-gradient(120deg, #111827, #263449);
+      border-radius: 20px;
+      padding: 32px;
+      color: white;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome::after {
+      content: "✦";
+      position: absolute;
+      right: 35px;
+      top: 15px;
+      font-size: 110px;
+      color: rgba(249, 115, 22, .18);
+    }
+
+    .welcome small {
+      color: #fb923c;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+
+    .welcome h2 {
+      font-size: 27px;
+      margin: 12px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .welcome p {
+      color: #d1d5db;
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 500px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 22px;
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      background: #fff7ed;
+      color: var(--primary);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 17px;
+    }
+
+    .stat-card strong {
+      display: block;
+      color: var(--dark);
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-size: 21px;
+      color: var(--dark);
+    }
+
+    .section-header small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .course-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: .2s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .05);
+    }
+
+    .course-banner {
+      height: 145px;
+      background: linear-gradient(135deg, #1f2937, #374151);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 45px;
+      color: #fb923c;
+      overflow: hidden;
+    }
+
+    .course-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .course-content {
+      padding: 22px;
+    }
+
+    .course-status {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .course-content h3 {
+      font-size: 17px;
+      color: var(--dark);
+      margin-bottom: 9px;
+      line-height: 1.4;
+    }
+
+    .course-content p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .progress-heading {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      height: 7px;
+      background: #e5e7eb;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 20px;
+      transition: width .3s;
+    }
+
+    .continue-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--dark);
+      color: white;
+      padding: 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .continue-btn:hover {
+      background: var(--primary);
+    }
+
+    .empty-state {
+      background: white;
+      border: 1px dashed #d1d5db;
+      border-radius: 16px;
+      padding: 50px 25px;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+
+    .empty-state .empty-icon {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
+
+    .empty-state h3 {
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .empty-state p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .message {
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .footer strong {
+      color: var(--primary);
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        width: 210px;
+      }
+
+      .main {
+        padding: 25px;
+      }
+
+      .courses {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 18px;
+      }
+
+      .academy-label {
+        margin-bottom: 18px;
+      }
+
+      .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+      }
+
+      .nav-label {
+        display: none;
+      }
+
+      .nav-link {
+        white-space: nowrap;
+        margin: 0;
+        padding: 10px 12px;
+      }
+
+      .sidebar-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 18px;
+        padding-top: 15px;
+      }
+
+      .user-mini {
+        margin: 0;
+      }
+
+      .logout {
+        width: auto;
+        padding: 10px 14px;
+      }
+
+      .main {
+        padding: 22px 16px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 25px;
+      }
+
+      .topbar h1 {
+        font-size: 24px;
+      }
+
+      .welcome {
+        padding: 25px 20px;
+      }
+
+      .welcome h2 {
+        font-size: 22px;
+      }
+
+      .stats {
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 15px 12px;
+      }
+
+      .stat-card strong {
+        font-size: 23px;
+      }
+
+      .stat-card span {
+        font-size: 11px;
+      }
+
+      .stat-icon {
+        width: 35px;
+        height: 35px;
+        margin-bottom: 12px;
+      }
+
+      .section-header h2 {
+        font-size: 19px;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="layout">
 
-<header class="topbar">
-  <a class="brand" href="academy.html">PAX<span>ORA</span></a>
-  <div class="nav-actions">
-    <a href="academy.html">Academy</a>
-    <a href="index.html">Home</a>
-    <button id="signOutButton" type="button">Sign out</button>
-  </div>
-</header>
+    <aside class="sidebar">
+      <div class="brand">PAX<span>ORA</span></div>
+      <div class="academy-label">Academy</div>
 
-<main class="container">
+      <nav>
+        <div class="nav-label">Learning</div>
 
-  <div id="loading" class="loading">
-    Securing your student account...
-  </div>
+        <a href="academy-student.html" class="nav-link active">
+          ◈ My Learning
+        </a>
 
-  <div id="dashboard" hidden>
+        <a href="academy.html" class="nav-link">
+          ▦ Explore Courses
+        </a>
 
-    <section class="welcome">
-      <div>
-        <div class="eyebrow">Your learning space</div>
-        <h1>Welcome back, <span id="studentName">Student</span>.</h1>
-        <p>Keep learning. Keep building. Keep growing.</p>
+        <a href="academy-certificate.html" class="nav-link">
+          ♜ Certificates
+        </a>
+
+        <a href="index.html" class="nav-link">
+          ⌂ Main Website
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="user-mini">
+          <div class="avatar" id="userAvatar">P</div>
+          <div>
+            <strong id="userName">Student</strong>
+            <small>Academy Student</small>
+          </div>
+        </div>
+
+        <button class="logout" id="logoutBtn">Sign Out ↗</button>
       </div>
-      <div class="avatar" id="studentAvatar">P</div>
-    </section>
+    </aside>
 
-    <section class="stats">
-      <article class="stat">
-        <small>Enrolled courses</small>
-        <strong id="courseCount">0</strong>
-      </article>
-      <article class="stat">
-        <small>Lessons available</small>
-        <strong id="lessonCount">0</strong>
-      </article>
-      <article class="stat">
-        <small>Completed lessons</small>
-        <strong id="completedCount">0</strong>
-      </article>
-    </section>
+    <main class="main">
 
-    <div class="notice">
-      <strong>Your Academy account is active.</strong>
-      Your paid lessons are available only when your enrolment and payment have been verified.
-    </div>
-
-    <div class="section-head">
-      <div>
-        <h2>My courses</h2>
-        <p>Your enrolled PAXORA Academy courses.</p>
-      </div>
-      <a class="secondary" href="academy.html">Explore courses</a>
-    </div>
-
-    <div id="courseGrid" class="course-grid">
-      <div class="empty">Loading your courses...</div>
-    </div>
-
-    <section id="classroom">
-      <div class="classroom-head">
+      <header class="topbar">
         <div>
-          <div class="eyebrow">PAXORA classroom</div>
-          <h2 id="classroomTitle">Course title</h2>
+          <h1>My Learning</h1>
+          <p>Manage your courses and continue your learning journey.</p>
         </div>
-        <button class="secondary" id="closeClassroom" type="button">← My courses</button>
-      </div>
 
-      <div id="lessonMessage" class="message"></div>
+        <a href="academy.html" class="browse-btn">+ Explore Courses</a>
+      </header>
 
-      <div class="classroom-layout">
-        <aside class="lesson-list">
-          <h3>Course lessons</h3>
-          <div id="lessonList"></div>
-        </aside>
+      <section class="welcome">
+        <small>PAXORA ACADEMY</small>
+        <h2>Welcome back, <span id="welcomeName">Student</span> 👋</h2>
+        <p>
+          Every skill you learn brings you closer to your goals.
+          Continue where you stopped and keep building your future.
+        </p>
+      </section>
 
-        <article class="lesson-content" id="lessonContent">
-          <div class="empty">
-            <strong>Select a lesson</strong>
-            Choose a lesson from the course list.
-          </div>
-        </article>
-      </div>
-    </section>
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-icon">▣</div>
+          <strong id="totalCourses">0</strong>
+          <span>Enrolled Courses</span>
+        </div>
 
+        <div class="stat-card">
+          <div class="stat-icon">◷</div>
+          <strong id="inProgress">0</strong>
+          <span>In Progress</span>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">✓</div>
+          <strong id="completedCourses">0</strong>
+          <span>Completed Courses</span>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2>My Courses</h2>
+          <small id="courseCount">Your enrolled courses</small>
+        </div>
+
+        <div class="courses" id="coursesContainer">
+          <div class="message">Loading your courses...</div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        © <span id="year"></span> PAXORA Academy. Learn. Build. Grow.
+        <br><br>
+        Powered by <strong>PAXORA Digital</strong>
+      </footer>
+
+    </main>
   </div>
-</main>
 
-<footer>
-  © <span id="year"></span> PAXORA Academy · Learn. Create. Grow.
-</footer>
+  <script type="module">
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-<script>
-"use strict";
+    import {
+      getFirestore,
+      collection,
+      query,
+      where,
+      getDocs,
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/*
-  PAXORA ACADEMY STUDENT PORTAL
+    // IMPORTANT:
+    // Replace this configuration with the SAME firebaseConfig
+    // used in your academy.html file.
 
-  Expected enrolment document in academyEnrollments:
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_FIREBASE_AUTH_DOMAIN",
+      projectId: "YOUR_FIREBASE_PROJECT_ID",
+      storageBucket: "YOUR_FIREBASE_STORAGE_BUCKET",
+      messagingSenderId: "YOUR_FIREBASE_MESSAGING_SENDER_ID",
+      appId: "YOUR_FIREBASE_APP_ID"
+    };
 
-  {
-    studentUid: "Firebase Auth UID",
-    courseId: "academyCourses document ID",
-    status: "active",
-    paymentStatus: "verified"
-  }
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-  For a free course, paymentStatus may be "free".
-  The course itself must have isFree: true.
+    const coursesContainer =
+      document.getElementById("coursesContainer");
 
-  Expected progress document:
-  academyProgress/{studentUid_courseId}
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
 
-  {
-    studentUid: "Firebase Auth UID",
-    courseId: "course document ID",
-    completedLessonIds: ["lesson document ID"]
-  }
-
-  These records must be protected by Firestore Security Rules.
-  Do not allow a student to create their own paid enrolment or
-  modify payment verification fields.
-*/
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",
-  authDomain: "paxora-1.firebaseapp.com",
-  databaseURL: "https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "paxora-1",
-  storageBucket: "paxora-1.firebasestorage.app",
-  messagingSenderId: "830462568125",
-  appId: "1:830462568125:web:607adb12a531b51157b9d4",
-  measurementId: "G-8VJ9B49G2G"
-};
-
-if (!firebase.apps.length) {
-  firebase.initializeApp(firebaseConfig);
-}
-
-const auth = firebase.auth();
-const db = firebase.firestore();
-
-const $ = id => document.getElementById(id);
-
-let currentStudent = null;
-let enrolledCourses = [];
-let currentCourse = null;
-let currentLessons = [];
-let currentLessonIndex = 0;
-let progressByCourse = {};
-
-const escapeHTML = value =>
-  String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[char]));
-
-const safeHttps = value => {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" ? url.href : "";
-  } catch {
-    return "";
-  }
-};
-
-const money = value =>
-  Number(value || 0).toLocaleString("en-NG", {
-    style:"currency",
-    currency:"NGN",
-    maximumFractionDigits:0
-  });
-
-function showMessage(message, error = false) {
-  const box = $("lessonMessage");
-  box.textContent = message;
-  box.className = "message show" + (error ? " error" : "");
-}
-
-function hideMessage() {
-  $("lessonMessage").className = "message";
-}
-
-function setStudentProfile(user) {
-  const name = user.displayName ||
-    (user.email ? user.email.split("@")[0] : "Student");
-
-  $("studentName").textContent = name;
-
-  const avatar = $("studentAvatar");
-
-  if (user.photoURL && safeHttps(user.photoURL)) {
-    avatar.innerHTML =
-      `<img src="${escapeHTML(user.photoURL)}" alt="Student profile">`;
-  } else {
-    avatar.textContent = name.charAt(0).toUpperCase();
-  }
-}
-
-function canAccessCourse(enrollment, course) {
-  if (!enrollment || !course) return false;
-
-  if (enrollment.status !== "active") return false;
-
-  if (course.isFree === true || Number(course.price) === 0) {
-    return enrollment.paymentStatus === "free" ||
-      enrollment.paymentStatus === "verified";
-  }
-
-  return enrollment.paymentStatus === "verified";
-}
-
-async function loadStudentCourses(user) {
-  $("courseGrid").innerHTML =
-    `<div class="empty">Loading your enrolled courses...</div>`;
-
-  try {
-    const enrollmentSnapshot = await db
-      .collection("academyEnrollments")
-      .where("studentUid", "==", user.uid)
-      .get();
-
-    const records = enrollmentSnapshot.docs.map(doc => ({
-      id:doc.id,
-      ...doc.data()
-    }));
-
-    const activeRecords = records.filter(record =>
-      record.status === "active"
-    );
-
-    const courseResults = await Promise.all(
-      activeRecords.map(async enrollment => {
-        if (!enrollment.courseId) return null;
-
-        const courseDoc = await db
-          .collection("academyCourses")
-          .doc(enrollment.courseId)
-          .get();
-
-        if (!courseDoc.exists) return null;
-
-        const course = {
-          id:courseDoc.id,
-          ...courseDoc.data()
-        };
-
-        if (!canAccessCourse(enrollment, course)) return null;
-
-        return {enrollment, course};
-      })
-    );
-
-    enrolledCourses = courseResults.filter(Boolean);
-
-    await loadProgress(user.uid);
-
-    $("courseCount").textContent = enrolledCourses.length;
-
-    if (!enrolledCourses.length) {
-      $("courseGrid").innerHTML = `
-        <div class="empty">
-          <strong>No active courses yet.</strong>
-          When you enrol in a course and your access is confirmed,
-          it will appear here.
-          <div style="margin-top:15px">
-            <a class="primary" href="academy.html">Explore Academy courses</a>
-          </div>
-        </div>
-      `;
-
-      $("lessonCount").textContent = "0";
-      $("completedCount").textContent = "0";
-      return;
+    function escapeHTML(value = "") {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
     }
 
-    let totalLessons = 0;
-    let totalCompleted = 0;
-
-    for (const item of enrolledCourses) {
-      const progress = progressByCourse[item.course.id] || [];
-      const lessonsSnapshot = await db
-        .collection("academyCourses")
-        .doc(item.course.id)
-        .collection("lessons")
-        .where("status", "==", "published")
-        .get();
-
-      const lessonCount = lessonsSnapshot.size;
-      const completed = progress.length;
-
-      item.lessonCount = lessonCount;
-      item.completedCount = completed;
-
-      totalLessons += lessonCount;
-      totalCompleted += completed;
+    function getStudentName(user) {
+      return user.displayName ||
+        user.email?.split("@")[0] ||
+        "Student";
     }
 
-    $("lessonCount").textContent = totalLessons;
-    $("completedCount").textContent = totalCompleted;
+    function setStudentInfo(user) {
+      const name = getStudentName(user);
 
-    renderCourses();
+      document.getElementById("userName").textContent = name;
+      document.getElementById("welcomeName").textContent =
+        name.split(" ")[0];
 
-  } catch (error) {
-    console.error("PAXORA student course loading error:", error);
-
-    $("courseGrid").innerHTML = `
-      <div class="empty">
-        <strong>We couldn't load your courses.</strong>
-        Please refresh the page. If this continues, the Academy
-        Firestore permissions or enrolment records need checking.
-      </div>
-    `;
-  }
-}
-
-async function loadProgress(uid) {
-  progressByCourse = {};
-
-  const snapshots = await db
-    .collection("academyProgress")
-    .where("studentUid", "==", uid)
-    .get();
-
-  snapshots.forEach(doc => {
-    const data = doc.data();
-
-    if (data.courseId) {
-      progressByCourse[data.courseId] =
-        Array.isArray(data.completedLessonIds)
-          ? data.completedLessonIds
-          : [];
+      document.getElementById("userAvatar").textContent =
+        name.charAt(0).toUpperCase();
     }
-  });
-}
 
-function renderCourses() {
-  $("courseGrid").innerHTML = enrolledCourses.map(item => {
-    const course = item.course;
-    const completed = item.completedCount || 0;
-    const total = item.lessonCount || 0;
-    const percent = total
-      ? Math.min(100, Math.round(completed / total * 100))
-      : 0;
+    async function loadCourses(user) {
+      coursesContainer.innerHTML =
+        '<div class="message">Loading your courses...</div>';
 
-    const image = safeHttps(course.thumbnailUrl);
+      try {
+        const enrollmentsQuery = query(
+          collection(db, "academyEnrollments"),
+          where("studentUid", "==", user.uid),
+          where("status", "==", "active")
+        );
 
-    return `
-      <article class="course">
-        <div class="course-cover">
-          ${image
-            ? `<img src="${escapeHTML(image)}" alt="Course cover">`
-            : "✦"}
-        </div>
+        const enrollmentSnapshot =
+          await getDocs(enrollmentsQuery);
 
-        <div class="course-body">
-          <div class="meta">
-            <span>${escapeHTML(course.category || "PAXORA Academy")}</span>
-            <span class="pill">Enrolled</span>
-          </div>
+        if (enrollmentSnapshot.empty) {
+          document.getElementById("totalCourses").textContent = "0";
+          document.getElementById("inProgress").textContent = "0";
+          document.getElementById("completedCourses").textContent = "0";
+          document.getElementById("courseCount").textContent =
+            "No enrolled courses";
 
-          <h3>${escapeHTML(course.title || "Academy Course")}</h3>
+          coursesContainer.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">📚</div>
+              <h3>Your learning journey starts here</h3>
+              <p>
+                You haven't enrolled in any courses yet.
+                Explore PAXORA Academy and find a course to begin.
+              </p>
+              <a href="academy.html" class="browse-btn">
+                Explore Courses
+              </a>
+            </div>
+          `;
 
-          <p>${escapeHTML(
-            course.shortDescription ||
-            "Continue learning and build your skills."
-          )}</p>
+          return;
+        }
 
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${percent}%"></div>
-          </div>
+        const enrolledCourses = [];
 
-          <div class="progress-label">
-            <span>${completed} of ${total} lessons completed</span>
-            <strong>${percent}%</strong>
-          </div>
+        for (const enrollment of enrollmentSnapshot.docs) {
+          const enrollmentData = enrollment.data();
+          const courseId = enrollmentData.courseId;
 
-          <div class="course-actions">
-            <button class="primary" type="button"
-              data-open-course="${escapeHTML(course.id)}">
-              Continue learning →
+          if (!courseId) continue;
+
+          const courseRef = doc(db, "academyCourses", courseId);
+          const courseSnapshot = await getDoc(courseRef);
+
+          if (!courseSnapshot.exists()) continue;
+
+          const courseData = courseSnapshot.data();
+
+          if (courseData.status !== "published") continue;
+
+          const progressId = `${user.uid}_${courseId}`;
+
+          const progressRef = doc(
+            db,
+            "academyProgress",
+            progressId
+          );
+
+          const progressSnapshot = await getDoc(progressRef);
+
+          const progressData = progressSnapshot.exists()
+            ? progressSnapshot.data()
+            : {};
+
+          const completedLessonIds =
+            Array.isArray(progressData.completedLessonIds)
+              ? progressData.completedLessonIds
+              : [];
+
+          const lessons = Array.isArray(courseData.lessons)
+            ? courseData.lessons
+            : [];
+
+          const totalLessons = lessons.length;
+
+          let progressPercent = 0;
+
+          if (totalLessons > 0) {
+            progressPercent = Math.min(
+              100,
+              Math.round(
+                (completedLessonIds.length / totalLessons) * 100
+              )
+            );
+          }
+
+          enrolledCourses.push({
+            id: courseId,
+            title: courseData.title || "Untitled Course",
+            description:
+              courseData.description ||
+              "Continue learning with PAXORA Academy.",
+            image: courseData.thumbnail || courseData.image || "",
+            totalLessons,
+            progressPercent,
+            completed:
+              progressData.completed === true ||
+              (totalLessons > 0 && progressPercent === 100)
+          });
+        }
+
+        renderCourses(enrolledCourses);
+
+      } catch (error) {
+        console.error("Failed to load courses:", error);
+
+        coursesContainer.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">⚠️</div>
+            <h3>Unable to load your courses</h3>
+            <p>
+              Please check your connection and try again.
+              If the problem continues, check your Firestore security rules.
+            </p>
+            <button class="browse-btn" onclick="location.reload()">
+              Try Again
             </button>
           </div>
-        </div>
-      </article>
-    `;
-  }).join("");
-}
+        `;
+      }
+    }
 
-async function openCourse(courseId) {
-  hideMessage();
+    function renderCourses(courses) {
+      const total = courses.length;
 
-  const item = enrolledCourses.find(
-    entry => entry.course.id === courseId
-  );
+      const completed = courses.filter(
+        course => course.completed
+      ).length;
 
-  if (!item || !canAccessCourse(item.enrollment, item.course)) {
-    showMessage("Your enrolment does not currently allow access.", true);
-    return;
-  }
+      const inProgress = total - completed;
 
-  currentCourse = item.course;
+      document.getElementById("totalCourses").textContent = total;
+      document.getElementById("inProgress").textContent = inProgress;
+      document.getElementById("completedCourses").textContent =
+        completed;
 
-  $("classroom").style.display = "block";
-  $("classroomTitle").textContent = currentCourse.title || "Course";
-  $("classroom").scrollIntoView({behavior:"smooth",block:"start"});
+      document.getElementById("courseCount").textContent =
+        `${total} course${total === 1 ? "" : "s"} enrolled`;
 
-  $("lessonList").innerHTML =
-    `<div class="loading">Loading lessons...</div>`;
+      if (courses.length === 0) {
+        coursesContainer.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📖</div>
+            <h3>No active courses found</h3>
+            <p>
+              Your enrolled courses may be unpublished or inactive.
+              Visit the Academy to explore available courses.
+            </p>
+            <a href="academy.html" class="browse-btn">
+              Browse Academy
+            </a>
+          </div>
+        `;
 
-  $("lessonContent").innerHTML =
-    `<div class="loading">Preparing your classroom...</div>`;
+        return;
+      }
 
-  try {
-    const snapshot = await db
-      .collection("academyCourses")
-      .doc(courseId)
-      .collection("lessons")
-      .where("status", "==", "published")
-      .get();
+      coursesContainer.innerHTML = courses.map(course => {
+        const title = escapeHTML(course.title);
+        const description = escapeHTML(course.description);
 
-    currentLessons = snapshot.docs.map(doc => ({
-      id:doc.id,
-      ...doc.data()
-    })).sort((a,b) =>
-      (Number(a.sortOrder) || 0) -
-      (Number(b.sortOrder) || 0)
+        const imageHTML = course.image
+          ? `<img src="${escapeHTML(course.image)}"
+                  alt="${title}"
+                  loading="lazy"
+                  onerror="this.parentElement.innerHTML='📚'">`
+          : "📚";
+
+        const status = course.completed
+          ? "Completed"
+          : course.progressPercent > 0
+            ? "In Progress"
+            : "Not Started";
+
+        const buttonText = course.completed
+          ? "Review Course →"
+          : "Continue Learning →";
+
+        return `
+          <article class="course-card">
+            <div class="course-banner">
+              ${imageHTML}
+            </div>
+
+            <div class="course-content">
+              <span class="course-status">${status}</span>
+
+              <h3>${title}</h3>
+
+              <p>${description}</p>
+
+              <div class="progress-heading">
+                <span>Learning Progress</span>
+                <strong>${course.progressPercent}%</strong>
+              </div>
+
+              <div class="progress-bar">
+                <div class="progress-fill"
+                     style="width:${course.progressPercent}%">
+                </div>
+              </div>
+
+              <a
+                href="academy-course.html?courseId=${encodeURIComponent(course.id)}"
+                class="continue-btn"
+              >
+                ${buttonText}
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    onAuthStateChanged(auth, async user => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      if (!user.emailVerified) {
+        alert("Please verify your email before accessing your courses.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      setStudentInfo(user);
+      await loadCourses(user);
+    });
+
+    document.getElementById("logoutBtn").addEventListener(
+      "click",
+      async () => {
+        try {
+          await signOut(auth);
+          window.location.href = "login.html";
+        } catch (error) {
+          console.error("Sign out failed:", error);
+          alert("Unable to sign out. Please try again.");
+        }
+      }
     );
-
-    if (!currentLessons.length) {
-      $("lessonList").innerHTML =
-        `<div class="empty">No published lessons are available yet.</div>`;
-      $("lessonContent").innerHTML =
-        `<div class="empty"><strong>Lessons coming soon.</strong>The course instructor is preparing the lessons.</div>`;
-      return;
-    }
-
-    renderLessonList();
-    showLesson(0);
-
-  } catch (error) {
-    console.error("PAXORA lesson loading error:", error);
-
-    $("lessonList").innerHTML =
-      `<div class="empty">Unable to load lessons. Check course access permissions.</div>`;
-  }
-}
-
-function renderLessonList() {
-  const completed = progressByCourse[currentCourse.id] || [];
-
-  $("lessonList").innerHTML = currentLessons.map((lesson,index) => `
-    <button type="button"
-      class="lesson-item ${index === currentLessonIndex ? "active" : ""}"
-      data-lesson-index="${index}">
-
-      <span class="lesson-number">
-        ${completed.includes(lesson.id) ? "✓" : index + 1}
-      </span>
-
-      <span>
-        <strong>${escapeHTML(lesson.title || "Lesson")}</strong>
-        <small>
-          ${Number(lesson.durationMinutes) || 0} min
-          · ${lesson.type === "video" ? "Video" : "Reading"}
-        </small>
-      </span>
-    </button>
-  `).join("");
-}
-
-function showLesson(index) {
-  if (!currentLessons[index]) return;
-
-  currentLessonIndex = index;
-
-  const lesson = currentLessons[index];
-  const completed = progressByCourse[currentCourse.id] || [];
-
-  renderLessonList();
-
-  const videoUrl = safeHttps(lesson.videoUrl);
-  const resourceUrl = safeHttps(lesson.resourceUrl);
-
-  let media = "";
-
-  if (lesson.type === "video" && videoUrl) {
-    media = `
-      <iframe
-        class="lesson-video"
-        src="${escapeHTML(videoUrl)}"
-        title="${escapeHTML(lesson.title || "Course video")}"
-        loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin">
-      </iframe>
-      <p style="font-size:10px;color:#94a7b7;margin-bottom:15px">
-        If this video cannot be displayed, contact PAXORA support.
-      </p>
-    `;
-  }
-
-  const content = escapeHTML(lesson.content || "")
-    .replace(/\n/g,"<br>");
-
-  $("lessonContent").innerHTML = `
-    ${media}
-
-    <div class="eyebrow">Lesson ${index + 1} of ${currentLessons.length}</div>
-
-    <h3>${escapeHTML(lesson.title || "Lesson")}</h3>
-
-    <p>${content || "No written lesson notes have been added yet."}</p>
-
-    ${resourceUrl ? `
-      <div class="lesson-resource">
-        <a href="${escapeHTML(resourceUrl)}" target="_blank"
-           rel="noopener noreferrer">
-          Open lesson resource ↗
-        </a>
-      </div>
-    ` : ""}
-
-    <div class="lesson-footer">
-      <button type="button" class="secondary"
-        id="previousLesson" ${index === 0 ? "disabled" : ""}>
-        ← Previous
-      </button>
-
-      <span class="pill">
-        ${completed.includes(lesson.id) ? "Completed" : "In progress"}
-      </span>
-
-      <button type="button" class="primary"
-        id="nextLesson" ${index === currentLessons.length - 1 ? "disabled" : ""}>
-        Next lesson →
-      </button>
-    </div>
-
-    <p style="font-size:10px;color:#94a7b7;margin-top:15px">
-      Lesson completion tracking will activate when the protected
-      student progress rules are installed.
-    </p>
-  `;
-
-  $("previousLesson").addEventListener("click", () => {
-    showLesson(index - 1);
-  });
-
-  $("nextLesson").addEventListener("click", () => {
-    showLesson(index + 1);
-  });
-}
-
-$("courseGrid").addEventListener("click", event => {
-  const button = event.target.closest("[data-open-course]");
-  if (!button) return;
-
-  openCourse(button.dataset.openCourse);
-});
-
-$("lessonList").addEventListener("click", event => {
-  const button = event.target.closest("[data-lesson-index]");
-  if (!button) return;
-
-  showLesson(Number(button.dataset.lessonIndex));
-});
-
-$("closeClassroom").addEventListener("click", () => {
-  $("classroom").style.display = "none";
-  currentCourse = null;
-  currentLessons = [];
-  $("courseGrid").scrollIntoView({behavior:"smooth"});
-});
-
-$("signOutButton").addEventListener("click", async () => {
-  try {
-    await auth.signOut();
-    window.location.replace("auth.html");
-  } catch (error) {
-    console.error("PAXORA sign out error:", error);
-    alert("Unable to sign out. Please try again.");
-  }
-});
-
-$("year").textContent = new Date().getFullYear();
-
-auth.onAuthStateChanged(async user => {
-  if (!user) {
-    window.location.replace("auth.html");
-    return;
-  }
-
-  try {
-    await user.reload();
-
-    if (!user.emailVerified) {
-      await auth.signOut();
-      window.location.replace("auth.html");
-      return;
-    }
-
-    currentStudent = user;
-    setStudentProfile(user);
-
-    $("loading").hidden = true;
-    $("dashboard").hidden = false;
-
-    await loadStudentCourses(user);
-
-  } catch (error) {
-    console.error("PAXORA student authentication error:", error);
-    $("loading").textContent =
-      "We couldn't verify your account. Please sign in again.";
-  }
-});
-</script>
-
+  </script>
 </body>
 </html>
