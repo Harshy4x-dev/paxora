@@ -761,73 +761,38 @@
           return;
         }
 
-        const enrolledCourses = [];
-
-        for (const enrollment of enrollmentSnapshot.docs) {
+        const enrolledCourses = (await Promise.all(enrollmentSnapshot.docs.map(async enrollment => {
           const enrollmentData = enrollment.data();
           const courseId = enrollmentData.courseId;
-
-          if (!courseId) continue;
-
-          const courseRef = doc(db, "academyCourses", courseId);
-          const courseSnapshot = await getDoc(courseRef);
-
-          if (!courseSnapshot.exists()) continue;
-
-          const courseData = courseSnapshot.data();
-
-          if (courseData.status !== "published") continue;
+          if (!courseId) return null;
 
           const progressId = `${user.uid}_${courseId}`;
+          const [courseSnapshot, progressSnapshot] = await Promise.all([
+            getDoc(doc(db, "academyCourses", courseId)),
+            getDoc(doc(db, "academyProgress", progressId))
+          ]);
+          if (!courseSnapshot.exists()) return null;
+          const courseData = courseSnapshot.data();
+          if (courseData.status !== "published") return null;
 
-          const progressRef = doc(
-            db,
-            "academyProgress",
-            progressId
-          );
-
-          const progressSnapshot = await getDoc(progressRef);
-
-          const progressData = progressSnapshot.exists()
-            ? progressSnapshot.data()
-            : {};
-
-          const completedLessonIds =
-            Array.isArray(progressData.completedLessonIds)
-              ? progressData.completedLessonIds
-              : [];
-
-          const lessons = Array.isArray(courseData.lessons)
-            ? courseData.lessons
-            : [];
-
+          const progressData = progressSnapshot.exists() ? progressSnapshot.data() : {};
+          const completedLessonIds = Array.isArray(progressData.completedLessonIds)
+            ? progressData.completedLessonIds : [];
+          const lessons = Array.isArray(courseData.lessons) ? courseData.lessons : [];
           const totalLessons = lessons.length;
-
-          let progressPercent = 0;
-
-          if (totalLessons > 0) {
-            progressPercent = Math.min(
-              100,
-              Math.round(
-                (completedLessonIds.length / totalLessons) * 100
-              )
-            );
-          }
-
-          enrolledCourses.push({
+          const progressPercent = totalLessons > 0
+            ? Math.min(100, Math.round((completedLessonIds.length / totalLessons) * 100))
+            : 0;
+          return {
             id: courseId,
             title: courseData.title || "Untitled Course",
-            description:
-              courseData.description ||
-              "Continue learning with PAXORA Academy.",
+            description: courseData.description || "Continue learning with PAXORA Academy.",
             image: courseData.thumbnail || courseData.image || "",
             totalLessons,
             progressPercent,
-            completed:
-              progressData.completed === true ||
-              (totalLessons > 0 && progressPercent === 100)
-          });
-        }
+            completed: progressData.completed === true || (totalLessons > 0 && progressPercent === 100)
+          };
+        }))).filter(Boolean);
 
         renderCourses(enrolledCourses);
 
