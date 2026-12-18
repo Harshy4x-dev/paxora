@@ -331,6 +331,12 @@ function redirectAfterAuth(){
   window.location.replace("/academy-checkout.html?courseId="+encodeURIComponent(pendingCourse));
   return;
  }
+ const requestedRedirect = new URLSearchParams(window.location.search).get("redirect");
+ const allowedRedirects = new Set(["business-portal.html","wallet.html","academy-student.html","store.html","index.html"]);
+ if(requestedRedirect && allowedRedirects.has(requestedRedirect)){
+  window.location.replace("/"+requestedRedirect);
+  return;
+ }
  window.location.replace("/index.html");
 }
 
