@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08121e">
+<title>My Wallet | PAXORA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08121e;--panel:#102030;--teal:#53d6c2;--muted:#9aaab8;--white:#f5f8fb;--line:#ffffff20}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 90% 0%,#168f9128,transparent 35%),var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{width:min(920px,calc(100% - 32px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#08121eea;backdrop-filter:blur(18px)}
+nav{min-height:70px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font:800 24px Manrope,sans-serif;letter-spacing:2px}.brand span{color:var(--teal)}
+.navlinks{display:flex;gap:18px;color:var(--muted);font-size:13px}
+.navlinks a:hover{color:var(--teal)}
+main{padding:45px 0 75px}
+.eyebrow{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1,h2{font-family:Manrope,sans-serif;line-height:1.2}
+h1{font-size:clamp(32px,6vw,48px);margin:10px 0}
+.intro{color:var(--muted);max-width:620px;margin-bottom:25px}
+.panel{padding:25px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#ffffff10,#ffffff04);box-shadow:0 18px 45px #0003}
+.balance{background:radial-gradient(circle at 90% 10%,#53d6c226,transparent 40%),linear-gradient(145deg,#102b37,#0d1b29);border-color:#53d6c244}
+.balance-label{color:#b9c9d3;font-size:13px}
+.balance-value{font:800 clamp(38px,8vw,58px) Manrope,sans-serif;margin:8px 0}
+.balance-value small{font:700 15px "DM Sans",sans-serif;color:var(--teal)}
+.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:18px}
+h2{font-size:20px;margin-bottom:8px}
+.field{margin:18px 0}
+label{display:block;color:#cbd6de;font-size:12px;font-weight:700;margin-bottom:8px}
+input{width:100%;padding:15px;border:1px solid #ffffff24;border-radius:12px;background:#ffffff09;color:white;outline:none}
+input:focus{border-color:var(--teal)}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:13px 20px;border:1px solid #53d6c288;border-radius:30px;background:linear-gradient(135deg,#67e2cf,#43c9b5);color:#07151e;font-weight:800;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.secondary{background:#ffffff0c;color:white;border-color:var(--line)}
+.full{width:100%}
+.status{display:none;margin-top:14px;padding:12px;border-radius:12px;background:#53d6c21a;color:#bcece4;font-size:12px;overflow-wrap:anywhere}
+.status.error{background:#ff55551a;color:#ffb8b8}
+.account{display:none;margin-top:20px;padding:19px;border:1px solid #53d6c255;border-radius:16px;background:#53d6c20b}
+.account-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.account-row:last-child{border:0}
+.account-row span:first-child{color:var(--muted)}
+.account-row strong{text-align:right;overflow-wrap:anywhere}
+.notice{margin-top:15px;padding:13px;border:1px solid #f4cf8a40;border-radius:12px;color:#e5d1aa;background:#f4cf8a0a;font-size:11px}
+#loginGate{text-align:center;padding:32px}
+#memberArea[hidden],#loginGate[hidden]{display:none}
+footer{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.panel{padding:20px}.navlinks{gap:12px;font-size:11px}.navlinks a:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="brand" href="/">PAX<span>ORA</span></a>
+<div class="navlinks"><a href="/">Home</a><a href="/services.html">Services</a><a href="/store.html">Store</a><a href="/academy.html">Academy</a></div>
+</nav></div></header>
+<main class="wrap">
+<div class="eyebrow">PAXORA member account</div>
+<h1>My Wallet</h1>
+<p class="intro">Fund your PAXORA wallet by bank transfer. Once Flutterwave confirms your payment, your balance will update automatically.</p>
+
+<section id="loginGate" class="panel" hidden>
+<h2>Sign in to access your wallet</h2>
+<p class="muted" style="margin:10px 0 20px">Use your existing verified PAXORA account. No separate wallet account is needed.</p>
+<a class="btn" href="/auth.html">Sign In / Create Account</a>
+</section>
+
+<div id="memberArea" hidden>
+<section class="panel balance">
+<div class="balance-label">Available wallet balance</div>
+<div class="balance-value">₦<span id="balance">0.00</span></div>
+<div class="muted" id="memberEmail">Loading account…</div>
+</section>
+
+<div class="grid">
+<section class="panel">
+<div class="eyebrow">Add funds</div>
+<h2>Fund your wallet</h2>
+<p class="muted">Enter the amount you want to add. A one-time transfer account will be generated for this deposit.</p>
+<form id="fundForm">
+<div class="field">
+<label for="amount">Amount (NGN)</label>
+<input id="amount" type="number" min="1" max="10000000" step="1" inputmode="numeric" placeholder="e.g. 5000" required>
+</div>
+<button class="btn full" id="fundButton" type="submit">Generate Transfer Details</button>
+</form>
+<div class="status" id="fundStatus" role="status"></div>
+<div class="account" id="accountDetails">
+<div class="eyebrow">Your transfer details</div>
+<div class="account-row"><span>Bank</span><strong id="bankName"></strong></div>
+<div class="account-row"><span>Account number</span><strong id="accountNumber"></strong></div>
+<div class="account-row"><span>Exact amount</span><strong id="accountAmount"></strong></div>
+<div class="account-row"><span>Reference</span><strong id="accountReference"></strong></div>
+<div class="account-row"><span>Expires</span><strong id="accountExpiry"></strong></div>
+<button class="btn secondary full" id="copyAccount" type="button" style="margin-top:15px">Copy Account Number</button>
+<div class="notice">Transfer the exact amount before the expiry time. This account is single-use. Your wallet is credited only after Flutterwave confirms the transfer.</div>
+</div>
+</section>
+
+<section class="panel">
+<div class="eyebrow">How it works</div>
+<h2>Simple and secure</h2>
+<p class="muted">1. Enter the amount you want to add.</p>
+<p class="muted" style="margin-top:12px">2. Copy the temporary bank account details generated for your deposit.</p>
+<p class="muted" style="margin-top:12px">3. Make the bank transfer before the account expires.</p>
+<p class="muted" style="margin-top:12px">4. Flutterwave verifies the payment and PAXORA credits your wallet automatically.</p>
+<div class="notice">Temporary account numbers cannot be reused for another deposit. Generate new details whenever you want to fund your wallet again.</div>
+</section>
+</div>
+</div>
+</main>
+<footer><div class="wrap">© <span id="year"></span> PAXORA. We Create. We Innovate. We Elevate.</div></footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",
+  authDomain: "paxora-1.firebaseapp.com",
+  databaseURL: "https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "paxora-1",
+  storageBucket: "paxora-1.firebasestorage.app",
+  messagingSenderId: "830462568125",
+  appId: "1:830462568125:web:607adb12a531b51157b9d4",
+  measurementId: "G-8VJ9B49G2G"
+};
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const $ = id => document.getElementById(id);
+$("year").textContent = new Date().getFullYear();
+let currentUser = null;
+let activeAccount = null;
+
+function showStatus(message, error) {
+  const el = $("fundStatus");
+  el.textContent = message;
+  el.className = "status" + (error ? " error" : "");
+  el.style.display = "block";
+}
+
+function formatMoney(value) {
+  return Number(value || 0).toLocaleString("en-NG", {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+async function loadBalance(user) {
+  try {
+    const snap = await db.collection("wallets").doc(user.uid).get();
+    $("balance").textContent = formatMoney(snap.exists ? snap.data().balance : 0);
+  } catch (error) {
+    console.error("Wallet balance read failed:", error);
+    $("balance").textContent = "—";
+  }
+}
+
+auth.onAuthStateChanged(async user => {
+  currentUser = user;
+  $("loginGate").hidden = !!(user && user.emailVerified);
+  $("memberArea").hidden = !(user && user.emailVerified);
+  if (!user || !user.emailVerified) return;
+  $("memberEmail").textContent = user.email || "Verified PAXORA member";
+  await loadBalance(user);
+});
+
+$("fundForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!currentUser || !currentUser.emailVerified) {
+    showStatus("Please sign in with your verified PAXORA account.", true);
+    return;
+  }
+  const amount = Number($("amount").value);
+  if (!Number.isSafeInteger(amount) || amount < 1 || amount > 10000000) {
+    showStatus("Enter a valid amount in NGN.", true);
+    return;
+  }
+
+  const button = $("fundButton");
+  button.disabled = true;
+  button.textContent = "Generating…";
+  $("accountDetails").style.display = "none";
+  $("fundStatus").style.display = "none";
+
+  try {
+    const token = await currentUser.getIdToken();
+    const response = await fetch("/api/create-virtual-account", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token
+      },
+      body: JSON.stringify({ amount: amount })
+    });
+    const result = await response.json();
+    if (!response.ok || !result.account) throw new Error(result.error || "Unable to generate transfer details.");
+
+    activeAccount = result.account;
+    $("bankName").textContent = activeAccount.bankName;
+    $("accountNumber").textContent = activeAccount.accountNumber;
+    $("accountAmount").textContent = "₦" + formatMoney(activeAccount.amount);
+    $("accountReference").textContent = activeAccount.txRef;
+    $("accountExpiry").textContent = new Date(activeAccount.expiresAt).toLocaleString();
+    $("accountDetails").style.display = "block";
+    showStatus("Transfer details generated. Complete the transfer before expiry.", false);
+  } catch (error) {
+    showStatus(error.message || "Unable to generate transfer details.", true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Generate Transfer Details";
+  }
+});
+
+$("copyAccount").addEventListener("click", async () => {
+  if (!activeAccount) return;
+  try {
+    await navigator.clipboard.writeText(activeAccount.accountNumber);
+    $("copyAccount").textContent = "Copied";
+    setTimeout(() => $("copyAccount").textContent = "Copy Account Number", 1800);
+  } catch (_) {
+    showStatus("Please copy the account number manually: " + activeAccount.accountNumber, true);
+  }
+});
+
+setInterval(() => {
+  if (currentUser && currentUser.emailVerified) loadBalance(currentUser);
+}, 20000);
+</script>
+</body>
+</html>
