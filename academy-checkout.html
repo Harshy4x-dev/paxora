@@ -67,6 +67,13 @@ auth.onAuthStateChanged(async user => {
     return;
   }
 
+  if (!user.emailVerified) {
+    sessionStorage.setItem("academyPendingCourse", courseId || "");
+    message.textContent = "Please verify your PAXORA account email before payment.";
+    location.replace("auth.html");
+    return;
+  }
+
   currentUser = user;
   document.getElementById("email").value = user.email || "";
 
