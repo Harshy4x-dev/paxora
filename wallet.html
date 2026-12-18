@@ -112,6 +112,12 @@ footer{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <div class="notice">Temporary account numbers cannot be reused for another deposit. Generate new details whenever you want to fund your wallet again.</div>
 </section>
 </div>
+<section class="panel" style="margin-top:18px">
+<div class="eyebrow">Service invoices</div>
+<h2>Outstanding PAXORA invoices</h2>
+<p class="muted">When PAXORA issues a project invoice, it will appear here. Pay it directly from your wallet balance.</p>
+<div id="serviceInvoices" style="margin-top:15px"><p class="muted">Loading invoices…</p></div>
+</section>
 </div>
 </main>
 <footer><div class="wrap">© <span id="year"></span> PAXORA. We Create. We Innovate. We Elevate.</div></footer>
@@ -149,6 +155,64 @@ function formatMoney(value) {
   return Number(value || 0).toLocaleString("en-NG", {minimumFractionDigits:2, maximumFractionDigits:2});
 }
 
+async function loadServiceInvoices(user) {
+  const target = $("serviceInvoices");
+  target.textContent = "Loading invoices…";
+  try {
+    const snap = await db.collection("projects")
+      .where("customerUid", "==", user.uid)
+      .where("invoiceStatus", "==", "issued")
+      .get();
+    if (snap.empty) {
+      target.innerHTML = '<p class="muted">You have no outstanding service invoices.</p>';
+      return;
+    }
+    target.replaceChildren();
+    snap.forEach(doc => {
+      const project = doc.data();
+      const card = document.createElement("div");
+      card.style.cssText = "padding:16px 0;border-top:1px solid var(--line)";
+      const title = document.createElement("h2");
+      title.textContent = project.invoiceDescription || project.service || "PAXORA service";
+      const detail = document.createElement("p");
+      detail.className = "muted";
+      detail.textContent = (project.projectReference || doc.id) + " · ₦" + formatMoney(project.invoiceAmount);
+      const button = document.createElement("button");
+      button.className = "btn";
+      button.style.marginTop = "12px";
+      button.textContent = "Pay invoice from wallet";
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        button.textContent = "Processing payment…";
+        try {
+          const token = await currentUser.getIdToken();
+          const response = await fetch("/api/service-invoice-pay", {
+            method:"POST",
+            headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+            body:JSON.stringify({projectId:doc.id,requestId:crypto.randomUUID()}),
+            cache:"no-store"
+          });
+          const result = await response.json();
+          if (!response.ok || !result.success) throw new Error(result.error || "Invoice payment failed.");
+          $("balance").textContent = formatMoney(result.balance);
+          card.remove();
+          if (!target.children.length) target.innerHTML = '<p class="muted">You have no outstanding service invoices.</p>';
+          showStatus("Service invoice paid successfully.", false);
+        } catch (error) {
+          showStatus(error.message || "Could not pay this invoice.", true);
+          button.disabled = false;
+          button.textContent = "Pay invoice from wallet";
+        }
+      });
+      card.append(title, detail, button);
+      target.appendChild(card);
+    });
+  } catch (error) {
+    console.error("PAXORA invoices could not load:", error);
+    target.textContent = "Unable to load invoices right now.";
+  }
+}
+
 async function loadBalance(user) {
   try {
     const snap = await db.collection("wallets").doc(user.uid).get();
@@ -166,6 +230,7 @@ auth.onAuthStateChanged(async user => {
   if (!user || !user.emailVerified) return;
   $("memberEmail").textContent = user.email || "Verified PAXORA member";
   await loadBalance(user);
+  await loadServiceInvoices(user);
 });
 
 $("fundForm").addEventListener("submit", async event => {
