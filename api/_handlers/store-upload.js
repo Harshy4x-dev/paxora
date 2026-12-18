@@ -1,4 +1,11 @@
 const { handleUpload } = require("@vercel/blob/client");
+
+// Prefer the token issued for the connected PAXORA Blob store. A manually
+// added generic token can point at a different or deleted store.
+if (process.env.BLOB_READ_WRITE_TOKEN_READ_WRITE_TOKEN) {
+  process.env.BLOB_READ_WRITE_TOKEN =
+    process.env.BLOB_READ_WRITE_TOKEN_READ_WRITE_TOKEN;
+}
 const crypto = require("crypto");
 
 const ADMIN_UID = "ZhH0ahUDdgTppa7l1aimdDO89nx1";
