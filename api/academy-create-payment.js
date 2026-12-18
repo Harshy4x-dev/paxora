@@ -83,7 +83,9 @@ module.exports = async function handler(req, res) {
     await db.collection("academyPayments").doc(txRef).set({
       txRef,
       userId: uid,
+      studentUid: uid,
       email,
+      studentEmail: email,
       courseId,
       courseTitle: course.title || "PAXORA Academy Course",
       amount,
