@@ -182,6 +182,17 @@
       margin-bottom: 15px;
     }
 
+    .lesson-tabs{display:flex;gap:8px;margin:18px 0 12px;flex-wrap:wrap}
+    .lesson-tab{border:1px solid var(--border);background:#f8fafc;color:var(--dark);padding:10px 15px;border-radius:9px;font-weight:700;font-size:13px}
+    .lesson-tab.active{background:var(--dark);color:white;border-color:var(--dark)}
+    .practice-panel{display:none;border:1px solid #fed7aa;background:#fffaf5;border-radius:13px;padding:20px;margin-top:10px}
+    .practice-panel.active{display:block}
+    .practice-panel h3{color:var(--dark);font-size:18px;margin-bottom:10px}
+    .practice-panel p,.practice-panel li{font-size:14px;line-height:1.7;color:var(--text)}
+    .practice-panel ol,.practice-panel ul{padding-left:22px;margin:12px 0}
+    .practice-panel .rubric{background:white;border:1px solid var(--border);border-radius:9px;padding:12px;margin-top:12px}
+    .practice-done{background:var(--green);color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:800;margin-top:14px}
+    .practice-done:disabled{opacity:.6}
     .lesson-description {
       color: var(--muted);
       font-size: 14px;
@@ -415,9 +426,24 @@
           <div class="lesson-meta" id="lessonMeta">LESSON 1</div>
           <h2 id="lessonTitle">Select a lesson</h2>
 
+          <div class="lesson-tabs">
+            <button class="lesson-tab active" id="lessonTab">Lesson</button>
+            <button class="lesson-tab" id="practiceTab">Practice this lesson</button>
+          </div>
           <div class="lesson-description" id="lessonDescription">
             Lesson information will appear here.
           </div>
+          <section class="practice-panel" id="practicePanel">
+            <h3 id="practiceTitle">Practice task</h3>
+            <p id="practiceScenario"></p>
+            <h4 style="margin-top:16px">What to do</h4>
+            <ol id="practiceInstructions"></ol>
+            <h4 style="margin-top:16px">What to submit</h4>
+            <ul id="practiceDeliverables"></ul>
+            <div class="rubric"><strong>How your work is assessed</strong><ul id="practiceRubric"></ul></div>
+            <button class="practice-done" id="practiceDoneBtn">Mark practice as completed</button>
+            <p id="practiceStatus" class="status-message"></p>
+          </section>
 
           <div class="lesson-actions">
             <button class="action-btn previous-btn" id="previousBtn">
@@ -502,7 +528,9 @@
     let courseData = null;
     let lessons = [];
     let completedLessonIds = [];
+    let completedPracticeLessonIds = [];
     let currentLessonIndex = 0;
+    let currentView = "lesson";
     let isSaving = false;
 
     const videoContainer = document.getElementById("videoContainer");
@@ -536,6 +564,57 @@
 
     function isLessonComplete(lesson, index) {
       return completedLessonIds.includes(lessonId(lesson, index));
+    }
+
+    function practiceId(lesson,index){return lessonId(lesson,index);}
+
+    function practiceIsComplete(lesson,index){
+      return completedPracticeLessonIds.includes(practiceId(lesson,index));
+    }
+
+    function setLearningView(view){
+      currentView=view;
+      const lesson=document.getElementById("lessonDescription");
+      const panel=document.getElementById("practicePanel");
+      lesson.style.display=view==="lesson"?"block":"none";
+      panel.classList.toggle("active",view==="practice");
+      document.getElementById("lessonTab").classList.toggle("active",view==="lesson");
+      document.getElementById("practiceTab").classList.toggle("active",view==="practice");
+    }
+
+    function renderPractice(lesson,index){
+      const p=lesson.practice||{};
+      document.getElementById("practiceTitle").textContent=p.title||("Practice: "+(lesson.title||"Lesson"));
+      document.getElementById("practiceScenario").textContent=p.scenario||"Apply the skill from this lesson to a realistic task. Follow the steps and prepare the requested evidence.";
+      document.getElementById("practiceInstructions").innerHTML=(p.instructions||["Review the task brief and identify the expected result.","Complete the task using the skill taught in this lesson.","Check your work against the success criteria.","Save your work and prepare evidence for submission."]).map(x=>"<li>"+escapeHTML(x)+"</li>").join("");
+      document.getElementById("practiceDeliverables").innerHTML=(p.deliverables||["Your completed practical work","A screenshot, file or shareable link","A short explanation of your decisions"]).map(x=>"<li>"+escapeHTML(x)+"</li>").join("");
+      document.getElementById("practiceRubric").innerHTML=(p.rubric||[]).map(x=>"<li>"+escapeHTML(x.criterion||x)+" "+(x.points!=null?"— "+escapeHTML(x.points)+" points":"")+"</li>").join("");
+      const done=practiceIsComplete(lesson,index);
+      const btn=document.getElementById("practiceDoneBtn");
+      btn.disabled=done;
+      btn.textContent=done?"Practice completed ✓":"Mark practice as completed";
+      document.getElementById("practiceStatus").textContent=done?"Your practice completion is saved.":"Complete the task before marking it done.";
+    }
+
+    async function markPracticeComplete(){
+      if(!currentUser||!getCurrentLesson())return;
+      const lesson=getCurrentLesson(),id=practiceId(lesson,currentLessonIndex);
+      if(practiceIsComplete(lesson,currentLessonIndex))return;
+      const btn=document.getElementById("practiceDoneBtn");btn.disabled=true;btn.textContent="Saving…";
+      try{
+        await setDoc(doc(db,"academyProgress",getProgressId()),{
+          studentUid:currentUser.uid,courseId,
+          completedPracticeLessonIds:arrayUnion(id),
+          updatedAt:new Date().toISOString()
+        },{merge:true});
+        completedPracticeLessonIds.push(id);
+        renderPractice(lesson,currentLessonIndex);
+        document.getElementById("statusMessage").textContent="Practice saved. You can now mark this lesson complete.";
+        completeBtn.disabled=false;
+      }catch(error){
+        document.getElementById("practiceStatus").textContent="Could not save practice. Please try again.";
+        btn.disabled=false;btn.textContent="Try again";
+      }
     }
 
     function updateProgress() {
@@ -704,14 +783,19 @@
         lesson.description ||
         "No written content has been added to this lesson yet.";
 
+      renderPractice(lesson,index);
+      setLearningView("lesson");
+
       document.getElementById("statusMessage").textContent = "";
 
       const completed = isLessonComplete(lesson, index);
+      const practiceDone = practiceIsComplete(lesson,index);
 
-      completeBtn.disabled = completed || isSaving;
+      completeBtn.disabled = completed || isSaving || !practiceDone;
+      if(!practiceDone) completeBtn.title="Complete this lesson's practice first.";
       completeBtn.textContent = completed
         ? "Lesson Completed ✓"
-        : "Mark as Complete ✓";
+        : practiceDone ? "Mark as Complete ✓" : "Complete Practice First";
 
       completeBtn.onclick = markLessonComplete;
 
@@ -728,6 +812,11 @@
       if (!currentUser || !getCurrentLesson() || isSaving) return;
 
       const lesson = getCurrentLesson();
+      if(!practiceIsComplete(lesson,currentLessonIndex)){
+        setLearningView("practice");
+        document.getElementById("practiceStatus").textContent="Complete this practical task before marking the lesson complete.";
+        return;
+      }
       const id = lessonId(lesson, currentLessonIndex);
 
       if (completedLessonIds.includes(id)) return;
@@ -864,6 +953,10 @@
             Array.isArray(progressData.completedLessonIds)
               ? progressData.completedLessonIds
               : [];
+          completedPracticeLessonIds =
+            Array.isArray(progressData.completedPracticeLessonIds)
+              ? progressData.completedPracticeLessonIds
+              : [];
         }
 
         if (!lessons.length) {
@@ -904,6 +997,10 @@
         `;
       }
     }
+
+    document.getElementById("lessonTab").addEventListener("click",()=>setLearningView("lesson"));
+    document.getElementById("practiceTab").addEventListener("click",()=>setLearningView("practice"));
+    document.getElementById("practiceDoneBtn").addEventListener("click",markPracticeComplete);
 
     document.getElementById("previousBtn").addEventListener("click", () => {
       showLesson(currentLessonIndex - 1);
