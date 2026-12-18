@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08121e"><title>Store Payment | PAXORA</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#08121e;color:#f4f7fa;font-family:Arial,sans-serif}.card{width:100%;max-width:480px;padding:30px;border:1px solid #ffffff20;border-radius:22px;background:#0e1c2a;text-align:center}.brand{font-size:26px;font-weight:900;letter-spacing:3px}.brand span{color:#53d6c2}h1{font-size:23px;margin-top:25px}p{color:#9aabba;line-height:1.7}#status{margin:20px 0;color:#53d6c2;font-weight:bold}button,a{display:inline-block;margin:8px;padding:13px 18px;border:0;border-radius:11px;background:#53d6c2;color:#07151e;font-weight:bold;text-decoration:none;cursor:pointer}.secondary{background:#ffffff12;color:white}</style></head>
+<body><main class="card"><div class="brand">PAX<span>ORA</span></div><h1 id="heading">Confirming your purchase</h1><p id="description">Please wait while we verify your Flutterwave payment securely.</p><div id="status">Checking payment...</div><button id="download" hidden>Download your product</button><a class="secondary" href="store.html">Back to Store</a><a class="secondary" href="index.html">PAXORA Home</a></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+const cfg={apiKey:"AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",authDomain:"paxora-1.firebaseapp.com",databaseURL:"https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",projectId:"paxora-1",storageBucket:"paxora-1.firebasestorage.app",messagingSenderId:"830462568125",appId:"1:830462568125:web:607adb12a531b51157b9d4",measurementId:"G-8VJ9B49G2G"};
+if(!firebase.apps.length)firebase.initializeApp(cfg);
+const auth=firebase.auth(),heading=document.getElementById("heading"),description=document.getElementById("description"),statusBox=document.getElementById("status"),download=document.getElementById("download");
+let verifiedProductId="";
+function fail(message){heading.textContent="Purchase not confirmed";description.textContent=message;statusBox.textContent="Verification unsuccessful";statusBox.style.color="#ff9292";}
+async function run(user){
+ const q=new URLSearchParams(location.search),tx_ref=q.get("tx_ref"),transaction_id=q.get("transaction_id");
+ if(q.get("status")==="cancelled"){fail("You cancelled the payment. No purchase access was granted.");return;}
+ if(!tx_ref||!transaction_id){fail("Transaction details are missing from the return address.");return;}
+ if(!user){fail("Sign in with the same PAXORA account used to make this purchase.");return;}
+ if(!user.emailVerified){fail("Verify your PAXORA account email, then reopen this payment confirmation.");return;}
+ try{
+  const token=await user.getIdToken();
+  const response=await fetch("/api/store-verify-payment",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({tx_ref,transaction_id})});
+  const result=await response.json();if(!response.ok||!result.success)throw new Error(result.error||"Payment could not be verified.");
+  verifiedProductId=result.productId;heading.textContent="Payment successful!";description.textContent="Your Business Startup Blueprint purchase is confirmed. Your download is ready.";statusBox.textContent="✓ Purchase unlocked";download.hidden=false;
+ }catch(e){fail(e.message||"Unable to verify your payment. Please try again.");}
+}
+download.addEventListener("click",async()=>{const user=auth.currentUser;if(!user||!verifiedProductId)return;download.disabled=true;download.textContent="Preparing download...";try{const token=await user.getIdToken();const r=await fetch("/api/store-download?productId="+encodeURIComponent(verifiedProductId),{headers:{Authorization:"Bearer "+token}});if(!r.ok){const x=await r.json().catch(()=>({}));throw new Error(x.error||"Download failed.");}const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Business-Startup-Blueprint";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);download.textContent="Download again";}catch(e){alert(e.message);download.textContent="Download your product";}finally{download.disabled=false;}});
+auth.onAuthStateChanged(user=>run(user));
+</script></body></html>
