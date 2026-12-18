@@ -94,11 +94,12 @@ footer{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <div class="eyebrow">Your transfer details</div>
 <div class="account-row"><span>Bank</span><strong id="bankName"></strong></div>
 <div class="account-row"><span>Account number</span><strong id="accountNumber"></strong></div>
-<div class="account-row"><span>Exact amount</span><strong id="accountAmount"></strong></div>
+<div class="account-row"><span>Transfer total</span><strong id="accountAmount"></strong></div>
+<div class="account-row"><span>Amount added to wallet</span><strong id="walletCreditAmount"></strong></div>
 <div class="account-row"><span>Reference</span><strong id="accountReference"></strong></div>
 <div class="account-row"><span>Expires</span><strong id="accountExpiry"></strong></div>
 <button class="btn secondary full" id="copyAccount" type="button" style="margin-top:15px">Copy Account Number</button>
-<div class="notice">Transfer the exact amount before the expiry time. This account is single-use. Your wallet is credited only after Flutterwave confirms the transfer.</div>
+<div class="notice">Transfer the displayed total before expiry. The wallet receives the funding amount you entered; any additional amount shown is Flutterwave’s transfer charge. Your wallet is credited only after Flutterwave confirms the transfer.</div>
 </div>
 </section>
 
@@ -268,6 +269,7 @@ $("fundForm").addEventListener("submit", async event => {
     $("bankName").textContent = activeAccount.bankName;
     $("accountNumber").textContent = activeAccount.accountNumber;
     $("accountAmount").textContent = "₦" + formatMoney(activeAccount.transferAmount || activeAccount.amount);
+    $("walletCreditAmount").textContent = "₦" + formatMoney(activeAccount.amount);
     $("accountReference").textContent = activeAccount.txRef;
     $("accountExpiry").textContent = new Date(activeAccount.expiresAt).toLocaleString();
     $("accountDetails").style.display = "block";
