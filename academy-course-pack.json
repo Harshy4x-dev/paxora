@@ -493,8 +493,17 @@
               "criterion": "Presentation and reflection",
               "points": 15
             }
-          ]
+          ],
+          "passMark": 70
         }
+      },
+      "certificateEligibility": {
+        "requiredLessonCompletionPercent": 100,
+        "requiredPracticeCompletionPercent": 100,
+        "finalExamPassMark": 70,
+        "practicalProjectPassMark": 70,
+        "issueOnlyWhenAllCriteriaMet": true,
+        "noCertificateIfFinalDigitalExamFailed": true
       }
     },
     {
@@ -984,8 +993,17 @@
               "criterion": "Presentation and reflection",
               "points": 15
             }
-          ]
+          ],
+          "passMark": 70
         }
+      },
+      "certificateEligibility": {
+        "requiredLessonCompletionPercent": 100,
+        "requiredPracticeCompletionPercent": 100,
+        "finalExamPassMark": 70,
+        "practicalProjectPassMark": 70,
+        "issueOnlyWhenAllCriteriaMet": true,
+        "noCertificateIfFinalDigitalExamFailed": true
       }
     },
     {
@@ -1475,8 +1493,17 @@
               "criterion": "Presentation and reflection",
               "points": 15
             }
-          ]
+          ],
+          "passMark": 70
         }
+      },
+      "certificateEligibility": {
+        "requiredLessonCompletionPercent": 100,
+        "requiredPracticeCompletionPercent": 100,
+        "finalExamPassMark": 70,
+        "practicalProjectPassMark": 70,
+        "issueOnlyWhenAllCriteriaMet": true,
+        "noCertificateIfFinalDigitalExamFailed": true
       }
     },
     {
@@ -1966,8 +1993,17 @@
               "criterion": "Presentation and reflection",
               "points": 15
             }
-          ]
+          ],
+          "passMark": 70
         }
+      },
+      "certificateEligibility": {
+        "requiredLessonCompletionPercent": 100,
+        "requiredPracticeCompletionPercent": 100,
+        "finalExamPassMark": 70,
+        "practicalProjectPassMark": 70,
+        "issueOnlyWhenAllCriteriaMet": true,
+        "noCertificateIfFinalDigitalExamFailed": true
       }
     },
     {
@@ -2457,8 +2493,17 @@
               "criterion": "Presentation and reflection",
               "points": 15
             }
-          ]
+          ],
+          "passMark": 70
         }
+      },
+      "certificateEligibility": {
+        "requiredLessonCompletionPercent": 100,
+        "requiredPracticeCompletionPercent": 100,
+        "finalExamPassMark": 70,
+        "practicalProjectPassMark": 70,
+        "issueOnlyWhenAllCriteriaMet": true,
+        "noCertificateIfFinalDigitalExamFailed": true
       }
     },
     {
@@ -2948,8 +2993,17 @@
               "criterion": "Presentation and reflection",
               "points": 15
             }
-          ]
+          ],
+          "passMark": 70
         }
+      },
+      "certificateEligibility": {
+        "requiredLessonCompletionPercent": 100,
+        "requiredPracticeCompletionPercent": 100,
+        "finalExamPassMark": 70,
+        "practicalProjectPassMark": 70,
+        "issueOnlyWhenAllCriteriaMet": true,
+        "noCertificateIfFinalDigitalExamFailed": true
       }
     },
     {
@@ -3439,8 +3493,17 @@
               "criterion": "Presentation and reflection",
               "points": 15
             }
-          ]
+          ],
+          "passMark": 70
         }
+      },
+      "certificateEligibility": {
+        "requiredLessonCompletionPercent": 100,
+        "requiredPracticeCompletionPercent": 100,
+        "finalExamPassMark": 70,
+        "practicalProjectPassMark": 70,
+        "issueOnlyWhenAllCriteriaMet": true,
+        "noCertificateIfFinalDigitalExamFailed": true
       }
     },
     {
@@ -3930,8 +3993,17 @@
               "criterion": "Presentation and reflection",
               "points": 15
             }
-          ]
+          ],
+          "passMark": 70
         }
+      },
+      "certificateEligibility": {
+        "requiredLessonCompletionPercent": 100,
+        "requiredPracticeCompletionPercent": 100,
+        "finalExamPassMark": 70,
+        "practicalProjectPassMark": 70,
+        "issueOnlyWhenAllCriteriaMet": true,
+        "noCertificateIfFinalDigitalExamFailed": true
       }
     },
     {
@@ -4421,8 +4493,17 @@
               "criterion": "Presentation and reflection",
               "points": 15
             }
-          ]
+          ],
+          "passMark": 70
         }
+      },
+      "certificateEligibility": {
+        "requiredLessonCompletionPercent": 100,
+        "requiredPracticeCompletionPercent": 100,
+        "finalExamPassMark": 70,
+        "practicalProjectPassMark": 70,
+        "issueOnlyWhenAllCriteriaMet": true,
+        "noCertificateIfFinalDigitalExamFailed": true
       }
     },
     {
@@ -4912,8 +4993,17 @@
               "criterion": "Presentation and reflection",
               "points": 15
             }
-          ]
+          ],
+          "passMark": 70
         }
+      },
+      "certificateEligibility": {
+        "requiredLessonCompletionPercent": 100,
+        "requiredPracticeCompletionPercent": 100,
+        "finalExamPassMark": 70,
+        "practicalProjectPassMark": 70,
+        "issueOnlyWhenAllCriteriaMet": true,
+        "noCertificateIfFinalDigitalExamFailed": true
       }
     },
     {
@@ -5403,8 +5493,17 @@
               "criterion": "Presentation and reflection",
               "points": 15
             }
-          ]
+          ],
+          "passMark": 70
         }
+      },
+      "certificateEligibility": {
+        "requiredLessonCompletionPercent": 100,
+        "requiredPracticeCompletionPercent": 100,
+        "finalExamPassMark": 70,
+        "practicalProjectPassMark": 70,
+        "issueOnlyWhenAllCriteriaMet": true,
+        "noCertificateIfFinalDigitalExamFailed": true
       }
     },
     {
@@ -5894,8 +5993,17 @@
               "criterion": "Presentation and reflection",
               "points": 15
             }
-          ]
+          ],
+          "passMark": 70
         }
+      },
+      "certificateEligibility": {
+        "requiredLessonCompletionPercent": 100,
+        "requiredPracticeCompletionPercent": 100,
+        "finalExamPassMark": 70,
+        "practicalProjectPassMark": 70,
+        "issueOnlyWhenAllCriteriaMet": true,
+        "noCertificateIfFinalDigitalExamFailed": true
       }
     },
     {
@@ -6385,8 +6493,17 @@
               "criterion": "Presentation and reflection",
               "points": 15
             }
-          ]
+          ],
+          "passMark": 70
         }
+      },
+      "certificateEligibility": {
+        "requiredLessonCompletionPercent": 100,
+        "requiredPracticeCompletionPercent": 100,
+        "finalExamPassMark": 70,
+        "practicalProjectPassMark": 70,
+        "issueOnlyWhenAllCriteriaMet": true,
+        "noCertificateIfFinalDigitalExamFailed": true
       }
     },
     {
@@ -6876,8 +6993,17 @@
               "criterion": "Presentation and reflection",
               "points": 15
             }
-          ]
+          ],
+          "passMark": 70
         }
+      },
+      "certificateEligibility": {
+        "requiredLessonCompletionPercent": 100,
+        "requiredPracticeCompletionPercent": 100,
+        "finalExamPassMark": 70,
+        "practicalProjectPassMark": 70,
+        "issueOnlyWhenAllCriteriaMet": true,
+        "noCertificateIfFinalDigitalExamFailed": true
       }
     },
     {
@@ -7367,9 +7493,58 @@
               "criterion": "Presentation and reflection",
               "points": 15
             }
-          ]
+          ],
+          "passMark": 70
         }
+      },
+      "certificateEligibility": {
+        "requiredLessonCompletionPercent": 100,
+        "requiredPracticeCompletionPercent": 100,
+        "finalExamPassMark": 70,
+        "practicalProjectPassMark": 70,
+        "issueOnlyWhenAllCriteriaMet": true,
+        "noCertificateIfFinalDigitalExamFailed": true
       }
     }
-  ]
+  ],
+  "certificatePolicy": {
+    "enabled": true,
+    "awardOnlyWhenAllCriteriaMet": true,
+    "criteria": [
+      {
+        "id": "lessons-complete",
+        "requirement": "Complete every required lesson in the course.",
+        "minimum": 100
+      },
+      {
+        "id": "digital-exam-pass",
+        "requirement": "Pass the final digital examination.",
+        "minimumScore": 70,
+        "scoreOutOf": 100
+      },
+      {
+        "id": "practical-pass",
+        "requirement": "Submit and pass the final practical project.",
+        "minimumScore": 70,
+        "scoreOutOf": 100
+      },
+      {
+        "id": "required-practice",
+        "requirement": "Complete all mandatory lesson practice activities.",
+        "minimum": 100
+      }
+    ],
+    "issueOnFailure": false,
+    "issueOnlyAfterVerifiedResults": true,
+    "certificateFields": [
+      "studentName",
+      "courseTitle",
+      "completionDate",
+      "certificateId",
+      "verificationUrl"
+    ],
+    "signatureAsset": "/assets/paxora-authorised-signature.svg",
+    "signatureLabel": "PAXORA Academy — Authorised Signatory",
+    "note": "Enrolment, payment, attendance or lesson viewing alone never qualifies a learner for a certificate. Failure to pass the digital examination means no certificate is issued."
+  }
 }
