@@ -1,180 +1,89 @@
-
-const {
-  getFirebaseAdmin,
-  getFirestore
-} = require("../_lib/firebase-admin");
-
+const { getFirebaseAdmin, getFirestore } = require("../_lib/firebase-admin");
 const crypto = require("crypto");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
-    return res.status(405).json({
-      error: "Method not allowed"
-    });
+    return res.status(405).json({ error: "Method not allowed" });
   }
 
   try {
     const admin = getFirebaseAdmin();
     const db = getFirestore();
-
     const authHeader = req.headers.authorization || "";
-    const token = authHeader.startsWith("Bearer ")
-      ? authHeader.slice(7)
-      : "";
-
-    if (!token) {
-      return res.status(401).json({
-        error: "Authentication required"
-      });
-    }
+    const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
+    if (!token) return res.status(401).json({ error: "Authentication required" });
 
     const decoded = await admin.auth().verifyIdToken(token);
-    const uid = decoded.uid;
-    const email = decoded.email;
-
-    if (!email || !decoded.email_verified) {
-      return res.status(400).json({
-        error: "Please verify your email address first"
-      });
+    if (!decoded.email || !decoded.email_verified) {
+      return res.status(400).json({ error: "Please verify your email address first" });
     }
 
-    const {
-      firstname,
-      lastname,
-      phonenumber,
-      nin,
-      bvn
-    } = req.body || {};
-
-    if (
-      typeof firstname !== "string" ||
-      typeof lastname !== "string" ||
-      typeof phonenumber !== "string" ||
-      !firstname.trim() ||
-      !lastname.trim() ||
-      !phonenumber.trim()
-    ) {
-      return res.status(400).json({
-        error: "First name, last name, and phone number are required"
-      });
-    }
-
-    const validNin =
-      typeof nin === "string" &&
-      /^[0-9]{11}$/.test(nin);
-
-    const validBvn =
-      typeof bvn === "string" &&
-      /^[0-9]{11}$/.test(bvn);
-
-    if (!validNin && !validBvn) {
-      return res.status(400).json({
-        error: "A valid 11-digit NIN or BVN is required"
-      });
-    }
-
-    const walletRef = db.collection("wallets").doc(uid);
-    const walletSnapshot = await walletRef.get();
-
-    if (walletSnapshot.exists) {
-      const existing = walletSnapshot.data();
-
-      if (existing.virtualAccount?.accountNumber) {
-        return res.status(200).json({
-          message: "Virtual account already exists",
-          account: existing.virtualAccount
-        });
-      }
+    const amount = Number(req.body && req.body.amount);
+    if (!Number.isSafeInteger(amount) || amount < 1 || amount > 10000000) {
+      return res.status(400).json({ error: "Enter a valid wallet funding amount in NGN." });
     }
 
     const secretKey = process.env.FLW_SECRET_KEY;
+    if (!secretKey) throw new Error("Flutterwave secret key is missing");
 
-    if (!secretKey) {
-      throw new Error("Flutterwave secret key is missing");
-    }
-
-    const txRef = `PAXORA-${uid}-${crypto.randomUUID()}`;
-
+    const txRef = "PAXORA-WALLET-" + decoded.uid + "-" + crypto.randomUUID();
+    const expiresInSeconds = 3600;
+    const expiresAt = new Date(Date.now() + expiresInSeconds * 1000);
     const payload = {
-      email,
+      email: decoded.email,
       currency: "NGN",
-      amount: 0,
-      firstname: firstname.trim(),
-      lastname: lastname.trim(),
-      phonenumber: phonenumber.trim(),
+      amount: amount,
       tx_ref: txRef,
-      is_permanent: true,
-      narration: "PAXORA Wallet"
+      is_permanent: false,
+      expires: String(expiresInSeconds),
+      narration: "PAXORA Wallet Funding"
     };
 
-    if (validBvn) {
-      payload.bvn = bvn;
-    } else {
-      payload.nin = nin;
-    }
-
-    const response = await fetch(
-      "https://api.flutterwave.com/v3/virtual-account-numbers",
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${secretKey}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(payload)
-      }
-    );
-
+    const response = await fetch("https://api.flutterwave.com/v3/virtual-account-numbers", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + secretKey,
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
     const result = await response.json();
 
-    if (!response.ok || result.status !== "success") {
-      console.error(
-        "Flutterwave account creation failed:",
-        result.message
-      );
-
-      return res.status(400).json({
-        error: "Unable to create your virtual account. Please try again."
-      });
+    if (!response.ok || result.status !== "success" || !result.data || !result.data.account_number) {
+      console.error("Flutterwave temporary account creation failed:", result.message || result);
+      return res.status(400).json({ error: "Unable to generate transfer details. Please try again." });
     }
 
     const account = {
-      accountNumber: result.data.account_number,
-      bankName: result.data.bank_name,
-      txRef,
-      reference: result.data.flw_ref || null,
+      accountNumber: String(result.data.account_number),
+      bankName: result.data.bank_name || "Flutterwave MFB",
+      txRef: txRef,
+      flutterwaveReference: result.data.flw_ref || null,
+      amount: amount,
+      currency: "NGN",
+      expiresAt: expiresAt.toISOString(),
       createdAt: new Date().toISOString()
     };
 
-    const currentWallet = await walletRef.get();
-    const currentBalance = currentWallet.exists
-      ? Number(currentWallet.data().balance || 0)
-      : 0;
-
-    await walletRef.set(
-      {
-        uid,
-        currency: "NGN",
-        balance: currentBalance,
-        virtualAccount: account,
-        updatedAt: admin.firestore.FieldValue.serverTimestamp()
-      },
-      { merge: true }
-    );
-
-    return res.status(201).json({
-      message: "Virtual account created",
-      account
+    await db.collection("walletFundingRequests").doc(txRef).create({
+      uid: decoded.uid,
+      email: decoded.email,
+      amount: amount,
+      currency: "NGN",
+      txRef: txRef,
+      accountNumber: account.accountNumber,
+      bankName: account.bankName,
+      flutterwaveReference: account.flutterwaveReference,
+      status: "pending",
+      expiresAt: admin.firestore.Timestamp.fromDate(expiresAt),
+      createdAt: admin.firestore.FieldValue.serverTimestamp()
     });
+
+    return res.status(201).json({ message: "Temporary transfer account created", account: account });
   } catch (error) {
-    console.error(
-      "Create virtual account error:",
-      error.message
-    );
-
-    return res.status(500).json({
-      error: "An unexpected error occurred"
-    });
+    console.error("Create temporary wallet account error:", error.message);
+    return res.status(500).json({ error: "An unexpected error occurred" });
   }
 };
