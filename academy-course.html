@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Course Player | PAXORA Academy</title>
-  <meta name="theme-color" content="#111827">
+  <meta name="theme-color" content="#08121e">
 
   <style>
     :root {
-      --orange: #f97316;
-      --dark: #111827;
-      --text: #374151;
+      --accent: #53d6c2;
+      --dark: #08121e;
+      --text: #203746;
       --muted: #6b7280;
       --bg: #f8fafc;
       --white: #ffffff;
@@ -25,7 +25,7 @@
     }
 
     body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "DM Sans", "Manrope", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
     }
@@ -49,7 +49,7 @@
       letter-spacing: -1px;
     }
 
-    .brand span { color: var(--orange); }
+    .brand span { color: var(--accent); }
 
     .header-actions {
       display: flex;
@@ -62,7 +62,7 @@
       font-size: 13px;
     }
 
-    .back-link:hover { color: var(--orange); }
+    .back-link:hover { color: var(--accent); }
 
     .header-user {
       font-size: 12px;
@@ -71,13 +71,13 @@
 
     .progress-top {
       height: 4px;
-      background: #374151;
+      background: #203746;
     }
 
     .progress-top-fill {
       height: 100%;
       width: 0%;
-      background: var(--orange);
+      background: var(--accent);
       transition: width .3s;
     }
 
@@ -90,7 +90,7 @@
     .course-heading { margin-bottom: 25px; }
 
     .course-heading small {
-      color: var(--orange);
+      color: var(--accent);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 2px;
@@ -144,7 +144,7 @@
 
     .video-placeholder .icon {
       font-size: 55px;
-      color: var(--orange);
+      color: var(--accent);
       margin-bottom: 15px;
     }
 
@@ -168,7 +168,7 @@
     }
 
     .lesson-meta {
-      color: var(--orange);
+      color: var(--accent);
       font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
@@ -185,7 +185,7 @@
     .lesson-tabs{display:flex;gap:8px;margin:18px 0 12px;flex-wrap:wrap}
     .lesson-tab{border:1px solid var(--border);background:#f8fafc;color:var(--dark);padding:10px 15px;border-radius:9px;font-weight:700;font-size:13px}
     .lesson-tab.active{background:var(--dark);color:white;border-color:var(--dark)}
-    .practice-panel{display:none;border:1px solid #fed7aa;background:#fffaf5;border-radius:13px;padding:20px;margin-top:10px}
+    .practice-panel{display:none;border:1px solid #b8eee5;background:#f0fcfa;border-radius:13px;padding:20px;margin-top:10px}
     .practice-panel.active{display:block}
     .practice-panel h3{color:var(--dark);font-size:18px;margin-bottom:10px}
     .practice-panel p,.practice-panel li{font-size:14px;line-height:1.7;color:var(--text)}
@@ -224,11 +224,11 @@
     }
 
     .complete-btn {
-      background: var(--orange);
+      background: var(--accent);
       color: white;
     }
 
-    .complete-btn:hover { background: #ea580c; }
+    .complete-btn:hover { background: #168f91; }
 
     .complete-btn:disabled {
       opacity: .6;
@@ -301,11 +301,11 @@
       transition: .2s;
     }
 
-    .lesson-item:hover { background: #fff7ed; }
+    .lesson-item:hover { background: #e8fbf7; }
 
     .lesson-item.active {
-      background: #fff7ed;
-      border-left: 3px solid var(--orange);
+      background: #e8fbf7;
+      border-left: 3px solid var(--accent);
     }
 
     .lesson-item.completed .lesson-number {
@@ -784,7 +784,7 @@
           <a href="${escapeHTML(videoUrl)}"
              target="_blank"
              rel="noopener noreferrer"
-             style="color:#fb923c;display:inline-block;margin-top:15px">
+             style="color:#53d6c2;display:inline-block;margin-top:15px">
             Open Video →
           </a>
         </div>
@@ -924,7 +924,7 @@
             <div class="empty">
               You need an active enrollment to access this course.
               <br><br>
-              <a href="academy.html" style="color:#f97316">
+              <a href="academy.html" style="color:#53d6c2">
                 Browse Academy
               </a>
             </div>
@@ -1023,7 +1023,7 @@
           <div class="empty">
             Unable to load course content.
             <br><br>
-            <a href="academy-student.html" style="color:#f97316">
+            <a href="academy-student.html" style="color:#53d6c2">
               Return to My Learning
             </a>
           </div>
