@@ -503,27 +503,7 @@ function openModule(name) {
 
   document.getElementById("sidebar").classList.remove("open");
 
-  // Load Store Admin when the Store section is opened.
-  if (name === "store" && !document.getElementById("storeAdminScript")) {
-    const storeScript = document.createElement("script");
-    storeScript.id = "storeAdminScript";
-    storeScript.src = "store-admin.js";
-
-    storeScript.onload = () => {
-      console.log("PAXORA Store Admin loaded.");
-    };
-
-    storeScript.onerror = () => {
-      console.error("Could not load store-admin.js");
-      alert(
-        "Store Admin could not be loaded. Check that store-admin.js exists in the repository root."
-      );
-    };
-
-    document.body.appendChild(storeScript);
-  }
-
-  window.scrollTo({top:0,behavior:"smooth"});
+  // Store management is already initialized by admin-tools.js.\n  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 document.querySelectorAll("[data-module]").forEach(button => {
