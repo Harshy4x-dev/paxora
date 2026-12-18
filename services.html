@@ -50,6 +50,10 @@
     .hero h1 span {color:var(--accent);}
     .hero p {max-width:680px;color:var(--muted);font-size:16px;line-height:1.9;}
     .hero-note {margin-top:28px;color:#718394;font-size:12px;letter-spacing:1px;}
+    .service-shortcuts {display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;max-width:900px;}
+    .service-shortcuts a {display:inline-flex;align-items:center;padding:10px 15px;border:1px solid rgba(83,214,194,.22);border-radius:999px;background:rgba(255,255,255,.035);color:#dce8ed;font-size:12px;font-weight:600;transition:.25s;}
+    .service-shortcuts a:hover {border-color:var(--accent);background:rgba(83,214,194,.1);color:var(--accent);transform:translateY(-2px);}
+    .service-card {scroll-margin-top:110px;}
     .services-section {padding:25px 0 110px;}
     .section-heading {max-width:700px;margin-bottom:40px;}
     .section-label {color:var(--accent);font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:13px;}
@@ -147,6 +151,14 @@
         <h1>Find the right solution<br>for your <span>next move.</span></h1>
         <p>Explore our services, understand what each one includes and review the starting prices before making a decision. When you find what works for you, you can continue to an enquiry.</p>
         <div class="hero-note">EXPLORE · COMPARE · CHOOSE · ENQUIRE</div>
+        <div class="service-shortcuts" aria-label="Jump to a service">
+          <a href="#web-software">Web & Software</a>
+          <a href="#mobile-apps">Mobile Apps</a>
+          <a href="#ui-ux">UI/UX Design</a>
+          <a href="#branding">Branding</a>
+          <a href="#marketing">Digital Marketing</a>
+          <a href="#automation">Automation & IT</a>
+        </div>
       </div>
     </section>
     <section class="services-section">
@@ -157,7 +169,7 @@
           <p>Every service below includes a description, key deliverables and its starting price or quotation approach. Take your time exploring before deciding to contact us.</p>
         </div>
         <div class="services-grid">
-          <article class="service-card">
+          <article class="service-card" id="web-software">
             <span class="service-number">01</span><div class="service-icon">⌘</div>
             <h3>Web & Software Development</h3>
             <p>Functional, responsive and scalable digital platforms designed around your business needs.</p>
@@ -170,7 +182,7 @@
             </div>
             <a href="contact.html?service=Web%20%26%20Software%20Development" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
-          <article class="service-card">
+          <article class="service-card" id="mobile-apps">
             <span class="service-number">02</span><div class="service-icon">◈</div>
             <h3>Mobile App Development</h3>
             <p>Mobile experiences that make your products and services accessible wherever your customers are.</p>
@@ -183,7 +195,7 @@
             </div>
             <a href="contact.html?service=Mobile%20App%20Development" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
-          <article class="service-card">
+          <article class="service-card" id="ui-ux">
             <span class="service-number">03</span><div class="service-icon">✳</div>
             <h3>UI/UX & Product Design</h3>
             <p>User-focused digital experiences that make products intuitive, accessible and enjoyable.</p>
@@ -196,7 +208,7 @@
             </div>
             <a href="contact.html?service=UI%2FUX%20%26%20Product%20Design" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
-          <article class="service-card">
+          <article class="service-card" id="branding">
             <span class="service-number">04</span><div class="service-icon">✦</div>
             <h3>Branding & Creative Design</h3>
             <p>Visual communication that gives your business a distinctive and consistent identity.</p>
@@ -209,7 +221,7 @@
             </div>
             <a href="contact.html?service=Branding%20%26%20Creative%20Design" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
-          <article class="service-card">
+          <article class="service-card" id="marketing">
             <span class="service-number">05</span><div class="service-icon">◎</div>
             <h3>Digital Marketing & Growth</h3>
             <p>Digital strategies that help brands reach audiences, build visibility and grow.</p>
@@ -222,7 +234,7 @@
             </div>
             <a href="contact.html?service=Digital%20Marketing%20%26%20Growth" class="glass-btn primary-btn service-cta">Continue to Enquiry →</a>
           </article>
-          <article class="service-card">
+          <article class="service-card" id="automation">
             <span class="service-number">06</span><div class="service-icon">⌁</div>
             <h3>Automation & IT Consultancy</h3>
             <p>Practical technology solutions that simplify operations and improve the way businesses work.</p>
