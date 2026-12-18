@@ -875,6 +875,90 @@
     } catch(error){showMessage("insightsMessage",error.message||"Action failed.",true);button.disabled=false;}
   }
 
+
+  // SUPPORT CENTRE ADMIN
+  async function supportAdminApi(method, payload = {}) {
+    const user = auth.currentUser;
+    if (!user || user.uid !== ADMIN_UID) throw new Error("Master Admin access required.");
+    const token = await user.getIdToken(true);
+    const response = await fetch("/api/support-ticket", {
+      method,
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      body: method === "GET" ? undefined : JSON.stringify(payload)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Support request failed.");
+    return data;
+  }
+
+  function supportMarkup() {
+    const section = $("module-support");
+    if (!section) return;
+    section.innerHTML = `
+      <div class="module-intro"><h2>Support Centre</h2><p>Review customer requests, update ticket progress and send replies.</p></div>
+      <div class="admin-tools"><div class="admin-tools-panel">
+        <div class="toolbar"><div><h3>Customer support tickets</h3><p>Latest 150 requests are shown.</p></div><button type="button" id="supportRefresh">Refresh tickets</button></div>
+        <div id="supportAdminMessage" class="message"></div>
+        <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Request</th><th>Message</th><th>Status</th><th>Actions</th></tr></thead><tbody id="supportTicketRows"><tr><td colspan="5">Loading tickets...</td></tr></tbody></table></div>
+      </div></div>`;
+    $("supportRefresh").addEventListener("click", loadSupportTickets);
+    $("supportTicketRows").addEventListener("click", handleSupportTicketAction);
+    loadSupportTickets();
+  }
+
+  async function loadSupportTickets() {
+    const rows = $("supportTicketRows");
+    if (!rows) return;
+    rows.innerHTML = '<tr><td colspan="5">Loading tickets...</td></tr>';
+    try {
+      const data = await supportAdminApi("GET");
+      const tickets = data.tickets || [];
+      if (!tickets.length) {
+        rows.innerHTML = '<tr><td colspan="5">No support tickets received yet.</td></tr>';
+        return;
+      }
+      rows.innerHTML = tickets.map(ticket => `<tr>
+        <td><strong>${escapeHTML(ticket.email || "PAXORA member")}</strong><br><span class="muted">${escapeHTML(dateText(ticket.createdAt))}</span></td>
+        <td><strong>${escapeHTML(ticket.subject)}</strong><br><span class="muted">${escapeHTML(ticket.category)}</span></td>
+        <td class="detail-cell">${escapeHTML(ticket.message)}${ticket.adminReply ? '<br><br><strong>Previous reply:</strong> ' + escapeHTML(ticket.adminReply) : ""}</td>
+        <td><span class="status-pill">${escapeHTML(ticket.status.replace(/_/g, " "))}</span></td>
+        <td><div class="actions">
+          <button data-support-action="in_progress" data-id="${escapeHTML(ticket.id)}">In progress</button>
+          <button class="success" data-support-action="resolved" data-id="${escapeHTML(ticket.id)}">Resolve</button>
+          <button data-support-action="reply" data-id="${escapeHTML(ticket.id)}">Reply</button>
+          <button class="danger" data-support-action="closed" data-id="${escapeHTML(ticket.id)}">Close</button>
+        </div></td>
+      </tr>`).join("");
+    } catch (error) {
+      rows.innerHTML = '<tr><td colspan="5">Could not load support tickets.</td></tr>';
+      showMessage("supportAdminMessage", error.message || "Could not load tickets.", true);
+    }
+  }
+
+  async function handleSupportTicketAction(event) {
+    const button = event.target.closest("[data-support-action]");
+    if (!button) return;
+    const id = button.dataset.id;
+    const action = button.dataset.supportAction;
+    let payload = { id };
+    if (action === "reply") {
+      const reply = prompt("Write a reply for this customer:");
+      if (reply === null) return;
+      payload.adminReply = reply.trim();
+    } else {
+      payload.status = action;
+    }
+    button.disabled = true;
+    try {
+      const result = await supportAdminApi("PATCH", payload);
+      showMessage("supportAdminMessage", result.message || "Ticket updated.");
+      await loadSupportTickets();
+    } catch (error) {
+      showMessage("supportAdminMessage", error.message || "Could not update ticket.", true);
+      button.disabled = false;
+    }
+  }
+
   // INITIALIZE ALL CONNECTED ADMIN TOOLS
 
   function portalMarkup() {
@@ -903,6 +987,7 @@
     storeMarkup();
     insightsMarkup();
     portalMarkup();
+    supportMarkup();
     loadAcademyAdmin();
   }
 
