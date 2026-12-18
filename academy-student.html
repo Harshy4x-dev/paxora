@@ -13,11 +13,11 @@
       --primary: #53d6c2;
       --primary-dark: #168f91;
       --dark: #08121e;
-      --text: #203746;
-      --muted: #6b7280;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #e5e7eb;
+      --text: #f4f7fa;
+      --muted: #9aabba;
+      --bg: #08121e;
+      --card: #0e1c2a;
+      --border: #ffffff18;
       --green: #16a34a;
     }
 
@@ -97,13 +97,13 @@
 
     .nav-link.active,
     .nav-link:hover {
-      background: rgba(249, 115, 22, .16);
+      background: rgba(83, 214, 194, .13);
       color: #53d6c2;
     }
 
     .sidebar-bottom {
       margin-top: auto;
-      border-top: 1px solid #203746;
+      border-top: 1px solid #ffffff18;
       padding-top: 20px;
     }
 
@@ -140,7 +140,7 @@
 
     .logout {
       width: 100%;
-      border: 1px solid #203746;
+      border: 1px solid #ffffff25;
       background: transparent;
       color: white;
       padding: 12px;
@@ -149,7 +149,7 @@
     }
 
     .logout:hover {
-      background: #203746;
+      background: #142738;
     }
 
     .main {
@@ -168,7 +168,7 @@
 
     .topbar h1 {
       font-size: 27px;
-      color: var(--dark);
+      color: #f4f7fa;
       letter-spacing: -1px;
     }
 
@@ -210,7 +210,7 @@
       right: 35px;
       top: 15px;
       font-size: 110px;
-      color: rgba(249, 115, 22, .18);
+      color: rgba(83, 214, 194, .16);
     }
 
     .welcome small {
@@ -254,7 +254,7 @@
     .stat-icon {
       width: 42px;
       height: 42px;
-      background: #e8fbf7;
+      background: rgba(83,214,194,.12);
       color: var(--primary);
       border-radius: 11px;
       display: flex;
@@ -301,7 +301,7 @@
     }
 
     .course-card {
-      background: white;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
@@ -336,8 +336,8 @@
 
     .course-status {
       display: inline-block;
-      background: #dcfce7;
-      color: #15803d;
+      background: rgba(83,214,194,.13);
+      color: #53d6c2;
       padding: 5px 9px;
       border-radius: 20px;
       font-size: 10px;
@@ -370,7 +370,7 @@
 
     .progress-bar {
       height: 7px;
-      background: #e5e7eb;
+      background: #ffffff18;
       border-radius: 20px;
       overflow: hidden;
       margin-bottom: 20px;
@@ -401,7 +401,7 @@
 
     .empty-state {
       background: white;
-      border: 1px dashed #d1d5db;
+      border: 1px dashed #ffffff30;
       border-radius: 16px;
       padding: 50px 25px;
       text-align: center;
@@ -578,7 +578,24 @@ body{background:radial-gradient(ellipse at 88% 0%,rgba(83,214,194,.075),transpar
 .welcome small{color:#53d6c2}
 .avatar{background:linear-gradient(135deg,#53d6c2,#168f91);color:#07151e}
 
-</style>
+
+    /* PAXORA 2.0 premium dark learning workspace */
+    body { background: radial-gradient(circle at 82% 0, rgba(22,143,145,.13), transparent 34%), #08121e; color:#f4f7fa; }
+    .sidebar { background:rgba(6,15,25,.96); border-right:1px solid rgba(255,255,255,.08); }
+    .main { background:transparent; }
+    .stat-card,.course-card,.empty-state { background:linear-gradient(145deg,rgba(18,36,52,.96),rgba(11,25,38,.96)); border-color:rgba(255,255,255,.10); box-shadow:0 16px 42px rgba(0,0,0,.14); }
+    .welcome { background:radial-gradient(circle at 88% 12%,rgba(83,214,194,.22),transparent 34%),linear-gradient(120deg,#0d2231,#102b38); border:1px solid rgba(83,214,194,.18); box-shadow:0 22px 55px rgba(0,0,0,.2); }
+    .stat-icon { color:#53d6c2; }
+    .course-banner { background:linear-gradient(135deg,#102637,#153c47); }
+    .course-status { border:1px solid rgba(83,214,194,.2); }
+    .progress-bar { background:rgba(255,255,255,.12); }
+    .browse-btn,.continue-btn { background:linear-gradient(135deg,#53d6c2,#168f91); color:#06151d; box-shadow:0 8px 22px rgba(83,214,194,.14); }
+    .browse-btn:hover,.continue-btn:hover { filter:brightness(1.08); background:linear-gradient(135deg,#67e4d0,#168f91); }
+    .logout { border-color:rgba(255,255,255,.18); }
+    .logout:hover { background:rgba(255,255,255,.08); }
+    @media (max-width:760px) { .main{padding:22px 17px}.sidebar{width:220px}.stats{gap:12px}.stat-card{padding:17px} }
+
+  </style>
 </head>
 
 <body>
