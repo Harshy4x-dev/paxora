@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08121e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PAXORA Admin">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/icon.svg">
 <link rel="manifest" href="/admin.webmanifest">
 <title>Master Admin | PAXORA</title>
 
@@ -379,6 +384,31 @@ const adminApp = document.getElementById("adminApp");
 let masterAdminUser = null;
 let verificationInProgress = false;
 
+// Firebase's auth_time is refreshed by password reauthentication and persists
+// with this device's Firebase session. This avoids a forgeable localStorage flag.
+const TRUSTED_DEVICE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
+const RECENT_REAUTH_MAX_AGE_SECONDS = 5 * 60;
+
+function loadAdminTools() {
+  if (document.getElementById("adminToolsScript")) return;
+  const toolsScript = document.createElement("script");
+  toolsScript.id = "adminToolsScript";
+  toolsScript.src = "/admin-tools.js";
+  toolsScript.onload = () => console.log("PAXORA admin tools loaded.");
+  toolsScript.onerror = () => {
+    console.error("Could not load /admin-tools.js");
+    alert("The dashboard opened, but its management tools could not be loaded. Refresh and try again.");
+  };
+  document.body.appendChild(toolsScript);
+}
+
+async function hasTrustedDeviceSession(user) {
+  const token = await user.getIdTokenResult(true);
+  const authTime = Number(token.claims.auth_time || 0);
+  const age = Math.floor(Date.now() / 1000) - authTime;
+  return authTime > 0 && age >= 0 && age <= TRUSTED_DEVICE_MAX_AGE_SECONDS;
+}
+
 function showDenied(message) {
   loading.hidden = true;
   reauthGate.hidden = true;
@@ -567,28 +597,16 @@ document.getElementById("reauthForm").addEventListener("submit", async event => 
       throw new Error("Firestore could not be loaded.");
     }
 
-    localStorage.setItem('paxora_admin_verified_device', 'true');
-    showDashboard(masterAdminUser);
-
-    // Load admin tools only after password re-verification.
-    if (!document.getElementById("adminToolsScript")) {
-      const toolsScript = document.createElement("script");
-      toolsScript.id = "adminToolsScript";
-      toolsScript.src = "admin-tools.js";
-
-      toolsScript.onload = () => {
-        console.log("PAXORA admin tools loaded.");
-      };
-
-      toolsScript.onerror = () => {
-        console.error("Could not load admin-tools.js");
-        alert(
-          "The dashboard opened, but admin-tools.js could not be loaded. Check that the file exists in the repository root."
-        );
-      };
-
-      document.body.appendChild(toolsScript);
+    // Confirm Firebase has issued a fresh auth_time for this device.
+    const token = await masterAdminUser.getIdTokenResult(true);
+    const authTime = Number(token.claims.auth_time || 0);
+    const authAge = Math.floor(Date.now() / 1000) - authTime;
+    if (!authTime || authAge < 0 || authAge > RECENT_REAUTH_MAX_AGE_SECONDS) {
+      throw new Error("Recent administrator verification could not be confirmed. Please try again.");
     }
+
+    showDashboard(masterAdminUser);
+    loadAdminTools();
 
   } catch (error) {
     console.error("Password verification error:", error);
@@ -642,12 +660,9 @@ auth.onAuthStateChanged(async user => {
 
     masterAdminUser = user;
 
-    if (localStorage.getItem('paxora_admin_verified_device') === 'true') {
+    if (await hasTrustedDeviceSession(user)) {
       showDashboard(user);
-      const toolsScript = document.createElement('script');
-      toolsScript.id = 'adminToolsScript';
-      toolsScript.src = 'admin-tools.js';
-      document.body.appendChild(toolsScript);
+      loadAdminTools();
     } else {
       showReauth();
     }
