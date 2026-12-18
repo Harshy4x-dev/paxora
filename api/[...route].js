@@ -17,7 +17,8 @@ const handlers = {
   "store-upload": require("./_handlers/store-upload"),
   "store-create-payment": require("./_handlers/store-create-payment"),
   "store-verify-payment": require("./_handlers/store-verify-payment"),
-  "store-download": require("./_handlers/store-download")
+  "store-download": require("./_handlers/store-download"),
+  "wallet-pay": require("./_handlers/wallet-pay")
 };
 
 module.exports = async function handler(req, res) {
