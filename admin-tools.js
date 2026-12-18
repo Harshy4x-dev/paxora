@@ -543,7 +543,8 @@
               <label>Price in NGN<input id="storePrice" type="number" required min="1" step="1" placeholder="2500"></label>
               <label>Price in USD (optional)<input id="storeUsdPrice" type="number" min="0" step="0.01" placeholder="3.99"></label>
               <label class="full">Product description<textarea id="storeDescription" required maxlength="2000" placeholder="Describe what the customer receives..."></textarea></label>
-              <label class="full">Private file reference (optional)<input id="storeFileRef" maxlength="500" placeholder="Example: products/business-starter.pdf"></label>
+              <label class="full">Digital product file (PDF, ZIP, DOCX, PPTX, XLSX, TXT, PNG or JPG)<input id="storeProductFile" type="file" accept=".pdf,.zip,.txt,.png,.jpg,.jpeg,.docx,.pptx,.xlsx"></label>
+              <p class="full muted" id="storeUploadProgress" aria-live="polite">Files are uploaded to private Vercel Blob storage.</p>
             </div>
             <button type="submit" id="saveStoreProduct">Save product as draft</button>
           </form>
@@ -575,6 +576,34 @@
     return result;
   }
 
+  async function uploadStorePrivateFile(file) {
+    if (!file) return "";
+    const user = auth.currentUser;
+    if (!user || user.uid !== ADMIN_UID) throw new Error("Master Admin access required to upload.");
+    const allowed = new Set([
+      "application/pdf","application/zip","text/plain","image/png","image/jpeg",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ]);
+    if (!allowed.has(file.type)) throw new Error("Unsupported file type. Choose PDF, ZIP, TXT, PNG, JPG, DOCX, PPTX or XLSX.");
+    if (file.size > 50 * 1024 * 1024) throw new Error("The product file must be 50 MB or smaller.");
+    const blobClient = await import("https://esm.sh/@vercel/blob@2.3.1/client");
+    const token = await user.getIdToken(true);
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const pathname = "paxora-store/" + user.uid + "/" + Date.now() + "-" + safeName;
+    const uploaded = await blobClient.upload(pathname, file, {
+      access: "private",
+      handleUploadUrl: "/api/store-upload",
+      clientPayload: JSON.stringify({ firebaseIdToken: token }),
+      onUploadProgress: progress => {
+        const el = $("storeUploadProgress");
+        if (el) el.textContent = "Uploading private file: " + Math.round(progress.percentage || 0) + "%";
+      }
+    });
+    return uploaded.pathname;
+  }
+
   async function saveStoreProduct(event) {
     event.preventDefault();
     const button = $("saveStoreProduct");
@@ -583,7 +612,7 @@
     const description = $("storeDescription").value.trim();
     const priceNGN = Number($("storePrice").value);
     const usdValue = $("storeUsdPrice").value.trim();
-    const fileRef = $("storeFileRef").value.trim();
+    const file = $("storeProductFile").files[0] || null;
 
     if (!title || !category || !description || !Number.isFinite(priceNGN) || priceNGN <= 0) {
       showMessage("storeMessage", "Enter a valid name, category, description and NGN price.", true);
@@ -597,8 +626,14 @@
     button.disabled = true;
     button.textContent = "Saving securely...";
     try {
+      let fileRef = "";
+      if (file) {
+        $("storeUploadProgress").textContent = "Preparing secure upload...";
+        fileRef = await uploadStorePrivateFile(file);
+      }
       const result = await storeApi("POST", { title, category, description, priceNGN, priceUSD: usdValue ? Number(usdValue) : null, fileRef });
       $("storeProductForm").reset();
+      $("storeUploadProgress").textContent = "Private product file uploaded successfully.";
       showMessage("storeMessage", result.message || "Product saved as draft.");
       await loadStoreProducts();
     } catch (error) {
