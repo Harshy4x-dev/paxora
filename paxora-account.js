@@ -250,6 +250,7 @@
 
         <div class="px-menu">
           <div class="px-email"></div>
+          <a href="/wallet.html" style="display:block;padding:11px;color:white;text-decoration:none;border-radius:9px">My Wallet</a>
           <button type="button" id="pxSignOut">
             Sign Out
           </button>
