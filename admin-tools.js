@@ -561,168 +561,114 @@
     loadStoreProducts();
   }
 
+  async function storeApi(method, payload = {}) {
+    const user = auth.currentUser;
+    if (!user || user.uid !== ADMIN_UID) throw new Error("Master Admin access required.");
+    const token = await user.getIdToken(true);
+    const response = await fetch("/api/store-products", {
+      method,
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      body: method === "GET" ? undefined : JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Store request failed.");
+    return result;
+  }
+
   async function saveStoreProduct(event) {
     event.preventDefault();
+    const button = $("saveStoreProduct");
+    const title = $("storeTitle").value.trim();
+    const category = $("storeCategory").value;
+    const description = $("storeDescription").value.trim();
+    const priceNGN = Number($("storePrice").value);
+    const usdValue = $("storeUsdPrice").value.trim();
+    const fileRef = $("storeFileRef").value.trim();
 
-    const button=$("saveStoreProduct");
-    const title=$("storeTitle").value.trim();
-    const category=$("storeCategory").value;
-    const description=$("storeDescription").value.trim();
-    const price=Number($("storePrice").value);
-    const usdValue=$("storeUsdPrice").value.trim();
-    const fileRef=$("storeFileRef").value.trim();
-
-    if(!title||!category||!description||!Number.isFinite(price)||price<=0){
-      showMessage("storeMessage","Enter a valid name, category, description and NGN price.",true);
+    if (!title || !category || !description || !Number.isFinite(priceNGN) || priceNGN <= 0) {
+      showMessage("storeMessage", "Enter a valid name, category, description and NGN price.", true);
+      return;
+    }
+    if (usdValue && (!Number.isFinite(Number(usdValue)) || Number(usdValue) < 0)) {
+      showMessage("storeMessage", "Enter a valid USD price or leave it empty.", true);
       return;
     }
 
-    if(usdValue&&(!Number.isFinite(Number(usdValue))||Number(usdValue)<0)){
-      showMessage("storeMessage","Enter a valid USD price or leave it empty.",true);
-      return;
-    }
-
-    button.disabled=true;
-    button.textContent="Saving...";
-
+    button.disabled = true;
+    button.textContent = "Saving securely...";
     try {
-      const productRef=db.collection("storeProducts").doc();
-      const batch=db.batch();
-
-      const publicProduct={
-        title,
-        category,
-        description,
-        priceNGN:price,
-        priceUSD:usdValue?Number(usdValue):null,
-        hasPrivateFile:Boolean(fileRef),
-        status:"draft",
-        createdAt:firebase.firestore.FieldValue.serverTimestamp(),
-        updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
-        createdBy:auth.currentUser.uid
-      };
-
-      batch.set(productRef,publicProduct);
-
-      if(fileRef){
-        const privateFileRef=db.collection("storeProductFiles").doc(productRef.id);
-
-        batch.set(privateFileRef,{
-          productId:productRef.id,
-          fileRef,
-          createdAt:firebase.firestore.FieldValue.serverTimestamp(),
-          updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
-          createdBy:auth.currentUser.uid
-        });
-      }
-
-      await batch.commit();
-
+      const result = await storeApi("POST", { title, category, description, priceNGN, priceUSD: usdValue ? Number(usdValue) : null, fileRef });
       $("storeProductForm").reset();
-
-      showMessage("storeMessage","Product saved as a draft. Its private file reference is stored in the admin-only collection.");
-
+      showMessage("storeMessage", result.message || "Product saved as draft.");
       await loadStoreProducts();
-    } catch(error) {
+    } catch (error) {
       console.error(error);
-      showMessage("storeMessage",error.message||"Could not save product.",true);
+      showMessage("storeMessage", error.message || "Could not save product.", true);
     } finally {
-      button.disabled=false;
-      button.textContent="Save product as draft";
+      button.disabled = false;
+      button.textContent = "Save product as draft";
     }
   }
 
   async function loadStoreProducts() {
-    const rows=$("storeProductRows");
-    if(!rows)return;
-
-    rows.innerHTML=`<tr><td colspan="6">Loading products...</td></tr>`;
-
+    const rows = $("storeProductRows");
+    if (!rows) return;
+    rows.innerHTML = '<tr><td colspan="6">Loading products...</td></tr>';
     try {
-      const snapshot=await db.collection("storeProducts").get();
-      const products=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
-
-      products.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
-
-      if(!products.length){
-        rows.innerHTML=`<tr><td colspan="6">No products added yet.</td></tr>`;
+      const result = await storeApi("GET");
+      const products = result.products || [];
+      if (!products.length) {
+        rows.innerHTML = '<tr><td colspan="6">No products added yet.</td></tr>';
+        showMessage("storeMessage", "No products yet. Add your first product above.");
         return;
       }
-
-      rows.innerHTML=products.map(product=>{
-        const status=product.status||"draft";
-        const toggleAction=status==="published"?"draft":"published";
-        const toggleLabel=status==="published"?"Unpublish":"Publish";
-
+      rows.innerHTML = products.map(product => {
+        const status = product.status || "draft";
+        const toggleAction = status === "published" ? "draft" : "published";
+        const toggleLabel = status === "published" ? "Unpublish" : "Publish";
         return `<tr>
-          <td>
-            <strong>${escapeHTML(product.title||"Untitled product")}</strong>
-            <br><span class="muted">${escapeHTML(product.id)}</span>
-            ${product.hasPrivateFile?`<br><span class="muted">Private file attached</span>`:""}
-          </td>
-          <td>${escapeHTML(product.category||"—")}</td>
-          <td>₦${(Number(product.priceNGN)||0).toLocaleString("en-NG")}</td>
+          <td><strong>${escapeHTML(product.title || "Untitled product")}</strong><br><span class="muted">${escapeHTML(product.id)}</span>${product.hasPrivateFile ? '<br><span class="muted">Private file attached</span>' : ""}</td>
+          <td>${escapeHTML(product.category || "—")}</td>
+          <td>₦${(Number(product.priceNGN) || 0).toLocaleString("en-NG")}</td>
           <td><span class="status-pill">${escapeHTML(status)}</span></td>
           <td>${escapeHTML(dateText(product.createdAt))}</td>
-          <td>
-            <div class="actions">
-              <button class="success" data-store-action="${toggleAction}" data-id="${escapeHTML(product.id)}">${toggleLabel}</button>
-              <button class="danger" data-store-action="delete" data-id="${escapeHTML(product.id)}">Delete</button>
-            </div>
-          </td>
+          <td><div class="actions">
+            <button class="success" data-store-action="${toggleAction}" data-id="${escapeHTML(product.id)}">${toggleLabel}</button>
+            <button class="danger" data-store-action="delete" data-id="${escapeHTML(product.id)}">Delete</button>
+          </div></td>
         </tr>`;
       }).join("");
-
-      showMessage("storeMessage",`${products.length} product(s) loaded.`);
-    } catch(error) {
+      showMessage("storeMessage", `${products.length} product(s) loaded.`);
+    } catch (error) {
       console.error(error);
-      rows.innerHTML=`<tr><td colspan="6">Unable to load products.</td></tr>`;
-      showMessage("storeMessage",error.message||"Could not load products.",true);
+      rows.innerHTML = '<tr><td colspan="6">Unable to load products.</td></tr>';
+      showMessage("storeMessage", error.message || "Could not load products.", true);
     }
   }
 
   async function handleStoreAction(event) {
-    const button=event.target.closest("[data-store-action]");
-    if(!button)return;
+    const button = event.target.closest("[data-store-action]");
+    if (!button) return;
+    const id = button.dataset.id;
+    const action = button.dataset.storeAction;
+    if (!id || !["published", "draft", "delete"].includes(action)) return;
 
-    const id=button.dataset.id;
-    const action=button.dataset.storeAction;
-
-    if(!id||!["published","draft","delete"].includes(action))return;
-
-    if(action==="delete"){
-      if(!confirm("Permanently delete this product and its private file reference? The actual stored file will not be deleted."))return;
-    } else if(!confirm(`Are you sure you want to ${action==="published"?"publish":"unpublish"} this product?`)){
-      return;
-    }
-
-    button.disabled=true;
-
+    const verb = action === "delete" ? "permanently delete" : action === "published" ? "publish" : "unpublish";
+    if (!confirm(`Are you sure you want to ${verb} this product?`)) return;
+    button.disabled = true;
     try {
-      const productRef=db.collection("storeProducts").doc(id);
-
-      if(action==="delete"){
-        const batch=db.batch();
-        batch.delete(productRef);
-        batch.delete(db.collection("storeProductFiles").doc(id));
-        await batch.commit();
-
-        showMessage("storeMessage","Product record and private file reference deleted. The actual file, if uploaded, remains in storage.");
+      if (action === "delete") {
+        const result = await storeApi("DELETE", { id });
+        showMessage("storeMessage", result.message || "Product deleted.");
       } else {
-        await productRef.update({
-          status:action,
-          updatedAt:timestamp(),
-          updatedBy:auth.currentUser.uid
-        });
-
-        showMessage("storeMessage",`Product ${action==="published"?"published":"unpublished"}.`);
+        const result = await storeApi("PATCH", { id, status: action });
+        showMessage("storeMessage", result.message || "Product status updated.");
       }
-
       await loadStoreProducts();
-    } catch(error) {
+    } catch (error) {
       console.error(error);
-      showMessage("storeMessage",error.message||"Could not update product.",true);
-      button.disabled=false;
+      showMessage("storeMessage", error.message || "Could not update product.", true);
+      button.disabled = false;
     }
   }
 
