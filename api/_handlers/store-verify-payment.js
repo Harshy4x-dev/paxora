@@ -20,7 +20,7 @@ module.exports = async function handler(req, res) {
     if (!paymentSnap.exists) return res.status(404).json({ error: "Purchase record not found." });
     const payment = paymentSnap.data();
     if (payment.userId !== user.uid) return res.status(403).json({ error: "This payment belongs to another PAXORA account." });
-    if (payment.status === "verified") return res.status(200).json({ success: true, productId: payment.productId });
+    if (payment.status === "verified") return res.status(200).json({ success: true, productId: payment.productId, productTitle: payment.productTitle });
     if (payment.status !== "pending") return res.status(400).json({ error: "This payment is not awaiting verification." });
     const verifyResponse = await fetch("https://api.flutterwave.com/v3/transactions/" + encodeURIComponent(transactionId) + "/verify", {
       headers: { Authorization: "Bearer " + secretKey }
@@ -49,7 +49,7 @@ module.exports = async function handler(req, res) {
       });
       transaction.update(paymentRef, { status: "verified", transactionId: String(data.id), verifiedAt: admin.firestore.FieldValue.serverTimestamp() });
     });
-    return res.status(200).json({ success: true, productId: payment.productId, message: "Payment verified. Your download is ready." });
+    return res.status(200).json({ success: true, productId: payment.productId, productTitle: payment.productTitle, message: "Payment verified. Your download is ready." });
   } catch (error) {
     console.error("Store payment verification:", error);
     return res.status(500).json({ error: error.message || "Unable to verify payment right now." });
