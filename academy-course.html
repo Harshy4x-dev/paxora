@@ -200,6 +200,19 @@
       white-space: pre-wrap;
     }
 
+
+    .article-content{margin:18px 0 24px;color:var(--text);font-size:15px;line-height:1.85}
+    .article-content h3{color:var(--dark);font-size:20px;letter-spacing:-.3px;margin:25px 0 10px}
+    .article-content h4{color:var(--dark);font-size:16px;margin:18px 0 8px}
+    .article-content p{margin:10px 0}
+    .article-content ul,.article-content ol{padding-left:24px;margin:12px 0}
+    .article-content li{margin:6px 0}
+    .article-content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#e8fbf7;color:#126b65;padding:2px 5px;border-radius:5px;font-size:.92em}
+    .article-content pre{overflow:auto;background:#08121e;color:#d8f7f1;border:1px solid #203746;border-radius:12px;padding:18px;margin:16px 0;font-size:13px;line-height:1.65}
+    .article-content pre code{background:transparent;color:inherit;padding:0}
+    .article-content .lesson-callout{border-left:3px solid #53d6c2;background:#e8fbf7;padding:14px 16px;border-radius:0 9px 9px 0;margin:16px 0}
+    .article-content .lesson-callout strong{color:#126b65}
+
     .lesson-actions {
       display: flex;
       justify-content: space-between;
@@ -425,6 +438,8 @@
         <article class="lesson-details">
           <div class="lesson-meta" id="lessonMeta">LESSON 1</div>
           <h2 id="lessonTitle">Select a lesson</h2>
+
+          <div class="article-content" id="articleContent" aria-live="polite"></div>
 
           <section class="practice-panel active" id="practicePanel" style="display:block">
             <p class="lesson-meta">PRACTICE-BASED LEARNING WORKSPACE</p>
@@ -791,6 +806,27 @@
       `;
     }
 
+
+    function renderArticle(lesson){
+      const root=document.getElementById("articleContent");
+      const sections=Array.isArray(lesson.articleSections)?lesson.articleSections:[];
+      const raw=lesson.articleContent||lesson.content||lesson.description||"";
+      if(sections.length){
+        root.innerHTML=sections.map(section=>{
+          const heading=section.heading?'<h3>'+escapeHTML(section.heading)+'</h3>':"";
+          const body=section.body||section.text||"";
+          const paragraphs=String(body).split(/\n\s*\n/).map(p=>'<p>'+escapeHTML(p).replace(/\n/g,"<br>")+'</p>').join("");
+          const code=section.code?'<pre><code>'+escapeHTML(section.code)+'</code></pre>':"";
+          const callout=section.callout?'<div class="lesson-callout"><strong>Key idea</strong><p>'+escapeHTML(section.callout)+'</p></div>':"";
+          return heading+paragraphs+code+callout;
+        }).join("");
+      }else if(raw){
+        root.innerHTML=String(raw).split(/\n\s*\n/).map(p=>'<p>'+escapeHTML(p).replace(/\n/g,"<br>")+'</p>').join("");
+      }else{
+        root.innerHTML='<div class="lesson-callout"><strong>Lesson reading</strong><p>This lesson’s article content is being prepared. Check the guided practical below for the activity.</p></div>';
+      }
+    }
+
     function showLesson(index) {
       if (index < 0 || index >= lessons.length) return;
 
@@ -803,6 +839,7 @@
       document.getElementById("lessonTitle").textContent =
         lesson.title || `Lesson ${index + 1}`;
 
+      renderArticle(lesson);
       renderPractice(lesson,index);
       setLearningView();
 
