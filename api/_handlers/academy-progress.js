@@ -48,7 +48,36 @@ module.exports = async function handler(req, res) {
       updatedAt: admin.firestore.FieldValue.serverTimestamp()
     }, { merge: true });
 
-    return res.status(200).json({ success: true, progressType, lessonId: String(lessonId) });
+    // Award course completion only after every lesson has been saved as complete.
+    let courseCompleted = false;
+    if (progressType === "lesson") {
+      let expectedLessonIds;
+      if (lessons.length) {
+        expectedLessonIds = lessons.map((lesson, index) => String(lesson.id || index));
+      } else {
+        const legacyLessonsSnap = await db.collection("academyCourses").doc(courseId).collection("lessons").get();
+        expectedLessonIds = legacyLessonsSnap.docs.map(lesson => String(lesson.id));
+      }
+
+      if (expectedLessonIds.length) {
+        const latestProgressSnap = await progressRef.get();
+        const latestProgress = latestProgressSnap.exists ? latestProgressSnap.data() : {};
+        const completedIds = Array.isArray(latestProgress.completedLessonIds)
+          ? latestProgress.completedLessonIds.map(String)
+          : [];
+        courseCompleted = expectedLessonIds.every(id => completedIds.includes(id));
+
+        if (courseCompleted && latestProgress.completed !== true) {
+          await progressRef.set({
+            completed: true,
+            completedAt: admin.firestore.FieldValue.serverTimestamp(),
+            updatedAt: admin.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+        }
+      }
+    }
+
+    return res.status(200).json({ success: true, progressType, lessonId: String(lessonId), courseCompleted });
   } catch (error) {
     console.error("Academy progress save error:", error);
     return res.status(500).json({ error: "Unable to save progress right now." });
