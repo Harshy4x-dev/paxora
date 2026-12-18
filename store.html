@@ -266,8 +266,8 @@ const firebaseConfig = {
   measurementId: "G-8VJ9B49G2G"
 };
 
-let db;
-let auth;
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
 let products = [];
 let activeCategory = "All";
 
@@ -337,6 +337,13 @@ function createProductCard(product) {
   status.className = "status";
   status.textContent = "Published";
   body.appendChild(status);
+
+  const buy = document.createElement("button");
+  buy.type = "button";
+  buy.textContent = "Buy now";
+  buy.style.cssText = "margin-top:14px;border:0;border-radius:10px;background:#53d6c2;color:#07151e;font-weight:800;padding:12px 16px;width:100%;";
+  buy.addEventListener("click", function() { beginPurchase(product, buy); });
+  body.appendChild(buy);
 
   card.append(cover, body);
 
