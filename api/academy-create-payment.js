@@ -20,6 +20,34 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    const secretKey = process.env.FLW_SECRET_KEY;
+    const serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+
+    if (!secretKey) {
+      console.error("Academy checkout: FLW_SECRET_KEY is missing.");
+      return res.status(500).json({ error: "Payment service is not configured. Please contact PAXORA support." });
+    }
+
+    if (!serviceAccountJson) {
+      console.error("Academy checkout: FIREBASE_SERVICE_ACCOUNT_JSON is missing.");
+      return res.status(500).json({ error: "Enrollment service is temporarily unavailable." });
+    }
+
+    const configuredReturnUrl =
+      process.env.ACADEMY_RETURN_URL ||
+      process.env.PAXORA_SITE_URL ||
+      "https://www.paxora.icu";
+
+    const returnUrl = new URL(configuredReturnUrl);
+    if (returnUrl.protocol !== "https:") {
+      throw new Error("Academy payment return URL must use HTTPS.");
+    }
+    if (!process.env.ACADEMY_RETURN_URL) {
+      returnUrl.pathname = "/academy-payment.html";
+      returnUrl.search = "";
+      returnUrl.hash = "";
+    }
+
     const authHeader = req.headers.authorization || "";
 
     if (!authHeader.startsWith("Bearer ")) {
@@ -100,14 +128,14 @@ module.exports = async function handler(req, res) {
       {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${process.env.FLW_SECRET_KEY}`,
+          Authorization: `Bearer ${secretKey}`,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
           tx_ref: txRef,
           amount,
           currency: "NGN",
-          redirect_url: process.env.ACADEMY_RETURN_URL,
+          redirect_url: returnUrl.toString(),
           customer: {
             email,
             name: decoded.name || email
@@ -133,9 +161,21 @@ module.exports = async function handler(req, res) {
       !result.data ||
       !result.data.link
     ) {
+      console.error("Flutterwave checkout initialization failed:", {
+        httpStatus: flutterwaveResponse.status,
+        gatewayStatus: result?.status,
+        gatewayMessage: result?.message,
+        gatewayCode: result?.data?.code
+      });
+
       await db.collection("academyPayments").doc(txRef).update({
         status: "gateway_error",
-        gatewayResponse: result
+        gatewayResponse: {
+          status: result?.status || null,
+          message: result?.message || null,
+          code: result?.data?.code || null,
+          httpStatus: flutterwaveResponse.status
+        }
       });
 
       return res.status(502).json({
