@@ -2474,90 +2474,87 @@
           "title": "How the web works",
           "duration": "15 minutes",
           "practice": {
-            "title": "Guided practical: How the web works",
-            "overview": "This is the main learning activity for How the web works. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Project 1: Your first store homepage",
+            "overview": "Beginner level. You are creating a tiny online shop using HTML only. Do not worry about colours or advanced features yet. First learn how a browser reads your HTML and displays the page.",
+            "scenario": "A small business owner wants a simple homepage for an online store called My Little Store. Your first version only needs a store name, a welcome message and one product. You will improve this same project in every lesson.",
             "learningObjectives": [
-              "Explain the key ideas behind How the web works.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Understand that HTML gives a webpage its structure.",
+              "Create and save an HTML file.",
+              "Recognise the head and body of an HTML document.",
+              "Open your page in a browser and see your changes."
             ],
             "tools": [
-              "A text/code editor (VS Code or a browser-based editor)",
-              "A modern browser",
-              "A folder for your project files"
+              "A code editor such as VS Code, or an online HTML editor",
+              "A modern web browser",
+              "A folder named my-little-store"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "HTML means HyperText Markup Language. It describes the structure of a webpage.",
+              "An element usually has an opening tag, content and a closing tag, such as <p>Hello</p>.",
+              "The head contains page information; the body contains visible page content.",
+              "A browser reads the HTML file and displays the elements as a webpage."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “How the web works”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Create a folder called my-little-store. Inside it create a file named index.html.",
+              "Copy the starter code into index.html. Do not change anything yet.",
+              "Read the first line: <!DOCTYPE html>. It tells the browser to use modern HTML.",
+              "Find <head>. The title inside it appears in the browser tab. Change My Little Store to your own shop name.",
+              "Find <body>. The h1 is the main heading and the p element is a paragraph. Change the text to introduce your shop.",
+              "Add one product below the paragraph using an h2 for the product name and a p for its price. Example: <h2>Classic Backpack</h2><p>₦18,000</p>.",
+              "Save the file and open index.html in your browser. Change the product name and price, save, refresh the browser and observe the update."
             ],
-            "starterCode": "<!-- Your first web page -->\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>My First Website</title>\n</head>\n<body>\n  <h1>Hello, world!</h1>\n  <p>I am learning how websites work.</p>\n</body>\n</html>",
+            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>My Little Store</title>\n</head>\n<body>\n  <h1>My Little Store</h1>\n  <p>Welcome to my online shop.</p>\n</body>\n</html>",
             "codeLanguage": "html",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Paste this into a file named index.html.",
+              "Change the store name and welcome message.",
+              "Add one product heading and price inside the body.",
+              "Press Run code preview to see the result. This is your first store homepage."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Add a second product using another h2 and p. Keep the HTML neat and readable.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Your index.html file",
+              "A screenshot of the page in the browser",
+              "A short explanation of what head, body, h1 and p mean"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
+                "criterion": "Valid basic HTML document",
                 "points": 25
               },
               {
-                "criterion": "Completeness of practical output",
+                "criterion": "Correct store name and product content",
                 "points": 25
               },
               {
-                "criterion": "Quality, usability and clarity",
-                "points": 20
+                "criterion": "Page opens and displays correctly",
+                "points": 30
               },
               {
-                "criterion": "Testing, evidence and improvements",
+                "criterion": "Can explain the main HTML elements",
                 "points": 20
-              },
-              {
-                "criterion": "Explanation of decisions",
-                "points": 10
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
-            ]
+              "The page opens in a browser without an error.",
+              "The store name and at least one product are visible.",
+              "The student can identify the head and body."
+            ],
+            "quizAnswer": "HTML structures the page. The h1 displays the main store heading and paragraph elements display supporting text."
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of how the web works in this workflow?",
+                "question": "In your how the web works store-building task, what does the main code you added do?",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "HTML structures the page. The h1 displays the main store heading and paragraph elements display supporting text."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one error you encountered or could encounter, and explain how you would find and fix it.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
           }
@@ -2567,13 +2564,14 @@
           "title": "HTML document structure",
           "duration": "20 minutes",
           "practice": {
-            "title": "Guided practical: HTML document structure",
-            "overview": "This is the main learning activity for HTML document structure. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Project 2: Add a real store layout",
+            "overview": "You already have a basic store page. Now organise it into a recognisable homepage with a header, navigation, hero welcome area, featured product section and footer. HTML still controls the structure; styling comes later.",
+            "scenario": "Your store owner wants visitors to understand what the shop sells and find important sections quickly.",
             "learningObjectives": [
-              "Explain the key ideas behind HTML document structure.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Use header, nav, main, section, article and footer elements.",
+              "Create navigation links that jump to sections.",
+              "Group each product into a clear card structure.",
+              "Use headings in a logical order."
             ],
             "tools": [
               "A text/code editor (VS Code or a browser-based editor)",
@@ -2581,76 +2579,72 @@
               "A folder for your project files"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "Semantic HTML describes the purpose of a page region.",
+              "An id gives an element a unique name; a link such as href=\"#products\" jumps to that element.",
+              "An article can represent a self-contained product card.",
+              "Use one main h1 and organise subheadings beneath it."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “HTML document structure”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Keep your existing my-little-store/index.html file. Replace the simple body with the starter layout.",
+              "Read the header: it contains the shop name and navigation links.",
+              "Notice each nav link points to an id lower on the page. Click Products and About in the preview to test them.",
+              "Inside the products section, duplicate the article block to create three products. Give each one a name, short description and price.",
+              "Change the about paragraph to explain delivery, returns or what makes the shop useful.",
+              "Add your contact email in the footer.",
+              "Run the preview. Test every navigation link and check that each product is inside its own article."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>About My Business</title>\n</head>\n<body>\n  <header><h1>Bright Ideas Studio</h1></header>\n  <main>\n    <h2>Who We Are</h2>\n    <p>We help people bring useful ideas to life.</p>\n  </main>\n  <footer><p>© 2026 Bright Ideas Studio</p></footer>\n</body>\n</html>",
+            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>My Little Store</title>\n</head>\n<body>\n  <header>\n    <h1>My Little Store</h1>\n    <nav>\n      <a href=\"#products\">Products</a>\n      <a href=\"#about\">About</a>\n      <a href=\"#contact\">Contact</a>\n    </nav>\n  </header>\n  <main>\n    <section id=\"welcome\">\n      <h2>Find something you love</h2>\n      <p>Useful everyday products, selected with care.</p>\n    </section>\n    <section id=\"products\">\n      <h2>Featured products</h2>\n      <article>\n        <h3>Classic Backpack</h3>\n        <p>A simple bag for everyday use.</p>\n        <p>₦18,000</p>\n      </article>\n    </section>\n    <section id=\"about\">\n      <h2>About our store</h2>\n      <p>We make shopping simple and convenient.</p>\n    </section>\n  </main>\n  <footer id=\"contact\">\n    <p>Contact: hello@mylittlestore.example</p>\n  </footer>\n</body>\n</html>",
             "codeLanguage": "html",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Continue in the same index.html file.",
+              "Add two more article elements inside the products section.",
+              "Change the sample shop information to your own fictional or real store.",
+              "Click each navigation link in the preview to test it."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Add a fifth navigation link called Delivery and create a matching section with delivery information.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Updated index.html",
+              "Screenshot showing the header, product section and footer",
+              "A list of the navigation links you tested"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
+                "criterion": "Correct semantic page structure",
+                "points": 30
+              },
+              {
+                "criterion": "At least three complete product articles",
                 "points": 25
               },
               {
-                "criterion": "Completeness of practical output",
+                "criterion": "Working section navigation",
                 "points": 25
               },
               {
-                "criterion": "Quality, usability and clarity",
+                "criterion": "Readable and organised code",
                 "points": 20
-              },
-              {
-                "criterion": "Testing, evidence and improvements",
-                "points": 20
-              },
-              {
-                "criterion": "Explanation of decisions",
-                "points": 10
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
-            ]
+              "The homepage contains header, navigation, main and footer.",
+              "At least three products appear in separate article elements.",
+              "All navigation links jump to the correct section."
+            ],
+            "quizAnswer": "Semantic elements group content by purpose. The navigation href fragment points to the matching section id."
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of html document structure in this workflow?",
+                "question": "In your html document structure store-building task, what does the main code you added do?",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "Semantic elements group content by purpose. The navigation href fragment points to the matching section id."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one error you encountered or could encounter, and explain how you would find and fix it.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
           }
@@ -2660,13 +2654,14 @@
           "title": "Semantic page sections",
           "duration": "25 minutes",
           "practice": {
-            "title": "Guided practical: Semantic page sections",
-            "overview": "This is the main learning activity for Semantic page sections. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Project 3: Build a product catalogue with images and links",
+            "overview": "Your store now has sections. Next make the catalogue useful: add product images, accessible image descriptions, product details, category groupings and clear calls to action.",
+            "scenario": "Customers need to scan products, understand what each item is and know what action to take next.",
             "learningObjectives": [
-              "Explain the key ideas behind Semantic page sections.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Add images with meaningful alt text.",
+              "Use lists for product features.",
+              "Create clear product links and buttons.",
+              "Understand accessible labels and useful link text."
             ],
             "tools": [
               "A text/code editor (VS Code or a browser-based editor)",
@@ -2674,76 +2669,72 @@
               "A folder for your project files"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "The img element displays an image; alt text describes its meaning when the image cannot be seen.",
+              "A button is for an action; an anchor link takes a visitor to another location.",
+              "Lists make product features easy to scan.",
+              "Accessible content should make sense to people using assistive technology."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “Semantic page sections”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Start with the product catalogue code in the editor.",
+              "For each product, replace the sample image URL with a valid image URL you have permission to use. If you do not have an image, keep the placeholder and write useful alt text.",
+              "Add three feature points to each product using ul and li.",
+              "Add a View details link for each product. For now, link it to #contact or a product section further down the page.",
+              "Add a category section such as Bags, Clothing or Accessories.",
+              "Check that every image has alt text that describes the product, not a file name.",
+              "Run the preview and inspect the page. Test the links and correct any missing closing tags."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>Community Hub</title></head>\n<body>\n  <header><h1>Community Hub</h1><nav><a href=\"#about\">About</a> <a href=\"#events\">Events</a></nav></header>\n  <main>\n    <section id=\"about\"><h2>About us</h2><p>We connect local people.</p></section>\n    <section id=\"events\"><h2>Upcoming events</h2><article><h3>Open day</h3><p>Join us this Saturday.</p></article></section>\n  </main>\n  <footer><p>Contact: hello@example.com</p></footer>\n</body></html>",
+            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>My Little Store Catalogue</title></head>\n<body>\n<header><h1>My Little Store</h1><nav><a href=\"#catalogue\">Shop</a> <a href=\"#contact\">Contact</a></nav></header>\n<main>\n<section id=\"catalogue\">\n<h2>Shop our collection</h2>\n<article>\n  <img src=\"https://placehold.co/320x220?text=Backpack\" alt=\"Front view of a classic everyday backpack\" width=\"320\">\n  <h3>Classic Backpack</h3><p>₦18,000</p>\n  <ul><li>Everyday size</li><li>Strong fabric</li><li>Multiple compartments</li></ul>\n  <a href=\"#contact\">Ask about this product</a>\n</article>\n<article>\n  <img src=\"https://placehold.co/320x220?text=Watch\" alt=\"Simple wristwatch with a clean dial\" width=\"320\">\n  <h3>Everyday Watch</h3><p>₦25,000</p>\n  <ul><li>Simple design</li><li>Comfortable strap</li><li>Gift-ready</li></ul>\n  <a href=\"#contact\">Ask about this product</a>\n</article>\n</section>\n</main>\n<footer id=\"contact\"><h2>Need help?</h2><p>Email hello@mylittlestore.example</p></footer>\n</body></html>",
             "codeLanguage": "html",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Add a third product by copying an article element.",
+              "Use your own product names, prices, descriptions and image alt text.",
+              "Keep product images at a sensible width so the page is easy to read.",
+              "Run the preview and test every product link."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Create a category list and add links that jump to the relevant catalogue group.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Updated HTML catalogue",
+              "At least three products with image alt text and feature lists",
+              "Screenshot of the catalogue"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
+                "criterion": "Product information is complete",
                 "points": 25
               },
               {
-                "criterion": "Completeness of practical output",
+                "criterion": "Images have meaningful alt text",
                 "points": 25
               },
               {
-                "criterion": "Quality, usability and clarity",
-                "points": 20
+                "criterion": "Lists and links work correctly",
+                "points": 25
               },
               {
-                "criterion": "Testing, evidence and improvements",
-                "points": 20
-              },
-              {
-                "criterion": "Explanation of decisions",
-                "points": 10
+                "criterion": "HTML remains organised",
+                "points": 25
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
-            ]
+              "Three or more products are shown.",
+              "Every image has meaningful alt text.",
+              "Product links have clear labels."
+            ],
+            "quizAnswer": "Alt text communicates the useful meaning of an image; links navigate, while buttons perform actions."
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of semantic page sections in this workflow?",
+                "question": "In your semantic page sections store-building task, what does the main code you added do?",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "Alt text communicates the useful meaning of an image; links navigate, while buttons perform actions."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one error you encountered or could encounter, and explain how you would find and fix it.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
           }
@@ -2753,13 +2744,14 @@
           "title": "CSS styling foundations",
           "duration": "30 minutes",
           "practice": {
-            "title": "Guided practical: CSS styling foundations",
-            "overview": "This is the main learning activity for CSS styling foundations. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Project 4: Give your store a professional design",
+            "overview": "Your catalogue works, but it looks like a plain document. Add CSS to create a store identity: colours, spacing, product cards, buttons and a clean page width.",
+            "scenario": "The store owner wants the homepage to feel trustworthy and polished while remaining easy to read.",
             "learningObjectives": [
-              "Explain the key ideas behind CSS styling foundations.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Understand CSS selectors and declarations.",
+              "Connect CSS to HTML elements and classes.",
+              "Control colours, typography, spacing and borders.",
+              "Create reusable product-card styles."
             ],
             "tools": [
               "A text/code editor (VS Code or a browser-based editor)",
@@ -2767,76 +2759,72 @@
               "A folder for your project files"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "A CSS rule has a selector and declarations inside braces.",
+              "A class selector starts with a dot, for example .product-card.",
+              "The box model includes content, padding, border and margin.",
+              "Consistent spacing and contrast improve readability."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “CSS styling foundations”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Keep the store HTML from the previous practical. Add the style element inside head.",
+              "Read the body rule. It sets the page font, background and text colour.",
+              "Find .site-header and .product-card. These class selectors style matching HTML elements.",
+              "Add class=\"site-header\" to your header and class=\"product-card\" to each product article.",
+              "Change the CSS colour values to create your own small brand palette. Keep text contrast strong.",
+              "Adjust padding, border-radius and max-width. Refresh the preview after each change so you learn what each property does.",
+              "Style links as buttons and check that the text remains readable."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>Styled Profile</title>\n<style>\n  body { font-family: Arial, sans-serif; margin: 0; padding: 32px; background: #f1f5f9; color: #172033; }\n  .card { max-width: 560px; margin: auto; padding: 28px; background: white; border-radius: 16px; }\n  h1 { color: #0f766e; }\n  .button { display: inline-block; padding: 12px 18px; background: #0f766e; color: white; text-decoration: none; border-radius: 8px; }\n</style></head><body><main class=\"card\"><h1>My Profile</h1><p>I am learning to style websites with CSS.</p><a class=\"button\" href=\"#contact\">Contact me</a></main></body></html>",
+            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>My Little Store</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fa; color: #172033; }\n  .site-header { padding: 22px; background: #102a43; color: white; }\n  .site-header a { color: white; margin-right: 14px; }\n  main { max-width: 1000px; margin: 30px auto; padding: 0 18px; }\n  .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }\n  .product-card { background: white; padding: 18px; border-radius: 14px; border: 1px solid #dbe3ec; }\n  .product-card img { max-width: 100%; height: auto; border-radius: 8px; }\n  .button { display: inline-block; padding: 10px 16px; background: #087e75; color: white; text-decoration: none; border-radius: 8px; }\n</style>\n</head>\n<body>\n<header class=\"site-header\"><h1>My Little Store</h1><nav><a href=\"#products\">Shop</a><a href=\"#contact\">Contact</a></nav></header>\n<main>\n<h2>Featured products</h2>\n<div class=\"product-grid\" id=\"products\">\n<article class=\"product-card\"><img src=\"https://placehold.co/400x260?text=Backpack\" alt=\"Classic backpack\"><h3>Classic Backpack</h3><p>₦18,000</p><a class=\"button\" href=\"#contact\">Enquire now</a></article>\n<article class=\"product-card\"><img src=\"https://placehold.co/400x260?text=Watch\" alt=\"Everyday wristwatch\"><h3>Everyday Watch</h3><p>₦25,000</p><a class=\"button\" href=\"#contact\">Enquire now</a></article>\n</div>\n</main>\n<footer id=\"contact\" style=\"padding:24px;text-align:center\">Contact hello@mylittlestore.example</footer>\n</body></html>",
             "codeLanguage": "html",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Add the CSS inside the style element in head.",
+              "Make sure each product article has class=\"product-card\".",
+              "Change the colours to your store's brand colours.",
+              "Run the preview and experiment with padding, background and border-radius."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Add a hover style to the product buttons and a subtle shadow to each card. Make sure keyboard focus is also visible.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Updated HTML with embedded CSS",
+              "A screenshot of the styled homepage",
+              "The three brand colours you selected and why"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
+                "criterion": "CSS selectors target the correct elements",
                 "points": 25
               },
               {
-                "criterion": "Completeness of practical output",
+                "criterion": "Consistent and readable visual design",
+                "points": 30
+              },
+              {
+                "criterion": "Product cards and buttons are styled",
                 "points": 25
               },
               {
-                "criterion": "Quality, usability and clarity",
+                "criterion": "Contrast and spacing are usable",
                 "points": 20
-              },
-              {
-                "criterion": "Testing, evidence and improvements",
-                "points": 20
-              },
-              {
-                "criterion": "Explanation of decisions",
-                "points": 10
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
-            ]
+              "The page has a consistent visual style.",
+              "Product cards are visually distinct.",
+              "Text and buttons are easy to read."
+            ],
+            "quizAnswer": "A CSS selector targets an element or class; declarations change its visual properties such as colour, spacing and borders."
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of css styling foundations in this workflow?",
+                "question": "In your css styling foundations store-building task, what does the main code you added do?",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "A CSS selector targets an element or class; declarations change its visual properties such as colour, spacing and borders."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one error you encountered or could encounter, and explain how you would find and fix it.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
           }
@@ -2846,13 +2834,14 @@
           "title": "Responsive layouts",
           "duration": "20 minutes",
           "practice": {
-            "title": "Guided practical: Responsive layouts",
-            "overview": "This is the main learning activity for Responsive layouts. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Project 5: Make the store work on phones",
+            "overview": "Many shoppers will visit on a phone. Make your existing store adapt to narrow screens and wider displays without horizontal scrolling or tiny text.",
+            "scenario": "A customer opens the store on a small phone. The navigation, product cards and images must fit comfortably.",
             "learningObjectives": [
-              "Explain the key ideas behind Responsive layouts.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Understand the viewport and mobile-first design.",
+              "Use CSS media queries.",
+              "Create flexible product grids.",
+              "Test at different screen widths."
             ],
             "tools": [
               "A text/code editor (VS Code or a browser-based editor)",
@@ -2860,76 +2849,73 @@
               "A folder for your project files"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "The viewport meta tag tells mobile browsers how to size the page.",
+              "A media query applies CSS only when a screen condition is true.",
+              "CSS Grid can change the number of columns based on available width.",
+              "Responsive images should not overflow their container."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “Responsive layouts”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Start from your styled store homepage. Confirm the viewport meta tag is present.",
+              "Change the product grid to grid-template-columns: 1fr so the default is one column.",
+              "Add a media query for screens wider than 700px and use two columns.",
+              "Add another media query for screens wider than 1000px if you want three columns.",
+              "Make images max-width: 100% and height: auto.",
+              "Use the preview width or browser device toolbar to test a phone-sized view and a desktop view.",
+              "Fix any horizontal scrolling, squeezed navigation or overlapping text."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>Responsive Cards</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; padding: 24px; font-family: Arial, sans-serif; }\n  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }\n  .card { padding: 24px; background: #e0f2fe; border-radius: 12px; }\n  @media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }\n</style></head><body><h1>Our Services</h1><div class=\"cards\"><article class=\"card\">Web Design</article><article class=\"card\">Branding</article><article class=\"card\">Marketing</article></div></body></html>",
+            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>Responsive Store</title>\n<style>\n*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#172033}\nheader{padding:20px;background:#102a43;color:white}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{color:white}\nmain{max-width:1100px;margin:auto;padding:22px}\n.products{display:grid;grid-template-columns:1fr;gap:16px}\n.card{border:1px solid #d7dee8;border-radius:12px;padding:16px}\n.card img{display:block;width:100%;height:auto;border-radius:8px}\n@media (min-width:700px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media (min-width:1000px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}\n</style></head>\n<body><header><h1>My Little Store</h1><nav><a href=\"#products\">Shop</a><a href=\"#about\">About</a><a href=\"#contact\">Contact</a></nav></header>\n<main><h2>Shop our collection</h2><section class=\"products\" id=\"products\">\n<article class=\"card\"><img src=\"https://placehold.co/400x260?text=Bag\" alt=\"Everyday backpack\"><h3>Everyday Backpack</h3><p>₦18,000</p></article>\n<article class=\"card\"><img src=\"https://placehold.co/400x260?text=Watch\" alt=\"Classic wristwatch\"><h3>Classic Watch</h3><p>₦25,000</p></article>\n<article class=\"card\"><img src=\"https://placehold.co/400x260?text=Shoes\" alt=\"Casual shoes\"><h3>Casual Shoes</h3><p>₦32,000</p></article>\n</section><section id=\"about\"><h2>About us</h2><p>Shopping made simple.</p></section></main><footer id=\"contact\" style=\"padding:24px\">Contact our store</footer></body></html>",
             "codeLanguage": "html",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Run the starter code at its default preview width.",
+              "Change the preview width or use your browser's mobile device view.",
+              "Add a fourth product card and test it at phone and desktop sizes.",
+              "Change the media query breakpoints and observe how the grid changes."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Create a compact mobile navigation layout and ensure all links remain easy to tap.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Responsive store source code",
+              "Phone-width screenshot",
+              "Desktop-width screenshot",
+              "A note describing one responsive issue you fixed"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
+                "criterion": "Mobile layout is clear and usable",
+                "points": 30
+              },
+              {
+                "criterion": "Grid adapts at appropriate widths",
                 "points": 25
               },
               {
-                "criterion": "Completeness of practical output",
+                "criterion": "Images and text do not overflow",
                 "points": 25
               },
               {
-                "criterion": "Quality, usability and clarity",
+                "criterion": "Evidence of phone and desktop testing",
                 "points": 20
-              },
-              {
-                "criterion": "Testing, evidence and improvements",
-                "points": 20
-              },
-              {
-                "criterion": "Explanation of decisions",
-                "points": 10
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
-            ]
+              "The store works at phone and desktop widths.",
+              "No horizontal page overflow occurs.",
+              "Products remain readable and easy to scan."
+            ],
+            "quizAnswer": "A media query applies styles at selected viewport widths, allowing the product grid to change columns on different devices."
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of responsive layouts in this workflow?",
+                "question": "In your responsive layouts store-building task, what does the main code you added do?",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "A media query applies styles at selected viewport widths, allowing the product grid to change columns on different devices."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one error you encountered or could encounter, and explain how you would find and fix it.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
           }
@@ -2939,13 +2925,14 @@
           "title": "Publish and test a website",
           "duration": "35 minutes",
           "practice": {
-            "title": "Guided practical: Publish and test a website",
-            "overview": "This is the main learning activity for Publish and test a website. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Project 6: Finish and publish your first store homepage",
+            "overview": "Bring your HTML and CSS together, perform a launch review and publish the first version of your store. This is your beginner capstone: a complete static store homepage, not yet a real payment-enabled shop.",
+            "scenario": "The store owner is ready to show the homepage to customers. Before launch, you must check content, links, layout, accessibility and mobile display.",
             "learningObjectives": [
-              "Explain the key ideas behind Publish and test a website.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Organise a small website project folder.",
+              "Test links, images and responsive behaviour.",
+              "Understand the difference between a static homepage and a live e-commerce system.",
+              "Publish a static site and verify the public link."
             ],
             "tools": [
               "A text/code editor (VS Code or a browser-based editor)",
@@ -2953,76 +2940,74 @@
               "A folder for your project files"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "A static site can display products but does not process orders or payments by itself.",
+              "A deployment host serves your website files to visitors.",
+              "Test the public deployment, not only the local preview.",
+              "Never collect card details using a homemade HTML form."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “Publish and test a website”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Organise your project folder. Keep index.html at the top level and place images in an assets folder if you use local images.",
+              "Review the homepage title, headings, product names, prices, contact details and delivery information.",
+              "Click every navigation and product link. Replace any placeholder links with working destinations.",
+              "Check image loading, alt text, mobile layout, spelling and colour contrast.",
+              "Publish the folder using a static hosting service such as GitHub Pages or Vercel. Follow the host's current publishing instructions.",
+              "Open the public URL on your phone and another browser. Check that the page and images load correctly.",
+              "Write down what the site can do today and what would require a backend, database, cart and payment provider in the next course."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>Launch Checklist</title><style>body{font-family:Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 18px;line-height:1.6}li{margin:10px 0}</style></head><body><h1>Website Launch Checklist</h1><ul><li>Check every page and link</li><li>Test on a phone and desktop</li><li>Check spelling and images</li><li>Confirm contact details</li></ul></body></html>",
+            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>My Little Store | Home</title>\n<style>\n*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#172033;background:#f6f8fb}\nheader{background:#102a43;color:white;padding:22px}header a{color:white;margin-right:14px}\nmain{max-width:1100px;margin:auto;padding:24px}.hero{background:#dff5f0;padding:30px;border-radius:16px;margin-bottom:24px}\n.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}\n.card{background:white;border:1px solid #dce3eb;border-radius:14px;padding:16px}\n.card img{width:100%;height:auto;border-radius:9px}.button{display:inline-block;background:#087e75;color:white;text-decoration:none;padding:11px 16px;border-radius:8px}\nfooter{margin-top:30px;background:#102a43;color:white;padding:24px}\n</style></head>\n<body>\n<header><h1>My Little Store</h1><nav><a href=\"#products\">Shop</a><a href=\"#about\">About</a><a href=\"#contact\">Contact</a></nav></header>\n<main>\n<section class=\"hero\"><h2>Welcome to our store</h2><p>Discover useful products selected for everyday life.</p><a class=\"button\" href=\"#products\">Explore products</a></section>\n<section id=\"products\"><h2>Featured products</h2><div class=\"products\">\n<article class=\"card\"><img src=\"https://placehold.co/420x260?text=Backpack\" alt=\"Everyday backpack\"><h3>Everyday Backpack</h3><p>₦18,000</p><a class=\"button\" href=\"#contact\">Enquire</a></article>\n<article class=\"card\"><img src=\"https://placehold.co/420x260?text=Watch\" alt=\"Classic wristwatch\"><h3>Classic Watch</h3><p>₦25,000</p><a class=\"button\" href=\"#contact\">Enquire</a></article>\n<article class=\"card\"><img src=\"https://placehold.co/420x260?text=Shoes\" alt=\"Casual shoes\"><h3>Casual Shoes</h3><p>₦32,000</p><a class=\"button\" href=\"#contact\">Enquire</a></article>\n</div></section>\n<section id=\"about\"><h2>About our store</h2><p>Tell visitors what makes your shop useful and trustworthy.</p></section>\n</main>\n<footer id=\"contact\"><h2>Contact</h2><p>hello@mylittlestore.example</p></footer>\n</body></html>",
             "codeLanguage": "html",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Use this as your final beginner homepage or replace it with your improved work from previous lessons.",
+              "Replace sample products and contact information.",
+              "Test every link and image before publishing.",
+              "After publishing, paste your public website URL into your submission."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Create a simple FAQ section and a clear delivery/returns explanation. Keep the page static; checkout functionality comes later.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Complete website project folder",
+              "Public website URL",
+              "Phone and desktop screenshots",
+              "Completed launch checklist and list of future features"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
+                "criterion": "Complete and accurate store homepage",
                 "points": 25
               },
               {
-                "criterion": "Completeness of practical output",
+                "criterion": "Links, images and responsive layout tested",
                 "points": 25
               },
               {
-                "criterion": "Quality, usability and clarity",
-                "points": 20
+                "criterion": "Published public website works",
+                "points": 25
               },
               {
-                "criterion": "Testing, evidence and improvements",
-                "points": 20
-              },
-              {
-                "criterion": "Explanation of decisions",
-                "points": 10
+                "criterion": "Launch checklist and limitations explained",
+                "points": 25
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
-            ]
+              "The public URL loads successfully.",
+              "The page works on a phone and desktop.",
+              "All key store information is present.",
+              "The student understands this is a static first version, not a live checkout system."
+            ],
+            "quizAnswer": "A static site displays content. Real checkout needs secure server-side order handling and a trusted payment provider; never collect card data directly in a homemade page."
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of publish and test a website in this workflow?",
+                "question": "In your publish and test a website store-building task, what does the main code you added do?",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "A static site displays content. Real checkout needs secure server-side order handling and a trusted payment provider; never collect card data directly in a homemade page."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one error you encountered or could encounter, and explain how you would find and fix it.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
           }
@@ -4358,13 +4343,14 @@
           "title": "JavaScript essentials",
           "duration": "15 minutes",
           "practice": {
-            "title": "Guided practical: JavaScript essentials",
-            "overview": "This is the main learning activity for JavaScript essentials. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Project 7: Make your store interactive",
+            "overview": "You can now build a static store homepage. In this course you will add behaviour with JavaScript. Start by making product buttons respond to clicks and display a cart count.",
+            "scenario": "A shopper clicks Add to cart and expects the page to respond immediately.",
             "learningObjectives": [
-              "Explain the key ideas behind JavaScript essentials.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Understand what JavaScript does in a webpage.",
+              "Connect a script to HTML elements.",
+              "Respond to a button click.",
+              "Update page content from JavaScript."
             ],
             "tools": [
               "A text/code editor (VS Code or a browser-based editor)",
@@ -4372,76 +4358,72 @@
               "A folder for your project files"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "HTML provides structure, CSS styles it and JavaScript adds behaviour.",
+              "An event listener waits for an action such as click.",
+              "document.querySelector selects an element from the page.",
+              "textContent changes the text displayed inside an element."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “JavaScript essentials”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Create a copy of your completed beginner store project. Keep the original safe.",
+              "Add a cart count near the top of your store page.",
+              "Add a button below each product with the label Add to cart.",
+              "Place a script element just before the closing body tag.",
+              "Select the buttons with querySelectorAll and attach a click event listener to each one.",
+              "When a button is clicked, increase a cart counter and update the cart count text on the page.",
+              "Run the preview, click each product button and confirm the count changes."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>About My Business</title>\n</head>\n<body>\n  <header><h1>Bright Ideas Studio</h1></header>\n  <main>\n    <h2>Who We Are</h2>\n    <p>We help people bring useful ideas to life.</p>\n  </main>\n  <footer><p>© 2026 Bright Ideas Studio</p></footer>\n</body>\n</html>",
+            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>Store Cart Practice</title>\n<style>body{font-family:Arial,sans-serif;max-width:800px;margin:30px auto;padding:16px;color:#172033}.item{padding:16px;border:1px solid #ddd;border-radius:10px;margin:12px 0}button{padding:9px 14px;background:#087e75;color:white;border:0;border-radius:7px;cursor:pointer}</style></head>\n<body><h1>My Little Store</h1><p>JavaScript makes this page interactive.</p>\n<div class=\"item\"><h2>Classic Backpack</h2><p>₦18000</p><button data-name=\"Classic Backpack\" data-price=\"18000\">Add to cart</button></div>\n<div class=\"item\"><h2>Everyday Watch</h2><p>₦25000</p><button data-name=\"Everyday Watch\" data-price=\"25000\">Add to cart</button></div>\n<h2>Your cart: <span id=\"count\">0</span> items</h2><ul id=\"cart\"></ul><p>Total: ₦<span id=\"total\">0</span></p>\n<script>\nconst cart = [];\ndocument.querySelectorAll(\"button[data-name]\").forEach(button => {\n  button.addEventListener(\"click\", () => {\n    const product = { name: button.dataset.name, price: Number(button.dataset.price) };\n    cart.push(product);\n    renderCart();\n  });\n});\nfunction renderCart() {\n  document.querySelector(\"#count\").textContent = cart.length;\n  document.querySelector(\"#cart\").innerHTML = cart.map(item => \"<li>\" + item.name + \" — ₦\" + item.price.toLocaleString() + \"</li>\").join(\"\");\n  const total = cart.reduce((sum, item) => sum + item.price, 0);\n  document.querySelector(\"#total\").textContent = total.toLocaleString();\n}\n</script></body></html>",
             "codeLanguage": "html",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Paste the complete page into the editor.",
+              "Find the button elements and inspect their data-name and data-price attributes.",
+              "Find addEventListener. It runs the function when a shopper clicks a button.",
+              "Click both Add to cart buttons in the preview and watch the cart count."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Add a button that empties the cart and resets the count to zero.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Working HTML/JavaScript store demo",
+              "Screenshot showing the cart count after adding products",
+              "Explanation of what an event listener does"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
+                "criterion": "JavaScript is connected correctly",
                 "points": 25
               },
               {
-                "criterion": "Completeness of practical output",
+                "criterion": "Buttons respond to clicks",
+                "points": 30
+              },
+              {
+                "criterion": "Page updates without a reload",
                 "points": 25
               },
               {
-                "criterion": "Quality, usability and clarity",
+                "criterion": "Code and behaviour explained",
                 "points": 20
-              },
-              {
-                "criterion": "Testing, evidence and improvements",
-                "points": 20
-              },
-              {
-                "criterion": "Explanation of decisions",
-                "points": 10
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
-            ]
+              "Each product button responds to a click.",
+              "The cart count updates correctly.",
+              "The student can explain the event listener."
+            ],
+            "quizAnswer": "JavaScript adds behaviour. The click event listener runs code when the shopper presses an Add to cart button."
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of javascript essentials in this workflow?",
+                "question": "In your javascript essentials store-building task, what does the main code you added do?",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "JavaScript adds behaviour. The click event listener runs code when the shopper presses an Add to cart button."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one error you encountered or could encounter, and explain how you would find and fix it.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
           }
@@ -4451,13 +4433,14 @@
           "title": "Variables and data types",
           "duration": "20 minutes",
           "practice": {
-            "title": "Guided practical: Variables and data types",
-            "overview": "This is the main learning activity for Variables and data types. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Project 8: Store product data with JavaScript",
+            "overview": "Stop repeating product information in many places. Learn variables, strings, numbers, arrays and objects by storing the store catalogue as JavaScript data.",
+            "scenario": "The shop now has many products. You need a reliable way to represent names, prices, descriptions and stock.",
             "learningObjectives": [
-              "Explain the key ideas behind Variables and data types.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Create const and let variables.",
+              "Understand strings, numbers, arrays and objects.",
+              "Represent a product as an object.",
+              "Use an array to hold multiple products."
             ],
             "tools": [
               "A text/code editor (VS Code or a browser-based editor)",
@@ -4465,76 +4448,72 @@
               "A folder for your project files"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "A variable gives a value a readable name.",
+              "Strings store text; numbers store numeric values.",
+              "An object groups related properties for one product.",
+              "An array stores a list of products."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “Variables and data types”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Open the starter code and find the products array.",
+              "Read each object. It contains name, price and stock properties.",
+              "Add a third product object. Use a quoted string for its name and a number for price and stock.",
+              "Use console.log(products) to inspect the data in the browser console.",
+              "Change one product's price and observe the updated output.",
+              "Try changing stock to zero and explain what that should mean for the store.",
+              "Keep property names consistent and avoid putting currency symbols inside the numeric price."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>About My Business</title>\n</head>\n<body>\n  <header><h1>Bright Ideas Studio</h1></header>\n  <main>\n    <h2>Who We Are</h2>\n    <p>We help people bring useful ideas to life.</p>\n  </main>\n  <footer><p>© 2026 Bright Ideas Studio</p></footer>\n</body>\n</html>",
+            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>Product Data</title></head>\n<body><h1>Store catalogue data</h1><ul id=\"products\"></ul><script>\nconst products = [\n  { id: 1, name: \"Classic Backpack\", price: 18000, stock: 8 },\n  { id: 2, name: \"Everyday Watch\", price: 25000, stock: 4 }\n];\nconst list = document.querySelector(\"#products\");\nproducts.forEach(product => {\n  const item = document.createElement(\"li\");\n  item.textContent = product.name + \" — ₦\" + product.price.toLocaleString() + \" — Stock: \" + product.stock;\n  list.appendChild(item);\n});\nconsole.log(products);\n</script></body></html>",
             "codeLanguage": "html",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Add a new product object to the products array.",
+              "Give it a unique id, name, numeric price and stock count.",
+              "Run the preview and confirm the new product appears.",
+              "Open the browser console if available and inspect the array."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Add an inStock property and show the words In stock or Sold out based on its value.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Updated product data code",
+              "At least three product objects",
+              "Explanation of array, object and number"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
-                "points": 25
+                "criterion": "Correct product objects and data types",
+                "points": 30
               },
               {
-                "criterion": "Completeness of practical output",
-                "points": 25
-              },
-              {
-                "criterion": "Quality, usability and clarity",
+                "criterion": "Three or more products",
                 "points": 20
               },
               {
-                "criterion": "Testing, evidence and improvements",
-                "points": 20
+                "criterion": "Data renders in the page",
+                "points": 30
               },
               {
-                "criterion": "Explanation of decisions",
-                "points": 10
+                "criterion": "Explanation is accurate",
+                "points": 20
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
-            ]
+              "At least three products are represented as objects.",
+              "Prices and stock are numeric.",
+              "The products render in the page."
+            ],
+            "quizAnswer": "An object describes one product with named properties; an array stores multiple product objects."
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of variables and data types in this workflow?",
+                "question": "In your variables and data types store-building task, what does the main code you added do?",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "An object describes one product with named properties; an array stores multiple product objects."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one error you encountered or could encounter, and explain how you would find and fix it.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
           }
@@ -4544,13 +4523,14 @@
           "title": "DOM selection and events",
           "duration": "25 minutes",
           "practice": {
-            "title": "Guided practical: DOM selection and events",
-            "overview": "This is the main learning activity for DOM selection and events. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Project 9: Build a working add-to-cart interaction",
+            "overview": "Connect the product data to the webpage. Students will select elements, listen for clicks, add items to a cart and update the cart summary.",
+            "scenario": "A shopper wants to add products, see their cart and remove an item before checkout.",
             "learningObjectives": [
-              "Explain the key ideas behind DOM selection and events.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Select page elements with the DOM.",
+              "Create product cards from JavaScript data.",
+              "Handle click events.",
+              "Update a cart list and total."
             ],
             "tools": [
               "A text/code editor (VS Code or a browser-based editor)",
@@ -4558,76 +4538,76 @@
               "A folder for your project files"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "The DOM is the browser's object representation of the page.",
+              "createElement creates new page elements.",
+              "addEventListener handles user interaction.",
+              "Use textContent for plain text; avoid inserting untrusted content as HTML."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “DOM selection and events”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Read the products array and the renderProducts function.",
+              "Run the code and inspect the product cards generated from the array.",
+              "Click Add to cart on a product and observe the cart list and total.",
+              "Find the addToCart function. It stores the selected product in the cart array.",
+              "Find renderCart. It redraws the cart and calculates the total.",
+              "Add a Remove button for each cart item using a stable product id.",
+              "Test adding two different products, adding the same product twice and removing one item."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>About My Business</title>\n</head>\n<body>\n  <header><h1>Bright Ideas Studio</h1></header>\n  <main>\n    <h2>Who We Are</h2>\n    <p>We help people bring useful ideas to life.</p>\n  </main>\n  <footer><p>© 2026 Bright Ideas Studio</p></footer>\n</body>\n</html>",
+            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>Store Cart</title><style>body{font-family:Arial;max-width:900px;margin:30px auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.card{border:1px solid #ddd;padding:14px;border-radius:10px}button{padding:8px 12px;cursor:pointer}</style></head>\n<body><h1>My Store</h1><h2>Products</h2><div id=\"products\" class=\"grid\"></div><h2>Cart (<span id=\"count\">0</span>)</h2><ul id=\"cart\"></ul><strong>Total: ₦<span id=\"total\">0</span></strong>\n<script>\nconst products=[{id:1,name:\"Backpack\",price:18000},{id:2,name:\"Watch\",price:25000},{id:3,name:\"Shoes\",price:32000}];\nconst cart=[];\nconst productArea=document.querySelector(\"#products\");\nfunction renderProducts(){\n  products.forEach(product=>{\n    const card=document.createElement(\"article\");card.className=\"card\";\n    const title=document.createElement(\"h3\");title.textContent=product.name;\n    const price=document.createElement(\"p\");price.textContent=\"₦\"+product.price.toLocaleString();\n    const button=document.createElement(\"button\");button.textContent=\"Add to cart\";\n    button.addEventListener(\"click\",()=>addToCart(product.id));\n    card.append(title,price,button);productArea.appendChild(card);\n  });\n}\nfunction addToCart(id){const product=products.find(p=>p.id===id);if(product){cart.push(product);renderCart();}}\nfunction renderCart(){\n  const list=document.querySelector(\"#cart\");list.replaceChildren();\n  cart.forEach((item,index)=>{const row=document.createElement(\"li\");row.textContent=item.name+\" — ₦\"+item.price.toLocaleString()+\" \";\n    const remove=document.createElement(\"button\");remove.textContent=\"Remove\";remove.addEventListener(\"click\",()=>{cart.splice(index,1);renderCart();});row.appendChild(remove);list.appendChild(row);});\n  document.querySelector(\"#count\").textContent=cart.length;\n  document.querySelector(\"#total\").textContent=cart.reduce((sum,item)=>sum+item.price,0).toLocaleString();\n}\nrenderProducts();\n</script></body></html>",
             "codeLanguage": "html",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Run the page and add products to the cart.",
+              "Remove one item and observe how the total changes.",
+              "Study how find() gets a product by id and how reduce() adds prices.",
+              "Add a fourth product to the products array."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Prevent adding an out-of-stock item and show a clear message to the shopper.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Working product list and cart",
+              "Screenshot of cart with two items",
+              "Short explanation of addToCart and renderCart"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
-                "points": 25
-              },
-              {
-                "criterion": "Completeness of practical output",
-                "points": 25
-              },
-              {
-                "criterion": "Quality, usability and clarity",
+                "criterion": "Products render from data",
                 "points": 20
               },
               {
-                "criterion": "Testing, evidence and improvements",
+                "criterion": "Add-to-cart works",
+                "points": 25
+              },
+              {
+                "criterion": "Cart count and total are correct",
+                "points": 25
+              },
+              {
+                "criterion": "Remove interaction works",
                 "points": 20
               },
               {
-                "criterion": "Explanation of decisions",
+                "criterion": "Code is explained",
                 "points": 10
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
-            ]
+              "Products are rendered from the array.",
+              "Add and remove actions work.",
+              "Cart count and total update accurately."
+            ],
+            "quizAnswer": "The DOM lets JavaScript select and update page elements; event listeners respond to shopper actions."
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of dom selection and events in this workflow?",
+                "question": "In your dom selection and events store-building task, what does the main code you added do?",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "The DOM lets JavaScript select and update page elements; event listeners respond to shopper actions."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one error you encountered or could encounter, and explain how you would find and fix it.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
           }
@@ -4637,13 +4617,14 @@
           "title": "Forms and validation",
           "duration": "30 minutes",
           "practice": {
-            "title": "Guided practical: Forms and validation",
-            "overview": "This is the main learning activity for Forms and validation. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Project 10: Build a safe customer details form",
+            "overview": "Create a checkout-information form for a demonstration store. Learn labels, required fields, input types and browser-side validation. This exercise does not collect or transmit real payment details.",
+            "scenario": "Before placing a sample order, a customer enters their name, email and delivery address. The page should catch missing or invalid information.",
             "learningObjectives": [
-              "Explain the key ideas behind Forms and validation.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Create a form with associated labels.",
+              "Use suitable input types and required attributes.",
+              "Handle the submit event.",
+              "Display validation feedback."
             ],
             "tools": [
               "A text/code editor (VS Code or a browser-based editor)",
@@ -4651,76 +4632,72 @@
               "A folder for your project files"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "A label connected with for and id improves form accessibility.",
+              "The email input type checks basic email format.",
+              "Browser validation improves usability but is not a substitute for server-side validation.",
+              "Never request card numbers or security codes in this practice form."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “Forms and validation”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Inspect the form in the starter code and match each label to its input id.",
+              "Try submitting the empty form. Notice which fields the browser requires.",
+              "Enter an invalid email and submit again. Observe browser validation.",
+              "Enter valid sample details and submit. JavaScript prevents a page reload and displays a confirmation message.",
+              "Add a delivery note field using textarea.",
+              "Test keyboard navigation and confirm every input has a visible label.",
+              "Explain why real checkout must validate the data again on a secure server."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>About My Business</title>\n</head>\n<body>\n  <header><h1>Bright Ideas Studio</h1></header>\n  <main>\n    <h2>Who We Are</h2>\n    <p>We help people bring useful ideas to life.</p>\n  </main>\n  <footer><p>© 2026 Bright Ideas Studio</p></footer>\n</body>\n</html>",
+            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>Sample Delivery Details</title><style>body{font-family:Arial;max-width:600px;margin:30px auto;padding:16px}label{display:block;margin-top:14px}input,textarea{width:100%;padding:10px;margin-top:5px}button{margin-top:16px;padding:10px 16px}</style></head>\n<body><h1>Delivery details</h1><p>Practice form only. Do not enter real sensitive information.</p>\n<form id=\"deliveryForm\">\n<label for=\"customerName\">Full name</label><input id=\"customerName\" name=\"customerName\" required>\n<label for=\"email\">Email address</label><input id=\"email\" name=\"email\" type=\"email\" required>\n<label for=\"address\">Delivery address</label><textarea id=\"address\" name=\"address\" required></textarea>\n<button type=\"submit\">Review sample order</button>\n</form><p id=\"message\" aria-live=\"polite\"></p>\n<script>\ndocument.querySelector(\"#deliveryForm\").addEventListener(\"submit\",event=>{\n event.preventDefault();\n const name=document.querySelector(\"#customerName\").value.trim();\n document.querySelector(\"#message\").textContent=\"Thank you, \"+name+\". Your sample details passed the browser checks.\";\n});\n</script></body></html>",
             "codeLanguage": "html",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Submit the blank form and observe required-field validation.",
+              "Enter a badly formatted email and submit again.",
+              "Enter fictional sample information and submit.",
+              "Change the confirmation message to suit your store."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Add a phone field with a suitable input type and explain why server-side checks are still needed.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Working sample form",
+              "Screenshot of validation and success states",
+              "Explanation of client-side versus server-side validation"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
+                "criterion": "Labels and fields are correctly connected",
                 "points": 25
               },
               {
-                "criterion": "Completeness of practical output",
+                "criterion": "Required and email validation work",
                 "points": 25
               },
               {
-                "criterion": "Quality, usability and clarity",
-                "points": 20
+                "criterion": "Submit feedback works",
+                "points": 25
               },
               {
-                "criterion": "Testing, evidence and improvements",
-                "points": 20
-              },
-              {
-                "criterion": "Explanation of decisions",
-                "points": 10
+                "criterion": "Security limitations explained",
+                "points": 25
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
-            ]
+              "The form has labels and required fields.",
+              "Invalid input is rejected by browser checks.",
+              "The student does not collect payment-card data."
+            ],
+            "quizAnswer": "The browser can check required fields and email format for usability, but the server must independently validate submitted data."
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of forms and validation in this workflow?",
+                "question": "In your forms and validation store-building task, what does the main code you added do?",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "The browser can check required fields and email format for usability, but the server must independently validate submitted data."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one error you encountered or could encounter, and explain how you would find and fix it.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
           }
@@ -4730,13 +4707,14 @@
           "title": "Arrays and objects",
           "duration": "20 minutes",
           "practice": {
-            "title": "Guided practical: Arrays and objects",
-            "overview": "This is the main learning activity for Arrays and objects. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Project 11: Search, filter and sort your store catalogue",
+            "overview": "Use arrays and objects to create a more useful catalogue. Customers should be able to search by product name, filter by category and sort by price.",
+            "scenario": "Your store has grown. Customers need ways to find products instead of scrolling through every item.",
             "learningObjectives": [
-              "Explain the key ideas behind Arrays and objects.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Use map, filter, find and sort on arrays.",
+              "Read and update object properties.",
+              "Build a search input and category filter.",
+              "Render filtered results."
             ],
             "tools": [
               "A text/code editor (VS Code or a browser-based editor)",
@@ -4744,76 +4722,76 @@
               "A folder for your project files"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "filter returns items that match a condition.",
+              "sort changes the order of an array; copy first if you need to preserve the original.",
+              "map transforms data into a new array.",
+              "Search input values should be normalised for case-insensitive matching."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “Arrays and objects”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Study the products array. Each product has an id, name, category and price.",
+              "Type part of a product name into the search field and see how filter is used.",
+              "Choose a category and inspect the filtered results.",
+              "Select a price order and compare the list.",
+              "Add a new product object with a category and numeric price.",
+              "Test a search that returns no results and add a friendly empty-state message.",
+              "Explain the difference between filter and map."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>About My Business</title>\n</head>\n<body>\n  <header><h1>Bright Ideas Studio</h1></header>\n  <main>\n    <h2>Who We Are</h2>\n    <p>We help people bring useful ideas to life.</p>\n  </main>\n  <footer><p>© 2026 Bright Ideas Studio</p></footer>\n</body>\n</html>",
+            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>Search the Store</title><style>body{font-family:Arial;max-width:850px;margin:25px auto;padding:16px}.controls{display:flex;gap:10px;flex-wrap:wrap}input,select{padding:10px}.product{border-bottom:1px solid #ddd;padding:12px 0}</style></head>\n<body><h1>Find a product</h1><div class=\"controls\"><input id=\"search\" placeholder=\"Search products\"><select id=\"category\"><option value=\"all\">All categories</option><option>Accessories</option><option>Fashion</option></select><select id=\"sort\"><option value=\"default\">Featured</option><option value=\"low\">Price: low to high</option><option value=\"high\">Price: high to low</option></select></div><div id=\"results\"></div>\n<script>\nconst products=[\n{id:1,name:\"Classic Backpack\",category:\"Accessories\",price:18000},\n{id:2,name:\"Everyday Watch\",category:\"Accessories\",price:25000},\n{id:3,name:\"Casual Shoes\",category:\"Fashion\",price:32000},\n{id:4,name:\"Cotton Shirt\",category:\"Fashion\",price:12000}\n];\nfunction render(){\n const query=document.querySelector(\"#search\").value.toLowerCase();\n const category=document.querySelector(\"#category\").value;\n const sort=document.querySelector(\"#sort\").value;\n let visible=products.filter(p=>p.name.toLowerCase().includes(query));\n if(category!==\"all\")visible=visible.filter(p=>p.category===category);\n if(sort===\"low\")visible.sort((a,b)=>a.price-b.price);\n if(sort===\"high\")visible.sort((a,b)=>b.price-a.price);\n const results=document.querySelector(\"#results\");results.replaceChildren();\n if(!visible.length){results.textContent=\"No products found. Try another search.\";return;}\n visible.forEach(p=>{const row=document.createElement(\"article\");row.className=\"product\";row.textContent=p.name+\" · \"+p.category+\" · ₦\"+p.price.toLocaleString();results.appendChild(row);});\n}\n[\"search\",\"category\",\"sort\"].forEach(id=>document.querySelector(\"#\"+id).addEventListener(\"input\",render));\nrender();\n</script></body></html>",
             "codeLanguage": "html",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Try searching for watch, shirt and a word that does not exist.",
+              "Filter by Accessories and Fashion.",
+              "Sort prices in both directions.",
+              "Add another product object and confirm it appears."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Add a maximum-price filter and show the number of matching products.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Working searchable and filterable catalogue",
+              "At least five products",
+              "Screenshots of search, filter and sort states"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
+                "criterion": "Search works",
                 "points": 25
               },
               {
-                "criterion": "Completeness of practical output",
-                "points": 25
-              },
-              {
-                "criterion": "Quality, usability and clarity",
+                "criterion": "Category filter works",
                 "points": 20
               },
               {
-                "criterion": "Testing, evidence and improvements",
+                "criterion": "Sorting works",
                 "points": 20
               },
               {
-                "criterion": "Explanation of decisions",
-                "points": 10
+                "criterion": "Empty state and product count are handled",
+                "points": 20
+              },
+              {
+                "criterion": "Code is explained",
+                "points": 15
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
-            ]
+              "Search is case-insensitive.",
+              "Category and sort controls work together.",
+              "No-results state is clear."
+            ],
+            "quizAnswer": "filter selects matching items, sort orders them and map transforms each item into another value or element."
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of arrays and objects in this workflow?",
+                "question": "In your arrays and objects store-building task, what does the main code you added do?",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "filter selects matching items, sort orders them and map transforms each item into another value or element."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one error you encountered or could encounter, and explain how you would find and fix it.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
           }
@@ -4823,13 +4801,14 @@
           "title": "Build an interactive task tracker",
           "duration": "35 minutes",
           "practice": {
-            "title": "Guided practical: Build an interactive task tracker",
-            "overview": "This is the main learning activity for Build an interactive task tracker. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Project 12: Frontend store capstone",
+            "overview": "Combine the skills from this course into a richer storefront: product data, search, category filters, cart management, quantity changes and a sample checkout summary. This is still a frontend demonstration; it does not create real orders or take payment.",
+            "scenario": "Deliver a polished shopping experience that lets a customer browse products, add them to a cart, change quantities and review an order summary.",
             "learningObjectives": [
-              "Explain the key ideas behind Build an interactive task tracker.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Combine HTML, CSS and JavaScript into one application.",
+              "Manage product and cart state.",
+              "Calculate quantities and totals correctly.",
+              "Test normal and edge cases."
             ],
             "tools": [
               "A text/code editor (VS Code or a browser-based editor)",
@@ -4837,76 +4816,78 @@
               "A folder for your project files"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "Keep product catalogue data separate from cart state.",
+              "Use product ids to identify cart items.",
+              "Quantity changes should update subtotal and total.",
+              "A frontend demo cannot securely confirm orders or payments."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “Build an interactive task tracker”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Start from the supplied store project and inspect the products data.",
+              "Add category and image information to each product.",
+              "Render cards from the data and wire up search and category filters.",
+              "Change the cart so each item has a quantity rather than adding duplicate rows.",
+              "Add plus, minus and remove controls. Prevent quantity from going below one or exceeding stock.",
+              "Calculate subtotal and show a clear empty-cart message.",
+              "Create a sample checkout summary. Do not collect card details or claim an order has been placed.",
+              "Test adding products, changing quantities, removing items, filtering and refreshing the page."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>About My Business</title>\n</head>\n<body>\n  <header><h1>Bright Ideas Studio</h1></header>\n  <main>\n    <h2>Who We Are</h2>\n    <p>We help people bring useful ideas to life.</p>\n  </main>\n  <footer><p>© 2026 Bright Ideas Studio</p></footer>\n</body>\n</html>",
+            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>Frontend Store Capstone</title><style>\n*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f5f7fa;color:#172033}header{background:#102a43;color:white;padding:20px}main{max-width:1100px;margin:auto;padding:20px}.layout{display:grid;grid-template-columns:2fr 1fr;gap:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.card,.cart{background:white;border:1px solid #dbe2ea;border-radius:12px;padding:14px}button{padding:8px 12px;border:0;border-radius:7px;background:#087e75;color:white;cursor:pointer}.cart-row{padding:10px 0;border-bottom:1px solid #ddd}@media(max-width:700px){.layout{grid-template-columns:1fr}}\n</style></head><body><header><h1>My Store</h1><p>Frontend shopping demo</p></header><main><div class=\"layout\"><section><h2>Products</h2><input id=\"search\" placeholder=\"Search products\"><div id=\"products\" class=\"grid\"></div></section><aside class=\"cart\"><h2>Your cart</h2><div id=\"cart\"></div><h3>Total: ₦<span id=\"total\">0</span></h3><button id=\"checkout\">Review sample checkout</button><p id=\"notice\" aria-live=\"polite\"></p></aside></div></main>\n<script>\nconst products=[{id:1,name:\"Backpack\",price:18000,stock:5},{id:2,name:\"Watch\",price:25000,stock:3},{id:3,name:\"Shoes\",price:32000,stock:4}];\nconst cart=[];\nfunction renderProducts(){\n const q=document.querySelector(\"#search\").value.toLowerCase();\n const area=document.querySelector(\"#products\");area.replaceChildren();\n products.filter(p=>p.name.toLowerCase().includes(q)).forEach(p=>{\n  const card=document.createElement(\"article\");card.className=\"card\";\n  const title=document.createElement(\"h3\");title.textContent=p.name;\n  const price=document.createElement(\"p\");price.textContent=\"₦\"+p.price.toLocaleString();\n  const button=document.createElement(\"button\");button.textContent=\"Add to cart\";button.addEventListener(\"click\",()=>add(p.id));\n  card.append(title,price,button);area.appendChild(card);\n });\n}\nfunction add(id){const p=products.find(x=>x.id===id);if(!p)return;let item=cart.find(x=>x.id===id);if(item){if(item.qty>=p.stock)return alert(\"Stock limit reached\");item.qty++;}else cart.push({...p,qty:1});renderCart();}\nfunction renderCart(){\n const area=document.querySelector(\"#cart\");area.replaceChildren();\n cart.forEach(item=>{const row=document.createElement(\"div\");row.className=\"cart-row\";row.textContent=item.name+\" × \"+item.qty+\" — ₦\"+(item.price*item.qty).toLocaleString();\n const remove=document.createElement(\"button\");remove.textContent=\"Remove\";remove.addEventListener(\"click\",()=>{const i=cart.findIndex(x=>x.id===item.id);cart.splice(i,1);renderCart();});row.appendChild(remove);area.appendChild(row);});\n document.querySelector(\"#total\").textContent=cart.reduce((sum,x)=>sum+x.price*x.qty,0).toLocaleString();\n if(!cart.length)area.textContent=\"Your cart is empty.\";\n}\ndocument.querySelector(\"#search\").addEventListener(\"input\",renderProducts);\ndocument.querySelector(\"#checkout\").addEventListener(\"click\",()=>{document.querySelector(\"#notice\").textContent=cart.length?\"Sample checkout summary ready. No order or payment has been created.\":\"Add a product before reviewing checkout.\";});\nrenderProducts();renderCart();\n</script></body></html>",
             "codeLanguage": "html",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Run the demo and add multiple products.",
+              "Search for a product while items are in the cart.",
+              "Remove a product and verify the total changes.",
+              "Test the empty cart and sample checkout message."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Add quantity plus/minus buttons, stock-aware limits and a persistent cart using localStorage. Explain why localStorage is not secure order storage.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Complete frontend store demo",
+              "Screenshots of product search and populated cart",
+              "Test cases and results",
+              "Short architecture note explaining what backend features are still missing"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
-                "points": 25
-              },
-              {
-                "criterion": "Completeness of practical output",
-                "points": 25
-              },
-              {
-                "criterion": "Quality, usability and clarity",
+                "criterion": "Product catalogue and search",
                 "points": 20
               },
               {
-                "criterion": "Testing, evidence and improvements",
+                "criterion": "Cart state and quantity handling",
+                "points": 25
+              },
+              {
+                "criterion": "Correct totals and empty state",
                 "points": 20
               },
               {
-                "criterion": "Explanation of decisions",
-                "points": 10
+                "criterion": "Responsive and accessible interface",
+                "points": 15
+              },
+              {
+                "criterion": "Testing and limitations explained",
+                "points": 20
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
+              "Products can be browsed and searched.",
+              "Cart can be updated and removed.",
+              "Totals are accurate.",
+              "Student understands the demo is not a production checkout."
             ]
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of build an interactive task tracker in this workflow?",
+                "question": "In your build an interactive task tracker store-building task, what does the main code you added do?",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "A clear explanation that accurately describes the code and its role in the store website."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one error you encountered or could encounter, and explain how you would find and fix it.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
           }
@@ -8669,8 +8650,8 @@
       "level": "advanced",
       "price": 35000,
       "currency": "NGN",
-      "description": "A fully practical Full-Stack Web Application Development course. Students learn by completing guided activities, using the required tools, producing real work and demonstrating each skill.",
-      "shortDescription": "Step-by-step practical training, guided exercises and assessed projects.",
+      "description": "Build on the store homepage and interactive frontend from earlier courses to design and implement a secure full-stack e-commerce application.",
+      "shortDescription": "From frontend prototype to secure full-stack store architecture, APIs, database and deployment.",
       "status": "draft",
       "isFree": false,
       "thumbnail": "",
@@ -8686,90 +8667,93 @@
           "title": "Application architecture",
           "duration": "15 minutes",
           "practice": {
-            "title": "Guided practical: Application architecture",
-            "overview": "This is the main learning activity for Application architecture. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Advanced store build: Map the complete store application",
+            "overview": "Advanced level. Extend the online store built in the previous courses into a production-minded full-stack application. This practical requires architecture, secure server-side work and documented testing.",
+            "scenario": "You are now responsible for turning the frontend store prototype into a real application. Treat customer data, stock, authentication and payments as security-sensitive.",
             "learningObjectives": [
-              "Explain the key ideas behind Application architecture.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Design and implement map the complete store application.",
+              "Explain the security and reliability decisions behind the implementation.",
+              "Test normal, failure and unauthorised cases."
             ],
             "tools": [
-              "A text/code editor (VS Code or a browser-based editor)",
-              "A modern browser",
-              "A folder for your project files"
+              "A code editor and terminal",
+              "A JavaScript runtime and suitable backend framework",
+              "A development database",
+              "Git for version control",
+              "A trusted authentication/payment sandbox when required"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "Never trust browser-supplied prices, roles or payment status.",
+              "Validate and authorise every sensitive server operation.",
+              "Keep secrets in server-side environment variables.",
+              "Design for duplicate requests, errors and recovery."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “Application architecture”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Sketch the customer journey from browsing to checkout and the admin journey from adding a product to fulfilling an order.",
+              "Separate frontend pages, backend endpoints, database records and external services.",
+              "Draw a simple architecture diagram showing browser, API, database, authentication and payment provider.",
+              "Identify which operations must run on the server and why secrets must never be placed in browser JavaScript.",
+              "Create a project structure that separates client code, server routes and shared validation.",
+              "Document the flow for product listing, cart submission, order creation and payment verification."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>About My Business</title>\n</head>\n<body>\n  <header><h1>Bright Ideas Studio</h1></header>\n  <main>\n    <h2>Who We Are</h2>\n    <p>We help people bring useful ideas to life.</p>\n  </main>\n  <footer><p>© 2026 Bright Ideas Studio</p></footer>\n</body>\n</html>",
-            "codeLanguage": "html",
+            "starterCode": "// Full-stack store exercise: Application architecture\n// This is an implementation checklist, not a production-ready backend.\n// 1. Create a separate server-side module for this feature.\n// 2. Validate all untrusted input on the server.\n// 3. Keep credentials in environment variables.\n// 4. Add tests for success, invalid input and unauthorised access.\n// 5. Document the decisions and test results.",
+            "codeLanguage": "javascript",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Create the feature in your own project repository.",
+              "Do not paste real credentials or customer data into this practice workspace.",
+              "Run your tests locally and record the results.",
+              "Submit a repository link or code excerpts with secrets removed."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Add a failure-recovery scenario and demonstrate that retries cannot create duplicate orders or payment records.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Architecture or data model diagrams as relevant",
+              "Working code or a clearly scoped prototype",
+              "Automated or repeatable test cases",
+              "Security and failure-case notes",
+              "A short technical decision record"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
+                "criterion": "Correctness and completeness",
                 "points": 25
               },
               {
-                "criterion": "Completeness of practical output",
+                "criterion": "Security and data protection",
                 "points": 25
               },
               {
-                "criterion": "Quality, usability and clarity",
+                "criterion": "Reliability and error handling",
                 "points": 20
               },
               {
-                "criterion": "Testing, evidence and improvements",
+                "criterion": "Testing evidence",
                 "points": 20
               },
               {
-                "criterion": "Explanation of decisions",
+                "criterion": "Technical explanation",
                 "points": 10
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
+              "The feature is implemented or prototyped clearly.",
+              "Server-side validation and authorization are considered.",
+              "Failure and unauthorised cases are tested.",
+              "No secrets are exposed in submitted code."
             ]
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of application architecture in this workflow?",
+                "question": "For Application architecture, name one important security or reliability rule and explain why it matters.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "A correct rule tied to customer safety, data integrity or reliable order processing."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one negative test case and the expected safe result.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A specific failure or unauthorised case and an appropriate rejection or recovery behaviour."
               }
             ]
           }
@@ -8779,90 +8763,93 @@
           "title": "Designing data models",
           "duration": "20 minutes",
           "practice": {
-            "title": "Guided practical: Designing data models",
-            "overview": "This is the main learning activity for Designing data models. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Advanced store build: Design the store database",
+            "overview": "Advanced level. Extend the online store built in the previous courses into a production-minded full-stack application. This practical requires architecture, secure server-side work and documented testing.",
+            "scenario": "You are now responsible for turning the frontend store prototype into a real application. Treat customer data, stock, authentication and payments as security-sensitive.",
             "learningObjectives": [
-              "Explain the key ideas behind Designing data models.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Design and implement design the store database.",
+              "Explain the security and reliability decisions behind the implementation.",
+              "Test normal, failure and unauthorised cases."
             ],
             "tools": [
-              "A text/code editor (VS Code or a browser-based editor)",
-              "A modern browser",
-              "A folder for your project files"
+              "A code editor and terminal",
+              "A JavaScript runtime and suitable backend framework",
+              "A development database",
+              "Git for version control",
+              "A trusted authentication/payment sandbox when required"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "Never trust browser-supplied prices, roles or payment status.",
+              "Validate and authorise every sensitive server operation.",
+              "Keep secrets in server-side environment variables.",
+              "Design for duplicate requests, errors and recovery."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “Designing data models”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Create data models for users, products, categories, carts, orders and order items.",
+              "Give each record a stable id and define how records relate.",
+              "Define fields, types, required values and sensible constraints for each model.",
+              "Model order items with product id, quantity and price snapshot so old orders do not change when product prices change.",
+              "Define indexes and query patterns for product browsing and a customer's order history.",
+              "Document how stock is reduced safely and how duplicate payment callbacks are prevented."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>About My Business</title>\n</head>\n<body>\n  <header><h1>Bright Ideas Studio</h1></header>\n  <main>\n    <h2>Who We Are</h2>\n    <p>We help people bring useful ideas to life.</p>\n  </main>\n  <footer><p>© 2026 Bright Ideas Studio</p></footer>\n</body>\n</html>",
-            "codeLanguage": "html",
+            "starterCode": "// Full-stack store exercise: Designing data models\n// This is an implementation checklist, not a production-ready backend.\n// 1. Create a separate server-side module for this feature.\n// 2. Validate all untrusted input on the server.\n// 3. Keep credentials in environment variables.\n// 4. Add tests for success, invalid input and unauthorised access.\n// 5. Document the decisions and test results.",
+            "codeLanguage": "javascript",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Create the feature in your own project repository.",
+              "Do not paste real credentials or customer data into this practice workspace.",
+              "Run your tests locally and record the results.",
+              "Submit a repository link or code excerpts with secrets removed."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Add a failure-recovery scenario and demonstrate that retries cannot create duplicate orders or payment records.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Architecture or data model diagrams as relevant",
+              "Working code or a clearly scoped prototype",
+              "Automated or repeatable test cases",
+              "Security and failure-case notes",
+              "A short technical decision record"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
+                "criterion": "Correctness and completeness",
                 "points": 25
               },
               {
-                "criterion": "Completeness of practical output",
+                "criterion": "Security and data protection",
                 "points": 25
               },
               {
-                "criterion": "Quality, usability and clarity",
+                "criterion": "Reliability and error handling",
                 "points": 20
               },
               {
-                "criterion": "Testing, evidence and improvements",
+                "criterion": "Testing evidence",
                 "points": 20
               },
               {
-                "criterion": "Explanation of decisions",
+                "criterion": "Technical explanation",
                 "points": 10
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
+              "The feature is implemented or prototyped clearly.",
+              "Server-side validation and authorization are considered.",
+              "Failure and unauthorised cases are tested.",
+              "No secrets are exposed in submitted code."
             ]
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of designing data models in this workflow?",
+                "question": "For Designing data models, name one important security or reliability rule and explain why it matters.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "A correct rule tied to customer safety, data integrity or reliable order processing."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one negative test case and the expected safe result.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A specific failure or unauthorised case and an appropriate rejection or recovery behaviour."
               }
             ]
           }
@@ -8872,90 +8859,93 @@
           "title": "Building secure APIs",
           "duration": "25 minutes",
           "practice": {
-            "title": "Guided practical: Building secure APIs",
-            "overview": "This is the main learning activity for Building secure APIs. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Advanced store build: Build secure store APIs",
+            "overview": "Advanced level. Extend the online store built in the previous courses into a production-minded full-stack application. This practical requires architecture, secure server-side work and documented testing.",
+            "scenario": "You are now responsible for turning the frontend store prototype into a real application. Treat customer data, stock, authentication and payments as security-sensitive.",
             "learningObjectives": [
-              "Explain the key ideas behind Building secure APIs.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Design and implement build secure store apis.",
+              "Explain the security and reliability decisions behind the implementation.",
+              "Test normal, failure and unauthorised cases."
             ],
             "tools": [
-              "A text/code editor (VS Code or a browser-based editor)",
-              "A modern browser",
-              "A folder for your project files"
+              "A code editor and terminal",
+              "A JavaScript runtime and suitable backend framework",
+              "A development database",
+              "Git for version control",
+              "A trusted authentication/payment sandbox when required"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "Never trust browser-supplied prices, roles or payment status.",
+              "Validate and authorise every sensitive server operation.",
+              "Keep secrets in server-side environment variables.",
+              "Design for duplicate requests, errors and recovery."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “Building secure APIs”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Create server endpoints for listing products, viewing a product, creating an order and reading the signed-in user's orders.",
+              "Validate all request bodies on the server and reject invalid ids, quantities and prices.",
+              "Never trust prices sent by the browser; fetch current prices from the database and calculate totals on the server.",
+              "Add consistent error responses, input limits and safe logging without secrets or private customer data.",
+              "Protect write operations with authentication and authorization checks.",
+              "Test success, invalid input, unauthorised access, missing records and server errors."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>About My Business</title>\n</head>\n<body>\n  <header><h1>Bright Ideas Studio</h1></header>\n  <main>\n    <h2>Who We Are</h2>\n    <p>We help people bring useful ideas to life.</p>\n  </main>\n  <footer><p>© 2026 Bright Ideas Studio</p></footer>\n</body>\n</html>",
-            "codeLanguage": "html",
+            "starterCode": "// Full-stack store exercise: Building secure APIs\n// This is an implementation checklist, not a production-ready backend.\n// 1. Create a separate server-side module for this feature.\n// 2. Validate all untrusted input on the server.\n// 3. Keep credentials in environment variables.\n// 4. Add tests for success, invalid input and unauthorised access.\n// 5. Document the decisions and test results.",
+            "codeLanguage": "javascript",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Create the feature in your own project repository.",
+              "Do not paste real credentials or customer data into this practice workspace.",
+              "Run your tests locally and record the results.",
+              "Submit a repository link or code excerpts with secrets removed."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Add a failure-recovery scenario and demonstrate that retries cannot create duplicate orders or payment records.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Architecture or data model diagrams as relevant",
+              "Working code or a clearly scoped prototype",
+              "Automated or repeatable test cases",
+              "Security and failure-case notes",
+              "A short technical decision record"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
+                "criterion": "Correctness and completeness",
                 "points": 25
               },
               {
-                "criterion": "Completeness of practical output",
+                "criterion": "Security and data protection",
                 "points": 25
               },
               {
-                "criterion": "Quality, usability and clarity",
+                "criterion": "Reliability and error handling",
                 "points": 20
               },
               {
-                "criterion": "Testing, evidence and improvements",
+                "criterion": "Testing evidence",
                 "points": 20
               },
               {
-                "criterion": "Explanation of decisions",
+                "criterion": "Technical explanation",
                 "points": 10
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
+              "The feature is implemented or prototyped clearly.",
+              "Server-side validation and authorization are considered.",
+              "Failure and unauthorised cases are tested.",
+              "No secrets are exposed in submitted code."
             ]
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of building secure apis in this workflow?",
+                "question": "For Building secure APIs, name one important security or reliability rule and explain why it matters.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "A correct rule tied to customer safety, data integrity or reliable order processing."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one negative test case and the expected safe result.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A specific failure or unauthorised case and an appropriate rejection or recovery behaviour."
               }
             ]
           }
@@ -8965,90 +8955,93 @@
           "title": "Authentication and authorization",
           "duration": "30 minutes",
           "practice": {
-            "title": "Guided practical: Authentication and authorization",
-            "overview": "This is the main learning activity for Authentication and authorization. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Advanced store build: Add customer and admin authentication",
+            "overview": "Advanced level. Extend the online store built in the previous courses into a production-minded full-stack application. This practical requires architecture, secure server-side work and documented testing.",
+            "scenario": "You are now responsible for turning the frontend store prototype into a real application. Treat customer data, stock, authentication and payments as security-sensitive.",
             "learningObjectives": [
-              "Explain the key ideas behind Authentication and authorization.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Design and implement add customer and admin authentication.",
+              "Explain the security and reliability decisions behind the implementation.",
+              "Test normal, failure and unauthorised cases."
             ],
             "tools": [
-              "A text/code editor (VS Code or a browser-based editor)",
-              "A modern browser",
-              "A folder for your project files"
+              "A code editor and terminal",
+              "A JavaScript runtime and suitable backend framework",
+              "A development database",
+              "Git for version control",
+              "A trusted authentication/payment sandbox when required"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "Never trust browser-supplied prices, roles or payment status.",
+              "Validate and authorise every sensitive server operation.",
+              "Keep secrets in server-side environment variables.",
+              "Design for duplicate requests, errors and recovery."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “Authentication and authorization”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Implement a sign-in flow using a trusted authentication provider or a secure server-side session.",
+              "Protect customer order history so users can only read their own orders.",
+              "Add role-based authorization for store administrators and verify roles on the server.",
+              "Use secure cookie settings or the provider's recommended token flow; do not store privileged secrets in frontend code.",
+              "Test signed-out, normal customer and administrator access paths.",
+              "Document account recovery, session expiry and what happens when an account is disabled."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>About My Business</title>\n</head>\n<body>\n  <header><h1>Bright Ideas Studio</h1></header>\n  <main>\n    <h2>Who We Are</h2>\n    <p>We help people bring useful ideas to life.</p>\n  </main>\n  <footer><p>© 2026 Bright Ideas Studio</p></footer>\n</body>\n</html>",
-            "codeLanguage": "html",
+            "starterCode": "// Full-stack store exercise: Authentication and authorization\n// This is an implementation checklist, not a production-ready backend.\n// 1. Create a separate server-side module for this feature.\n// 2. Validate all untrusted input on the server.\n// 3. Keep credentials in environment variables.\n// 4. Add tests for success, invalid input and unauthorised access.\n// 5. Document the decisions and test results.",
+            "codeLanguage": "javascript",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Create the feature in your own project repository.",
+              "Do not paste real credentials or customer data into this practice workspace.",
+              "Run your tests locally and record the results.",
+              "Submit a repository link or code excerpts with secrets removed."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Add a failure-recovery scenario and demonstrate that retries cannot create duplicate orders or payment records.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Architecture or data model diagrams as relevant",
+              "Working code or a clearly scoped prototype",
+              "Automated or repeatable test cases",
+              "Security and failure-case notes",
+              "A short technical decision record"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
+                "criterion": "Correctness and completeness",
                 "points": 25
               },
               {
-                "criterion": "Completeness of practical output",
+                "criterion": "Security and data protection",
                 "points": 25
               },
               {
-                "criterion": "Quality, usability and clarity",
+                "criterion": "Reliability and error handling",
                 "points": 20
               },
               {
-                "criterion": "Testing, evidence and improvements",
+                "criterion": "Testing evidence",
                 "points": 20
               },
               {
-                "criterion": "Explanation of decisions",
+                "criterion": "Technical explanation",
                 "points": 10
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
+              "The feature is implemented or prototyped clearly.",
+              "Server-side validation and authorization are considered.",
+              "Failure and unauthorised cases are tested.",
+              "No secrets are exposed in submitted code."
             ]
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of authentication and authorization in this workflow?",
+                "question": "For Authentication and authorization, name one important security or reliability rule and explain why it matters.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "A correct rule tied to customer safety, data integrity or reliable order processing."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one negative test case and the expected safe result.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A specific failure or unauthorised case and an appropriate rejection or recovery behaviour."
               }
             ]
           }
@@ -9058,90 +9051,93 @@
           "title": "Database operations",
           "duration": "20 minutes",
           "practice": {
-            "title": "Guided practical: Database operations",
-            "overview": "This is the main learning activity for Database operations. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Advanced store build: Connect database and order operations",
+            "overview": "Advanced level. Extend the online store built in the previous courses into a production-minded full-stack application. This practical requires architecture, secure server-side work and documented testing.",
+            "scenario": "You are now responsible for turning the frontend store prototype into a real application. Treat customer data, stock, authentication and payments as security-sensitive.",
             "learningObjectives": [
-              "Explain the key ideas behind Database operations.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Design and implement connect database and order operations.",
+              "Explain the security and reliability decisions behind the implementation.",
+              "Test normal, failure and unauthorised cases."
             ],
             "tools": [
-              "A text/code editor (VS Code or a browser-based editor)",
-              "A modern browser",
-              "A folder for your project files"
+              "A code editor and terminal",
+              "A JavaScript runtime and suitable backend framework",
+              "A development database",
+              "Git for version control",
+              "A trusted authentication/payment sandbox when required"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "Never trust browser-supplied prices, roles or payment status.",
+              "Validate and authorise every sensitive server operation.",
+              "Keep secrets in server-side environment variables.",
+              "Design for duplicate requests, errors and recovery."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “Database operations”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Connect the API to a database and implement product, inventory and order operations.",
+              "Use transactions or atomic operations where stock and order state must change together.",
+              "Store money as integer minor units or a well-defined decimal representation; never use floating-point arithmetic for financial totals.",
+              "Create an order with immutable item price snapshots and an initial pending payment state.",
+              "Verify payment status on the server using the payment provider's trusted verification or webhook mechanism.",
+              "Make webhook processing idempotent and test duplicate notifications and failed payments."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>About My Business</title>\n</head>\n<body>\n  <header><h1>Bright Ideas Studio</h1></header>\n  <main>\n    <h2>Who We Are</h2>\n    <p>We help people bring useful ideas to life.</p>\n  </main>\n  <footer><p>© 2026 Bright Ideas Studio</p></footer>\n</body>\n</html>",
-            "codeLanguage": "html",
+            "starterCode": "// Full-stack store exercise: Database operations\n// This is an implementation checklist, not a production-ready backend.\n// 1. Create a separate server-side module for this feature.\n// 2. Validate all untrusted input on the server.\n// 3. Keep credentials in environment variables.\n// 4. Add tests for success, invalid input and unauthorised access.\n// 5. Document the decisions and test results.",
+            "codeLanguage": "javascript",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Create the feature in your own project repository.",
+              "Do not paste real credentials or customer data into this practice workspace.",
+              "Run your tests locally and record the results.",
+              "Submit a repository link or code excerpts with secrets removed."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Add a failure-recovery scenario and demonstrate that retries cannot create duplicate orders or payment records.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Architecture or data model diagrams as relevant",
+              "Working code or a clearly scoped prototype",
+              "Automated or repeatable test cases",
+              "Security and failure-case notes",
+              "A short technical decision record"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
+                "criterion": "Correctness and completeness",
                 "points": 25
               },
               {
-                "criterion": "Completeness of practical output",
+                "criterion": "Security and data protection",
                 "points": 25
               },
               {
-                "criterion": "Quality, usability and clarity",
+                "criterion": "Reliability and error handling",
                 "points": 20
               },
               {
-                "criterion": "Testing, evidence and improvements",
+                "criterion": "Testing evidence",
                 "points": 20
               },
               {
-                "criterion": "Explanation of decisions",
+                "criterion": "Technical explanation",
                 "points": 10
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
+              "The feature is implemented or prototyped clearly.",
+              "Server-side validation and authorization are considered.",
+              "Failure and unauthorised cases are tested.",
+              "No secrets are exposed in submitted code."
             ]
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of database operations in this workflow?",
+                "question": "For Database operations, name one important security or reliability rule and explain why it matters.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "A correct rule tied to customer safety, data integrity or reliable order processing."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one negative test case and the expected safe result.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A specific failure or unauthorised case and an appropriate rejection or recovery behaviour."
               }
             ]
           }
@@ -9151,90 +9147,93 @@
           "title": "Deployment and production testing",
           "duration": "35 minutes",
           "practice": {
-            "title": "Guided practical: Deployment and production testing",
-            "overview": "This is the main learning activity for Deployment and production testing. Work through the guide in order, build the required output and check your work before submitting. There is no separate written lesson.",
-            "scenario": "You are building a small, accessible website for a local business. Treat each activity as part of one growing website project.",
+            "title": "Advanced store build: Deploy and test the production store",
+            "overview": "Advanced level. Extend the online store built in the previous courses into a production-minded full-stack application. This practical requires architecture, secure server-side work and documented testing.",
+            "scenario": "You are now responsible for turning the frontend store prototype into a real application. Treat customer data, stock, authentication and payments as security-sensitive.",
             "learningObjectives": [
-              "Explain the key ideas behind Deployment and production testing.",
-              "Apply the skill to a realistic task.",
-              "Test and improve your work using clear criteria."
+              "Design and implement deploy and test the production store.",
+              "Explain the security and reliability decisions behind the implementation.",
+              "Test normal, failure and unauthorised cases."
             ],
             "tools": [
-              "A text/code editor (VS Code or a browser-based editor)",
-              "A modern browser",
-              "A folder for your project files"
+              "A code editor and terminal",
+              "A JavaScript runtime and suitable backend framework",
+              "A development database",
+              "Git for version control",
+              "A trusted authentication/payment sandbox when required"
             ],
             "keyConcepts": [
-              "HTML provides the structure and meaning of page content.",
-              "CSS controls presentation, spacing, colour and responsive layout.",
-              "Browsers parse HTML and CSS to render the page; semantic elements improve accessibility and maintainability."
+              "Never trust browser-supplied prices, roles or payment status.",
+              "Validate and authorise every sensitive server operation.",
+              "Keep secrets in server-side environment variables.",
+              "Design for duplicate requests, errors and recovery."
             ],
             "steps": [
-              "Create a project folder named paxora-web-project and open it in your code editor.",
-              "Create an index.html file. Add the document declaration, html element, head and body. Set the page title to match the project.",
-              "Work through the starter code and identify what each element does. Change the sample text so it represents your chosen business.",
-              "Add the elements required for “Deployment and production testing”. Use meaningful headings, paragraphs, links and semantic sections where appropriate.",
-              "Save the file and open it in a browser. Change one line of code, save again and observe exactly what changes.",
-              "Test the page at a narrow phone width and a wider desktop width. Fix any overflow, broken links or unreadable text.",
-              "Submit your updated source code and a screenshot of the browser result. Explain one problem you found and how you fixed it."
+              "Configure separate development and production environments and keep secrets in environment variables.",
+              "Deploy the frontend and backend using a supported hosting platform and managed database.",
+              "Set up HTTPS, allowed origins, security headers, backups and basic monitoring.",
+              "Run end-to-end tests for product browsing, login, order creation, payment verification and order history.",
+              "Test mobile layouts, error states, performance and accessibility on the deployed site.",
+              "Prepare a launch checklist, rollback plan and short handover document."
             ],
-            "starterCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>About My Business</title>\n</head>\n<body>\n  <header><h1>Bright Ideas Studio</h1></header>\n  <main>\n    <h2>Who We Are</h2>\n    <p>We help people bring useful ideas to life.</p>\n  </main>\n  <footer><p>© 2026 Bright Ideas Studio</p></footer>\n</body>\n</html>",
-            "codeLanguage": "html",
+            "starterCode": "// Full-stack store exercise: Deployment and production testing\n// This is an implementation checklist, not a production-ready backend.\n// 1. Create a separate server-side module for this feature.\n// 2. Validate all untrusted input on the server.\n// 3. Keep credentials in environment variables.\n// 4. Add tests for success, invalid input and unauthorised access.\n// 5. Document the decisions and test results.",
+            "codeLanguage": "javascript",
             "codeInstructions": [
-              "Paste the starter code into index.html in your editor.",
-              "Change the page title and visible text to your own project.",
-              "Add the section or feature requested in the steps.",
-              "Save and refresh the browser to see your changes.",
-              "If the page breaks, inspect the opening and closing tags and check the browser output."
+              "Create the feature in your own project repository.",
+              "Do not paste real credentials or customer data into this practice workspace.",
+              "Run your tests locally and record the results.",
+              "Submit a repository link or code excerpts with secrets removed."
             ],
-            "challenge": "Extend your work beyond the basic task: add one thoughtful improvement that makes the result clearer, more useful or more accessible to its intended audience.",
+            "challenge": "Add a failure-recovery scenario and demonstrate that retries cannot create duplicate orders or payment records.",
             "deliverables": [
-              "index.html source file (and style.css/script.js if you created them)",
-              "A screenshot of the page running in a browser",
-              "A short note describing one bug or layout issue you fixed"
+              "Architecture or data model diagrams as relevant",
+              "Working code or a clearly scoped prototype",
+              "Automated or repeatable test cases",
+              "Security and failure-case notes",
+              "A short technical decision record"
             ],
             "rubric": [
               {
-                "criterion": "Understanding and correct application",
+                "criterion": "Correctness and completeness",
                 "points": 25
               },
               {
-                "criterion": "Completeness of practical output",
+                "criterion": "Security and data protection",
                 "points": 25
               },
               {
-                "criterion": "Quality, usability and clarity",
+                "criterion": "Reliability and error handling",
                 "points": 20
               },
               {
-                "criterion": "Testing, evidence and improvements",
+                "criterion": "Testing evidence",
                 "points": 20
               },
               {
-                "criterion": "Explanation of decisions",
+                "criterion": "Technical explanation",
                 "points": 10
               }
             ],
             "successCriteria": [
-              "All required steps have been attempted and the deliverables are included.",
-              "The work demonstrates the named skill, not just a written description.",
-              "The result has been checked and improved.",
-              "The student can explain the choices made."
+              "The feature is implemented or prototyped clearly.",
+              "Server-side validation and authorization are considered.",
+              "Failure and unauthorised cases are tested.",
+              "No secrets are exposed in submitted code."
             ]
           },
           "quiz": {
             "questions": [
               {
-                "question": "What is the main purpose of deployment and production testing in this workflow?",
+                "question": "For Deployment and production testing, name one important security or reliability rule and explain why it matters.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A relevant explanation that connects the skill to the practical outcome."
+                "expectedAnswer": "A correct rule tied to customer safety, data integrity or reliable order processing."
               },
               {
-                "question": "Name one quality check you performed and explain what it helped you detect.",
+                "question": "Describe one negative test case and the expected safe result.",
                 "type": "short_answer",
                 "points": 5,
-                "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
+                "expectedAnswer": "A specific failure or unauthorised case and an appropriate rejection or recovery behaviour."
               }
             ]
           }
