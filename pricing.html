@@ -383,7 +383,10 @@
       .custom-list { grid-template-columns:1fr; }
       .footer-inner { flex-direction:column; }
     }
-  </style>
+  
+    .service-nav-link {color:var(--accent,#53d6c2)!important;font-weight:700!important;position:relative;}
+    .service-nav-link::after {content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:var(--accent,#53d6c2);opacity:.65;}
+</style>
 </head>
 
 <body>
@@ -395,7 +398,7 @@
 
       <nav class="nav-links" id="navLinks">
         <a href="index.html">Home</a>
-        <a href="services.html">Services</a>
+        <a href="services.html" class="service-nav-link">Services</a>
         <a href="portfolio.html">Portfolio</a>
         <a href="about.html">About</a>
         <a href="collective.html">Collective</a>
