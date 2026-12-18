@@ -39,6 +39,8 @@ module.exports = async function handler(req, res) {
     for (const courseDoc of coursesSnap.docs) {
       const course = courseDoc.data();
       const enrollmentRef = db.collection("academyEnrollments").doc(uid + "_" + courseDoc.id);
+      const existingEnrollment = await enrollmentRef.get();
+      if (existingEnrollment.exists && existingEnrollment.data().status === "active") continue;
       batch.set(enrollmentRef, {
         studentUid: uid,
         studentEmail: decoded.email || "",
