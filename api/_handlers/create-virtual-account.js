@@ -56,14 +56,25 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: "Unable to generate transfer details. Please try again." });
     }
 
+    const transferAmount = Number(result.data.amount);
+    if (!Number.isFinite(transferAmount) || transferAmount < amount) {
+      console.error("Flutterwave returned an invalid transfer amount:", result.data.amount);
+      return res.status(502).json({ error: "Flutterwave returned invalid transfer details. Please try again." });
+    }
+    const providerExpiry = result.data.expiry_date && result.data.expiry_date !== "N/A"
+      ? new Date(result.data.expiry_date)
+      : expiresAt;
+    const confirmedExpiry = Number.isNaN(providerExpiry.getTime()) ? expiresAt : providerExpiry;
+
     const account = {
       accountNumber: String(result.data.account_number),
       bankName: result.data.bank_name || "Flutterwave MFB",
       txRef: txRef,
       flutterwaveReference: result.data.flw_ref || null,
       amount: amount,
+      transferAmount: transferAmount,
       currency: "NGN",
-      expiresAt: expiresAt.toISOString(),
+      expiresAt: confirmedExpiry.toISOString(),
       createdAt: new Date().toISOString()
     };
 
@@ -71,11 +82,13 @@ module.exports = async function handler(req, res) {
       uid: decoded.uid,
       email: decoded.email,
       amount: amount,
+      transferAmount: transferAmount,
       currency: "NGN",
       txRef: txRef,
       accountNumber: account.accountNumber,
       bankName: account.bankName,
       flutterwaveReference: account.flutterwaveReference,
+      providerExpiryDate: result.data.expiry_date || null,
       status: "pending",
       expiresAt: admin.firestore.Timestamp.fromDate(expiresAt),
       createdAt: admin.firestore.FieldValue.serverTimestamp()
