@@ -739,9 +739,17 @@
 
           const progress = progressSnapshot.data();
 
-          const lessons = Array.isArray(course.lessons)
+          let lessons = Array.isArray(course.lessons)
             ? course.lessons
             : [];
+
+          // Imported courses may store lessons in a subcollection.
+          if (!lessons.length) {
+            const legacyLessonsSnapshot = await getDocs(
+              collection(db, "academyCourses", courseId, "lessons")
+            );
+            lessons = legacyLessonsSnapshot.docs;
+          }
 
           const completedLessonIds =
             Array.isArray(progress.completedLessonIds)
