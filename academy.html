@@ -1,39 +1,115 @@
-<!-- Academy Hero Actions -->
-<div class="hero-actions">
-  <a href="#courseGrid" class="btn primary">
-    Explore Courses
-  </a>
-
-  <a href="#courseGrid" class="btn secondary">
-    Enroll Now
-  </a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08121e">
+<title>PAXORA Academy | Learn. Create. Grow.</title>
+<meta name="description" content="Learn practical digital skills with PAXORA Academy. Explore web development, design, marketing, AI and more.">
+<style>
+:root{--navy:#08121e;--panel:#101e2c;--panel2:#132536;--text:#f5f8fb;--muted:#9aafbf;--mint:#53d6c2;--teal:#168f91;--line:#ffffff18}
+*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--text);font-family:DM Sans,Manrope,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+header{position:sticky;top:0;z-index:10;background:#08121ee8;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:900;letter-spacing:2px;font-size:23px}.brand span{color:var(--mint)}
+.navlinks{display:flex;align-items:center;gap:22px;color:#c4d2dc;font-size:13px}.navlinks a:hover{color:var(--mint)}
+.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:11px 17px;font-weight:800;font-size:13px;background:var(--mint);color:#06151e;border:0;cursor:pointer}
+.pill.secondary{background:#ffffff0c;color:white;border:1px solid #ffffff24}
+.hero{max-width:1180px;margin:auto;padding:76px 22px 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:38px;align-items:center}
+.kicker{color:var(--mint);font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(36px,5.5vw,62px);line-height:1.08;letter-spacing:-2px;margin:14px 0 18px}
+.hero p{max-width:620px;color:var(--muted);font-size:16px;line-height:1.8}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-panel{padding:28px;border-radius:24px;background:linear-gradient(145deg,#132b3b,#0d1a28);border:1px solid #ffffff15;box-shadow:0 24px 70px #0003}
+.hero-panel h2{font-size:20px;margin:0 0 18px}.feature{display:flex;gap:13px;padding:15px 0;border-top:1px solid var(--line)}
+.feature b{color:var(--mint);font-size:18px}.feature strong{display:block;font-size:14px}.feature span{display:block;color:var(--muted);font-size:12px;line-height:1.6;margin-top:4px}
+main{max-width:1180px;margin:auto;padding:24px 22px 75px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:24px}
+.section-head h2{font-size:30px;letter-spacing:-1px;margin:8px 0}.section-head p{color:var(--muted);font-size:13px;margin:0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.controls input,.controls select{background:var(--panel);color:white;border:1px solid #ffffff20;border-radius:12px;padding:12px 14px;min-width:160px}
+.controls input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.course{border:1px solid #ffffff16;background:linear-gradient(160deg,#112131,#0d1926);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .2s,border-color .2s}
+.course:hover{transform:translateY(-3px);border-color:#53d6c266}
+.thumb{height:170px;background:linear-gradient(135deg,#173447,#0e202d);display:grid;place-items:center;overflow:hidden;color:var(--mint);font-size:38px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.course-body{padding:19px;display:flex;flex-direction:column;flex:1}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tag{font-size:10px;letter-spacing:.5px;padding:5px 8px;border-radius:8px;background:#53d6c21a;color:var(--mint)}
+.course h3{font-size:17px;line-height:1.4;margin:0 0 9px}.course p{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 18px}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:14px}
+.price{font-weight:900;color:var(--mint);font-size:17px}.course button{white-space:nowrap}
+.message{padding:26px;border:1px dashed #ffffff2a;border-radius:16px;text-align:center;color:var(--muted);grid-column:1/-1}
+footer{border-top:1px solid var(--line);padding:25px 22px;color:var(--muted);text-align:center;font-size:12px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:48px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.navlinks{gap:12px}}
+@media(max-width:580px){.nav{padding:14px}.navlinks a:not(.pill){display:none}.hero{padding:42px 16px 30px}.hero-panel{padding:20px}main{padding:18px 16px 55px}.grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.controls input,.controls select{width:100%;min-width:0}.thumb{height:190px}}
+</style>
+</head>
+<body>
+<header><nav class="nav">
+<a class="brand" href="index.html">PAX<span>ORA</span> <small style="font-size:10px;color:#9aafbf;letter-spacing:1px">ACADEMY</small></a>
+<div class="navlinks"><a href="index.html">Main Website</a><a href="#courses">Courses</a><a href="academy-student.html">My Learning</a><a class="pill secondary" href="auth.html">PAXORA Account</a></div>
+</nav></header>
+<section class="hero">
+<div><div class="kicker">Learn. Create. Grow.</div><h1>Build skills.<br><span style="color:var(--mint)">Shape your future.</span></h1>
+<p>Practical, career-focused digital learning designed to help you create, innovate and elevate. Browse courses freely—enroll with your existing PAXORA account.</p>
+<div class="hero-actions"><a class="pill" href="#courses">Explore Courses</a><a class="pill secondary" href="academy-student.html">My Learning ↗</a></div>
 </div>
-
-<!-- Course Enrollment Button -->
-<button
-  class="btn primary enroll-btn"
-  onclick="enrollInCourse(this.dataset.courseId)"
-  data-course-id="courseId">
-  Enroll Now
-</button>
-
-<!-- My Learning Button -->
-<a href="academy-student.html" class="btn secondary">
-  My Learning
-</a>
-
+<div class="hero-panel"><h2>Your learning journey</h2>
+<div class="feature"><b>01</b><div><strong>Browse courses openly</strong><span>Explore the catalogue before creating an account.</span></div></div>
+<div class="feature"><b>02</b><div><strong>Use your PAXORA account</strong><span>No separate student account or second sign-in gate.</span></div></div>
+<div class="feature"><b>03</b><div><strong>Learn at your pace</strong><span>Your enrolled courses are available in My Learning.</span></div></div>
+</div>
+</section>
+<main id="courses">
+<div class="section-head"><div><div class="kicker">Course catalogue</div><h2>Explore the Academy</h2><p>Find a course to start building your next skill.</p></div><span id="courseTotal" class="tag">Loading courses…</span></div>
+<div class="controls"><input id="search" type="search" placeholder="Search courses by name or topic…"><select id="category"><option value="">All categories</option><option>Web Development</option><option>Graphic Design</option><option>UI/UX Design</option><option>Digital Marketing</option><option>AI & Innovation</option></select><select id="level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+<div class="grid" id="courseGrid"><div class="message">Loading published courses…</div></div>
+</main>
+<footer>© <span id="year"></span> PAXORA Academy · Learn. Build. Grow.</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-async function enrollInCourse(courseId) {
-  const user = firebase.auth().currentUser;
-
-  if (!user) {
-    sessionStorage.setItem("academyPendingCourse", courseId);
-    window.location.href = "auth.html";
-    return;
-  }
-
-  window.location.href =
-    "academy-checkout.html?courseId=" +
-    encodeURIComponent(courseId);
+const firebaseConfig={apiKey:"AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",authDomain:"paxora-1.firebaseapp.com",databaseURL:"https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",projectId:"paxora-1",storageBucket:"paxora-1.firebasestorage.app",messagingSenderId:"830462568125",appId:"1:830462568125:web:607adb12a531b51157b9d4",measurementId:"G-8VJ9B49G2G"};
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+const grid=document.getElementById("courseGrid");let courses=[];
+document.getElementById("year").textContent=new Date().getFullYear();
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function priceOf(course){const p=Number(course.price||0);return course.isFree===true||p<=0?"Free":"₦"+p.toLocaleString("en-NG");}
+function render(){
+ const term=document.getElementById("search").value.trim().toLowerCase(),cat=document.getElementById("category").value,level=document.getElementById("level").value;
+ const filtered=courses.filter(c=>(!cat||String(c.category||"")===cat)&&(!level||String(c.level||"")===level)&&(!term||[c.title,c.category,c.shortDescription,c.description].join(" ").toLowerCase().includes(term)));
+ document.getElementById("courseTotal").textContent=filtered.length+" course"+(filtered.length===1?"":"s");
+ if(!filtered.length){grid.innerHTML='<div class="message">No courses match those filters. Try a different search.</div>';return;}
+ grid.innerHTML=filtered.map(c=>{
+ const id=esc(c.id),title=esc(c.title||"Untitled Course"),desc=esc(c.shortDescription||c.description||"Course description coming soon."),category=esc(c.category||"Digital Skills"),lev=esc(c.level||"All levels"),image=c.thumbnailUrl||c.thumbnail||c.image||"";
+ const thumb=image?'<img src="'+esc(image)+'" alt="'+title+'" loading="lazy" onerror="this.remove()">':'✦';
+ const free=c.isFree===true||Number(c.price||0)<=0;
+ return '<article class="course"><div class="thumb">'+thumb+'</div><div class="course-body"><div class="tags"><span class="tag">'+category+'</span><span class="tag">'+lev+'</span></div><h3>'+title+'</h3><p>'+desc+'</p><div class="price-row"><span class="price">'+priceOf(c)+'</span><button class="pill" data-course="'+id+'" data-free="'+free+'">'+(free?"Enroll Free":"Enroll Now")+'</button></div></div></article>';
+ }).join("");
 }
+async function enroll(courseId,isFree){
+ if(!courseId)return;
+ const user=auth.currentUser;
+ if(!user){sessionStorage.setItem("academyPendingCourse",courseId);location.href="auth.html";return;}
+ if(!user.emailVerified){sessionStorage.setItem("academyPendingCourse",courseId);location.href="auth.html";return;}
+ if(!isFree){location.href="academy-checkout.html?courseId="+encodeURIComponent(courseId);return;}
+ const button=grid.querySelector('[data-course="'+CSS.escape(courseId)+'"]');if(button){button.disabled=true;button.textContent="Enrolling…";}
+ try{
+ const token=await user.getIdToken();
+ const response=await fetch("/api/academy-enroll-free",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({courseId})});
+ const result=await response.json();
+ if(!response.ok||!result.success)throw new Error(result.error||"Free enrollment failed.");
+ alert(result.message||"You are enrolled. Opening My Learning.");
+ location.href="academy-student.html";
+ }catch(error){alert(error.message||"Unable to enroll. Please try again.");if(button){button.disabled=false;button.textContent="Enroll Free";}}
+}
+grid.addEventListener("click",event=>{const button=event.target.closest("[data-course]");if(button)enroll(button.dataset.course,button.dataset.free==="true");});
+document.getElementById("search").addEventListener("input",render);document.getElementById("category").addEventListener("change",render);document.getElementById("level").addEventListener("change",render);
+db.collection("academyCourses").where("status","==","published").get().then(snapshot=>{courses=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(c=>c.isFree===true||Number(c.price||0)>=0);render();}).catch(error=>{console.error(error);grid.innerHTML='<div class="message">Courses could not be loaded right now. Please refresh the page.</div>';document.getElementById("courseTotal").textContent="Unavailable";});
 </script>
+</body>
+</html>
