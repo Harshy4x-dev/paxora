@@ -963,6 +963,17 @@
           ? courseData.lessons
           : [];
 
+        // Older imports stored lessons in a Firestore subcollection.
+        // Read those as a fallback so previously imported courses do not appear empty.
+        if (!lessons.length) {
+          const legacyLessons = await getDocs(
+            collection(db, "academyCourses", courseId, "lessons")
+          );
+          lessons = legacyLessons.docs
+            .map(item => ({ id: item.id, ...item.data() }))
+            .sort((a, b) => Number(a.sortOrder || 0) - Number(b.sortOrder || 0));
+        }
+
         const progressRef = doc(db, "academyProgress", getProgressId());
         const progressSnapshot = await getDoc(progressRef);
 
@@ -989,8 +1000,10 @@
           document.getElementById("lessonTitle").textContent =
             "No Lessons Available";
 
-          document.getElementById("lessonDescription").textContent =
-            "The course instructor has not added lesson content yet.";
+          document.getElementById("practiceTitle").textContent =
+            "Course activities are being prepared.";
+          document.getElementById("practiceOverview").textContent =
+            "There are currently no learning activities attached to this course. Please return to My Learning or contact PAXORA Academy support.";
 
           return;
         }
