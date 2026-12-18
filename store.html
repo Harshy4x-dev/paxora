@@ -252,6 +252,7 @@ footer{
 <!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
 <script>
 const firebaseConfig = {
@@ -266,6 +267,7 @@ const firebaseConfig = {
 };
 
 let db;
+let auth;
 let products = [];
 let activeCategory = "All";
 
@@ -368,6 +370,20 @@ function renderProducts() {
   filtered.forEach(product => {
     grid.appendChild(createProductCard(product));
   });
+}
+
+async function beginPurchase(product, button) {
+  const user = auth && auth.currentUser;
+  if (!user) { location.href = "auth.html?next=" + encodeURIComponent("store.html"); return; }
+  if (!user.emailVerified) { alert("Please verify your PAXORA account email before purchasing."); location.href = "auth.html?next=" + encodeURIComponent("store.html"); return; }
+  button.disabled = true; button.textContent = "Preparing payment...";
+  try {
+    const token = await user.getIdToken();
+    const response = await fetch("/api/store-create-payment", { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token }, body: JSON.stringify({ productId: product.id }), cache: "no-store" });
+    const result = await response.json();
+    if (!response.ok || !result.paymentLink) throw new Error(result.error || "Could not start checkout.");
+    location.href = result.paymentLink;
+  } catch (error) { alert(error.message || "Payment could not be started."); button.disabled = false; button.textContent = "Buy now"; }
 }
 
 async function loadProducts() {
