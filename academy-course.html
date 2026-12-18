@@ -941,6 +941,7 @@
       }
 
       try {
+        // Fetch enrollment and course document concurrently to reduce perceived load time.
         const enrollmentQuery = query(
           collection(db, "academyEnrollments"),
           where("studentUid", "==", currentUser.uid),
@@ -948,7 +949,10 @@
           where("status", "==", "active")
         );
 
-        const enrollmentSnapshot = await getDocs(enrollmentQuery);
+        const [enrollmentSnapshot, courseSnapshot] = await Promise.all([
+          getDocs(enrollmentQuery),
+          getDoc(doc(db, "academyCourses", courseId))
+        ]);
 
         if (enrollmentSnapshot.empty) {
           document.getElementById("courseTitle").textContent =
@@ -976,9 +980,6 @@
           `;
           return;
         }
-
-        const courseRef = doc(db, "academyCourses", courseId);
-        const courseSnapshot = await getDoc(courseRef);
 
         if (!courseSnapshot.exists()) {
           throw new Error("Course does not exist.");
