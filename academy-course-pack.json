@@ -108,7 +108,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "AI concepts and limitations",
+              "body": "In this lesson of AI Productivity and Prompt Engineering, you will study ai concepts and limitations. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ai-13-lesson-2",
@@ -193,7 +200,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Writing clear prompts",
+              "body": "In this lesson of AI Productivity and Prompt Engineering, you will study writing clear prompts. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ai-13-lesson-3",
@@ -278,7 +292,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Context and constraints",
+              "body": "In this lesson of AI Productivity and Prompt Engineering, you will study context and constraints. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ai-13-lesson-4",
@@ -363,7 +384,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Research and summarisation workflows",
+              "body": "In this lesson of AI Productivity and Prompt Engineering, you will study research and summarisation workflows. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ai-13-lesson-5",
@@ -448,7 +476,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Checking AI outputs",
+              "body": "In this lesson of AI Productivity and Prompt Engineering, you will study checking ai outputs. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ai-13-lesson-6",
@@ -533,7 +568,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Build a reusable prompt library",
+              "body": "In this lesson of AI Productivity and Prompt Engineering, you will study build a reusable prompt library. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         }
       ],
       "finalExam": {
@@ -722,7 +764,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Digital marketing landscape",
+              "body": "In this lesson of Digital Marketing Foundations, you will study digital marketing landscape. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "marketing-10-lesson-2",
@@ -807,7 +856,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Audience and customer profiles",
+              "body": "In this lesson of Digital Marketing Foundations, you will study audience and customer profiles. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "marketing-10-lesson-3",
@@ -892,7 +948,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Content strategy",
+              "body": "In this lesson of Digital Marketing Foundations, you will study content strategy. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "marketing-10-lesson-4",
@@ -977,7 +1040,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Social media fundamentals",
+              "body": "In this lesson of Digital Marketing Foundations, you will study social media fundamentals. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "marketing-10-lesson-5",
@@ -1062,7 +1132,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Search and discoverability",
+              "body": "In this lesson of Digital Marketing Foundations, you will study search and discoverability. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "marketing-10-lesson-6",
@@ -1147,7 +1224,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Measuring campaign results",
+              "body": "In this lesson of Digital Marketing Foundations, you will study measuring campaign results. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         }
       ],
       "finalExam": {
@@ -1335,7 +1419,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Design principles",
+              "body": "In this lesson of Graphic Design Essentials, you will study design principles. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "design-4-lesson-2",
@@ -1419,7 +1510,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Colour and contrast",
+              "body": "In this lesson of Graphic Design Essentials, you will study colour and contrast. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "design-4-lesson-3",
@@ -1503,7 +1601,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Typography",
+              "body": "In this lesson of Graphic Design Essentials, you will study typography. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "design-4-lesson-4",
@@ -1587,7 +1692,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Layout and composition",
+              "body": "In this lesson of Graphic Design Essentials, you will study layout and composition. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "design-4-lesson-5",
@@ -1671,7 +1783,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Working with images",
+              "body": "In this lesson of Graphic Design Essentials, you will study working with images. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "design-4-lesson-6",
@@ -1755,7 +1874,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Exporting for digital use",
+              "body": "In this lesson of Graphic Design Essentials, you will study exporting for digital use. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         }
       ],
       "finalExam": {
@@ -1943,7 +2069,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "UX and UI foundations",
+              "body": "In this lesson of UI/UX Design Fundamentals, you will study ux and ui foundations. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ux-7-lesson-2",
@@ -2027,7 +2160,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "User research basics",
+              "body": "In this lesson of UI/UX Design Fundamentals, you will study user research basics. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ux-7-lesson-3",
@@ -2111,7 +2251,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Personas and user needs",
+              "body": "In this lesson of UI/UX Design Fundamentals, you will study personas and user needs. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ux-7-lesson-4",
@@ -2195,7 +2342,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "User flows and information architecture",
+              "body": "In this lesson of UI/UX Design Fundamentals, you will study user flows and information architecture. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ux-7-lesson-5",
@@ -2279,7 +2433,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Wireframing",
+              "body": "In this lesson of UI/UX Design Fundamentals, you will study wireframing. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ux-7-lesson-6",
@@ -2363,7 +2524,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Usability testing",
+              "body": "In this lesson of UI/UX Design Fundamentals, you will study usability testing. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         }
       ],
       "finalExam": {
@@ -3241,7 +3409,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Workflow mapping",
+              "body": "In this lesson of AI Automation and Workflow Building, you will study workflow mapping. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ai-14-lesson-2",
@@ -3326,7 +3501,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Triggers and actions",
+              "body": "In this lesson of AI Automation and Workflow Building, you will study triggers and actions. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ai-14-lesson-3",
@@ -3411,7 +3593,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Structured data and variables",
+              "body": "In this lesson of AI Automation and Workflow Building, you will study structured data and variables. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ai-14-lesson-4",
@@ -3496,7 +3685,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Connecting tools safely",
+              "body": "In this lesson of AI Automation and Workflow Building, you will study connecting tools safely. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ai-14-lesson-5",
@@ -3581,7 +3777,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Error handling",
+              "body": "In this lesson of AI Automation and Workflow Building, you will study error handling. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ai-14-lesson-6",
@@ -3666,7 +3869,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Build an automated lead workflow",
+              "body": "In this lesson of AI Automation and Workflow Building, you will study build an automated lead workflow. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         }
       ],
       "finalExam": {
@@ -3854,7 +4064,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Brand discovery",
+              "body": "In this lesson of Brand Identity and Visual Systems, you will study brand discovery. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "design-5-lesson-2",
@@ -3938,7 +4155,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Logo concept development",
+              "body": "In this lesson of Brand Identity and Visual Systems, you will study logo concept development. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "design-5-lesson-3",
@@ -4022,7 +4246,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Colour systems",
+              "body": "In this lesson of Brand Identity and Visual Systems, you will study colour systems. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "design-5-lesson-4",
@@ -4106,7 +4337,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Typography systems",
+              "body": "In this lesson of Brand Identity and Visual Systems, you will study typography systems. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "design-5-lesson-5",
@@ -4190,7 +4428,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Brand collateral",
+              "body": "In this lesson of Brand Identity and Visual Systems, you will study brand collateral. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "design-5-lesson-6",
@@ -4274,7 +4519,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Brand guideline presentation",
+              "body": "In this lesson of Brand Identity and Visual Systems, you will study brand guideline presentation. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         }
       ],
       "finalExam": {
@@ -4468,7 +4720,14 @@
                 "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "JavaScript essentials",
+              "body": "In this lesson of Frontend Development with JavaScript, you will study javascript essentials. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "web-2-lesson-2",
@@ -4558,7 +4817,14 @@
                 "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Variables and data types",
+              "body": "In this lesson of Frontend Development with JavaScript, you will study variables and data types. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "web-2-lesson-3",
@@ -4652,7 +4918,14 @@
                 "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "DOM selection and events",
+              "body": "In this lesson of Frontend Development with JavaScript, you will study dom selection and events. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "web-2-lesson-4",
@@ -4742,7 +5015,14 @@
                 "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Forms and validation",
+              "body": "In this lesson of Frontend Development with JavaScript, you will study forms and validation. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "web-2-lesson-5",
@@ -4836,7 +5116,14 @@
                 "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Arrays and objects",
+              "body": "In this lesson of Frontend Development with JavaScript, you will study arrays and objects. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "web-2-lesson-6",
@@ -4932,7 +5219,14 @@
                 "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Build an interactive task tracker",
+              "body": "In this lesson of Frontend Development with JavaScript, you will study build an interactive task tracker. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         }
       ],
       "finalExam": {
@@ -5121,7 +5415,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Campaign objectives and funnels",
+              "body": "In this lesson of Performance Marketing and Campaign Strategy, you will study campaign objectives and funnels. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "marketing-11-lesson-2",
@@ -5206,7 +5507,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Audience segmentation",
+              "body": "In this lesson of Performance Marketing and Campaign Strategy, you will study audience segmentation. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "marketing-11-lesson-3",
@@ -5291,7 +5599,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Ad creative and copy",
+              "body": "In this lesson of Performance Marketing and Campaign Strategy, you will study ad creative and copy. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "marketing-11-lesson-4",
@@ -5376,7 +5691,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Budget and bidding basics",
+              "body": "In this lesson of Performance Marketing and Campaign Strategy, you will study budget and bidding basics. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "marketing-11-lesson-5",
@@ -5461,7 +5783,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Conversion tracking",
+              "body": "In this lesson of Performance Marketing and Campaign Strategy, you will study conversion tracking. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "marketing-11-lesson-6",
@@ -5546,7 +5875,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Campaign optimisation",
+              "body": "In this lesson of Performance Marketing and Campaign Strategy, you will study campaign optimisation. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         }
       ],
       "finalExam": {
@@ -5734,7 +6070,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Designing for platform patterns",
+              "body": "In this lesson of Product Interface and Prototype Design, you will study designing for platform patterns. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ux-8-lesson-2",
@@ -5818,7 +6161,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Grid and spacing systems",
+              "body": "In this lesson of Product Interface and Prototype Design, you will study grid and spacing systems. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ux-8-lesson-3",
@@ -5902,7 +6252,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Reusable components",
+              "body": "In this lesson of Product Interface and Prototype Design, you will study reusable components. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ux-8-lesson-4",
@@ -5986,7 +6343,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Interactive prototyping",
+              "body": "In this lesson of Product Interface and Prototype Design, you will study interactive prototyping. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ux-8-lesson-5",
@@ -6070,7 +6434,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Accessibility checks",
+              "body": "In this lesson of Product Interface and Prototype Design, you will study accessibility checks. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ux-8-lesson-6",
@@ -6154,7 +6525,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Handoff documentation",
+              "body": "In this lesson of Product Interface and Prototype Design, you will study handoff documentation. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         }
       ],
       "finalExam": {
@@ -6343,7 +6721,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Problem selection and feasibility",
+              "body": "In this lesson of Advanced AI Solutions and Applied Innovation, you will study problem selection and feasibility. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ai-15-lesson-2",
@@ -6428,7 +6813,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "AI solution architecture",
+              "body": "In this lesson of Advanced AI Solutions and Applied Innovation, you will study ai solution architecture. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ai-15-lesson-3",
@@ -6513,7 +6905,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Knowledge retrieval concepts",
+              "body": "In this lesson of Advanced AI Solutions and Applied Innovation, you will study knowledge retrieval concepts. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ai-15-lesson-4",
@@ -6598,7 +6997,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Evaluation and guardrails",
+              "body": "In this lesson of Advanced AI Solutions and Applied Innovation, you will study evaluation and guardrails. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ai-15-lesson-5",
@@ -6683,7 +7089,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Prototype and deployment planning",
+              "body": "In this lesson of Advanced AI Solutions and Applied Innovation, you will study prototype and deployment planning. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ai-15-lesson-6",
@@ -6768,7 +7181,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Responsible AI project review",
+              "body": "In this lesson of Advanced AI Solutions and Applied Innovation, you will study responsible ai project review. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         }
       ],
       "finalExam": {
@@ -6956,7 +7376,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Creative direction",
+              "body": "In this lesson of Advanced Digital Design and Art Direction, you will study creative direction. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "design-6-lesson-2",
@@ -7040,7 +7467,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Visual research and moodboards",
+              "body": "In this lesson of Advanced Digital Design and Art Direction, you will study visual research and moodboards. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "design-6-lesson-3",
@@ -7124,7 +7558,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Campaign design systems",
+              "body": "In this lesson of Advanced Digital Design and Art Direction, you will study campaign design systems. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "design-6-lesson-4",
@@ -7208,7 +7649,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Advanced composition",
+              "body": "In this lesson of Advanced Digital Design and Art Direction, you will study advanced composition. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "design-6-lesson-5",
@@ -7292,7 +7740,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Production-ready assets",
+              "body": "In this lesson of Advanced Digital Design and Art Direction, you will study production-ready assets. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "design-6-lesson-6",
@@ -7376,7 +7831,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Presenting and defending concepts",
+              "body": "In this lesson of Advanced Digital Design and Art Direction, you will study presenting and defending concepts. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         }
       ],
       "finalExam": {
@@ -7565,7 +8027,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Growth loops and experiments",
+              "body": "In this lesson of Advanced Growth Marketing and Analytics, you will study growth loops and experiments. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "marketing-12-lesson-2",
@@ -7650,7 +8119,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Analytics measurement plans",
+              "body": "In this lesson of Advanced Growth Marketing and Analytics, you will study analytics measurement plans. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "marketing-12-lesson-3",
@@ -7735,7 +8211,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Attribution fundamentals",
+              "body": "In this lesson of Advanced Growth Marketing and Analytics, you will study attribution fundamentals. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "marketing-12-lesson-4",
@@ -7820,7 +8303,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Conversion rate optimisation",
+              "body": "In this lesson of Advanced Growth Marketing and Analytics, you will study conversion rate optimisation. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "marketing-12-lesson-5",
@@ -7905,7 +8395,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Retention and lifecycle campaigns",
+              "body": "In this lesson of Advanced Growth Marketing and Analytics, you will study retention and lifecycle campaigns. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "marketing-12-lesson-6",
@@ -7990,7 +8487,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Executive growth report",
+              "body": "In this lesson of Advanced Growth Marketing and Analytics, you will study executive growth report. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         }
       ],
       "finalExam": {
@@ -8178,7 +8682,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Research planning",
+              "body": "In this lesson of Advanced UX Research and Product Design, you will study research planning. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ux-9-lesson-2",
@@ -8262,7 +8773,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Interview synthesis",
+              "body": "In this lesson of Advanced UX Research and Product Design, you will study interview synthesis. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ux-9-lesson-3",
@@ -8346,7 +8864,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Journey mapping",
+              "body": "In this lesson of Advanced UX Research and Product Design, you will study journey mapping. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ux-9-lesson-4",
@@ -8430,7 +8955,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Interaction design systems",
+              "body": "In this lesson of Advanced UX Research and Product Design, you will study interaction design systems. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ux-9-lesson-5",
@@ -8514,7 +9046,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Usability evaluation",
+              "body": "In this lesson of Advanced UX Research and Product Design, you will study usability evaluation. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "ux-9-lesson-6",
@@ -8598,7 +9137,14 @@
                 "expectedAnswer": "A specific check and a clear explanation of the issue it detects."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Product case-study presentation",
+              "body": "In this lesson of Advanced UX Research and Product Design, you will study product case-study presentation. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         }
       ],
       "finalExam": {
@@ -8798,7 +9344,14 @@
                 "expectedAnswer": "A specific failure or unauthorised case and an appropriate rejection or recovery behaviour."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Application architecture",
+              "body": "In this lesson of Full-Stack Web Application Development, you will study application architecture. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "web-3-lesson-2",
@@ -8894,7 +9447,14 @@
                 "expectedAnswer": "A specific failure or unauthorised case and an appropriate rejection or recovery behaviour."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Designing data models",
+              "body": "In this lesson of Full-Stack Web Application Development, you will study designing data models. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "web-3-lesson-3",
@@ -8990,7 +9550,14 @@
                 "expectedAnswer": "A specific failure or unauthorised case and an appropriate rejection or recovery behaviour."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Building secure APIs",
+              "body": "In this lesson of Full-Stack Web Application Development, you will study building secure apis. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "web-3-lesson-4",
@@ -9086,7 +9653,14 @@
                 "expectedAnswer": "A specific failure or unauthorised case and an appropriate rejection or recovery behaviour."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Authentication and authorization",
+              "body": "In this lesson of Full-Stack Web Application Development, you will study authentication and authorization. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "web-3-lesson-5",
@@ -9182,7 +9756,14 @@
                 "expectedAnswer": "A specific failure or unauthorised case and an appropriate rejection or recovery behaviour."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Database operations",
+              "body": "In this lesson of Full-Stack Web Application Development, you will study database operations. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         },
         {
           "id": "web-3-lesson-6",
@@ -9278,7 +9859,14 @@
                 "expectedAnswer": "A specific failure or unauthorised case and an appropriate rejection or recovery behaviour."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Deployment and production testing",
+              "body": "In this lesson of Full-Stack Web Application Development, you will study deployment and production testing. Start by identifying the goal and the audience or system this work serves. Break the topic into its essential parts, understand how each part contributes to the outcome, and make decisions based on evidence and clear requirements.\n\nA professional workflow is iterative: plan the task, create a first version, review it against the objective, test for gaps, and refine. Document important choices so another person can understand and continue the work. Avoid relying on assumptions; verify details and check quality before delivery.\n\nApply the concept to the guided practical. Produce a concrete artifact, evaluate it against the stated criteria, and make one improvement based on your review.",
+              "callout": "Focus on understanding the reasoning behind each step—not just completing the task. Your practice submission is where you demonstrate the skill."
+            }
+          ]
         }
       ],
       "finalExam": {
