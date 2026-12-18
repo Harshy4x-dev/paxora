@@ -92,6 +92,7 @@
     $("enquiryRows").addEventListener("click", handleEnquiryAction);
     $("projectRows").addEventListener("change", handleProjectStatusChange);
     $("projectRows").addEventListener("click", handleProjectInvoiceAction);
+    $("projectRows").addEventListener("click", handleProjectDeliveryAction);
 
     loadEnquiries();
     loadProjects();
@@ -263,7 +264,7 @@
         <td>${escapeHTML(project.service||"—")}</td>
         <td>${escapeHTML(dateText(project.createdAt))}</td>
         <td><span class="status-pill">${escapeHTML(project.status||"pending")}</span></td>
-        <td><select class="project-status" data-project-status="${escapeHTML(project.id)}">${statuses.map(([value,label])=>`<option value="${value}" ${(project.status||"pending")===value?"selected":""}>${label}</option>`).join("")}</select><div style="margin-top:8px"><span class="muted">Invoice: ${escapeHTML(project.invoiceStatus||"not issued")}${project.invoiceAmount? " · ₦"+Number(project.invoiceAmount).toLocaleString("en-NG"):""}</span><br><button class="success" data-project-invoice="${escapeHTML(project.id)}" style="margin-top:6px">${project.invoiceStatus==="paid"?"Paid":project.invoiceStatus==="issued"?"Update invoice":"Issue invoice"}</button></div></td>
+        <td><select class="project-status" data-project-status="${escapeHTML(project.id)}">${statuses.map(([value,label])=>`<option value="${value}" ${(project.status||"pending")===value?"selected":""}>${label}</option>`).join("")}</select><div style="margin-top:8px"><span class="muted">Invoice: ${escapeHTML(project.invoiceStatus||"not issued")}${project.invoiceAmount? " · ₦"+Number(project.invoiceAmount).toLocaleString("en-NG"):""}</span><br><button class="success" data-project-invoice="${escapeHTML(project.id)}" style="margin-top:6px">${project.invoiceStatus==="paid"?"Paid":project.invoiceStatus==="issued"?"Update invoice":"Issue invoice"}</button><br><button data-project-delivery="${escapeHTML(project.id)}" style="margin-top:6px">Update client deliverables</button></div></td>
       </tr>`).join("");
 
       showMessage("projectMessage",`${projects.length} project(s) loaded.`);
@@ -305,6 +306,30 @@
       showMessage("projectMessage",error.message||"Could not issue invoice.",true);
       button.disabled=false;
       button.textContent="Issue invoice";
+    }
+  }
+
+  async function handleProjectDeliveryAction(event) {
+    const button=event.target.closest("[data-project-delivery]");
+    if(!button)return;
+    const id=button.dataset.projectDelivery;
+    const ref=db.collection("projects").doc(id);
+    try {
+      const snap=await ref.get();
+      if(!snap.exists)throw new Error("Project not found.");
+      const current=snap.data()||{};
+      const link=prompt("Client deliverables URL (leave blank to remove):",current.deliveryLink||"");
+      if(link===null)return;
+      if(link.trim()&&!/^https:\/\//i.test(link.trim()))throw new Error("Use a secure https:// link for deliverables.");
+      const note=prompt("Message or delivery note for the client:",current.deliveryNote||"");
+      if(note===null)return;
+      button.disabled=true;
+      await ref.update({deliveryLink:link.trim(),deliveryNote:note.trim(),updatedAt:timestamp(),deliveryUpdatedAt:timestamp(),deliveryUpdatedBy:auth.currentUser.uid});
+      showMessage("projectMessage","Client deliverables and update saved.");
+      await loadProjects();
+    } catch(error) {
+      showMessage("projectMessage",error.message||"Could not update deliverables.",true);
+      button.disabled=false;
     }
   }
 
@@ -852,6 +877,22 @@
 
   // INITIALIZE ALL CONNECTED ADMIN TOOLS
 
+  function portalMarkup() {
+    const section=$("module-portal");
+    if(!section)return;
+    section.innerHTML=`
+      <div class="module-intro"><h2>PAXORA Business Portal</h2><p>Client workspace for project progress, invoices, payment and deliverables.</p></div>
+      <div class="admin-tools">
+        <div class="admin-tools-panel">
+          <h3>Client workspace is connected</h3>
+          <p>Clients sign in with their existing verified PAXORA account. The portal displays only projects linked to that customer's Firebase UID.</p>
+          <p style="margin-top:10px">Use <strong>Projects & Orders</strong> to update project status and issue invoices. Use the <strong>Update client deliverables</strong> action on a project to publish a secure delivery link and a message that the customer can see in their portal.</p>
+          <div class="actions" style="margin-top:16px"><a href="/business-portal.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;padding:10px 14px;border-radius:9px;background:#53d6c2;color:#08121e;font-size:12px;font-weight:800">Open client portal ↗</a><button type="button" id="portalGoProjects">Manage projects</button></div>
+        </div>
+      </div>`;
+    $("portalGoProjects").addEventListener("click",()=>document.querySelector('.nav-item[data-module="projects"]')?.click());
+  }
+
   function initialize() {
     if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
 
@@ -861,6 +902,7 @@
     loyaltyMarkup();
     storeMarkup();
     insightsMarkup();
+    portalMarkup();
     loadAcademyAdmin();
   }
 
