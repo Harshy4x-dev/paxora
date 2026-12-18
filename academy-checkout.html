@@ -30,7 +30,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div id="courseDetails"><p>Loading course details...</p></div>
 <label for="email">Account Email</label>
 <input id="email" type="email" readonly>
-<button id="payButton" disabled>Proceed to Payment</button>
+<button id="payButton" disabled>Pay with Flutterwave</button>
+<button id="walletButton" disabled style="background:#102d35;color:#53d6c2;border:1px solid #53d6c2;margin-top:10px">Pay with PAXORA Wallet</button>
 <p class="notice" id="message">Secure checkout for PAXORA Academy.</p>
 </div>
 </div>
@@ -55,6 +56,7 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 const courseId = new URLSearchParams(location.search).get("courseId");
 const payButton = document.getElementById("payButton");
+const walletButton = document.getElementById("walletButton");
 const message = document.getElementById("message");
 
 let selectedCourse = null;
@@ -99,6 +101,7 @@ auth.onAuthStateChanged(async user => {
     `;
 
     payButton.disabled = false;
+    walletButton.disabled = false;
   } catch (error) {
     console.error(error);
     message.textContent = "Unable to load course. Please refresh.";
@@ -110,6 +113,32 @@ function escapeHtml(value) {
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[char]);
 }
+
+walletButton.addEventListener("click", async () => {
+  if (!currentUser || !selectedCourse || !courseId) return;
+  walletButton.disabled = true;
+  walletButton.textContent = "Processing wallet payment...";
+  message.textContent = "Confirming your wallet balance and enrollment...";
+  try {
+    const token = await currentUser.getIdToken();
+    const response = await fetch("/api/wallet-pay", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      body: JSON.stringify({ type: "academy", itemId: courseId, requestId: crypto.randomUUID() }),
+      cache: "no-store"
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || "Wallet payment failed.");
+    message.textContent = "Payment successful. Your course is now unlocked. Wallet balance: ₦" + Number(result.balance).toLocaleString("en-NG", {minimumFractionDigits:2, maximumFractionDigits:2});
+    payButton.disabled = true;
+    walletButton.textContent = "Course unlocked";
+    setTimeout(() => location.href = "academy-student.html", 1200);
+  } catch (error) {
+    message.textContent = error.message || "Wallet payment could not be completed.";
+    walletButton.disabled = false;
+    walletButton.textContent = "Pay with PAXORA Wallet";
+  }
+});
 
 payButton.addEventListener("click", async () => {
   if (!currentUser || !selectedCourse || !courseId) return;
