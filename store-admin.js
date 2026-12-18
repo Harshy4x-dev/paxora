@@ -485,10 +485,10 @@
 
     const question = {
       delete:
-        "Permanently delete this product record? This does not remove the uploaded Blob file.",
+        "Permanently delete this product record and attempt to remove its private Blob file? If Blob deletion fails, the file may remain.",
 
       publish:
-        "Mark this product as published? Checkout and secure customer downloads are not active yet.",
+        "Publish this product in the public Store catalogue? Checkout requires a linked private product file.",
 
       draft:
         "Move this product back to draft?"
