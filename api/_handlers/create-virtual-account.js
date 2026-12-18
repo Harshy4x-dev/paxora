@@ -90,7 +90,7 @@ module.exports = async function handler(req, res) {
       flutterwaveReference: account.flutterwaveReference,
       providerExpiryDate: result.data.expiry_date || null,
       status: "pending",
-      expiresAt: admin.firestore.Timestamp.fromDate(expiresAt),
+      expiresAt: admin.firestore.Timestamp.fromDate(confirmedExpiry),
       createdAt: admin.firestore.FieldValue.serverTimestamp()
     });
 
