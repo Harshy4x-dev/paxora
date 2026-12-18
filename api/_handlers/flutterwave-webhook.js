@@ -92,6 +92,12 @@ module.exports = async function handler(req, res) {
       console.error("Wallet funding amount mismatch.");
       return res.status(400).json({ error: "Transferred amount does not match the funding request" });
     }
+    const chargedAmount = Number(verified.charged_amount || verified.amount);
+    if (!Number.isFinite(chargedAmount) || chargedAmount < amount ||
+        (funding.transferAmount && chargedAmount !== Number(funding.transferAmount))) {
+      console.error("Wallet funding charged amount mismatch.");
+      return res.status(400).json({ error: "Transfer total does not match the funding request" });
+    }
 
     const walletRef = db.collection("wallets").doc(funding.uid);
     const ledgerRef = db.collection("walletTransactions").doc("FLW-" + paymentId);
@@ -130,9 +136,11 @@ module.exports = async function handler(req, res) {
         type: "wallet_funding",
         source: "flutterwave_temporary_virtual_account",
         amount: amount,
+        chargedAmount: chargedAmount,
         currency: "NGN",
         transactionId: paymentId,
         txRef: txRef,
+        flutterwaveReference: verified.flw_ref || data.flw_ref || null,
         status: "successful",
         balanceBefore: currentBalance,
         balanceAfter: newBalance,
@@ -142,6 +150,8 @@ module.exports = async function handler(req, res) {
       transaction.update(fundingRef, {
         status: "successful",
         transactionId: paymentId,
+        flutterwaveReference: verified.flw_ref || data.flw_ref || null,
+        chargedAmount: chargedAmount,
         paidAt: admin.firestore.FieldValue.serverTimestamp()
       });
 
