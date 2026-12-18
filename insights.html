@@ -16,5 +16,25 @@ main{min-height:75vh;display:grid;place-items:center;padding:70px 0}.panel{max-w
 @media(max-width:560px){.navlinks{gap:10px;font-size:11px}.features{grid-template-columns:1fr}}
 </style></head><body>
 <header><nav class="wrap"><a class="brand" href="index.html">PAX<span>ORA</span></a><div class="navlinks"><a href="index.html">Home</a><a href="services.html">Services</a><a href="academy.html">Academy</a><a href="store.html">Store</a><a href="contact.html">Contact</a></div></nav></header>
-<main class="wrap"><section class="panel"><div class="eyebrow">Ideas · Guides · Perspectives</div><h1>PAXORA Insights</h1><p>Practical ideas and thoughtful guides across digital technology, business growth, creativity and innovation.</p><div class="features"><div class="feature"><strong>Digital strategy</strong><span>Clear ideas for building a stronger online presence.</span></div><div class="feature"><strong>Business growth</strong><span>Practical workflows and useful growth lessons.</span></div><div class="feature"><strong>Creative practice</strong><span>Design, branding and content perspectives.</span></div><div class="feature"><strong>Technology</strong><span>Accessible explainers on modern tools and AI.</span></div></div><p>We’re building this PAXORA extension in stages. For enquiries or early access, contact our team.</p><a class="cta" href="contact.html">Contact PAXORA</a></section></main>
-<footer><div class="wrap">© <span id="year"></span> PAXORA · We Create. We Innovate. We Elevate.</div></footer><script>document.getElementById("year").textContent=new Date().getFullYear()</script></body></html>
+<main class="wrap"><section class="panel"><div class="eyebrow">Ideas · Guides · Perspectives</div><h1>PAXORA Insights</h1><p>Practical ideas and thoughtful guides across digital technology, business growth, creativity and innovation.</p><div class="features"><div class="feature"><strong>Digital strategy</strong><span>Clear ideas for building a stronger online presence.</span></div><div class="feature"><strong>Business growth</strong><span>Practical workflows and useful growth lessons.</span></div><div class="feature"><strong>Creative practice</strong><span>Design, branding and content perspectives.</span></div><div class="feature"><strong>Technology</strong><span>Accessible explainers on modern tools and AI.</span></div></div><p>We’re building this PAXORA extension in stages. For enquiries or early access, contact our team.</p><a class="cta" href="contact.html">Contact PAXORA</a></section><section style="width:100%;max-width:1080px;margin:30px auto 0;grid-column:1/-1"><div class="eyebrow">Latest publications</div><h2 style="font:800 30px Manrope">Explore Insights</h2><div id="insightsArticles" class="features" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="feature"><span>Loading articles…</span></div></div></section></main>
+<footer><div class="wrap">© <span id="year"></span> PAXORA · We Create. We Innovate. We Elevate.</div></footer><script>document.getElementById("year").textContent=new Date().getFullYear()</script><script>
+(async()=>{
+ const container=document.getElementById("insightsArticles");
+ try{
+  const response=await fetch("/api/insights",{cache:"no-store"});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"Request failed");
+  const articles=data.articles||[];
+  if(!articles.length){container.innerHTML='<div class="feature"><strong>New insights are on the way</strong><span>Our team is preparing practical articles and guides.</span></div>';return;}
+  container.replaceChildren();
+  articles.forEach(article=>{
+   const card=document.createElement("article");card.className="feature";
+   const category=document.createElement("span");category.textContent=article.category||"Insights";
+   const heading=document.createElement("strong");heading.textContent=article.title||"Untitled";
+   const summary=document.createElement("p");summary.textContent=article.summary||"";summary.style.margin="8px 0 0";
+   const content=document.createElement("p");content.textContent=article.content||"";content.style.whiteSpace="pre-wrap";content.style.margin="10px 0 0";
+   card.append(category,heading,summary,content);container.appendChild(card);
+  });
+ }catch(error){console.error(error);container.innerHTML='<div class="feature"><strong>Insights are temporarily unavailable.</strong><span>Please refresh in a little while.</span></div>';}
+})();
+</script></body></html>
