@@ -43,6 +43,7 @@ module.exports = async function handler(req, res) {
         tx_ref: txRef, amount: amount.toFixed(2), currency: "NGN",
         redirect_url: returnUrl.toString(),
         customer: { email: user.email, name: user.name || user.email },
+        payment_options: "card, banktransfer, ussd, account, internetbanking, nqr, enaira, opay",
         meta: { userId: user.uid, productId },
         customizations: { title: "PAXORA Store", description: String(product.title || "Digital product purchase") }
       })
