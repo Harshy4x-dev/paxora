@@ -27,6 +27,26 @@
     el.className = "message show" + (error ? " error" : "");
   }
 
+  async function apiRequest(method, body) {
+    const user = auth.currentUser;
+    if (!user || user.uid !== ADMIN_UID) {
+      throw new Error("Master Admin authentication is required.");
+    }
+    const token = await user.getIdToken();
+    const response = await fetch("/api/store-products", {
+      method,
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      body: body ? JSON.stringify(body) : undefined,
+      cache: "no-store"
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Store request failed.");
+    return result;
+  }
+
   function render() {
     const section = $("module-store");
     if (!section) return;
@@ -303,23 +323,13 @@
     try {
       const uploadedFile = await uploadPrivateFile(file);
 
-      await db.collection("storeProducts").add({
+      await apiRequest("POST", {
         title,
         description,
         category,
         priceNGN,
         priceUSD,
-
-        fileRef: uploadedFile.pathname,
-        file: uploadedFile,
-
-        status: "draft",
-        currency: "NGN",
-
-        createdAt: timestamp(),
-        updatedAt: timestamp(),
-
-        createdBy: auth.currentUser.uid
+        fileRef: uploadedFile.pathname
       });
 
       $("storeProductForm").reset();
@@ -356,13 +366,8 @@
       '<tr><td colspan="5">Loading products...</td></tr>';
 
     try {
-      const snapshot =
-        await db.collection("storeProducts").get();
-
-      const products = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
+      const result = await apiRequest("GET");
+      const products = Array.isArray(result.products) ? result.products : [];
 
       products.sort((a, b) =>
         (b.createdAt?.toMillis?.() || 0) -
@@ -494,29 +499,17 @@
     button.disabled = true;
 
     try {
-      const productRef =
-        db.collection("storeProducts").doc(id);
-
       if (action === "delete") {
-        await productRef.delete();
-
-        showMessage(
-          "Product record deleted. The uploaded file remains in Blob storage."
-        );
-
+        await apiRequest("DELETE", { id });
+        showMessage("Product record and associated private file reference deleted.");
       } else {
-        await productRef.update({
-          status: action === "publish"
-            ? "published"
-            : "draft",
-
-          updatedAt: timestamp(),
-          updatedBy: auth.currentUser.uid
+        await apiRequest("PATCH", {
+          id,
+          status: action === "publish" ? "published" : "draft"
         });
-
         showMessage(
           action === "publish"
-            ? "Product marked published in Firestore. Storefront checkout and secure downloads still need connecting."
+            ? "Product published to the Store catalogue."
             : "Product moved back to draft."
         );
       }
