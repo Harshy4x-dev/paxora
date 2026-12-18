@@ -169,7 +169,10 @@
               <h3>Course catalogue management</h3>
               <p>Review, edit, publish, unpublish or delete Academy courses.</p>
             </div>
-            <button type="button" id="academyRefresh">Refresh courses</button>
+            <div class="academy-actions">
+              <button type="button" id="academyImportPack">Import complete course pack (15)</button>
+              <button type="button" id="academyRefresh">Refresh courses</button>
+            </div>
           </div>
 
           <div class="academy-table-wrap">
@@ -199,6 +202,34 @@
     $("academyReset").addEventListener("click", resetForm);
     $("academyCancelEdit").addEventListener("click", resetForm);
     $("academyCourseRows").addEventListener("click", handleCourseAction);
+    $("academyImportPack").addEventListener("click", async () => {
+      if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+        message("Administrator verification failed.", true);
+        return;
+      }
+      if (!confirm("Import 15 complete Academy courses with 90 lessons? Existing pack courses with matching IDs will be updated.")) return;
+      const button = $("academyImportPack");
+      button.disabled = true;
+      button.textContent = "Importing course content...";
+      try {
+        const token = await auth.currentUser.getIdToken(true);
+        const response = await fetch("/api/academy-course-pack", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+          body: JSON.stringify({})
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Course pack import failed.");
+        message("Imported " + result.courses + " courses and " + result.lessons + " lessons. Refreshing catalogue...");
+        await loadCourses();
+      } catch (error) {
+        console.error("Academy pack import error:", error);
+        message(error.message || "Could not import Academy course pack.", true);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Import complete course pack (15)";
+      }
+    });
 
     $("academyIsFree").addEventListener("change", event => {
       const price = $("academyPrice");
