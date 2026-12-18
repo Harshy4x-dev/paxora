@@ -4,6 +4,7 @@ const handlers = {
   insights: require("../lib/apiHandlers/insights"),
   "store-catalogue": require("../lib/apiHandlers/store-catalogue"),
   "academy-admin-courses": require("./_handlers/academy-admin-courses"),
+  "academy-progress": require("./_handlers/academy-progress"),
   "academy-course-pack": require("./_handlers/academy-course-pack"),
   "academy-create-payment": require("./_handlers/academy-create-payment"),
   "academy-enroll-free": require("./_handlers/academy-enroll-free"),
