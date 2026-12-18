@@ -1,49 +1,17 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://YOUR-DOMAIN-HERE/</loc>
-  </url>
-
-  <url>
-    <loc>https://YOUR-DOMAIN-HERE/services.html</loc>
-  </url>
-
-  <url>
-    <loc>https://YOUR-DOMAIN-HERE/about.html</loc>
-  </url>
-
-  <url>
-    <loc>https://YOUR-DOMAIN-HERE/collective.html</loc>
-  </url>
-
-  <url>
-    <loc>https://YOUR-DOMAIN-HERE/portfolio.html</loc>
-  </url>
-
-  <url>
-    <loc>https://YOUR-DOMAIN-HERE/pricing.html</loc>
-  </url>
-
-  <url>
-    <loc>https://YOUR-DOMAIN-HERE/contact.html</loc>
-  </url>
-
-  <url>
-    <loc>https://YOUR-DOMAIN-HERE/faq.html</loc>
-  </url>
-
-  <url>
-    <loc>https://YOUR-DOMAIN-HERE/privacy.html</loc>
-  </url>
-
-  <url>
-    <loc>https://YOUR-DOMAIN-HERE/terms.html</loc>
-  </url>
-
-  <url>
-    <loc>https://YOUR-DOMAIN-HERE/cookies.html</loc>
-  </url>
-
+  <url><loc>https://paxora.icu/</loc></url>
+  <url><loc>https://paxora.icu/about.html</loc></url>
+  <url><loc>https://paxora.icu/services.html</loc></url>
+  <url><loc>https://paxora.icu/pricing.html</loc></url>
+  <url><loc>https://paxora.icu/portfolio.html</loc></url>
+  <url><loc>https://paxora.icu/collective.html</loc></url>
+  <url><loc>https://paxora.icu/academy.html</loc></url>
+  <url><loc>https://paxora.icu/store.html</loc></url>
+  <url><loc>https://paxora.icu/insights.html</loc></url>
+  <url><loc>https://paxora.icu/contact.html</loc></url>
+  <url><loc>https://paxora.icu/faq.html</loc></url>
+  <url><loc>https://paxora.icu/privacy.html</loc></url>
+  <url><loc>https://paxora.icu/terms.html</loc></url>
+  <url><loc>https://paxora.icu/cookies.html</loc></url>
 </urlset>
