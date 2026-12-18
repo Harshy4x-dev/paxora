@@ -7,7 +7,7 @@
 const cfg={apiKey:"AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",authDomain:"paxora-1.firebaseapp.com",databaseURL:"https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",projectId:"paxora-1",storageBucket:"paxora-1.firebasestorage.app",messagingSenderId:"830462568125",appId:"1:830462568125:web:607adb12a531b51157b9d4",measurementId:"G-8VJ9B49G2G"};
 if(!firebase.apps.length)firebase.initializeApp(cfg);
 const auth=firebase.auth(),heading=document.getElementById("heading"),description=document.getElementById("description"),statusBox=document.getElementById("status"),download=document.getElementById("download");
-let verifiedProductId="";
+let verifiedProductId="",verifiedProductTitle="your digital product";
 function fail(message){heading.textContent="Purchase not confirmed";description.textContent=message;statusBox.textContent="Verification unsuccessful";statusBox.style.color="#ff9292";}
 async function run(user){
  const q=new URLSearchParams(location.search),tx_ref=q.get("tx_ref"),transaction_id=q.get("transaction_id");
@@ -19,9 +19,9 @@ async function run(user){
   const token=await user.getIdToken();
   const response=await fetch("/api/store-verify-payment",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({tx_ref,transaction_id})});
   const result=await response.json();if(!response.ok||!result.success)throw new Error(result.error||"Payment could not be verified.");
-  verifiedProductId=result.productId;heading.textContent="Payment successful!";description.textContent="Your Business Startup Blueprint purchase is confirmed. Your download is ready.";statusBox.textContent="✓ Purchase unlocked";download.hidden=false;
+  verifiedProductId=result.productId;verifiedProductTitle=result.productTitle||verifiedProductTitle;heading.textContent="Payment successful!";description.textContent="Your "+verifiedProductTitle+" purchase is confirmed. Your download is ready.";statusBox.textContent="✓ Purchase unlocked";download.hidden=false;
  }catch(e){fail(e.message||"Unable to verify your payment. Please try again.");}
 }
-download.addEventListener("click",async()=>{const user=auth.currentUser;if(!user||!verifiedProductId)return;download.disabled=true;download.textContent="Preparing download...";try{const token=await user.getIdToken();const r=await fetch("/api/store-download?productId="+encodeURIComponent(verifiedProductId),{headers:{Authorization:"Bearer "+token}});if(!r.ok){const x=await r.json().catch(()=>({}));throw new Error(x.error||"Download failed.");}const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Business-Startup-Blueprint";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);download.textContent="Download again";}catch(e){alert(e.message);download.textContent="Download your product";}finally{download.disabled=false;}});
+download.addEventListener("click",async()=>{const user=auth.currentUser;if(!user||!verifiedProductId)return;download.disabled=true;download.textContent="Preparing download...";try{const token=await user.getIdToken();const r=await fetch("/api/store-download?productId="+encodeURIComponent(verifiedProductId),{headers:{Authorization:"Bearer "+token}});if(!r.ok){const x=await r.json().catch(()=>({}));throw new Error(x.error||"Download failed.");}const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(verifiedProductTitle||"PAXORA-download").replace(/[^a-z0-9_-]+/gi,"-");document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);download.textContent="Download again";}catch(e){alert(e.message);download.textContent="Download your product";}finally{download.disabled=false;}});
 auth.onAuthStateChanged(user=>run(user));
 </script></body></html>
