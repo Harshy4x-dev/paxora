@@ -372,30 +372,14 @@ function renderProducts() {
 
 async function loadProducts() {
   try {
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
-
-    db = firebase.firestore();
-
-    const snapshot = await db
-      .collection("storeProducts")
-      .where("status", "==", "published")
-      .get();
-
-    products = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }));
-
+    const response = await fetch("/api/store-catalogue", { cache: "no-store" });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Catalogue request failed.");
+    products = Array.isArray(result.products) ? result.products : [];
     renderProducts();
-
   } catch (error) {
     console.error("PAXORA Store error:", error);
-
-    showMessage(
-      "We couldn't load the Store right now. Please refresh and try again."
-    );
+    showMessage("We couldn't load the Store right now. Please refresh and try again.");
   }
 }
 
