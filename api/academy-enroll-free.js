@@ -82,8 +82,8 @@ module.exports = async function handler(req, res) {
 
         if (
           existing.status === "active" &&
-          existing.paymentStatus === "verified" ||
-          existing.paymentStatus === "promo_access"
+          (existing.paymentStatus === "verified" ||
+           existing.paymentStatus === "promo_access")
         ) {
           return { alreadyEnrolled: true };
         }
