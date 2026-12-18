@@ -40,7 +40,7 @@ async function verifyAdminToken(token) {
 
   if (!certCache || Date.now() > certExpiry) {
     const response = await fetch(
-      "https://www.googleapis.com/identitytoolkit/v3/relyingparty/publicKeys"
+      "https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com"
     );
 
     if (!response.ok) {
