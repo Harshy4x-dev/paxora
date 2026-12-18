@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B1026">
 <title>PAXORA | We Create. We Innovate. We Elevate.</title>
-<meta name="description" content="PAXORA is a creative technology company offering digital services, learning, digital products, business tools and more.">
+<meta name="description" content="PAXORA turns ideas into possibilities through creative technology, digital services, learning and business tools.">
 <meta name="author" content="PAXORA">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="apple-touch-icon" href="/icon.svg">
@@ -1243,9 +1243,11 @@ footer{border-top-color:rgba(207,229,235,.09)}
 <body class="loading">
 
 <div class="loader" id="pageLoader" role="status" aria-label="Loading PAXORA">
-<div class="loader-logo">PAX<span>ORA</span></div>
-<p>WE CREATE. WE INNOVATE. WE ELEVATE.</p>
+<img class="loader-mark" src="/icon.svg" alt="PAXORA PX">
+<div class="loader-logo">PAXORA</div>
+<p>IDEAS INTO POSSIBILITIES</p>
 <div class="loader-line"></div>
+<div class="loader-progress" aria-live="polite">0%</div>
 </div>
 
 <div class="ambient"><div class="grid-bg"></div></div>
@@ -1253,7 +1255,7 @@ footer{border-top-color:rgba(207,229,235,.09)}
 <header class="navbar">
 <div class="container nav-inner">
 
-<a href="index.html" class="brand">PAX<span>ORA</span></a>
+<a href="index.html" class="brand"><img src="/icon.svg" alt="" class="brand-mark"><span class="brand-name">PAXORA</span></a>
 
 <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
 
@@ -1303,8 +1305,9 @@ PAXORA helps businesses and individuals bring their vision to life.
 <div class="hero-visual">
 <div class="orbit"></div>
 <div class="core">
-<strong>PAX<span>ORA</span></strong>
-<small>Ideas into possibilities</small>
+<img src="/icon.svg" alt="" class="core-mark">
+<strong>PAXORA</strong>
+<small>IDEAS INTO POSSIBILITIES</small>
 </div>
 <div class="float-card float-one">
 <small>Our focus</small>
@@ -1829,9 +1832,18 @@ What would you like to know?</div>
 <script>
 /* PAGE LOADER */
 const loader=document.getElementById("pageLoader");
+const loaderProgress=loader?.querySelector(".loader-progress");
+let loaderValue=0;
+const loaderProgressTimer=setInterval(()=>{
+  if(!loader || !loader.isConnected){clearInterval(loaderProgressTimer);return;}
+  loaderValue=Math.min(92,loaderValue+Math.max(1,Math.round((92-loaderValue)*.12)));
+  if(loaderProgress)loaderProgress.textContent=loaderValue+"%";
+},90);
 
 function hideLoader(){
 if(!loader)return;
+clearInterval(loaderProgressTimer);
+if(loaderProgress)loaderProgress.textContent="100%";
 loader.classList.add("hide");
 document.body.classList.remove("loading");
 setTimeout(()=>{
