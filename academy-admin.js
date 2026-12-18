@@ -120,7 +120,7 @@
 
             <label>
               Course price (₦)
-              <input id="academyPrice" type="number" min="0" step="1" value="20000" required>
+              <input id="academyPrice" type="number" min="0" step="1" value="2000" required>
             </label>
 
             <label class="full">
@@ -238,7 +238,24 @@
         price.disabled = true;
       } else {
         price.disabled = false;
-        if (Number(price.value) === 0) price.value = "20000";
+        if (Number(price.value) === 0) price.value = suggestedCoursePrice($("academyLevel").value);
+      }
+    });
+
+    function suggestedCoursePrice(level) {
+      const prices = {
+        "Beginner": 2000,
+        "Intermediate": 3500,
+        "Advanced": 5000,
+        "Professional": 7500,
+        "All levels": 10000
+      };
+      return prices[level] || 2000;
+    }
+
+    $("academyLevel").addEventListener("change", () => {
+      if (!$("academyIsFree").checked && !$("academyCourseId").value) {
+        $("academyPrice").value = suggestedCoursePrice($("academyLevel").value);
       }
     });
 
@@ -249,7 +266,7 @@
     $("academyCourseForm").reset();
     $("academyCourseId").value = "";
     $("academyPrice").disabled = false;
-    $("academyPrice").value = "20000";
+    $("academyPrice").value = "2000";
     $("academySortOrder").value = "1";
     $("academyStatus").value = "draft";
     $("academyFormHeading").textContent = "Create a course";
@@ -432,7 +449,7 @@
         $("academyThumbnail").value = course.thumbnailUrl || "";
         $("academyIsFree").checked = Boolean(course.isFree) || Number(course.price) === 0;
         $("academyPrice").disabled = $("academyIsFree").checked;
-        $("academyPrice").value = $("academyIsFree").checked ? "0" : (course.price ?? 20000);
+        $("academyPrice").value = $("academyIsFree").checked ? "0" : (course.price ?? 2000);
         $("academySortOrder").value = course.sortOrder ?? 1;
         $("academyStatus").value = course.status || "draft";
         $("academyFormHeading").textContent = "Edit course";
