@@ -321,6 +321,16 @@ function friendlyError(error){
  return messages[error.code]||error.message||"Something went wrong. Please try again.";
 }
 
+function redirectAfterAuth(){
+ const pendingCourse=sessionStorage.getItem("academyPendingCourse");
+ if(pendingCourse){
+  sessionStorage.removeItem("academyPendingCourse");
+  window.location.replace("/academy-checkout.html?courseId="+encodeURIComponent(pendingCourse));
+  return;
+ }
+ redirectAfterAuth();
+}
+
 /*
  * Referral attribution:
  * The new account is the document ID.
@@ -451,7 +461,7 @@ $("authForm").addEventListener("submit",async event=>{
     console.error("PAXORA referral attribution:",error);
    });
 
-   window.location.replace("/index.html");
+   redirectAfterAuth();
   }
  }catch(error){
   console.error("PAXORA authentication error:",error);
@@ -526,7 +536,7 @@ $("checkVerifiedButton").addEventListener("click",async()=>{
    await recordReferralAttribution(user);
    clearPending();
    verificationFlow=false;
-   window.location.replace("/index.html");
+   redirectAfterAuth();
    return;
   }
 
@@ -621,7 +631,7 @@ auth.getRedirectResult().then(async result=>{
    clearPending();
   }
 
-  window.location.replace("/index.html");
+  redirectAfterAuth();
  }else{
   pendingEmail=result.user.email||"";
   verificationFlow=true;
@@ -639,7 +649,7 @@ auth.getRedirectResult().then(async result=>{
    the referral attribution. */
 auth.onAuthStateChanged(user=>{
  if(user&&user.emailVerified&&!verificationFlow&&!redirectHandling){
-  window.location.replace("/index.html");
+  redirectAfterAuth();
  }
 });
 </script>
