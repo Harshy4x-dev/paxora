@@ -18,7 +18,9 @@ const handlers = {
   "store-create-payment": require("./_handlers/store-create-payment"),
   "store-verify-payment": require("./_handlers/store-verify-payment"),
   "store-download": require("./_handlers/store-download"),
-  "wallet-pay": require("./_handlers/wallet-pay")
+  "wallet-pay": require("./_handlers/wallet-pay"),
+  "service-invoice-issue": require("./_handlers/service-invoice-issue"),
+  "service-invoice-pay": require("./_handlers/service-invoice-pay")
 };
 
 module.exports = async function handler(req, res) {
