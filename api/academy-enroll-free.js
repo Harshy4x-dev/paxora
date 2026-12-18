@@ -52,8 +52,10 @@ module.exports = async function handler(req, res) {
 
     const price = Number(course.price || 0);
     const isFree = course.isFree === true || price === 0;
+    const accessSnapshot = await db.collection("academyAccess").doc(decodedToken.uid).get();
+    const hasFullAcademyAccess = accessSnapshot.exists && accessSnapshot.data().active === true;
 
-    if (!isFree || price < 0) {
+    if ((!isFree && !hasFullAcademyAccess) || price < 0) {
       return res.status(400).json({
         error: "This course requires payment.",
       });
@@ -80,7 +82,8 @@ module.exports = async function handler(req, res) {
 
         if (
           existing.status === "active" &&
-          existing.paymentStatus === "verified"
+          existing.paymentStatus === "verified" ||
+          existing.paymentStatus === "promo_access"
         ) {
           return { alreadyEnrolled: true };
         }
@@ -97,7 +100,8 @@ module.exports = async function handler(req, res) {
         courseId,
         courseTitle: course.title || "Academy Course",
         status: "active",
-        paymentStatus: "free",
+        paymentStatus: hasFullAcademyAccess ? "promo_access" : "free",
+        accessCode: hasFullAcademyAccess ? "PAXORA-Net" : null,
         amount: 0,
         enrolledAt: admin.firestore.FieldValue.serverTimestamp(),
         updatedAt: admin.firestore.FieldValue.serverTimestamp(),
