@@ -20,7 +20,8 @@ const handlers = {
   "store-download": require("./_handlers/store-download"),
   "wallet-pay": require("./_handlers/wallet-pay"),
   "service-invoice-issue": require("./_handlers/service-invoice-issue"),
-  "service-invoice-pay": require("./_handlers/service-invoice-pay")
+  "service-invoice-pay": require("./_handlers/service-invoice-pay"),
+  "business-portal": require("./_handlers/business-portal")
 };
 
 module.exports = async function handler(req, res) {
