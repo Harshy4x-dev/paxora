@@ -702,6 +702,78 @@
     document.body.appendChild(script);
   }
 
+  // INSIGHTS CMS
+  async function insightsApi(method, payload = {}) {
+    const user = auth.currentUser;
+    if (!user || user.uid !== ADMIN_UID) throw new Error("Master Admin access required.");
+    const token = await user.getIdToken(true);
+    const response = await fetch("/api/insights-admin", {
+      method, headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      body: method === "GET" ? undefined : JSON.stringify(payload)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Insights request failed.");
+    return data;
+  }
+
+  function insightsMarkup() {
+    const section = $("module-insights");
+    if (!section) return;
+    section.innerHTML = `
+      <div class="module-intro"><h2>PAXORA Insights</h2><p>Create articles and publish them on the public Insights page.</p></div>
+      <div class="admin-tools">
+        <div class="admin-tools-panel"><h3>Write an article</h3><div id="insightsMessage" class="message"></div>
+          <form id="insightsForm" class="admin-tools-form">
+            <label>Article title<input id="insightsTitle" maxlength="160" required></label>
+            <label>Category<select id="insightsCategory"><option>Technology</option><option>Business Growth</option><option>Digital Strategy</option><option>Creative Design</option><option>AI & Innovation</option></select></label>
+            <label>Short summary<textarea id="insightsSummary" maxlength="500" required></textarea></label>
+            <label>Article content<textarea id="insightsContent" maxlength="20000" required style="min-height:220px"></textarea></label>
+            <button type="submit" id="insightsSave">Save article as draft</button>
+          </form>
+        </div>
+        <div class="admin-tools-panel"><div class="toolbar"><h3>Articles</h3><button id="insightsRefresh" type="button">Refresh</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead><tbody id="insightsRows"><tr><td colspan="4">Loading...</td></tr></tbody></table></div>
+        </div>
+      </div>`;
+    $("insightsForm").addEventListener("submit", saveInsight);
+    $("insightsRefresh").addEventListener("click", loadInsights);
+    $("insightsRows").addEventListener("click", handleInsightAction);
+    loadInsights();
+  }
+
+  async function saveInsight(event) {
+    event.preventDefault();
+    const button=$("insightsSave"); button.disabled=true; button.textContent="Saving...";
+    try {
+      const result=await insightsApi("POST",{title:$("insightsTitle").value.trim(),category:$("insightsCategory").value,summary:$("insightsSummary").value.trim(),content:$("insightsContent").value.trim(),status:"draft"});
+      $("insightsForm").reset(); showMessage("insightsMessage",result.message||"Saved.");
+      await loadInsights();
+    } catch(error) { showMessage("insightsMessage",error.message||"Could not save article.",true); }
+    finally { button.disabled=false; button.textContent="Save article as draft"; }
+  }
+
+  async function loadInsights() {
+    const rows=$("insightsRows"); if(!rows)return;
+    rows.innerHTML='<tr><td colspan="4">Loading...</td></tr>';
+    try {
+      const data=await insightsApi("GET"); const articles=data.articles||[];
+      if(!articles.length){rows.innerHTML='<tr><td colspan="4">No articles yet.</td></tr>';return;}
+      rows.innerHTML=articles.map(a=>`<tr><td><strong>${escapeHTML(a.title||"Untitled")}</strong><br><span class="muted">${escapeHTML(a.id)}</span></td><td>${escapeHTML(a.category||"—")}</td><td><span class="status-pill">${escapeHTML(a.status||"draft")}</span></td><td><div class="actions"><button class="success" data-insight-action="${a.status==="published"?"draft":"published"}" data-id="${escapeHTML(a.id)}">${a.status==="published"?"Unpublish":"Publish"}</button><button class="danger" data-insight-action="delete" data-id="${escapeHTML(a.id)}">Delete</button></div></td></tr>`).join("");
+    } catch(error){rows.innerHTML='<tr><td colspan="4">Could not load articles.</td></tr>';showMessage("insightsMessage",error.message||"Could not load.",true);}
+  }
+
+  async function handleInsightAction(event) {
+    const button=event.target.closest("[data-insight-action]");if(!button)return;
+    const id=button.dataset.id, action=button.dataset.insightAction;
+    if(!id||!["draft","published","delete"].includes(action))return;
+    if(!confirm(action==="delete"?"Delete this article permanently?":action==="published"?"Publish this article?":"Unpublish this article?"))return;
+    button.disabled=true;
+    try {
+      const result=await insightsApi(action==="delete"?"DELETE":"PATCH",{id,status:action});
+      showMessage("insightsMessage",result.message||"Updated.");await loadInsights();
+    } catch(error){showMessage("insightsMessage",error.message||"Action failed.",true);button.disabled=false;}
+  }
+
   // INITIALIZE ALL CONNECTED ADMIN TOOLS
 
   function initialize() {
@@ -712,6 +784,7 @@
     referralMarkup();
     loyaltyMarkup();
     storeMarkup();
+    insightsMarkup();
     loadAcademyAdmin();
   }
 
