@@ -161,14 +161,14 @@ async function loadServiceInvoices(user) {
   try {
     const snap = await db.collection("projects")
       .where("customerUid", "==", user.uid)
-      .where("invoiceStatus", "==", "issued")
       .get();
-    if (snap.empty) {
+    const outstanding = snap.docs.filter(doc => doc.data().invoiceStatus === "issued");
+    if (!outstanding.length) {
       target.innerHTML = '<p class="muted">You have no outstanding service invoices.</p>';
       return;
     }
     target.replaceChildren();
-    snap.forEach(doc => {
+    outstanding.forEach(doc => {
       const project = doc.data();
       const card = document.createElement("div");
       card.style.cssText = "padding:16px 0;border-top:1px solid var(--line)";
