@@ -321,7 +321,10 @@ function friendlyError(error){
  return messages[error.code]||error.message||"Something went wrong. Please try again.";
 }
 
+sessionStorage.removeItem("paxoraAuthRedirectDone");
 function redirectAfterAuth(){
+ if(sessionStorage.getItem("paxoraAuthRedirectDone")==="1")return;
+ sessionStorage.setItem("paxoraAuthRedirectDone","1");
  const pendingCourse=sessionStorage.getItem("academyPendingCourse");
  if(pendingCourse){
   sessionStorage.removeItem("academyPendingCourse");
