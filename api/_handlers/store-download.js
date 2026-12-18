@@ -19,7 +19,7 @@ module.exports = async function handler(req, res) {
     if (!productId || productId.length > 150 || productId.includes("/")) return res.status(400).json({ error: "Product ID is required." });
     const db = getFirestore();
     const purchase = await db.collection("storePurchases").doc(user.uid + "_" + productId).get();
-    if (!purchase.exists || purchase.data().status !== "active" || purchase.data().paymentStatus !== "verified") return res.status(403).json({ error: "This product is not in your purchases." });
+    if (!purchase.exists || purchase.data().status !== "active" || !["verified", "wallet"].includes(purchase.data().paymentStatus)) return res.status(403).json({ error: "This product is not in your purchases." });
     const fileRecord = await db.collection("storeProductFiles").doc(productId).get();
     if (!fileRecord.exists || !fileRecord.data().fileRef) return res.status(404).json({ error: "Download file not found." });
     const file = await get(fileRecord.data().fileRef, { access: "private" });
