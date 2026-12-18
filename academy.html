@@ -64,6 +64,7 @@ footer{border-top:1px solid var(--line);padding:25px 22px;color:var(--muted);tex
 </section>
 <main id="courses">
 <div class="section-head"><div><div class="kicker">Course catalogue</div><h2>Explore the Academy</h2><p>Find a course to start building your next skill.</p></div><span id="courseTotal" class="tag">Loading courses…</span></div>
+<section class="hero-panel" style="max-width:700px;margin:0 auto 30px;padding:22px"><h2 style="margin:0 0 8px">Academy Access Code</h2><p style="margin:0 0 14px;color:var(--muted);font-size:13px">Have an invitation code? Redeem it to unlock every published PAXORA Academy course at no cost.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><input id="academyAccessCode" autocomplete="off" placeholder="Enter access code" style="flex:1;min-width:180px;background:var(--navy);color:white;border:1px solid #ffffff30;border-radius:12px;padding:13px"><button class="pill" id="redeemAcademyCode">Redeem Code</button></div><p id="academyCodeMessage" role="status" style="margin:10px 0 0;color:var(--muted);font-size:13px"></p></section>
 <div class="controls"><input id="search" type="search" placeholder="Search courses by name or topic…"><select id="category"><option value="">All categories</option><option>Web Development</option><option>Graphic Design</option><option>UI/UX Design</option><option>Digital Marketing</option><option>AI & Innovation</option></select><select id="level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
 <div class="grid" id="courseGrid"><div class="message">Loading published courses…</div></div>
 </main>
@@ -75,7 +76,7 @@ footer{border-top:1px solid var(--line);padding:25px 22px;color:var(--muted);tex
 const firebaseConfig={apiKey:"AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",authDomain:"paxora-1.firebaseapp.com",databaseURL:"https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",projectId:"paxora-1",storageBucket:"paxora-1.firebasestorage.app",messagingSenderId:"830462568125",appId:"1:830462568125:web:607adb12a531b51157b9d4",measurementId:"G-8VJ9B49G2G"};
 if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
-const grid=document.getElementById("courseGrid");let courses=[];
+const grid=document.getElementById("courseGrid");let courses=[];let hasAcademyPass=false;
 document.getElementById("year").textContent=new Date().getFullYear();
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function priceOf(course){const p=Number(course.price||0);return course.isFree===true||p<=0?"Free":"₦"+p.toLocaleString("en-NG");}
@@ -87,7 +88,7 @@ function render(){
  grid.innerHTML=filtered.map(c=>{
  const id=esc(c.id),title=esc(c.title||"Untitled Course"),desc=esc(c.shortDescription||c.description||"Course description coming soon."),category=esc(c.category||"Digital Skills"),lev=esc(c.level||"All levels"),image=c.thumbnailUrl||c.thumbnail||c.image||"";
  const thumb=image?'<img src="'+esc(image)+'" alt="'+title+'" loading="lazy" onerror="this.remove()">':'✦';
- const free=c.isFree===true||Number(c.price||0)<=0;
+ const free=hasAcademyPass||c.isFree===true||Number(c.price||0)<=0;
  return '<article class="course"><div class="thumb">'+thumb+'</div><div class="course-body"><div class="tags"><span class="tag">'+category+'</span><span class="tag">'+lev+'</span></div><h3>'+title+'</h3><p>'+desc+'</p><div class="price-row"><span class="price">'+priceOf(c)+'</span><button class="pill" data-course="'+id+'" data-free="'+free+'">'+(free?"Enroll Free":"Enroll Now")+'</button></div></div></article>';
  }).join("");
 }
@@ -108,6 +109,28 @@ async function enroll(courseId,isFree){
  }catch(error){alert(error.message||"Unable to enroll. Please try again.");if(button){button.disabled=false;button.textContent="Enroll Free";}}
 }
 grid.addEventListener("click",event=>{const button=event.target.closest("[data-course]");if(button)enroll(button.dataset.course,button.dataset.free==="true");});
+
+document.getElementById("redeemAcademyCode").addEventListener("click",async()=>{
+ const input=document.getElementById("academyAccessCode"),message=document.getElementById("academyCodeMessage"),button=document.getElementById("redeemAcademyCode"),code=input.value.trim();
+ const user=auth.currentUser;
+ if(!user){sessionStorage.setItem("academyPendingAccessCode",code);message.textContent="Sign in to your verified PAXORA account, then redeem this code.";location.href="auth.html";return;}
+ if(!user.emailVerified){message.textContent="Please verify your PAXORA account email before redeeming.";return;}
+ if(!code){message.textContent="Enter your access code first.";return;}
+ button.disabled=true;message.textContent="Verifying your access code…";
+ try{
+  const token=await user.getIdToken();
+  const response=await fetch("/api/academy-redeem-access",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({code})});
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.error||"Unable to redeem this code.");
+  hasAcademyPass=true;message.textContent="Access approved. All published Academy courses are now free on this PAXORA account.";render();
+ }catch(error){message.textContent=error.message||"Code redemption failed.";}
+ finally{button.disabled=false;}
+});
+auth.onAuthStateChanged(async user=>{
+ if(!user||!user.emailVerified)return;
+ try{const access=await db.collection("academyAccess").doc(user.uid).get();if(access.exists&&access.data().active===true){hasAcademyPass=true;render();}}catch(error){console.error("Academy access check failed",error);}
+});
+
 document.getElementById("search").addEventListener("input",render);document.getElementById("category").addEventListener("change",render);document.getElementById("level").addEventListener("change",render);
 db.collection("academyCourses").where("status","==","published").get().then(snapshot=>{courses=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(c=>c.isFree===true||Number(c.price||0)>=0);render();}).catch(error=>{console.error(error);grid.innerHTML='<div class="message">Courses could not be loaded right now. Please refresh the page.</div>';document.getElementById("courseTotal").textContent="Unavailable";});
 </script>
