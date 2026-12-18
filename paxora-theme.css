@@ -70,3 +70,20 @@ footer p,footer a{color:#C9C5BA}
  .collective-panel{padding:30px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* PAXORA PX identity — restrained silver on midnight indigo */
+.loader{background:#0B1026!important;color:#F3F4F7!important}
+.loader-mark{width:72px;height:72px;display:block;margin-bottom:18px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.24))}
+.loader-logo{font:600 27px/1.1 Manrope,sans-serif!important;letter-spacing:.34em!important;padding-left:.34em;color:#F1F2F5!important;animation:none!important}
+.loader p{color:#AEB6C7!important;font-size:10px!important;letter-spacing:.34em!important;margin-top:13px!important}
+.loader-line{height:2px!important;width:164px!important;margin-top:27px!important;background:rgba(255,255,255,.14)!important}
+.loader-line:after{background:linear-gradient(90deg,#7F899D,#F7F8FA,#AAB3C4)!important}
+.loader-progress{margin-top:10px;color:#AEB6C7;font:500 11px Manrope,sans-serif;letter-spacing:.12em}
+.brand{display:inline-flex!important;align-items:center!important;gap:10px!important}
+.brand-mark{width:34px;height:34px;display:block;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.brand-name{font:700 18px/1 Manrope,sans-serif!important;letter-spacing:.19em!important;color:#151515!important}
+.core{gap:9px}
+.core-mark{width:76px;height:76px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.core strong{font:650 18px Manrope,sans-serif!important;letter-spacing:.24em!important;padding-left:.24em;color:#171717}
+.core small{font-size:8px!important;letter-spacing:.2em!important;color:#77736A!important}
+@media(max-width:800px){.brand-mark{width:31px;height:31px}.brand-name{font-size:16px!important}.loader-mark{width:64px;height:64px}}
