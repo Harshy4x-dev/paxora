@@ -40,7 +40,7 @@ module.exports = async function handler(req, res) {
       if (!legacyLesson.exists) return res.status(400).json({ error: "Lesson does not belong to this course." });
     }
 
-    const field = progressType === "lesson" ? "completedLessonIds" : "completedPracticeLessonIds";
+    // Enforce the practice-first rule on the server, not just in the browser UI.\n    if (progressType === "lesson") {\n      const existingProgressSnap = await progressRef.get();\n      const existingProgress = existingProgressSnap.exists ? existingProgressSnap.data() : {};\n      const practiceIds = Array.isArray(existingProgress.completedPracticeLessonIds)\n        ? existingProgress.completedPracticeLessonIds.map(String)\n        : [];\n      if (!practiceIds.includes(String(lessonId))) {\n        return res.status(400).json({ error: "Complete and save this lesson\\u0027s practice before marking the lesson complete." });\n      }\n    }\n\n    const field = progressType === "lesson" ? "completedLessonIds" : "completedPracticeLessonIds";
     await progressRef.set({
       studentUid: decoded.uid,
       courseId,
