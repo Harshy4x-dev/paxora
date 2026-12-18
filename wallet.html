@@ -57,7 +57,7 @@ footer{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <body>
 <header><div class="wrap"><nav>
 <a class="brand" href="/">PAX<span>ORA</span></a>
-<div class="navlinks"><a href="/">Home</a><a href="/services.html">Services</a><a href="/store.html">Store</a><a href="/academy.html">Academy</a></div>
+<div class="navlinks"><a href="/">Home</a><a href="/services.html">Services</a><a href="/store.html">Store</a><a href="/academy.html">Academy</a><a href="/loyalty.html">Rewards</a></div>
 </nav></div></header>
 <main class="wrap">
 <div class="eyebrow">PAXORA member account</div>
@@ -75,6 +75,15 @@ footer{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <div class="balance-label">Available wallet balance</div>
 <div class="balance-value">₦<span id="balance">0.00</span></div>
 <div class="muted" id="memberEmail">Loading account…</div>
+</section>
+
+<section class="panel" style="margin-top:18px;border-color:#53d6c244;background:linear-gradient(145deg,#53d6c212,#ffffff04)">
+<div class="eyebrow">PAXORA Loyalty</div>
+<h2 style="font-size:25px;color:var(--teal)"><span id="loyaltyBalance">0</span> PTS</h2>
+<p class="muted">Your redeemable loyalty points. 1,000 points unlock one eligible free PAXORA service.</p>
+<div style="height:8px;margin:14px 0 8px;border-radius:20px;background:#ffffff12;overflow:hidden"><div id="loyaltyProgress" style="height:100%;width:0;background:linear-gradient(90deg,#168f91,#53d6c2);border-radius:20px"></div></div>
+<p class="muted" id="loyaltyProgressText">0 / 1,000 points toward your reward</p>
+<a class="btn secondary" href="/loyalty.html" style="margin-top:14px">View Loyalty Activity</a>
 </section>
 
 <div class="grid">
@@ -221,6 +230,17 @@ async function loadBalance(user) {
   } catch (error) {
     console.error("Wallet balance read failed:", error);
     $("balance").textContent = "—";
+  }
+  try {
+    const loyalty = await db.collection("loyaltyAccounts").doc(user.uid).get();
+    const points = Math.max(0, Number(loyalty.exists ? loyalty.data().pointsBalance || 0 : 0) || 0);
+    $("loyaltyBalance").textContent = points.toLocaleString("en-NG");
+    $("loyaltyProgress").style.width = Math.min(points / 1000 * 100, 100) + "%";
+    $("loyaltyProgressText").textContent = Math.min(points, 1000).toLocaleString("en-NG") + " / 1,000 points toward your reward";
+  } catch (error) {
+    console.error("Wallet loyalty balance read failed:", error);
+    $("loyaltyBalance").textContent = "—";
+    $("loyaltyProgressText").textContent = "Loyalty points are temporarily unavailable.";
   }
 }
 
