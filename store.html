@@ -345,6 +345,13 @@ function createProductCard(product) {
   buy.addEventListener("click", function() { beginPurchase(product, buy); });
   body.appendChild(buy);
 
+  const walletBuy = document.createElement("button");
+  walletBuy.type = "button";
+  walletBuy.textContent = "Pay with PAXORA Wallet";
+  walletBuy.style.cssText = "margin-top:8px;border:1px solid #53d6c2;border-radius:10px;background:#102d35;color:#53d6c2;font-weight:800;padding:12px 16px;width:100%;";
+  walletBuy.addEventListener("click", function() { beginWalletPurchase(product, walletBuy); });
+  body.appendChild(walletBuy);
+
   card.append(cover, body);
 
   return card;
@@ -391,6 +398,33 @@ async function beginPurchase(product, button) {
     if (!response.ok || !result.paymentLink) throw new Error(result.error || "Could not start checkout.");
     location.href = result.paymentLink;
   } catch (error) { alert(error.message || "Payment could not be started."); button.disabled = false; button.textContent = "Buy now"; }
+}
+
+async function beginWalletPurchase(product, button) {
+  const user = auth && auth.currentUser;
+  if (!user) { location.href = "auth.html?next=" + encodeURIComponent("store.html"); return; }
+  if (!user.emailVerified) { alert("Please verify your PAXORA account email before purchasing."); location.href = "auth.html?next=" + encodeURIComponent("store.html"); return; }
+  button.disabled = true;
+  button.textContent = "Processing wallet payment...";
+  try {
+    const token = await user.getIdToken();
+    const response = await fetch("/api/wallet-pay", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      body: JSON.stringify({ type: "store", itemId: product.id, requestId: crypto.randomUUID() }),
+      cache: "no-store"
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || "Wallet payment failed.");
+    alert("Payment successful. " + (product.title || "Your product") + " is now in My Purchases.");
+    button.textContent = "Purchased";
+    const buyButton = button.parentElement.querySelector("button");
+    if (buyButton) { buyButton.disabled = true; buyButton.textContent = "Purchased"; }
+  } catch (error) {
+    alert(error.message || "Wallet payment could not be completed.");
+    button.disabled = false;
+    button.textContent = "Pay with PAXORA Wallet";
+  }
 }
 
 async function loadProducts() {
