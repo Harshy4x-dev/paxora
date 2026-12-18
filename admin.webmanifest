@@ -1,0 +1,20 @@
+{
+  "id": "/admin.html",
+  "name": "PAXORA Master Admin",
+  "short_name": "PAXORA Admin",
+  "description": "PAXORA Master Administration Dashboard",
+  "start_url": "/admin.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08121e",
+  "theme_color": "#08121e",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
