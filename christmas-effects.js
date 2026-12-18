@@ -53,4 +53,49 @@
     const heading=hero.querySelector(".hero h1");
     if(heading) heading.parentNode.insertBefore(note,heading);
   }
+
+  /* Festive treatment for the initial PAXORA loading screen. */
+  const loader = document.getElementById("pageLoader");
+  if(loader){
+    loader.style.overflow="hidden";
+    loader.style.isolation="isolate";
+    const loaderStyle=document.createElement("style");
+    loaderStyle.textContent=`
+      #pageLoader:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 38%,rgba(83,214,194,.13),transparent 48%),radial-gradient(ellipse at 15% 90%,rgba(190,225,255,.07),transparent 38%)}
+      .paxora-loader-lights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;pointer-events:none}
+      .paxora-loader-lights i{width:7px;height:12px;border-radius:0 0 7px 7px;background:#53d6c2;box-shadow:0 0 13px currentColor;animation:paxoraTwinkle 1.8s ease-in-out infinite alternate}
+      .paxora-loader-lights i:nth-child(3n){background:#d8e8ff;animation-delay:.5s}
+      .paxora-loader-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+      .paxora-loader-snow span{position:absolute;top:-15px;color:rgba(225,246,255,.8);text-shadow:0 0 10px rgba(190,235,255,.4);animation:paxoraSnowFall linear infinite}
+      .paxora-loader-greeting{margin-top:23px;color:#a9eade;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+      .loader-logo{position:relative;text-shadow:0 0 28px rgba(83,214,194,.2)}
+      @media(max-width:600px){.paxora-loader-lights i{width:5px;height:9px}.paxora-loader-greeting{font-size:9px;letter-spacing:1.3px}}
+    `;
+    loader.appendChild(loaderStyle);
+    const garland=document.createElement("div");
+    garland.className="paxora-loader-lights";
+    garland.setAttribute("aria-hidden","true");
+    for(let i=0;i<26;i++){const bulb=document.createElement("i");bulb.style.animationDelay=(Math.random()*2)+"s";garland.appendChild(bulb);}
+    loader.appendChild(garland);
+    const snow=document.createElement("div");
+    snow.className="paxora-loader-snow";
+    snow.setAttribute("aria-hidden","true");
+    for(let i=0;i<20;i++){
+      const flake=document.createElement("span");
+      flake.textContent="✦";
+      flake.style.left=(Math.random()*100)+"%";
+      flake.style.opacity=(.2+Math.random()*.6).toFixed(2);
+      flake.style.fontSize=(8+Math.random()*9)+"px";
+      flake.style.setProperty("--drift",((Math.random()-.5)*70)+"px");
+      flake.style.animationDuration=(7+Math.random()*9)+"s";
+      flake.style.animationDelay=(-Math.random()*12)+"s";
+      snow.appendChild(flake);
+    }
+    loader.appendChild(snow);
+    const greeting=document.createElement("div");
+    greeting.className="paxora-loader-greeting";
+    greeting.textContent="✦ Season’s greetings ✦";
+    loader.appendChild(greeting);
+  }
+
 })();
