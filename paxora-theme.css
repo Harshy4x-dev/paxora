@@ -87,3 +87,17 @@ footer p,footer a{color:#C9C5BA}
 .core strong{font:650 18px Manrope,sans-serif!important;letter-spacing:.24em!important;padding-left:.24em;color:#171717}
 .core small{font-size:8px!important;letter-spacing:.2em!important;color:#77736A!important}
 @media(max-width:800px){.brand-mark{width:31px;height:31px}.brand-name{font-size:16px!important}.loader-mark{width:64px;height:64px}}
+
+
+/* Shared PX signature for legacy page headers and Academy workspaces */
+.brand::before,.wordmark::before,.logo::before{
+  content:"";display:inline-block;vertical-align:middle;flex:0 0 auto;
+  width:30px;height:30px;margin-right:10px;border-radius:8px;
+  background:#0B1026 url("/icon.svg") center/cover no-repeat;
+  box-shadow:0 3px 12px rgba(0,0,0,.16);
+}
+.brand,.wordmark,.logo{display:inline-flex;align-items:center;gap:0}
+.brand span,.logo span{color:inherit}
+@media(max-width:600px){
+ .brand::before,.wordmark::before,.logo::before{width:27px;height:27px;margin-right:8px}
+}
