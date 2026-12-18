@@ -426,21 +426,30 @@
           <div class="lesson-meta" id="lessonMeta">LESSON 1</div>
           <h2 id="lessonTitle">Select a lesson</h2>
 
-          <div class="lesson-tabs">
-            <button class="lesson-tab active" id="lessonTab">Lesson</button>
-            <button class="lesson-tab" id="practiceTab">Practice this lesson</button>
-          </div>
-          <div class="lesson-description" id="lessonDescription">
-            Lesson information will appear here.
-          </div>
-          <section class="practice-panel" id="practicePanel">
-            <h3 id="practiceTitle">Practice task</h3>
-            <p id="practiceScenario"></p>
-            <h4 style="margin-top:16px">What to do</h4>
-            <ol id="practiceInstructions"></ol>
-            <h4 style="margin-top:16px">What to submit</h4>
-            <ul id="practiceDeliverables"></ul>
+          <section class="practice-panel active" id="practicePanel" style="display:block">
+            <p class="lesson-meta">PRACTICE-BASED LEARNING WORKSPACE</p>
+            <h3 id="practiceTitle">Guided practical</h3>
+            <p id="practiceOverview"></p>
+            <h4 style="margin-top:18px">What you will learn</h4><ul id="practiceObjectives"></ul>
+            <h4 style="margin-top:18px">Tools you need</h4><ul id="practiceTools"></ul>
+            <h4 style="margin-top:18px">Key concepts</h4><ul id="practiceConcepts"></ul>
+            <h4 style="margin-top:18px">Your real-world task</h4><p id="practiceScenario"></p>
+            <h4 style="margin-top:18px">Follow these steps</h4><ol id="practiceInstructions"></ol>
+            <section id="codeWorkspace" style="display:none;margin-top:20px">
+              <h4>Code workspace</h4>
+              <p>Edit the starter code, then select Run to see your website preview. You can copy your finished code into your own project folder.</p>
+              <textarea id="studentCode" spellcheck="false" style="width:100%;min-height:280px;margin-top:12px;padding:14px;border-radius:10px;border:1px solid #cbd5e1;background:#0f172a;color:#e2e8f0;font:13px/1.6 monospace;tab-size:2"></textarea>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
+                <button type="button" class="practice-done" id="runCodeBtn">Run code preview</button>
+                <button type="button" class="action-btn previous-btn" id="resetCodeBtn">Reset starter code</button>
+              </div>
+              <iframe id="codePreview" title="Your website preview" sandbox="allow-scripts" style="width:100%;height:360px;background:white;border:1px solid #cbd5e1;border-radius:10px"></iframe>
+              <ul id="codeInstructions"></ul>
+            </section>
+            <h4 style="margin-top:18px">Your extra challenge</h4><p id="practiceChallenge"></p>
+            <h4 style="margin-top:18px">What to submit</h4><ul id="practiceDeliverables"></ul>
             <div class="rubric"><strong>How your work is assessed</strong><ul id="practiceRubric"></ul></div>
+            <h4 style="margin-top:18px">Completion checklist</h4><ul id="practiceSuccess"></ul>
             <button class="practice-done" id="practiceDoneBtn">Mark practice as completed</button>
             <p id="practiceStatus" class="status-message"></p>
           </section>
@@ -572,28 +581,44 @@
       return completedPracticeLessonIds.includes(practiceId(lesson,index));
     }
 
-    function setLearningView(view){
-      currentView=view;
-      const lesson=document.getElementById("lessonDescription");
-      const panel=document.getElementById("practicePanel");
-      lesson.style.display=view==="lesson"?"block":"none";
-      panel.classList.toggle("active",view==="practice");
-      document.getElementById("lessonTab").classList.toggle("active",view==="lesson");
-      document.getElementById("practiceTab").classList.toggle("active",view==="practice");
+    function setLearningView(){
+      currentView="practice";
+      document.getElementById("practicePanel").classList.add("active");
+    }
+
+    function fillList(id,items){
+      document.getElementById(id).innerHTML=(items||[]).map(x=>"<li>"+escapeHTML(typeof x==="string"?x:(x.criterion||x.question||""))+"</li>").join("");
     }
 
     function renderPractice(lesson,index){
       const p=lesson.practice||{};
-      document.getElementById("practiceTitle").textContent=p.title||("Practice: "+(lesson.title||"Lesson"));
-      document.getElementById("practiceScenario").textContent=p.scenario||"Apply the skill from this lesson to a realistic task. Follow the steps and prepare the requested evidence.";
-      document.getElementById("practiceInstructions").innerHTML=(p.instructions||["Review the task brief and identify the expected result.","Complete the task using the skill taught in this lesson.","Check your work against the success criteria.","Save your work and prepare evidence for submission."]).map(x=>"<li>"+escapeHTML(x)+"</li>").join("");
-      document.getElementById("practiceDeliverables").innerHTML=(p.deliverables||["Your completed practical work","A screenshot, file or shareable link","A short explanation of your decisions"]).map(x=>"<li>"+escapeHTML(x)+"</li>").join("");
-      document.getElementById("practiceRubric").innerHTML=(p.rubric||[]).map(x=>"<li>"+escapeHTML(x.criterion||x)+" "+(x.points!=null?"— "+escapeHTML(x.points)+" points":"")+"</li>").join("");
+      document.getElementById("practiceTitle").textContent=p.title||("Guided practical: "+(lesson.title||"Activity"));
+      document.getElementById("practiceOverview").textContent=p.overview||"Complete this guided practical activity and submit the required evidence.";
+      document.getElementById("practiceScenario").textContent=p.scenario||"Apply the skill to the task described in this activity.";
+      fillList("practiceObjectives",p.learningObjectives);
+      fillList("practiceTools",p.tools);
+      fillList("practiceConcepts",p.keyConcepts);
+      fillList("practiceInstructions",p.steps||p.instructions);
+      fillList("practiceDeliverables",p.deliverables);
+      fillList("practiceSuccess",p.successCriteria);
+      document.getElementById("practiceChallenge").textContent=p.challenge||"Review your work and make one meaningful improvement.";
+      document.getElementById("practiceRubric").innerHTML=(p.rubric||[]).map(x=>"<li>"+escapeHTML(x.criterion||x)+" — "+(x.points!=null?escapeHTML(x.points)+" points":"")+"</li>").join("");
+      const codeBox=document.getElementById("codeWorkspace");
+      if(p.starterCode){
+        codeBox.style.display="block";
+        document.getElementById("studentCode").value=p.starterCode;
+        document.getElementById("codeInstructions").innerHTML=(p.codeInstructions||[]).map(x=>"<li>"+escapeHTML(x)+"</li>").join("");
+        document.getElementById("codePreview").srcdoc=p.starterCode;
+      }else{
+        codeBox.style.display="none";
+        document.getElementById("studentCode").value="";
+        document.getElementById("codePreview").srcdoc="";
+      }
       const done=practiceIsComplete(lesson,index);
       const btn=document.getElementById("practiceDoneBtn");
       btn.disabled=done;
-      btn.textContent=done?"Practice completed ✓":"Mark practice as completed";
-      document.getElementById("practiceStatus").textContent=done?"Your practice completion is saved.":"Complete the task before marking it done.";
+      btn.textContent=done?"Activity completed ✓":"Mark practical activity as completed";
+      document.getElementById("practiceStatus").textContent=done?"Your practical completion is saved.":"Complete the activity and prepare your submission before marking it done.";
     }
 
     async function markPracticeComplete(){
@@ -778,13 +803,8 @@
       document.getElementById("lessonTitle").textContent =
         lesson.title || `Lesson ${index + 1}`;
 
-      document.getElementById("lessonDescription").textContent =
-        lesson.content ||
-        lesson.description ||
-        "No written content has been added to this lesson yet.";
-
       renderPractice(lesson,index);
-      setLearningView("lesson");
+      setLearningView();
 
       document.getElementById("statusMessage").textContent = "";
 
@@ -803,7 +823,7 @@
       document.getElementById("previousBtn").style.opacity =
         index === 0 ? ".5" : "1";
 
-      showVideo(lesson);
+      videoContainer.style.display="none";
       renderLessonList();
       updateProgress();
     }
@@ -998,8 +1018,13 @@
       }
     }
 
-    document.getElementById("lessonTab").addEventListener("click",()=>setLearningView("lesson"));
-    document.getElementById("practiceTab").addEventListener("click",()=>setLearningView("practice"));
+    document.getElementById("runCodeBtn").addEventListener("click",()=>{
+      document.getElementById("codePreview").srcdoc=document.getElementById("studentCode").value;
+    });
+    document.getElementById("resetCodeBtn").addEventListener("click",()=>{
+      const p=getCurrentLesson()?.practice;
+      if(p?.starterCode){document.getElementById("studentCode").value=p.starterCode;document.getElementById("codePreview").srcdoc=p.starterCode;}
+    });
     document.getElementById("practiceDoneBtn").addEventListener("click",markPracticeComplete);
 
     document.getElementById("previousBtn").addEventListener("click", () => {
