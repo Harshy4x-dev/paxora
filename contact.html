@@ -94,6 +94,9 @@ h1{letter-spacing:-1.5px}
 .form-panel,.contact-info{padding:23px}
 .footer-inner{flex-direction:column}
 }
+
+    .service-nav-link {color:var(--accent,#53d6c2)!important;font-weight:700!important;position:relative;}
+    .service-nav-link::after {content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:var(--accent,#53d6c2);opacity:.65;}
 </style>
 </head>
 
@@ -104,7 +107,7 @@ h1{letter-spacing:-1.5px}
 <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
 <nav class="nav-links" id="navLinks">
 <a href="index.html">Home</a>
-<a href="services.html">Services</a>
+<a href="services.html" class="service-nav-link">Services</a>
 <a href="portfolio.html">Portfolio</a>
 <a href="about.html">About</a>
 <a href="collective.html">Collective</a>
