@@ -949,9 +949,11 @@
           where("status", "==", "active")
         );
 
-        const [enrollmentSnapshot, courseSnapshot] = await Promise.all([
+        const progressRef = doc(db, "academyProgress", getProgressId());
+        const [enrollmentSnapshot, courseSnapshot, progressSnapshot] = await Promise.all([
           getDocs(enrollmentQuery),
-          getDoc(doc(db, "academyCourses", courseId))
+          getDoc(doc(db, "academyCourses", courseId)),
+          getDoc(progressRef)
         ]);
 
         if (enrollmentSnapshot.empty) {
@@ -1011,9 +1013,6 @@
             .map(item => ({ id: item.id, ...item.data() }))
             .sort((a, b) => Number(a.sortOrder || 0) - Number(b.sortOrder || 0));
         }
-
-        const progressRef = doc(db, "academyProgress", getProgressId());
-        const progressSnapshot = await getDoc(progressRef);
 
         if (progressSnapshot.exists()) {
           const progressData = progressSnapshot.data();
