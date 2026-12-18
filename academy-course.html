@@ -526,8 +526,6 @@
       collection,
       query,
       where,
-      setDoc,
-      arrayUnion
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -642,17 +640,16 @@
       if(practiceIsComplete(lesson,currentLessonIndex))return;
       const btn=document.getElementById("practiceDoneBtn");btn.disabled=true;btn.textContent="Saving…";
       try{
-        await setDoc(doc(db,"academyProgress",getProgressId()),{
-          studentUid:currentUser.uid,courseId,
-          completedPracticeLessonIds:arrayUnion(id),
-          updatedAt:new Date().toISOString()
-        },{merge:true});
+        const token=await currentUser.getIdToken();
+        const response=await fetch("/api/academy-progress",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({courseId,lessonId:id,progressType:"practice"})});
+        const result=await response.json();
+        if(!response.ok)throw new Error(result.error||"Save failed");
         completedPracticeLessonIds.push(id);
         renderPractice(lesson,currentLessonIndex);
         document.getElementById("statusMessage").textContent="Practice saved. You can now mark this lesson complete.";
         completeBtn.disabled=false;
       }catch(error){
-        document.getElementById("practiceStatus").textContent="Could not save practice. Please try again.";
+        document.getElementById("practiceStatus").textContent=error.message||"Could not save practice. Please try again.";
         btn.disabled=false;btn.textContent="Try again";
       }
     }
@@ -883,14 +880,17 @@
       completeBtn.textContent = "Saving...";
 
       try {
-        const progressRef = doc(db, "academyProgress", getProgressId());
-
-        await setDoc(progressRef, {
-          studentUid: currentUser.uid,
-          courseId,
-          completedLessonIds: arrayUnion(id),
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
+        const token = await currentUser.getIdToken();
+        const response = await fetch("/api/academy-progress", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify({ courseId, lessonId: id, progressType: "lesson" })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Progress save failed.");
 
         completedLessonIds.push(id);
 
