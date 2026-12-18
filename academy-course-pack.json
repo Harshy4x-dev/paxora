@@ -2557,7 +2557,14 @@
                 "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "How the web works",
+              "body": "The web is a network of connected pages and resources. A browser requests a page from a server, receives its files, and displays them. HTML structures content, CSS styles it, and JavaScript adds behavior. Key terms: browser (app displaying pages), server (delivers resources), URL (web address).",
+              "callout": "Read this concept, then complete the guided practical below and test your changes in a browser."
+            }
+          ]
         },
         {
           "id": "web-1-lesson-2",
@@ -2647,7 +2654,14 @@
                 "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Coding vs programming",
+              "body": "Coding means writing instructions or syntax a computer can process. Programming is broader: planning a solution, coding, testing, debugging, and maintaining it. HTML is a markup language that structures content; CSS controls presentation; JavaScript is a programming language used for logic and interaction. In your store, HTML labels product details, CSS styles cards, and JavaScript can power an Add to cart action.",
+              "callout": "Read this concept, then complete the guided practical below and test your changes in a browser."
+            }
+          ]
         },
         {
           "id": "web-1-lesson-3",
@@ -2737,7 +2751,14 @@
                 "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Your first HTML document",
+              "body": "An HTML document uses a doctype, html root, head metadata, and body visible content. The title in head appears in the browser tab. Set lang to identify the language, UTF-8 for character support, and viewport metadata for mobile layout. Save your page as index.html, a common default homepage filename.",
+              "callout": "Read this concept, then complete the guided practical below and test your changes in a browser."
+            }
+          ]
         },
         {
           "id": "web-1-lesson-4",
@@ -2827,7 +2848,14 @@
                 "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Headings and text",
+              "body": "Use h1 for the main heading, h2 for major sections, and h3 for subsections in logical order. Paragraphs use p. Headings create a meaningful outline; do not select heading levels only for their visual size. Example structure: h1 store name, h2 Featured Products, h3 Classic Backpack, and p for its description and price.",
+              "callout": "Read this concept, then complete the guided practical below and test your changes in a browser."
+            }
+          ]
         },
         {
           "id": "web-1-lesson-5",
@@ -2918,7 +2946,14 @@
                 "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Links, images and lists",
+              "body": "Links use a with href; make link text descriptive. Images use img with src and meaningful alt text. Lists use ul for unordered items or ol for ordered steps, with li for each entry. For a store, list product features and link visitors to a products page. Alt text should explain the image's useful meaning, not simply say image.",
+              "callout": "Read this concept, then complete the guided practical below and test your changes in a browser."
+            }
+          ]
         },
         {
           "id": "web-1-lesson-6",
@@ -3010,7 +3045,14 @@
                 "expectedAnswer": "A practical debugging approach: inspect the code, browser preview or console, identify the cause, correct it and test again."
               }
             ]
-          }
+          },
+          "articleSections": [
+            {
+              "heading": "Semantic HTML and accessibility",
+              "body": "Semantic HTML elements describe purpose: header introduces a page, nav groups navigation, main holds primary content, section groups related material, article is self-contained content, and footer provides closing information. These improve clarity for developers and assistive technology. Use descriptive links, useful image alt text, logical headings, and keyboard-operable controls.",
+              "callout": "Read this concept, then complete the guided practical below and test your changes in a browser."
+            }
+          ]
         }
       ],
       "finalExam": {
