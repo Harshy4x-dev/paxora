@@ -567,6 +567,7 @@ document.getElementById("reauthForm").addEventListener("submit", async event => 
       throw new Error("Firestore could not be loaded.");
     }
 
+    localStorage.setItem('paxora_admin_verified_device', 'true');
     showDashboard(masterAdminUser);
 
     // Load admin tools only after password re-verification.
@@ -641,8 +642,15 @@ auth.onAuthStateChanged(async user => {
 
     masterAdminUser = user;
 
-    // Require password re-verification before opening the dashboard.
-    showReauth();
+    if (localStorage.getItem('paxora_admin_verified_device') === 'true') {
+      showDashboard(user);
+      const toolsScript = document.createElement('script');
+      toolsScript.id = 'adminToolsScript';
+      toolsScript.src = 'admin-tools.js';
+      document.body.appendChild(toolsScript);
+    } else {
+      showReauth();
+    }
 
   } catch (error) {
     console.error("Admin verification error:", error);
