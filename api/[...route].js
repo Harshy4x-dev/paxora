@@ -3,18 +3,18 @@ const handlers = {
   "support-ticket": require("../lib/apiHandlers/support-ticket"),
   insights: require("../lib/apiHandlers/insights"),
   "store-catalogue": require("../lib/apiHandlers/store-catalogue"),
-  "academy-admin-courses": require("./academy-admin-courses"),
-  "academy-course-pack": require("./academy-course-pack"),
-  "academy-create-payment": require("./academy-create-payment"),
-  "academy-enroll-free": require("./academy-enroll-free"),
-  "academy-redeem-access": require("./academy-redeem-access"),
-  "academy-verify-payment": require("./academy-verify-payment"),
-  chat: require("./chat"),
-  "create-virtual-account": require("./create-virtual-account"),
-  "flutterwave-webhook": require("./flutterwave-webhook"),
-  "insights-admin": require("./insights-admin"),
-  "store-products": require("./store-products"),
-  "store-upload": require("./store-upload")
+  "academy-admin-courses": require("./_handlers/academy-admin-courses"),
+  "academy-course-pack": require("./_handlers/academy-course-pack"),
+  "academy-create-payment": require("./_handlers/academy-create-payment"),
+  "academy-enroll-free": require("./_handlers/academy-enroll-free"),
+  "academy-redeem-access": require("./_handlers/academy-redeem-access"),
+  "academy-verify-payment": require("./_handlers/academy-verify-payment"),
+  chat: require("./_handlers/chat"),
+  "create-virtual-account": require("./_handlers/create-virtual-account"),
+  "flutterwave-webhook": require("./_handlers/flutterwave-webhook"),
+  "insights-admin": require("./_handlers/insights-admin"),
+  "store-products": require("./_handlers/store-products"),
+  "store-upload": require("./_handlers/store-upload")
 };
 
 module.exports = async function handler(req, res) {
