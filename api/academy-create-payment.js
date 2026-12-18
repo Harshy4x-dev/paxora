@@ -1,119 +1,89 @@
-
-const admin = require("firebase-admin");
+const { getFirebaseAdmin, getFirestore } = require("./_lib/firebase-admin");
 const crypto = require("crypto");
-
-if (!admin.apps.length) {
-  const serviceAccount = JSON.parse(
-    process.env.FIREBASE_SERVICE_ACCOUNT_JSON
-  );
-
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount)
-  });
-}
-
-const db = admin.firestore();
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
+    return res.status(405).json({ error: "Method not allowed." });
   }
 
   try {
     const secretKey = process.env.FLW_SECRET_KEY;
-    const serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
-
     if (!secretKey) {
-      console.error("Academy checkout: FLW_SECRET_KEY is missing.");
-      return res.status(500).json({ error: "Payment service is not configured. Please contact PAXORA support." });
+      console.error("Academy payment: FLW_SECRET_KEY is not configured.");
+      return res.status(503).json({ error: "PAXORA payments are temporarily unavailable. Please contact support." });
     }
 
-    if (!serviceAccountJson) {
-      console.error("Academy checkout: FIREBASE_SERVICE_ACCOUNT_JSON is missing.");
-      return res.status(500).json({ error: "Enrollment service is temporarily unavailable." });
+    const authorization = req.headers.authorization || "";
+    if (!authorization.startsWith("Bearer ")) {
+      return res.status(401).json({ error: "Please sign in with your PAXORA account." });
     }
 
-    const configuredReturnUrl =
-      process.env.ACADEMY_RETURN_URL ||
-      process.env.PAXORA_SITE_URL ||
-      "https://www.paxora.icu";
+    const admin = getFirebaseAdmin();
+    const db = getFirestore();
+    const decoded = await admin.auth().verifyIdToken(authorization.slice(7));
 
-    const returnUrl = new URL(configuredReturnUrl);
-    if (returnUrl.protocol !== "https:") {
-      throw new Error("Academy payment return URL must use HTTPS.");
+    if (!decoded.email_verified) {
+      return res.status(403).json({ error: "Please verify your PAXORA account email before payment." });
     }
-    if (!process.env.ACADEMY_RETURN_URL) {
-      returnUrl.pathname = "/academy-payment.html";
-      returnUrl.search = "";
-      returnUrl.hash = "";
+    if (!decoded.email) {
+      return res.status(400).json({ error: "Your PAXORA account needs a valid email address." });
     }
 
-    const authHeader = req.headers.authorization || "";
-
-    if (!authHeader.startsWith("Bearer ")) {
-      return res.status(401).json({ error: "Login required" });
+    const courseId = req.body && req.body.courseId;
+    if (typeof courseId !== "string" || !courseId.trim() || courseId.length > 150 || courseId.includes("/")) {
+      return res.status(400).json({ error: "Please select a valid course." });
     }
 
-    const idToken = authHeader.substring(7);
-    const decoded = await admin.auth().verifyIdToken(idToken);
-    const uid = decoded.uid;
-    const email = decoded.email;
-
-    if (!email) {
-      return res.status(401).json({ error: "Account email required" });
-    }
-
-    const { courseId } = req.body || {};
-
-    if (
-      typeof courseId !== "string" ||
-      !courseId.trim() ||
-      courseId.length > 150
-    ) {
-      return res.status(400).json({ error: "Invalid course ID" });
-    }
-
-    const courseRef = db.collection("academyCourses").doc(courseId);
-    const courseSnap = await courseRef.get();
-
-    if (!courseSnap.exists) {
-      return res.status(404).json({ error: "Course not found" });
-    }
-
-    const course = courseSnap.data();
-
-    if (course.status !== "published") {
-      return res.status(400).json({ error: "Course is not available" });
-    }
-
-    const amount = Number(course.price);
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-      return res.status(400).json({ error: "Invalid course price" });
-    }
-
-    const enrollmentQuery = await db
-      .collection("academyEnrollments")
-      .where("userId", "==", uid)
-      .where("courseId", "==", courseId)
-      .where("status", "==", "active")
-      .limit(1)
-      .get();
-
-    if (!enrollmentQuery.empty) {
+    const accessSnap = await db.collection("academyAccess").doc(decoded.uid).get();
+    if (accessSnap.exists && accessSnap.data().active === true) {
       return res.status(409).json({
-        error: "You are already enrolled in this course"
+        error: "PAXORA-Net full Academy access is already active on your account. You do not need to pay for courses."
       });
     }
 
-    const txRef = "PAXORA_ACADEMY_" + crypto.randomUUID();
+    const courseSnap = await db.collection("academyCourses").doc(courseId).get();
+    if (!courseSnap.exists) {
+      return res.status(404).json({ error: "Course not found." });
+    }
+    const course = courseSnap.data();
+    if (course.status !== "published") {
+      return res.status(400).json({ error: "This course is not currently available." });
+    }
 
-    await db.collection("academyPayments").doc(txRef).set({
+    const amount = Number(course.price);
+    if (!Number.isFinite(amount) || amount <= 0 || course.isFree === true) {
+      return res.status(400).json({ error: "This course does not require payment." });
+    }
+
+    const enrollmentRef = db.collection("academyEnrollments").doc(decoded.uid + "_" + courseId);
+    const enrollmentSnap = await enrollmentRef.get();
+    if (enrollmentSnap.exists && enrollmentSnap.data().status === "active") {
+      return res.status(409).json({ error: "You are already enrolled in this course." });
+    }
+
+    let returnUrl;
+    try {
+      returnUrl = new URL(
+        process.env.ACADEMY_RETURN_URL ||
+        "https://www.paxora.icu/academy-payment.html"
+      );
+    } catch {
+      return res.status(500).json({ error: "PAXORA payment return address is incorrectly configured." });
+    }
+    if (returnUrl.protocol !== "https:") {
+      return res.status(500).json({ error: "PAXORA payment return address must use HTTPS." });
+    }
+
+    const txRef = "PAXORA_ACADEMY_" + crypto.randomUUID();
+    const paymentRef = db.collection("academyPayments").doc(txRef);
+
+    await paymentRef.set({
+      tx_ref: txRef,
       txRef,
-      userId: uid,
-      studentUid: uid,
-      email,
-      studentEmail: email,
+      userId: decoded.uid,
+      studentUid: decoded.uid,
+      email: decoded.email,
+      studentEmail: decoded.email,
       courseId,
       courseTitle: course.title || "PAXORA Academy Course",
       amount,
@@ -123,81 +93,69 @@ module.exports = async function handler(req, res) {
       createdAt: admin.firestore.FieldValue.serverTimestamp()
     });
 
-    const flutterwaveResponse = await fetch(
-      "https://api.flutterwave.com/v3/payments",
-      {
+    let gatewayResponse;
+    try {
+      const response = await fetch("https://api.flutterwave.com/v3/payments", {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${secretKey}`,
+          Authorization: "Bearer " + secretKey,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
           tx_ref: txRef,
-          amount,
+          amount: amount.toFixed(2),
           currency: "NGN",
           redirect_url: returnUrl.toString(),
           customer: {
-            email,
-            name: decoded.name || email
+            email: decoded.email,
+            name: decoded.name || decoded.email
           },
-          meta: {
-            userId: uid,
-            courseId
-          },
+          meta: { userId: decoded.uid, courseId },
           customizations: {
             title: "PAXORA Academy",
-            description: course.title || "Course enrollment",
-            logo: process.env.PAXORA_LOGO_URL || ""
+            description: course.title || "Course enrollment"
           }
         })
+      });
+      gatewayResponse = await response.json();
+      if (!response.ok || gatewayResponse.status !== "success" || !gatewayResponse.data?.link) {
+        console.error("Flutterwave initialization rejected:", {
+          httpStatus: response.status,
+          gatewayStatus: gatewayResponse?.status,
+          gatewayMessage: gatewayResponse?.message,
+          gatewayCode: gatewayResponse?.data?.code
+        });
+        await paymentRef.update({
+          status: "gateway_error",
+          gatewayHttpStatus: response.status,
+          gatewayMessage: String(gatewayResponse?.message || "Flutterwave rejected the request").slice(0, 300)
+        });
+        return res.status(502).json({
+          error: gatewayResponse?.message
+            ? "Flutterwave could not start checkout: " + String(gatewayResponse.message).slice(0, 180)
+            : "Flutterwave could not start checkout. Please try again or contact PAXORA support."
+        });
       }
-    );
-
-    const result = await flutterwaveResponse.json();
-
-    if (
-      !flutterwaveResponse.ok ||
-      result.status !== "success" ||
-      !result.data ||
-      !result.data.link
-    ) {
-      console.error("Flutterwave checkout initialization failed:", {
-        httpStatus: flutterwaveResponse.status,
-        gatewayStatus: result?.status,
-        gatewayMessage: result?.message,
-        gatewayCode: result?.data?.code
-      });
-
-      await db.collection("academyPayments").doc(txRef).update({
-        status: "gateway_error",
-        gatewayResponse: {
-          status: result?.status || null,
-          message: result?.message || null,
-          code: result?.data?.code || null,
-          httpStatus: flutterwaveResponse.status
-        }
-      });
-
-      return res.status(502).json({
-        error: "Unable to initialize payment"
-      });
+    } catch (gatewayError) {
+      console.error("Flutterwave network/response error:", gatewayError.message);
+      await paymentRef.update({ status: "gateway_error", gatewayMessage: "Gateway request failed" });
+      return res.status(502).json({ error: "Could not connect to Flutterwave. Please try again." });
     }
 
-    await db.collection("academyPayments").doc(txRef).update({
-      paymentLink: result.data.link
-    });
+    await paymentRef.update({ paymentLink: gatewayResponse.data.link });
 
     return res.status(200).json({
       status: "success",
-      paymentLink: result.data.link,
+      paymentLink: gatewayResponse.data.link,
       txRef
     });
-
   } catch (error) {
     console.error("Academy payment creation error:", error);
-
+    if (error.code === "auth/id-token-expired" || error.code === "auth/argument-error") {
+      return res.status(401).json({ error: "Your sign-in session expired. Please sign in again." });
+    }
     return res.status(500).json({
-      error: "Payment initialization failed"
+      error: "We could not prepare your payment. Please try again shortly."
     });
   }
 };
