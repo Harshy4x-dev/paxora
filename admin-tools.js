@@ -588,7 +588,13 @@
     ]);
     if (!allowed.has(file.type)) throw new Error("Unsupported file type. Choose PDF, ZIP, TXT, PNG, JPG, DOCX, PPTX or XLSX.");
     if (file.size > 50 * 1024 * 1024) throw new Error("The product file must be 50 MB or smaller.");
-    const blobClient = await import("https://esm.sh/@vercel/blob@2.3.1/client");
+    const blobClient = await Promise.race([
+      import("https://cdn.jsdelivr.net/npm/@vercel/blob@2.3.1/dist/client.js/+esm"),
+      new Promise((_, reject) => setTimeout(
+        () => reject(new Error("Secure upload library timed out. Refresh the admin page and try again.")),
+        15000
+      ))
+    ]);
     const token = await user.getIdToken(true);
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
     const pathname = "paxora-store/" + user.uid + "/" + Date.now() + "-" + safeName;
