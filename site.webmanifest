@@ -1,13 +1,12 @@
-
 {
   "name": "PAXORA",
   "short_name": "PAXORA",
-  "description": "We Create. We Innovate. We Elevate.",
+  "description": "Ideas into possibilities.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#08121e",
-  "theme_color": "#08121e",
+  "background_color": "#0B1026",
+  "theme_color": "#0B1026",
   "icons": [
     {
       "src": "/icon.svg",
