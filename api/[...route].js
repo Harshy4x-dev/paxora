@@ -14,7 +14,10 @@ const handlers = {
   "flutterwave-webhook": require("./_handlers/flutterwave-webhook"),
   "insights-admin": require("./_handlers/insights-admin"),
   "store-products": require("./_handlers/store-products"),
-  "store-upload": require("./_handlers/store-upload")
+  "store-upload": require("./_handlers/store-upload"),
+  "store-create-payment": require("./_handlers/store-create-payment"),
+  "store-verify-payment": require("./_handlers/store-verify-payment"),
+  "store-download": require("./_handlers/store-download")
 };
 
 module.exports = async function handler(req, res) {
