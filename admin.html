@@ -207,7 +207,7 @@ Verifying administrator permissions...
 <p id="deniedMessage">
 This account is not authorised to access the PAXORA Master Admin Dashboard.
 </p>
-<a href="auth.html">Return to sign in</a>
+<a href="auth.html?redirect=admin.html">Return to sign in</a>
 </div>
 
 <div id="reauthGate" hidden>
@@ -229,7 +229,7 @@ required
 <button id="verifyButton" type="submit">Verify & Open Dashboard</button>
 </form>
 
-<a href="auth.html" style="display:inline-block;margin-top:18px;color:var(--muted);font-size:12px">
+<a href="auth.html?redirect=admin.html" style="display:inline-block;margin-top:18px;color:var(--muted);font-size:12px">
 Return to sign in
 </a>
 </div>
@@ -556,7 +556,7 @@ document.getElementById("menuButton").addEventListener("click", () => {
 document.getElementById("logoutButton").addEventListener("click", async () => {
   try {
     await auth.signOut();
-    location.replace("auth.html");
+    location.replace("auth.html?redirect=admin.html");
   } catch (error) {
     alert("Unable to sign out. Please try again.");
   }
@@ -643,7 +643,7 @@ document.getElementById("reauthForm").addEventListener("submit", async event => 
 
 auth.onAuthStateChanged(async user => {
   if (!user) {
-    location.replace("auth.html");
+    location.replace("auth.html?redirect=admin.html");
     return;
   }
 
