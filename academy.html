@@ -50,7 +50,7 @@ footer{border-top:1px solid var(--line);padding:25px 22px;color:var(--muted);tex
 <body>
 <header><nav class="nav">
 <a class="brand" href="index.html"><img src="/icon.svg" alt="" class="brand-mark"><span class="brand-name">PAXORA</span> <small style="font-size:10px;color:#9aafbf;letter-spacing:1px">ACADEMY</small></a>
-<div class="navlinks"><a href="index.html">Main Website</a><a href="#courses">Courses</a><a href="academy-student.html">My Learning</a><a class="pill secondary" href="auth.html">PAXORA Account</a></div>
+<div class="navlinks"><a href="index.html">Main Website</a><a href="#courses">Courses</a><a href="academy-student.html">My Learning</a><a href="academy-coding-lab.html">Coding Lab</a><a class="pill secondary" href="auth.html">PAXORA Account</a></div>
 </nav></header>
 <section class="hero">
 <div><div class="kicker">Learn. Create. Grow.</div><h1>Build skills.<br><span style="color:var(--mint)">Shape your future.</span></h1>
@@ -66,7 +66,8 @@ footer{border-top:1px solid var(--line);padding:25px 22px;color:var(--muted);tex
 <main id="courses">
 <div class="section-head"><div><div class="kicker">Course catalogue</div><h2>Explore the Academy</h2><p>Find a course to start building your next skill.</p></div><span id="courseTotal" class="tag">Loading courses…</span></div>
 <section class="hero-panel" style="max-width:700px;margin:0 auto 30px;padding:22px"><h2 style="margin:0 0 8px">Academy Access Code</h2><p style="margin:0 0 14px;color:var(--muted);font-size:13px">Have an invitation code? Redeem it to unlock every published PAXORA Academy course at no cost.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><input id="academyAccessCode" autocomplete="off" placeholder="Enter access code" style="flex:1;min-width:180px;background:var(--navy);color:white;border:1px solid #ffffff30;border-radius:12px;padding:13px"><button class="pill" id="redeemAcademyCode">Redeem Code</button></div><p id="academyCodeMessage" role="status" style="margin:10px 0 0;color:var(--muted);font-size:13px"></p></section>
-<div class="controls"><input id="search" type="search" placeholder="Search courses by name or topic…"><select id="category"><option value="">All categories</option><option>Web Development</option><option>Graphic Design</option><option>UI/UX Design</option><option>Digital Marketing</option><option>AI & Innovation</option></select><select id="level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+<section class="hero-panel" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 auto 24px;padding:20px 22px;max-width:980px"><div><h2 style="margin:0 0 6px;font-size:19px">Build your own websites in the Coding Lab</h2><p style="margin:0;color:var(--muted);font-size:13px;line-height:1.6">A built-in HTML, CSS and JavaScript editor with live preview and project saving.</p></div><a class="pill" href="academy-coding-lab.html">Open Coding Lab →</a></section>
+<div class="controls"><input id="search" type="search" placeholder="Search courses by name or topic…"><select id="category"><option value="">All categories</option><option>Web Development</option><option>Graphic Design</option><option>UI/UX Design</option><option>Digital Marketing</option><option>AI & Innovation</option></select><select id="level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Professional</option><option>Masterclass</option></select></div>
 <div class="grid" id="courseGrid"><div class="message">Loading published courses…</div></div>
 </main>
 <footer>© <span id="year"></span> PAXORA Academy · Learn. Build. Grow.</footer>
