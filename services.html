@@ -327,6 +327,39 @@
       });
     });
     document.getElementById("year").textContent = new Date().getFullYear();
+    // Load service visibility and summaries from the managed PAXORA catalogue.
+    (async function loadManagedServices(){
+      const serviceCards={
+        "web-software":"web-software",
+        "mobile-app":"mobile-apps",
+        "ui-ux":"ui-ux",
+        "branding":"branding",
+        "digital-marketing":"marketing",
+        "automation-it":"automation"
+      };
+      try{
+        const response=await fetch("/api/service-catalogue-public",{cache:"no-store"});
+        if(!response.ok)throw new Error("Catalogue unavailable");
+        const payload=await response.json();
+        const visibleIds=new Set((payload.services||[]).map(service=>service.id));
+        Object.entries(serviceCards).forEach(([serviceId,cardId])=>{
+          const card=document.getElementById(cardId);
+          if(card)card.hidden=!visibleIds.has(serviceId);
+        });
+        (payload.services||[]).forEach(service=>{
+          const card=document.getElementById(serviceCards[service.id]);
+          if(!card||typeof service.description!=="string")return;
+          const summary=card.querySelector("h3 + p");
+          if(summary)summary.textContent=service.description;
+        });
+        document.querySelectorAll(".service-shortcuts a").forEach(link=>{
+          const target=document.querySelector(link.getAttribute("href"));
+          link.hidden=!target||target.hidden;
+        });
+      }catch(error){
+        // Keep the statically rendered catalogue visible if the API is unavailable.
+      }
+    })();
   </script>
   <script src="/service-pricing.js" defer></script>
   <script src="/paxora-account.js" defer></script>
