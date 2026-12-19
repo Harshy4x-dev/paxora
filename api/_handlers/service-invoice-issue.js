@@ -24,15 +24,34 @@ module.exports = async function handler(req, res) {
     const project = snap.data();
     if (!project.customerUid) return res.status(400).json({ error: "This project has no linked PAXORA customer account. Ask the customer to sign in and submit a new enquiry." });
     if (project.invoiceStatus === "paid") return res.status(409).json({ error: "This project invoice is already paid." });
+    const invoiceDescription = description || project.service || "PAXORA project service";
     await ref.set({
       invoiceAmount: amount,
       invoiceCurrency: "NGN",
-      invoiceDescription: description || project.service || "PAXORA project service",
+      invoiceDescription,
       invoiceStatus: "issued",
       invoiceIssuedAt: admin.firestore.FieldValue.serverTimestamp(),
       invoiceIssuedBy: user.uid,
       updatedAt: admin.firestore.FieldValue.serverTimestamp()
     }, { merge: true });
+
+    try {
+      const customer = await admin.auth().getUser(project.customerUid);
+      const { emailLayout, sendPaxoraEmailOnce } = require("../_lib/email");
+      if (customer.email) {
+        await sendPaxoraEmailOnce(db, "invoice-issued:" + projectId + ":" + amount + ":" + Date.now(), {
+          to: customer.email,
+          subject: "A new PAXORA service invoice is ready",
+          html: emailLayout("Your service invoice is ready",
+            "<p>A new invoice has been issued for your PAXORA project.</p>" +
+            "<p><b>Service:</b> " + String(invoiceDescription).replace(/[&<>"]/g, "") + "</p>" +
+            "<p><b>Amount due:</b> ₦" + amount.toLocaleString("en-NG") + "</p>" +
+            "<p>Sign in to your PAXORA account and open your Business Portal to review and pay the invoice.</p>")
+        });
+      }
+    } catch (emailError) {
+      console.error("PAXORA invoice-issued email:", emailError.message);
+    }
     return res.status(200).json({ success: true, message: "Invoice issued and available in the customer's PAXORA wallet." });
   } catch (error) {
     console.error("PAXORA invoice issue failed:", error.message);
