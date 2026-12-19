@@ -22,6 +22,7 @@ const handlers = {
   "wallet-pay": require("./_handlers/wallet-pay"),
   "service-catalogue-admin": require("./_handlers/service-catalogue-admin"),
   "service-catalogue-public": require("./_handlers/service-catalogue-public"),
+  "wallet-admin-overview": require("./_handlers/wallet-admin-overview"),
   "service-invoice-issue": require("./_handlers/service-invoice-issue"),
   "service-invoice-pay": require("./_handlers/service-invoice-pay"),
   "business-portal": require("./_handlers/business-portal"),
