@@ -1,4 +1,5 @@
 const { getFirebaseAdmin, getFirestore } = require("../_lib/firebase-admin");
+const crypto = require("crypto");
 const ADMIN_UID = "ZhH0ahUDdgTppa7l1aimdDO89nx1";
 
 module.exports = async function handler(req, res) {
@@ -25,10 +26,12 @@ module.exports = async function handler(req, res) {
     if (!project.customerUid) return res.status(400).json({ error: "This project has no linked PAXORA customer account. Ask the customer to sign in and submit a new enquiry." });
     if (project.invoiceStatus === "paid") return res.status(409).json({ error: "This project invoice is already paid." });
     const invoiceDescription = description || project.service || "PAXORA project service";
+    const invoiceNotificationId = crypto.randomUUID();
     await ref.set({
       invoiceAmount: amount,
       invoiceCurrency: "NGN",
       invoiceDescription,
+      invoiceNotificationId,
       invoiceStatus: "issued",
       invoiceIssuedAt: admin.firestore.FieldValue.serverTimestamp(),
       invoiceIssuedBy: user.uid,
@@ -39,7 +42,7 @@ module.exports = async function handler(req, res) {
       const customer = await admin.auth().getUser(project.customerUid);
       const { emailLayout, sendPaxoraEmailOnce } = require("../_lib/email");
       if (customer.email) {
-        await sendPaxoraEmailOnce(db, "invoice-issued:" + projectId + ":" + amount + ":" + Date.now(), {
+        await sendPaxoraEmailOnce(db, "invoice-issued:" + projectId + ":" + invoiceNotificationId, {
           to: customer.email,
           subject: "A new PAXORA service invoice is ready",
           html: emailLayout("Your service invoice is ready",
