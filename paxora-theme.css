@@ -133,3 +133,21 @@ body.dark,body[data-theme="dark"],.dark-mode{color:#f7f9fc!important}
 body[data-theme="dark"] p,body[data-theme="dark"] li,body[data-theme="dark"] label,body[data-theme="dark"] small{color:#d1d9e2!important}
 .dark h1,.dark h2,.dark h3,.dark h4,.dark h5,.dark h6,
 body[data-theme="dark"] h1,body[data-theme="dark"] h2,body[data-theme="dark"] h3,body[data-theme="dark"] h4{color:#fff!important}
+
+
+/* PAXORA AI: force clear, high-contrast readable text in every chat element */
+#chatLauncher{color:#ffffff!important;font-size:15px!important;font-weight:800!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important;background:linear-gradient(135deg,#087f78,#0b5f66)!important;border:1px solid #7cf3df!important;box-shadow:0 8px 28px rgba(0,0,0,.35),0 0 0 2px rgba(83,214,194,.14)!important}
+#chatLauncher .chat-dot{background:#a4fff0!important;box-shadow:0 0 14px #53d6c2!important}
+#chatWindow{background:#071522!important;color:#f7fbff!important;opacity:1!important}
+#chatWindow .chat-header,#chatWindow .chat-brand,#chatWindow .chat-brand strong,#chatWindow .chat-brand small{color:#f7fbff!important;opacity:1!important}
+#chatWindow .chat-brand strong{font-size:16px!important;font-weight:800!important}
+#chatWindow .chat-brand small{color:#8ff2df!important;font-size:12px!important;font-weight:700!important}
+#chatWindow .chat-message{color:#ffffff!important;background:#172b3b!important;border:1px solid #3a5265!important;font-size:15px!important;font-weight:500!important;line-height:1.75!important;opacity:1!important;text-shadow:none!important}
+#chatWindow .chat-message.assistant{color:#ffffff!important;background:#172b3b!important}
+#chatWindow .chat-message.user{color:#061b20!important;background:#a2f3e5!important;border-color:#53d6c2!important;font-weight:700!important}
+#chatWindow .chat-suggestions button{color:#eafffb!important;background:#123b3d!important;border:1px solid #53d6c2!important;font-size:13px!important;font-weight:800!important;opacity:1!important}
+#chatWindow .chat-form input{color:#ffffff!important;background:#1a2d3d!important;border:1px solid #637b8f!important;font-size:16px!important;font-weight:500!important;opacity:1!important}
+#chatWindow .chat-form input::placeholder{color:#d9e5ef!important;opacity:1!important}
+#chatWindow .chat-form button{color:#061b20!important;background:#53d6c2!important;font-weight:900!important}
+#chatWindow .chat-disclaimer{color:#d4e0ea!important;font-size:11px!important;opacity:1!important}
+#chatWindow .chat-close{color:#ffffff!important;background:#263b4c!important;font-size:22px!important}
