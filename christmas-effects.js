@@ -1,2 +1,0 @@
-/* PAXORA seasonal effects disabled: no snowfall, lights, hats, or Christmas overlays. */
-(()=>{document.getElementById('paxora-festive-layer')?.remove();document.getElementById('paxora-holiday-lights')?.remove();document.getElementById('paxora-christmas-decor')?.remove();document.querySelectorAll('.paxora-santa-hat,.paxora-seasonal-note,.paxora-loader-tree,.paxora-loader-greeting,.paxora-loader-lights').forEach(el=>el.remove());})();
