@@ -118,3 +118,18 @@ body input::placeholder,body textarea::placeholder{color:#68665f!important;opaci
 .chat-window .chat-form input::placeholder{color:#c3ced8!important;opacity:1}
 .chat-window .chat-disclaimer{color:#b6c2ce!important}
 .chat-window .chat-close{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.22)!important}
+
+
+/* Global readability pass: stronger contrast, legible sizes, clear links and controls */
+:root{--px-text:#171717;--px-muted:#45433d;--px-light-text:#f7f9fc;--px-light-muted:#d1d9e2}
+body{font-size:16px!important;color:var(--px-text)!important}
+body p,body li,body label,body small,body summary,body figcaption,.muted,.subtitle,.description{color:var(--px-muted)!important;opacity:1!important}
+body h1,body h2,body h3,body h4,body h5,body h6,strong,b{font-weight:650!important;opacity:1!important}
+a:not(.glass-btn):not(.px-btn):not(.px-wallet-shortcut):not(.px-wallet-pinned){text-decoration-color:currentColor}
+button,input,textarea,select{font-size:16px!important;opacity:1!important}
+input::placeholder,textarea::placeholder{color:#55534d!important;opacity:1!important}
+body.dark,body[data-theme="dark"],.dark-mode{color:#f7f9fc!important}
+.dark p,.dark li,.dark label,.dark small,.dark summary,.dark figcaption,
+body[data-theme="dark"] p,body[data-theme="dark"] li,body[data-theme="dark"] label,body[data-theme="dark"] small{color:#d1d9e2!important}
+.dark h1,.dark h2,.dark h3,.dark h4,.dark h5,.dark h6,
+body[data-theme="dark"] h1,body[data-theme="dark"] h2,body[data-theme="dark"] h3,body[data-theme="dark"] h4{color:#fff!important}
