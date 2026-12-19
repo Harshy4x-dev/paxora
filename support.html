@@ -38,4 +38,5 @@ document.getElementById("supportForm").addEventListener("submit",async e=>{
  catch(error){result.textContent=error.message||"Could not submit ticket.";}
  finally{btn.disabled=!firebase.auth().currentUser;btn.textContent="Submit ticket";}
 });
-</script></body></html>
+</script><script src="/paxora-account.js" defer></script>
+</body></html>
