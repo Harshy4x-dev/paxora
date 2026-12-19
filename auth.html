@@ -453,6 +453,22 @@ $("authForm").addEventListener("submit",async event=>{
    }
 
    await result.user.sendEmailVerification();
+
+   try{
+    const accountToken=await result.user.getIdToken();
+    const accountNotice=await fetch("/api/account-notification",{
+     method:"POST",
+     headers:{"Content-Type":"application/json","Authorization":"Bearer "+accountToken},
+     body:JSON.stringify({})
+    });
+    if(!accountNotice.ok){
+     const noticeError=await accountNotice.json().catch(()=>({}));
+     console.warn("PAXORA welcome email:",noticeError.error||"Notification unavailable.");
+    }
+   }catch(noticeError){
+    console.warn("PAXORA welcome email could not be requested:",noticeError);
+   }
+
    await auth.signOut();
    verificationFlow=true;
    showVerification(cleanEmail);
