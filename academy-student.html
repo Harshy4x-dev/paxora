@@ -603,9 +603,52 @@ body{background:radial-gradient(ellipse at 88% 0%,rgba(83,214,194,.075),transpar
     .coding-lab-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 25px;margin:0 0 30px;border:1px solid rgba(83,214,194,.22);border-radius:18px;background:linear-gradient(120deg,rgba(83,214,194,.12),rgba(16,43,56,.72));box-shadow:0 14px 35px rgba(0,0,0,.14)}
     .coding-lab-card small{color:#53d6c2;font-weight:800;letter-spacing:1.6px;font-size:10px}.coding-lab-card h2{font-size:20px;margin:7px 0;color:#f4f7fa}.coding-lab-card p{font-size:13px;line-height:1.6;color:#b7c6d0;max-width:650px}.coding-lab-card a{display:inline-block;white-space:nowrap;padding:12px 16px;border-radius:11px;background:#53d6c2;color:#07151e;font-size:13px;font-weight:800}
     @media(max-width:650px){.coding-lab-card{align-items:flex-start;flex-direction:column}.coding-lab-card a{width:100%;text-align:center}}
-  </style>
-  <link rel="stylesheet" href="/paxora-theme.css?v=4">
-  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  
+    /* Academy dashboard: isolate its dark workspace from the marketing theme. */
+    html, body { min-height:100%; width:100%; overflow-x:hidden; }
+    body { background:radial-gradient(ellipse at 88% 0%,rgba(83,214,194,.075),transparent 34%),#08121e !important; color:#f4f7fa !important; }
+    .layout { width:100%; min-height:100svh; }
+    .sidebar { width:250px; max-width:100%; }
+    .main { min-width:0; }
+    .section-header h2,.topbar h1,.welcome h2,.coding-lab-card h2,.stat-card strong,.course-content h3 { color:#f4f7fa !important; }
+    .stat-card span,.course-content p,.progress-heading,.section-header small { color:#b7c6d0 !important; }
+    @media (max-width:760px) {
+      .layout { display:flex; flex-direction:column; }
+      .sidebar { display:flex; flex-direction:column; width:100%; max-width:none; padding:16px; gap:0; border-right:0; border-bottom:1px solid rgba(255,255,255,.09); }
+      .brand { font-size:21px; margin-bottom:4px; }
+      .academy-label { margin:0 0 13px; }
+      .sidebar nav { display:flex; flex-wrap:nowrap; gap:6px; width:100%; overflow-x:auto; overflow-y:hidden; padding-bottom:4px; -webkit-overflow-scrolling:touch; }
+      .nav-label { display:none; }
+      .nav-link { flex:0 0 auto; white-space:nowrap; margin:0; padding:10px 12px; font-size:12px; }
+      .sidebar-bottom { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; padding-top:12px; }
+      .user-mini { margin:0; min-width:0; }
+      .logout { width:auto; flex:0 0 auto; padding:9px 13px; }
+      .main { width:100%; padding:22px 16px; }
+      .topbar { align-items:flex-start; flex-direction:column; gap:13px; margin-bottom:22px; }
+      .browse-btn { display:inline-flex; align-items:center; justify-content:center; min-height:42px; }
+      .welcome { padding:22px 18px; margin-bottom:18px; }
+      .welcome h2 { font-size:21px; overflow-wrap:anywhere; }
+      .welcome p { font-size:13px; }
+      .coding-lab-card { align-items:flex-start; flex-direction:column; padding:19px; margin-bottom:18px; }
+      .coding-lab-card a { width:100%; text-align:center; white-space:normal; }
+      .wallet-summary { padding:18px; margin-bottom:20px; }
+      .stats { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:24px; }
+      .stat-card { min-width:0; padding:12px 9px; }
+      .stat-card strong { font-size:21px; }
+      .stat-card span { font-size:10px; line-height:1.35; }
+      .stat-icon { width:32px; height:32px; font-size:16px; margin-bottom:10px; }
+      .courses { grid-template-columns:minmax(0,1fr); gap:14px; }
+    }
+    @media (max-width:370px) {
+      .main { padding-left:12px; padding-right:12px; }
+      .stats { gap:6px; }
+      .stat-card { padding:10px 7px; }
+      .stat-card strong { font-size:19px; }
+      .stat-card span { font-size:9px; }
+      .user-mini strong { max-width:95px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    }
+
+</style>\n  <link rel="icon" type="image/svg+xml" href="/icon.svg">
   <link rel="apple-touch-icon" href="/icon.svg">
 </head>
 
