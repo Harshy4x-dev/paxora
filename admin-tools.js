@@ -8,6 +8,19 @@
   const $ = id => document.getElementById(id);
   const timestamp = () => firebase.firestore.FieldValue.serverTimestamp();
 
+  async function notifyProjectCustomer(projectId, type) {
+    const token = await auth.currentUser.getIdToken();
+    const eventId = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 14);
+    const response = await fetch("/api/project-notification", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+      body: JSON.stringify({ projectId, type, eventId })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) throw new Error(result.error || "Email notification could not be sent.");
+    return result;
+  }
+
   const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;",
     '"': "&quot;", "'": "&#39;"
@@ -332,7 +345,10 @@
       if(note===null)return;
       button.disabled=true;
       await ref.update({deliveryLink:link.trim(),deliveryNote:note.trim(),updatedAt:timestamp(),deliveryUpdatedAt:timestamp(),deliveryUpdatedBy:auth.currentUser.uid});
-      showMessage("projectMessage","Client deliverables and update saved.");
+      let notice = "Client deliverables and update saved.";
+      try { await notifyProjectCustomer(id, "delivery"); }
+      catch (emailError) { notice += " Email notice could not be sent: " + emailError.message; }
+      showMessage("projectMessage",notice);
       await loadProjects();
     } catch(error) {
       showMessage("projectMessage",error.message||"Could not update deliverables.",true);
@@ -364,7 +380,10 @@
         lastUpdatedBy:auth.currentUser.uid
       });
 
-      showMessage("projectMessage","Project status updated. Completion status alone does not verify payment or award loyalty points.");
+      let notice = "Project status updated. Completion status alone does not verify payment or award loyalty points.";
+      try { await notifyProjectCustomer(id, "status"); }
+      catch (emailError) { notice += " Customer email could not be sent: " + emailError.message; }
+      showMessage("projectMessage",notice);
       await loadProjects();
     } catch(error) {
       showMessage("projectMessage",error.message||"Could not update project.",true);
