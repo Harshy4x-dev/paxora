@@ -35,7 +35,8 @@ module.exports = async function handler(req, res) {
 
     const { tx_ref, transaction_id } = req.body || {};
 
-    if (typeof tx_ref !== "string" || !tx_ref.trim() || tx_ref.length > 150 || tx_ref.includes("/") ||\n        !(typeof transaction_id === "string" || typeof transaction_id === "number") ||\n        !String(transaction_id).trim() || String(transaction_id).length > 150) {
+    if (typeof tx_ref !== "string" || !tx_ref.trim() || tx_ref.length > 150 || tx_ref.includes("/") ||
+        !(typeof transaction_id === "string" || typeof transaction_id === "number") ||\n        !String(transaction_id).trim() || String(transaction_id).length > 150) {
       return res.status(400).json({
         error: "Transaction reference and transaction ID are required.",
       });
