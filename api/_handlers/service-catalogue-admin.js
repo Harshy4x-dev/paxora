@@ -6,37 +6,37 @@ const SERVICES = [
     "id": "web-software",
     "name": "Web & Software Development",
     "price": "₦30,000 – ₦250,000+",
-    "description": "Landing pages ₦30,000 · Business websites ₦65,000 · Premium websites ₦120,000 · E-commerce ₦160,000 · Custom applications ₦250,000+."
+    "description": "Functional, responsive and scalable digital platforms designed around your business needs."
   },
   {
     "id": "mobile-app",
     "name": "Mobile App Development",
     "price": "Custom Quote",
-    "description": "Pricing depends on features, platforms, integrations and complexity."
+    "description": "Mobile experiences that make your products and services accessible wherever your customers are."
   },
   {
     "id": "ui-ux",
     "name": "UI/UX & Product Design",
     "price": "₦20,000+",
-    "description": "Final pricing depends on screens, design complexity and requirements."
+    "description": "User-focused digital experiences that make products intuitive, accessible and enjoyable."
   },
   {
     "id": "branding",
     "name": "Branding & Creative Design",
     "price": "₦10,000 – ₦25,000+",
-    "description": "Logo design ₦10,000+ · Complete brand identity ₦25,000+."
+    "description": "Visual communication that gives your business a distinctive and consistent identity."
   },
   {
     "id": "digital-marketing",
     "name": "Digital Marketing & Growth",
-    "price": "SEO from ₦15,000+",
+    "price": "Digital strategies that help brands reach audiences, build visibility and grow.",
     "description": "Social media management and campaigns receive custom quotes."
   },
   {
     "id": "automation-it",
     "name": "Automation & IT Solutions",
     "price": "Custom Quote",
-    "description": "Pricing depends on workflows, integrations and technical requirements."
+    "description": "Practical technology solutions that simplify operations and improve the way businesses work."
   }
 ];
 
