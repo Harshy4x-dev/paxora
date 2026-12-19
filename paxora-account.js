@@ -26,7 +26,7 @@
       font: 600 12px Arial, sans-serif;
     }
 
-    .px-wallet-pinned{position:fixed;right:16px;bottom:22px;z-index:10000;display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border:1px solid #53d6c2;border-radius:30px;background:#0b1c2b;color:#53d6c2;text-decoration:none;font:800 13px Arial,sans-serif;box-shadow:0 8px 24px #0005;white-space:nowrap}\n    .px-wallet-pinned:hover{background:#123a40}\n    @media(max-width:600px){.px-wallet-pinned{right:12px;bottom:16px;padding:12px 15px}}\n    .px-wallet-shortcut {
+    .px-wallet-pinned{position:fixed;left:16px;right:auto;bottom:22px;z-index:10000;display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border:1px solid #53d6c2;border-radius:30px;background:#0b1c2b;color:#53d6c2;text-decoration:none;font:800 13px Arial,sans-serif;box-shadow:0 8px 24px #0005;white-space:nowrap}\n    .px-wallet-pinned:hover{background:#123a40}\n    @media(max-width:600px){.px-wallet-pinned{left:12px;right:auto;bottom:16px;padding:12px 15px}}\n    .px-wallet-shortcut {
       display:inline-flex;align-items:center;justify-content:center;
       padding:8px 13px;border:1px solid rgba(83,214,194,.45);border-radius:30px;
       background:rgba(83,214,194,.10);color:#53d6c2;text-decoration:none;
