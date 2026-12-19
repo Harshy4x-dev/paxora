@@ -49,6 +49,18 @@ module.exports = async function handler(req, res) {
       });
       transaction.update(paymentRef, { status: "verified", transactionId: String(data.id), verifiedAt: admin.firestore.FieldValue.serverTimestamp() });
     });
+    try {
+      const { emailLayout, sendPaxoraEmailOnce } = require("../_lib/email");
+      if (user.email) {
+        await sendPaxoraEmailOnce(db, "store-payment:" + txRef + ":customer", {
+          to: user.email,
+          subject: "Your PAXORA Store purchase is confirmed",
+          html: emailLayout("Your purchase is ready", "<p>Your payment was verified and your digital product is now available in your PAXORA account.</p><p><b>Product:</b> " + String(payment.productTitle || "PAXORA digital product").replace(/[&<>"]/g, "") + "</p><p>Open the Store in your account to access your purchase.</p>")
+        });
+      }
+    } catch (emailError) {
+      console.error("PAXORA Store receipt email:", emailError.message);
+    }
     return res.status(200).json({ success: true, productId: payment.productId, productTitle: payment.productTitle, message: "Payment verified. Your download is ready." });
   } catch (error) {
     console.error("Store payment verification:", error);
