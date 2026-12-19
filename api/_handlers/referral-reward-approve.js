@@ -1,6 +1,6 @@
 const crypto = require("crypto");
 const { getFirebaseAdmin, getFirestore } = require("../_lib/firebase-admin");
-const ADMIN_UID = "ZhH0ahUDdgTppa7l1aimdDO89nx1";
+const ADMIN_UID = "SZm8BK66HDfcI9SsWyHfeLTyxvh2";
 const REWARD_NGN = 1000;
 const MIN_PAYMENT_NGN = 10000;
 
