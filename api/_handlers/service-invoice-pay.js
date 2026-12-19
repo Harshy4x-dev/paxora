@@ -50,6 +50,20 @@ module.exports = async function handler(req, res) {
       });
       return { duplicate:false, balance:after };
     });
+    if (!result.duplicate) {
+      try {
+        const { emailLayout, sendPaxoraEmailOnce } = require("../_lib/email");
+        if (user.email) {
+          await sendPaxoraEmailOnce(db, "service-invoice:" + projectId + ":" + requestId + ":customer", {
+            to: user.email,
+            subject: "PAXORA service invoice paid",
+            html: emailLayout("Invoice payment confirmed", "<p>Your PAXORA service invoice has been paid successfully from your wallet.</p><p><b>Service:</b> " + String("PAXORA service invoice").replace(/[&<>"]/g, "") + "</p><p><b>Amount:</b> ₦" + Number(projectId ? 0 : 0).toLocaleString("en-NG") + "</p>")
+          });
+        }
+      } catch (emailError) {
+        console.error("PAXORA invoice receipt email:", emailError.message);
+      }
+    }
     return res.status(200).json({ success:true, ...result, message:result.duplicate ? "Payment already processed." : "Invoice paid successfully." });
   } catch (error) {
     const message = String(error.message || "");
