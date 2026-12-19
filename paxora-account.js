@@ -213,7 +213,7 @@
   }
 
   function findNavigation() {
-    return document.querySelector("#navLinks, .nav-links");
+    return document.querySelector("#navLinks, .nav-links, .navlinks, .links");
   }
 
   function render(user) {
