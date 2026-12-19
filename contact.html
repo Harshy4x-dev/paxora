@@ -420,7 +420,7 @@ Thank you.`;
   try {
     const user = await getSignedInUser();
 
-    await firebase.firestore().collection("projectEnquiries").add({
+    const enquiryRef = await firebase.firestore().collection("projectEnquiries").add({
       customerUid: user ? user.uid : null,
       customerName: name,
       customerEmail: email,
@@ -436,7 +436,28 @@ Thank you.`;
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     });
 
-    showStatus("Your enquiry has been received and saved. PAXORA will contact you using the email and WhatsApp details provided.", "success");
+    let emailNoticeSent = false;
+    try {
+      const noticeResponse = await fetch("/api/enquiry-notification", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ enquiryId: enquiryRef.id })
+      });
+      emailNoticeSent = noticeResponse.ok;
+      if (!emailNoticeSent) {
+        const noticeError = await noticeResponse.json().catch(() => ({}));
+        console.warn("PAXORA email notification is not ready:", noticeError.error || noticeResponse.status);
+      }
+    } catch (noticeError) {
+      console.warn("PAXORA email notification could not be reached:", noticeError);
+    }
+
+    showStatus(
+      emailNoticeSent
+        ? "Your enquiry has been received. A confirmation email is on its way."
+        : "Your enquiry has been received and saved. PAXORA will contact you using the email and WhatsApp details provided.",
+      "success"
+    );
     submitBtn.textContent = "Enquiry Saved ✓";
 
     try {
