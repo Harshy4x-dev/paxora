@@ -196,6 +196,12 @@
       );
     }
 
+    if (!window.firebase.firestore) {
+      await loadScript(
+        `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-firestore-compat.js`
+      );
+    }
+
     if (!firebase.apps.length) {
       firebase.initializeApp(FIREBASE_CONFIG);
     }
@@ -316,12 +322,52 @@
     nav.appendChild(root);
   }
 
+  async function updateHomepageWallet(user) {
+    const cash = document.getElementById("px-home-cash");
+    const points = document.getElementById("px-home-points");
+    const hint = document.getElementById("px-home-wallet-hint");
+    if (!cash || !points || !hint) return;
+
+    if (!user || !user.emailVerified) {
+      cash.textContent = "—";
+      points.textContent = "—";
+      hint.textContent = "Sign in to view your wallet balance";
+      return;
+    }
+
+    hint.textContent = "Your PAXORA account balances";
+    cash.textContent = "…";
+    points.textContent = "…";
+
+    try {
+      const db = firebase.firestore();
+      const [walletSnap, loyaltySnap] = await Promise.all([
+        db.collection("wallets").doc(user.uid).get(),
+        db.collection("loyaltyAccounts").doc(user.uid).get()
+      ]);
+      const balance = Number(walletSnap.exists ? walletSnap.data().balance || 0 : 0);
+      const loyalty = Number(loyaltySnap.exists ? loyaltySnap.data().pointsBalance || 0 : 0);
+      cash.textContent = Number.isFinite(balance)
+        ? balance.toLocaleString("en-NG", {minimumFractionDigits:2, maximumFractionDigits:2})
+        : "—";
+      points.textContent = Number.isFinite(loyalty)
+        ? Math.max(0, loyalty).toLocaleString("en-NG")
+        : "—";
+    } catch (error) {
+      console.error("Homepage wallet balance could not load:", error);
+      cash.textContent = "—";
+      points.textContent = "—";
+      hint.textContent = "Tap to open your wallet";
+    }
+  }
+
   async function start() {
     try {
       const auth = await initializeFirebase();
 
       auth.onAuthStateChanged(user => {
         render(user);
+        updateHomepageWallet(user);
       });
 
       // Wait for navigation if the page creates it later.
