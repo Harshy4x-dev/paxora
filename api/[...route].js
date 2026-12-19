@@ -25,7 +25,8 @@ const handlers = {
   "business-portal": require("./_handlers/business-portal"),
   "enquiry-notification": require("./_handlers/enquiry-notification"),
   "project-notification": require("./_handlers/project-notification"),
-  "account-notification": require("./_handlers/account-notification")
+  "account-notification": require("./_handlers/account-notification"),
+  "loyalty-notification": require("./_handlers/loyalty-notification")
 };
 
 module.exports = async function handler(req, res) {
