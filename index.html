@@ -1236,6 +1236,36 @@ footer{border-top-color:rgba(207,229,235,.09)}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+/* Homepage midnight chrome visual refresh */
+:root{--bg:#0B1026;--surface:#121A31;--surface2:#1A2440;--accent:#C9CDD4;--accent2:#9AA4B5;--white:#F4F5F7;--muted:#A4ADBE;--border:rgba(220,225,235,.14)}
+body{background:#0B1026;color:#F4F5F7}
+.ambient{background:radial-gradient(circle at 82% 8%,rgba(154,164,181,.10),transparent 34%),radial-gradient(circle at 4% 88%,rgba(61,76,112,.16),transparent 37%)}
+.grid-bg{opacity:.075}
+.navbar{background:rgba(11,16,38,.82);border-bottom-color:rgba(220,225,235,.12)}
+.nav-links a:not(.glass-btn){color:#C0C6D2}.nav-links a:hover{color:#fff}
+.nav-links .services-nav{color:#E4E7EC;border-color:rgba(201,205,212,.25);background:rgba(201,205,212,.07)}
+.glass-btn{border-color:rgba(220,225,235,.25);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.025) 55%,rgba(150,160,180,.045));box-shadow:inset 0 1px rgba(255,255,255,.18),0 12px 32px rgba(0,0,0,.2)}
+.glass-btn:hover{border-color:rgba(230,234,242,.52)}.primary-btn{border-color:rgba(201,205,212,.44);background:linear-gradient(135deg,rgba(201,205,212,.19),rgba(255,255,255,.035))}
+.nav-store{background:linear-gradient(135deg,#E1E4E9,#AEB5C1);color:#101629!important;border-color:#D3D8E0}
+.section-label,.eyebrow,.store-kicker,.extension-link,.service-card-link,.text-link,.store-tile small{color:#D0D4DC}
+.hero .accent,.section-heading .accent,.extensions-heading .accent,.store-spotlight .accent,.about-copy .accent,.cta-box .accent,.collective-panel .accent{color:#D1D5DD}
+.eyebrow{background:rgba(255,255,255,.045);border-color:rgba(220,225,235,.15)}
+.orbit{border-color:rgba(201,205,212,.18)}.orbit:before{border-color:rgba(201,205,212,.13)}
+.core{border-color:rgba(230,234,242,.25);background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025),rgba(160,170,190,.06));box-shadow:inset 0 1px rgba(255,255,255,.28),0 28px 65px rgba(0,0,0,.28)}
+.float-card{border-color:rgba(220,225,235,.19);background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.025))}
+.store-spotlight{background:radial-gradient(ellipse at 82% 40%,rgba(160,170,190,.10),transparent 42%),linear-gradient(110deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border-color:rgba(220,225,235,.12)}
+.store-kicker{border-color:rgba(220,225,235,.2);background:rgba(255,255,255,.045)}
+.store-category,.store-tile{border-color:rgba(220,225,235,.15);background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}
+.extensions-section{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,.005));border-color:rgba(220,225,235,.10)}
+.extension-card,.service-card{border-color:rgba(220,225,235,.14);background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 68%,rgba(160,170,190,.025));box-shadow:inset 0 1px rgba(255,255,255,.11),0 15px 35px rgba(0,0,0,.12)}
+.extension-card:hover,.service-card:hover{border-color:rgba(220,225,235,.32)}
+.extension-icon,.service-icon{border-color:rgba(220,225,235,.14);background:rgba(220,225,235,.07);color:#D5D9E1}
+.about-section{background:rgba(255,255,255,.012);border-color:rgba(255,255,255,.045)}
+.about-visual{border-color:rgba(220,225,235,.15);background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(160,170,190,.025),rgba(255,255,255,.012))}
+.about-visual span{color:#D1D5DD}
+@media(max-width:900px){.hero{min-height:auto;padding:125px 0 70px}.hero-grid{gap:25px}.hero-visual{min-height:360px}.orbit{width:290px;height:290px}.core{width:205px;height:205px}}
+@media(max-width:600px){.hero h1{letter-spacing:-.055em}.hero-visual{min-height:310px}.orbit{width:260px;height:260px}.core{width:178px;height:178px;border-radius:27px}.float-card{padding:11px 13px}.float-one{right:2px}.float-two{left:2px}.store-preview{transform:none}.extension-card,.service-card{border-radius:17px}}
+
 </style>
   <link rel="stylesheet" href="/paxora-theme.css?v=4">
 </head>
@@ -1399,16 +1429,7 @@ designed to make your work easier.
 <a href="store.html" class="extension-link">Visit the Store <span>↗</span></a>
 </article>
 
-<article class="extension-card">
-<div class="extension-icon">↗</div>
-<h3>PAXORA Careers</h3>
-<p>
-Explore opportunities to work, collaborate and grow
-with PAXORA. Discover openings and ways to contribute
-your skills to our journey.
-</p>
 
-</article>
 
 <article class="extension-card">
 <div class="extension-icon">◎</div>
