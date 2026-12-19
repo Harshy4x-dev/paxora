@@ -472,6 +472,18 @@
         reviewedBy:auth.currentUser.uid
       });
 
+      try {
+        const token = await auth.currentUser.getIdToken();
+        const notice = await fetch("/api/referral-notification", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+          body: JSON.stringify({ referralId: id, status, eventId: (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)) })
+        });
+        if (!notice.ok) console.warn("PAXORA referral email notification:", await notice.text());
+      } catch (noticeError) {
+        console.warn("PAXORA referral email notification:", noticeError);
+      }
+
       await loadReferrals();
     } catch(error) {
       showMessage("referralMessage",error.message||"Could not update referral.",true);
