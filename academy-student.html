@@ -595,7 +595,12 @@ body{background:radial-gradient(ellipse at 88% 0%,rgba(83,214,194,.075),transpar
     .logout:hover { background:rgba(255,255,255,.08); }
     @media (max-width:760px) { .main{padding:22px 17px}.sidebar{width:220px}.stats{gap:12px}.stat-card{padding:17px} }
 
-  .coding-lab-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 25px;margin:0 0 30px;border:1px solid rgba(83,214,194,.22);border-radius:18px;background:linear-gradient(120deg,rgba(83,214,194,.12),rgba(16,43,56,.72));box-shadow:0 14px 35px rgba(0,0,0,.14)}
+  .wallet-summary{margin:0 0 30px;padding:22px 24px;border:1px solid rgba(83,214,194,.2);border-radius:20px;background:radial-gradient(circle at 92% 0,rgba(83,214,194,.15),transparent 38%),linear-gradient(140deg,#102536,#0b1a28);box-shadow:0 18px 45px rgba(0,0,0,.16)}
+    .wallet-summary-head{display:flex;justify-content:space-between;align-items:center;gap:15px}.wallet-summary-head small{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#53d6c2}.wallet-summary-head h2{font-size:21px;color:#f4f7fa;margin:5px 0}.wallet-summary-head p{font-size:12px;color:#b7c6d0}.wallet-summary-head>a{white-space:nowrap;padding:10px 14px;border-radius:10px;background:#53d6c2;color:#07151e;font-size:12px;font-weight:800}
+    .wallet-summary-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.wallet-summary-values>div{padding:16px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}.wallet-summary-values span{display:block;font-size:11px;color:#aebfca;margin-bottom:5px}.wallet-summary-values strong{font-size:25px;color:#f4f7fa}.wallet-summary-values em{font-size:11px;color:#53d6c2;font-style:normal}.wallet-summary-note{font-size:11px;color:#9eb1bd;margin-top:12px}
+    .course-content h3,.section-header h2,.stat-card strong{color:#f4f7fa!important}.course-content p,.stat-card span,.progress-heading{color:#b7c6d0}.empty-state{background:#102030!important}.empty-state h3{color:#f4f7fa!important}.empty-state p{color:#b7c6d0!important}.continue-btn{color:#06151d!important}
+    @media(max-width:650px){.wallet-summary{padding:18px}.wallet-summary-head{align-items:flex-start;flex-direction:column}.wallet-summary-head>a{width:100%;text-align:center}.wallet-summary-values strong{font-size:21px}}
+    .coding-lab-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 25px;margin:0 0 30px;border:1px solid rgba(83,214,194,.22);border-radius:18px;background:linear-gradient(120deg,rgba(83,214,194,.12),rgba(16,43,56,.72));box-shadow:0 14px 35px rgba(0,0,0,.14)}
     .coding-lab-card small{color:#53d6c2;font-weight:800;letter-spacing:1.6px;font-size:10px}.coding-lab-card h2{font-size:20px;margin:7px 0;color:#f4f7fa}.coding-lab-card p{font-size:13px;line-height:1.6;color:#b7c6d0;max-width:650px}.coding-lab-card a{display:inline-block;white-space:nowrap;padding:12px 16px;border-radius:11px;background:#53d6c2;color:#07151e;font-size:13px;font-weight:800}
     @media(max-width:650px){.coding-lab-card{align-items:flex-start;flex-direction:column}.coding-lab-card a{width:100%;text-align:center}}
   </style>
@@ -622,6 +627,8 @@ body{background:radial-gradient(ellipse at 88% 0%,rgba(83,214,194,.075),transpar
         </a>
 
         <a href="academy-coding-lab.html" class="nav-link">⌘ Coding Lab</a>
+
+        <a href="wallet.html" class="nav-link">◉ PAXORA Wallet</a>
 
         <a href="academy-certificate.html" class="nav-link">
           ♜ Certificates
@@ -667,6 +674,18 @@ body{background:radial-gradient(ellipse at 88% 0%,rgba(83,214,194,.075),transpar
       <section class="coding-lab-card">
         <div><small>BUILD WHILE YOU LEARN</small><h2>Your Coding Lab is ready</h2><p>Write HTML, CSS and JavaScript, run your code, preview your website live, and save projects to your PAXORA account.</p></div>
         <a href="academy-coding-lab.html">Open Coding Lab →</a>
+      </section>
+
+      <section class="wallet-summary" aria-label="PAXORA wallet summary">
+        <div class="wallet-summary-head">
+          <div><small>PAXORA ACCOUNT</small><h2>My Wallet</h2><p>Your cash balance and loyalty rewards, together in one place.</p></div>
+          <a href="wallet.html">Manage Wallet ↗</a>
+        </div>
+        <div class="wallet-summary-values">
+          <div><span>Available cash</span><strong>₦<b id="academyWalletBalance">—</b></strong></div>
+          <div><span>Loyalty points</span><strong><b id="academyLoyaltyPoints">—</b> <em>PTS</em></strong></div>
+        </div>
+        <p class="wallet-summary-note" id="academyWalletNote">Loading your PAXORA wallet…</p>
       </section>
 
       <section class="stats">
@@ -774,6 +793,30 @@ body{background:radial-gradient(ellipse at 88% 0%,rgba(83,214,194,.075),transpar
 
       document.getElementById("userAvatar").textContent =
         name.charAt(0).toUpperCase();
+    }
+
+    const money = value => Number(value || 0).toLocaleString("en-NG", {minimumFractionDigits:2,maximumFractionDigits:2});
+
+    async function loadAcademyWallet(user) {
+      const balanceEl = document.getElementById("academyWalletBalance");
+      const pointsEl = document.getElementById("academyLoyaltyPoints");
+      const noteEl = document.getElementById("academyWalletNote");
+      try {
+        const [walletSnap, loyaltySnap] = await Promise.all([
+          getDoc(doc(db, "wallets", user.uid)),
+          getDoc(doc(db, "loyaltyAccounts", user.uid))
+        ]);
+        const balance = walletSnap.exists() ? Number(walletSnap.data().balance || 0) : 0;
+        const points = loyaltySnap.exists() ? Math.max(0, Number(loyaltySnap.data().pointsBalance || 0)) : 0;
+        balanceEl.textContent = money(balance);
+        pointsEl.textContent = points.toLocaleString("en-NG");
+        noteEl.textContent = "Wallet and loyalty balances are read from your existing verified PAXORA account. Loyalty points are rewards, not cash.";
+      } catch (error) {
+        console.error("Academy wallet summary failed:", error);
+        balanceEl.textContent = "—";
+        pointsEl.textContent = "—";
+        noteEl.textContent = "Wallet details are temporarily unavailable. Open Wallet to try again.";
+      }
     }
 
     async function loadCourses(user) {
@@ -973,7 +1016,7 @@ body{background:radial-gradient(ellipse at 88% 0%,rgba(83,214,194,.075),transpar
       }
 
       setStudentInfo(user);
-      await loadCourses(user);
+      await Promise.all([loadCourses(user), loadAcademyWallet(user)]);
     });
 
     document.getElementById("logoutBtn").addEventListener(
