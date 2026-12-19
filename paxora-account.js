@@ -250,7 +250,7 @@
       const isHomepage = window.location.pathname === "/" || window.location.pathname.endsWith("/index.html");
       const walletShortcut = '<a class="px-wallet-shortcut" href="/wallet.html">◈ Wallet</a>';
       const walletMenuLink = '<a href="/wallet.html" style="display:block;padding:11px;color:white;text-decoration:none;border-radius:9px">My Wallet · Fund Account</a>';
-      const pinnedWallet = isHomepage ? "" : '<a class="px-wallet-pinned" href="/wallet.html" aria-label="Open PAXORA Wallet">◈ Wallet · Fund Account</a>'; 
+      const pinnedWallet = '<a class="px-wallet-pinned" href="/wallet.html" aria-label="Open PAXORA Wallet">◈ Wallet · Fund Account</a>'; 
 
       root.innerHTML = `
         ${walletShortcut}
