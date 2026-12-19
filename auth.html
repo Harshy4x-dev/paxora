@@ -452,21 +452,15 @@ $("authForm").addEventListener("submit",async event=>{
     clearPending();
    }
 
-   await result.user.sendEmailVerification();
-
-   try{
-    const accountToken=await result.user.getIdToken();
-    const accountNotice=await fetch("/api/account-notification",{
-     method:"POST",
-     headers:{"Content-Type":"application/json","Authorization":"Bearer "+accountToken},
-     body:JSON.stringify({})
-    });
-    if(!accountNotice.ok){
-     const noticeError=await accountNotice.json().catch(()=>({}));
-     console.warn("PAXORA welcome email:",noticeError.error||"Notification unavailable.");
-    }
-   }catch(noticeError){
-    console.warn("PAXORA welcome email could not be requested:",noticeError);
+   const accountToken=await result.user.getIdToken();
+   const accountNotice=await fetch("/api/account-notification",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+accountToken},
+    body:JSON.stringify({})
+   });
+   if(!accountNotice.ok){
+    const noticeError=await accountNotice.json().catch(()=>({}));
+    throw new Error(noticeError.error||"PAXORA verification email could not be sent. Please use resend.");
    }
 
    await auth.signOut();
@@ -548,9 +542,16 @@ $("resendButton").addEventListener("click",async()=>{
    return;
   }
 
-  await user.sendEmailVerification();
+  const token=await user.getIdToken();
+  const response=await fetch("/api/account-notification",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+   body:JSON.stringify({resend:true})
+  });
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(payload.error||"Could not resend the verification email.");
   await auth.signOut();
-  verificationMessage("A new verification link has been sent. Check your inbox and spam folder.");
+  verificationMessage("A new PAXORA verification email has been sent. Check your inbox and spam folder.");
  }catch(error){
   console.error("PAXORA resend verification error:",error);
   verificationMessage(friendlyError(error),true);
