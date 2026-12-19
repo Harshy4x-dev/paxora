@@ -14,6 +14,19 @@ function categoryLabel(value) {
   return labels[value] || value || "General";
 }
 
+function coursePrice(source) {
+  const level = String(source.level || "").toLowerCase();
+  if (source.isFree === true || level === "free") return 0;
+  const prices = {
+    standard: 3500,
+    intermediate: 3500,
+    advanced: 5000,
+    professional: 7500,
+    masterclass: 10000
+  };
+  return prices[level] ?? (Number(source.price) > 0 ? Number(source.price) : 2000);
+}
+
 function levelLabel(value) {
   const labels = {
     free: "Beginner",
@@ -66,8 +79,8 @@ module.exports = async function handler(req, res) {
         categoryKey: source.category || "",
         level: levelLabel(source.level),
         levelKey: source.level || "",
-        isFree: source.isFree === true || Number(source.price) === 0,
-        price: Number(source.price) || 0,
+        isFree: coursePrice(source) === 0,
+        price: coursePrice(source),
         currency: source.currency || "NGN",
         shortDescription: source.shortDescription || "",
         description: source.description || "",
