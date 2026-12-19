@@ -369,7 +369,7 @@ form.addEventListener("submit", async event => {
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const whatsappInput = document.getElementById("whatsapp").value.trim();
-  const whatsappDigits = whatsappInput.replace(/\\D/g, "").replace(/^0/, "234");
+  const whatsappDigits = whatsappInput.replace(/\D/g, "").replace(/^0/, "234");
   const whatsapp = whatsappDigits.length >= 10 && whatsappDigits.length <= 15 ? whatsappDigits : "";
   const service = serviceSelect.value.trim();
   const budget = document.getElementById("budget").value || "Not specified";
