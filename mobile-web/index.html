@@ -6,18 +6,23 @@
 <meta name="theme-color" content="#08121e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>PAXORA</title>
-<link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="PAXORA">
+<meta name="description" content="Your PAXORA world, in one place. Digital services, learning, products and business tools.">
+<title>PAXORA — Your world, in one place</title>
+<link rel="manifest" href="./site.webmanifest">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:dark;--bg:#08121e;--surface:#0d1b29;--accent:#53d6c2;--muted:#9aaab8}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#123d45 0,transparent 34%),var(--bg);color:#f5f8fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 20px calc(92px + env(safe-area-inset-bottom))}
-main{max-width:620px;margin:auto}.brand{display:flex;align-items:center;gap:10px;padding:20px 0 34px}.mark{width:42px;height:42px;border:1px solid #53d6c277;border-radius:14px;display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:20px}.word{font-weight:850;letter-spacing:2px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero{padding:22px 0 28px}.hero h1{font-size:clamp(34px,9vw,52px);line-height:1.04;letter-spacing:-2px;margin:12px 0}.hero p{color:var(--muted);line-height:1.65;margin:0;max-width:440px}.primary{display:block;text-align:center;background:var(--accent);color:#07151c;padding:16px;border-radius:16px;font-weight:850;margin-top:22px;text-decoration:none}.section{font-size:13px;color:#b8c7d1;font-weight:750;margin:26px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{min-height:118px;background:linear-gradient(145deg,#112638,#0c1a27);border:1px solid #ffffff14;border-radius:18px;padding:17px;text-decoration:none;color:#f5f8fb;display:flex;flex-direction:column;justify-content:space-between}.tile b{font-size:15px}.tile span{color:var(--muted);font-size:12px}.arrow{color:var(--accent);font-size:20px;align-self:flex-end}.bottom{position:fixed;bottom:0;left:0;right:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#08121eeF;border-top:1px solid #ffffff14;display:flex;justify-content:space-around;backdrop-filter:blur(20px)}.bottom a{color:#b8c7d1;text-decoration:none;font-size:11px;text-align:center}.bottom strong{display:block;color:var(--accent);font-size:19px;margin-bottom:3px}@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(circle at 85% 0%,#123d45 0,transparent 34%),var(--bg);color:#f5f8fb;font-family:DM Sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 20px calc(100px + env(safe-area-inset-bottom))}
+a{ -webkit-tap-highlight-color:transparent}main{max-width:620px;margin:auto}.brand{display:flex;align-items:center;gap:10px;padding:20px 0 28px}.mark{width:42px;height:42px;border:1px solid #53d6c277;border-radius:14px;display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:20px}.word{font-weight:850;letter-spacing:2px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero{padding:22px 0 28px}.hero h1{font-size:clamp(34px,9vw,52px);line-height:1.04;letter-spacing:-2px;margin:12px 0}.hero p{color:var(--muted);line-height:1.65;margin:0;max-width:440px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.primary,.secondary{display:block;text-align:center;padding:15px 12px;border-radius:16px;font-weight:850;text-decoration:none}.primary{background:var(--accent);color:#07151c}.secondary{border:1px solid #53d6c277;color:var(--accent);background:#53d6c20b}.install-note{color:var(--muted);font-size:12px;line-height:1.5;margin:12px 2px 0}.section{font-size:13px;color:#b8c7d1;font-weight:750;margin:28px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{min-height:118px;background:linear-gradient(145deg,#112638,#0c1a27);border:1px solid #ffffff14;border-radius:18px;padding:17px;text-decoration:none;color:#f5f8fb;display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s,border-color .18s}.tile:active{transform:scale(.98);border-color:#53d6c277}.tile b{font-size:15px}.tile span{color:var(--muted);font-size:12px}.arrow{color:var(--accent);font-size:20px;align-self:flex-end}.status{font-size:11px;color:var(--muted);margin-top:18px}.bottom{position:fixed;bottom:0;left:0;right:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#08121eef;border-top:1px solid #ffffff14;display:flex;justify-content:space-around;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}.bottom a{color:#b8c7d1;text-decoration:none;font-size:11px;text-align:center}.bottom strong{display:block;color:var(--accent);font-size:19px;margin-bottom:3px}.offline{display:none;color:var(--accent);font-size:12px;margin-top:10px}@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <main>
-<header class="brand"><div class="mark">P</div><div class="word">PAXORA</div></header>
-<section class="hero"><div class="eyebrow">We Create. We Innovate. We Elevate.</div><h1>Ideas into <span style="color:#53d6c2">possibilities.</span></h1><p>Your PAXORA world, in one place. Access digital services, learning, products and the tools that move your business forward.</p><a class="primary" href="https://paxora.icu/auth.html">Sign in to PAXORA <span aria-hidden="true">→</span></a></section>
+<header class="brand"><div class="mark" aria-hidden="true">P</div><div class="word">PAXORA</div></header>
+<section class="hero"><div class="eyebrow">We Create. We Innovate. We Elevate.</div><h1>Ideas into <span style="color:#53d6c2">possibilities.</span></h1><p>Your PAXORA world, in one place. Access digital services, learning, products and the tools that move your business forward.</p>
+<div class="actions"><a class="primary" href="https://paxora.icu/auth.html">Sign in <span aria-hidden="true">→</span></a><button class="secondary" id="installButton" type="button" hidden>Install app</button></div>
+<p class="install-note" id="installNote">Add PAXORA to your home screen for a quick app-like experience.</p><p class="offline" id="offlineMessage">You’re offline. Some PAXORA features need an internet connection.</p></section>
 <div class="section">EXPLORE PAXORA</div>
 <section class="grid" aria-label="PAXORA features">
 <a class="tile" href="https://paxora.icu/services.html"><b>Digital Services</b><span>Build your next idea</span><i class="arrow">↗</i></a>
@@ -27,7 +32,19 @@ main{max-width:620px;margin:auto}.brand{display:flex;align-items:center;gap:10px
 <a class="tile" href="https://paxora.icu/business-portal.html"><b>Business Portal</b><span>Projects and invoices</span><i class="arrow">↗</i></a>
 <a class="tile" href="https://paxora.icu/insights.html"><b>Insights</b><span>Ideas and perspectives</span><i class="arrow">↗</i></a>
 </section>
+<p class="status">PAXORA mobile · Secure access through your existing PAXORA account</p>
 </main>
-<nav class="bottom" aria-label="Main navigation"><a href="https://paxora.icu/"><strong>⌂</strong>Home</a><a href="https://paxora.icu/academy.html"><strong>▤</strong>Academy</a><a href="https://paxora.icu/wallet.html"><strong>◈</strong>Wallet</a><a href="https://paxora.icu/support.html"><strong>◎</strong>Support</a></nav>
+<nav class="bottom" aria-label="Main navigation"><a href="./"><strong>⌂</strong>Home</a><a href="https://paxora.icu/academy.html"><strong>▤</strong>Academy</a><a href="https://paxora.icu/wallet.html"><strong>◈</strong>Wallet</a><a href="https://paxora.icu/support.html"><strong>◎</strong>Support</a></nav>
+<script>
+let installPrompt;
+const installButton=document.getElementById('installButton');
+const installNote=document.getElementById('installNote');
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.hidden=false;installNote.textContent='Install PAXORA directly on your device.';});
+installButton.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true;});
+window.addEventListener('appinstalled',()=>{installButton.hidden=true;installNote.textContent='PAXORA has been added to your device.';});
+function updateConnection(){document.getElementById('offlineMessage').style.display=navigator.onLine?'none':'block';}
+window.addEventListener('online',updateConnection);window.addEventListener('offline',updateConnection);updateConnection();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
 </body>
 </html>
