@@ -54,10 +54,12 @@ module.exports = async function handler(req, res) {
       try {
         const { emailLayout, sendPaxoraEmailOnce } = require("../_lib/email");
         if (user.email) {
+          const paidLedger = await ledgerRef.get();
+          const paidDetails = paidLedger.exists ? paidLedger.data() : {};
           await sendPaxoraEmailOnce(db, "service-invoice:" + projectId + ":" + requestId + ":customer", {
             to: user.email,
             subject: "PAXORA service invoice paid",
-            html: emailLayout("Invoice payment confirmed", "<p>Your PAXORA service invoice has been paid successfully from your wallet.</p><p><b>Service:</b> " + String("PAXORA service invoice").replace(/[&<>"]/g, "") + "</p><p><b>Amount:</b> ₦" + Number(projectId ? 0 : 0).toLocaleString("en-NG") + "</p>")
+            html: emailLayout("Invoice payment confirmed", "<p>Your PAXORA service invoice has been paid successfully from your wallet.</p><p><b>Service:</b> " + String(paidDetails.itemTitle || "PAXORA service invoice").replace(/[&<>"]/g, "") + "</p><p><b>Amount:</b> ₦" + Number(paidDetails.amount || 0).toLocaleString("en-NG") + "</p>")
           });
         }
       } catch (emailError) {
