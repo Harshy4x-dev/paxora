@@ -146,9 +146,8 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
        <div class="stat"><strong id="rewardsEarned">0</strong><span>Approved rewards</span></div>
       </div>
       <div style="margin-top:25px">
-       <h3>Next milestone: Free standard website</h3>
-       <div class="progress-track"><div class="progress-fill" id="milestoneProgress"></div></div>
-       <p class="progress-copy" id="milestoneCopy">0 of 10 successful referrals completed.</p>
+       <h3>Referral wallet rewards</h3>
+       <p class="progress-copy">Each verified referral earns ₦1,000 wallet credit after the referred customer pays at least ₦10,000 and PAXORA admin confirms the cleared payment.</p>
       </div>
      </div>
     </div>
@@ -170,24 +169,11 @@ footer .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:
  <section class="section">
   <div class="container">
    <div class="eyebrow">Your rewards</div>
-   <h2>Reward milestones</h2>
-   <div class="cards">
-    <article class="reward">
-     <div class="eyebrow">One successful referral</div>
-     <div class="reward-number">10% OFF</div>
-     <h3>Your next eligible service</h3>
-     <p>Receive 10% off an eligible future PAXORA service after one verified successful referral.</p>
-     <div class="progress-track"><div class="progress-fill" id="discountProgress"></div></div>
-     <p class="progress-copy" id="discountCopy">0 of 1 successful referrals.</p>
-    </article>
-    <article class="reward">
-     <div class="eyebrow">Ten successful referrals</div>
-     <div class="reward-number">FREE WEBSITE</div>
-     <h3>Standard business website</h3>
-     <p>Reach ten verified successful referrals and qualify for one free standard business website.</p>
-     <div class="progress-track"><div class="progress-fill" id="websiteProgress"></div></div>
-     <p class="progress-copy" id="websiteCopy">0 of 10 successful referrals.</p>
-    </article>
+   <h2>Referral wallet rewards</h2>
+   <div class="panel">
+    <div class="reward-number">₦1,000</div>
+    <h3>For every verified qualifying referral</h3>
+    <p>Reward is credited directly to the referrer's PAXORA wallet after the referred customer makes a cleared payment of at least ₦10,000 and PAXORA admin confirms it. Rejected, refunded, unpaid, duplicate or fraudulent transactions do not qualify. Referral wallet credit is separate from project loyalty points.</p>
    </div>
   </div>
  </section>
@@ -359,38 +345,29 @@ function escapeText(value){
 function renderActivity(){
  const list=$("referralList");
  if(!referralRecords.length){
-  list.innerHTML='<p class="muted">No new signups have been attributed to your code yet.</p>';
+  list.innerHTML='<p class="muted">No signups have been attributed to your code yet.</p>';
   return;
  }
-
  list.innerHTML=referralRecords.map(record=>{
   const data=record.data;
-  const state=data.status==="successful"?"Successful":
-   data.status==="rejected"?"Not eligible":"Signup recorded";
-  const className=data.status==="successful"?"approved":
-   data.status==="rejected"?"rejected":"pending";
+  const state=data.rewardStatus==="approved"?"₦"+Number(data.rewardAmount||1000).toLocaleString("en-NG")+" wallet reward credited":
+   data.status==="rejected"?"Not eligible":
+   data.status==="successful"?"Payment verified — reward status pending":"Signup recorded — awaiting qualifying payment";
+  const className=data.rewardStatus==="approved"?"approved":data.status==="rejected"?"rejected":"pending";
   return `<article class="referral-item">
    <div><strong>${escapeText(data.referredName||"PAXORA member")}</strong>
    <small>${escapeText(data.referredEmail||"Email not available")}</small></div>
-   <span class="pill ${className}">${state}</span>
+   <span class="pill ${className}">${escapeText(state)}</span>
   </article>`;
  }).join("");
 }
 
 function renderStats(){
  const successful=referralRecords.filter(x=>x.data.status==="successful").length;
- const rewards=referralRecords.filter(x=>x.data.rewardStatus==="approved").length;
+ const rewards=referralRecords.filter(x=>x.data.rewardStatus==="approved").reduce((sum,x)=>sum+Number(x.data.rewardAmount||1000),0);
  $("totalSignups").textContent=referralRecords.length;
  $("successfulReferrals").textContent=successful;
- $("rewardsEarned").textContent=rewards;
- const ten=Math.min(100,successful*10);
- const one=successful>=1?100:0;
- $("milestoneProgress").style.width=ten+"%";
- $("milestoneCopy").textContent=successful+" of 10 successful referrals completed.";
- $("discountProgress").style.width=one+"%";
- $("discountCopy").textContent=successful>=1?"First referral milestone reached.":" "+successful+" of 1 successful referrals.";
- $("websiteProgress").style.width=ten+"%";
- $("websiteCopy").textContent=successful+" of 10 successful referrals.";
+ $("rewardsEarned").textContent="₦"+rewards.toLocaleString("en-NG");
 }
 
 function watchActivity(user){
