@@ -26,6 +26,14 @@
       font: 600 12px Arial, sans-serif;
     }
 
+    .px-wallet-shortcut {
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:8px 13px;border:1px solid rgba(83,214,194,.45);border-radius:30px;
+      background:rgba(83,214,194,.10);color:#53d6c2;text-decoration:none;
+      font:700 12px Arial,sans-serif;white-space:nowrap;
+    }
+    .px-wallet-shortcut:hover{background:rgba(83,214,194,.18);border-color:#53d6c2}
+
     .px-status {
       display: flex;
       align-items: center;
@@ -240,6 +248,7 @@
         : initial;
 
       root.innerHTML = `
+        <a class="px-wallet-shortcut" href="/wallet.html">◈ Wallet</a>
         <span class="px-status">Signed in</span>
 
         <button class="px-btn" type="button" aria-expanded="false">
