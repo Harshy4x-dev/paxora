@@ -1013,6 +1013,49 @@
     }
   }
 
+  // CORE SERVICES CATALOGUE ADMIN
+  async function serviceCatalogueApi(method="GET",payload={}) {
+    const user=auth.currentUser;
+    if(!user||user.uid!==ADMIN_UID)throw new Error("Master Admin access required.");
+    const token=await user.getIdToken(true);
+    const response=await fetch("/api/service-catalogue-admin",{method,headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:method==="GET"?undefined:JSON.stringify(payload),cache:"no-store"});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||"Service catalogue request failed.");
+    return data;
+  }
+  function servicesMarkup(){
+    const section=$("module-services");if(!section)return;
+    section.innerHTML=`<div class="module-intro"><h2>Core Services Management</h2><p>Manage service descriptions and whether each service is visible. PAXORA's agreed prices are locked and cannot be edited here.</p></div>
+      <div class="admin-tools"><div class="admin-tools-panel">
+      <div class="toolbar"><div><h3>Service catalogue</h3><p>Six core PAXORA service offerings.</p></div><button type="button" id="servicesRefresh">Refresh</button></div>
+      <div id="servicesAdminMessage" class="message"></div><div id="servicesAdminRows" class="module-grid"><p>Loading service catalogue…</p></div></div></div>`;
+    $("servicesRefresh").addEventListener("click",loadServicesCatalogue);
+    $("servicesAdminRows").addEventListener("click",saveServiceCatalogueItem);
+    loadServicesCatalogue();
+  }
+  async function loadServicesCatalogue(){
+    const target=$("servicesAdminRows");if(!target)return;
+    target.innerHTML="<p>Loading service catalogue…</p>";
+    try{
+      const data=await serviceCatalogueApi("GET");
+      target.innerHTML=(data.services||[]).map(item=>`<article class="module-card" data-service-card="${escapeHTML(item.id)}">
+        <h3>${escapeHTML(item.name)}</h3><p><strong style="color:#53d6c2">${escapeHTML(item.price)}</strong></p>
+        <label style="display:block;margin:12px 0 6px;font-size:12px;color:#c2d0dc">Service description</label>
+        <textarea data-service-description style="width:100%;min-height:100px;padding:11px;border-radius:9px;border:1px solid #ffffff20;background:#08121e;color:white">${escapeHTML(item.description||"")}</textarea>
+        <label class="checkline" style="margin:12px 0"><input type="checkbox" data-service-visible ${item.visible!==false?"checked":""}> Published on catalogue</label>
+        <button type="button" data-service-save="${escapeHTML(item.id)}">Save service settings</button></article>`).join("")||"<p>No services found.</p>";
+    }catch(error){target.innerHTML="<p>Could not load service catalogue.</p>";showMessage("servicesAdminMessage",error.message||"Could not load services.",true);}
+  }
+  async function saveServiceCatalogueItem(event){
+    const button=event.target.closest("[data-service-save]");if(!button)return;
+    const id=button.dataset.serviceSave,card=button.closest("[data-service-card]");
+    const description=card.querySelector("[data-service-description]").value.trim();
+    const visible=card.querySelector("[data-service-visible]").checked;
+    button.disabled=true;button.textContent="Saving…";
+    try{const result=await serviceCatalogueApi("PATCH",{id,description,visible});showMessage("servicesAdminMessage",result.message||"Service settings saved.");await loadServicesCatalogue();}
+    catch(error){showMessage("servicesAdminMessage",error.message||"Save failed.",true);button.disabled=false;button.textContent="Save service settings";}
+  }
+
   // INITIALIZE ALL CONNECTED ADMIN TOOLS
 
   function portalMarkup() {
@@ -1036,6 +1079,7 @@
 
     addStyles();
     projectsMarkup();
+    servicesMarkup();
     referralMarkup();
     loyaltyMarkup();
     storeMarkup();
