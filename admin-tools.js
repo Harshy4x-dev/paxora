@@ -195,7 +195,15 @@
       return;
     }
 
-    if(!confirm("Accept this enquiry and create a project?"))return;
+    const amountText=prompt("Enter the agreed quotation amount in NGN. This will create an invoice draft for your review; it will NOT be sent yet.");
+    if(amountText===null)return;
+    const quoteAmount=Number(amountText.trim());
+    if(!Number.isSafeInteger(quoteAmount)||quoteAmount<1||quoteAmount>100000000){
+      showMessage("enquiryMessage","Enter a valid whole-number quotation amount in NGN.",true);
+      return;
+    }
+    const quoteDescription=(prompt("Invoice description:", "PAXORA "+(button.closest("tr")?.querySelector("td:nth-child(2)")?.textContent||"project service").trim())||"").trim();
+    if(!confirm("Accept this enquiry, create the project and prepare an invoice draft for ₦"+quoteAmount.toLocaleString("en-NG")+"? You will review it before sending."))return;
 
     button.disabled=true;
     button.textContent="Creating...";
@@ -203,16 +211,13 @@
     try {
       const enquiryRef=db.collection("projectEnquiries").doc(id);
       const projectRef=db.collection("projects").doc();
-
       const projectCode="PX-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+projectRef.id.slice(0,6).toUpperCase();
+      const invoiceNumber="PAX-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+projectRef.id.slice(0,6).toUpperCase();
 
       await db.runTransaction(async transaction=>{
         const snapshot=await transaction.get(enquiryRef);
-
         if(!snapshot.exists)throw new Error("Enquiry no longer exists.");
-
         const enquiry=snapshot.data();
-
         if(enquiry.status==="accepted"||enquiry.projectId)throw new Error("This enquiry has already been converted.");
         if(!["new","reviewing"].includes(enquiry.status))throw new Error("Only new or reviewing enquiries can be accepted.");
 
@@ -228,6 +233,13 @@
           promoCode:enquiry.promoCode||"",
           details:enquiry.details||"",
           status:"pending",
+          invoiceNumber,
+          invoiceAmount:quoteAmount,
+          invoiceCurrency:"NGN",
+          invoiceDescription:quoteDescription||(enquiry.service||"PAXORA project service"),
+          invoiceStatus:"draft",
+          invoiceDraftCreatedAt:timestamp(),
+          invoiceDraftCreatedBy:auth.currentUser.uid,
           createdAt:timestamp(),
           updatedAt:timestamp(),
           createdBy:auth.currentUser.uid
@@ -243,7 +255,7 @@
         });
       });
 
-      showMessage("enquiryMessage",`Project ${projectCode} created.`);
+      showMessage("enquiryMessage",`Project ${projectCode} created and invoice draft prepared for your review.`);
       await Promise.all([loadEnquiries(),loadProjects()]);
     } catch(error) {
       showMessage("enquiryMessage",error.message||"Could not create project.",true);
@@ -284,7 +296,7 @@
         <td>${escapeHTML(project.service||"—")}</td>
         <td>${escapeHTML(dateText(project.createdAt))}</td>
         <td><span class="status-pill">${escapeHTML(project.status||"pending")}</span></td>
-        <td><select class="project-status" data-project-status="${escapeHTML(project.id)}">${statuses.map(([value,label])=>`<option value="${value}" ${(project.status||"pending")===value?"selected":""}>${label}</option>`).join("")}</select><div style="margin-top:8px"><span class="muted">Invoice: ${escapeHTML(project.invoiceStatus||"not issued")}${project.invoiceAmount? " · ₦"+Number(project.invoiceAmount).toLocaleString("en-NG"):""}</span><br><button class="success" data-project-invoice="${escapeHTML(project.id)}" style="margin-top:6px">${project.invoiceStatus==="paid"?"Paid":project.invoiceStatus==="issued"?"Update invoice":"Issue invoice"}</button><br><button data-project-delivery="${escapeHTML(project.id)}" style="margin-top:6px">Update client deliverables</button></div></td>
+        <td><select class="project-status" data-project-status="${escapeHTML(project.id)}">${statuses.map(([value,label])=>`<option value="${value}" ${(project.status||"pending")===value?"selected":""}>${label}</option>`).join("")}</select><div style="margin-top:8px"><span class="muted">Invoice: ${escapeHTML(project.invoiceStatus||"not prepared")}${project.invoiceAmount? " · ₦"+Number(project.invoiceAmount).toLocaleString("en-NG"):""}</span>${project.invoiceNumber?'<br><span class="muted">'+escapeHTML(project.invoiceNumber)+'</span>':""}<br><button class="success" data-project-invoice="${escapeHTML(project.id)}" style="margin-top:6px">${project.invoiceStatus==="paid"?"Paid":project.invoiceStatus==="issued"?"View issued invoice":project.invoiceStatus==="draft"?"Review & send invoice":"Prepare invoice"}</button><br><button data-project-delivery="${escapeHTML(project.id)}" style="margin-top:6px">Update client deliverables</button></div></td>
       </tr>`).join("");
 
       showMessage("projectMessage",`${projects.length} project(s) loaded.`);
@@ -299,15 +311,22 @@
     const button=event.target.closest("[data-project-invoice]");
     if(!button)return;
     const projectId=button.dataset.projectInvoice;
-    const amountText=prompt("Enter the agreed invoice amount in NGN. Do not change the published starting prices; enter the final quote agreed with the customer.");
+    const projectSnap=await db.collection("projects").doc(projectId).get().catch(()=>null);
+    if(!projectSnap||!projectSnap.exists){showMessage("projectMessage","Project not found.",true);return;}
+    const project=projectSnap.data()||{};
+    if(project.invoiceStatus==="paid"){showMessage("projectMessage","This invoice is already paid.");return;}
+    if(project.invoiceStatus==="issued"){showMessage("projectMessage","This invoice has already been issued. Check its payment status in the customer wallet.");return;}
+    const amountText=prompt("Review or edit the agreed invoice amount in NGN:",String(project.invoiceAmount||""));
     if(amountText===null)return;
     const amount=Number(amountText.trim());
     if(!Number.isSafeInteger(amount)||amount<1||amount>100000000){
       showMessage("projectMessage","Enter a valid whole-number invoice amount in NGN.",true);
       return;
     }
-    const description=prompt("Invoice description (optional):")||"";
-    if(!confirm("Issue an invoice for ₦"+amount.toLocaleString("en-NG")+"? It will appear in the customer's PAXORA Wallet."))return;
+    const description=prompt("Review or edit the invoice description:",project.invoiceDescription||project.service||"PAXORA project service");
+    if(description===null)return;
+    if(!description.trim()){showMessage("projectMessage","Invoice description cannot be empty.",true);return;}
+    if(!confirm("Send invoice "+(project.invoiceNumber||"")+" for ₦"+amount.toLocaleString("en-NG")+" to the customer? This action issues the invoice and sends the notification."))return;
     button.disabled=true;
     button.textContent="Issuing…";
     try{
@@ -315,7 +334,7 @@
       const response=await fetch("/api/service-invoice-issue",{
         method:"POST",
         headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
-        body:JSON.stringify({projectId,amount,description}),
+        body:JSON.stringify({projectId,amount,description:description.trim()}),
         cache:"no-store"
       });
       const result=await response.json();
