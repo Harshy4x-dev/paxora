@@ -566,7 +566,23 @@
         });
       });
 
-      showMessage("loyaltyMessage","100 points awarded and recorded.");
+      let awardNotice = "100 points awarded and recorded.";
+      try {
+        const token = await auth.currentUser.getIdToken();
+        const noticeResponse = await fetch("/api/loyalty-notification", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+          body: JSON.stringify({ transactionId })
+        });
+        const noticeData = await noticeResponse.json().catch(() => ({}));
+        if (!noticeResponse.ok || !noticeData.success) {
+          awardNotice += " Customer email notice could not be sent.";
+        }
+      } catch (noticeError) {
+        console.warn("PAXORA loyalty email:", noticeError);
+        awardNotice += " Customer email notice could not be sent.";
+      }
+      showMessage("loyaltyMessage",awardNotice);
       $("awardPointsForm").reset();
       await loadLoyaltyAccounts();
     } catch(error) {
