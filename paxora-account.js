@@ -247,8 +247,12 @@
         ? `<img src="${user.photoURL}" alt="Profile">`
         : initial;
 
+      const isHomepage = window.location.pathname === "/" || window.location.pathname.endsWith("/index.html");
+      const walletShortcut = isHomepage ? "" : '<a class="px-wallet-shortcut" href="/wallet.html">◈ Wallet</a>';
+      const walletMenuLink = isHomepage ? "" : '<a href="/wallet.html" style="display:block;padding:11px;color:white;text-decoration:none;border-radius:9px">My Wallet</a>';
+
       root.innerHTML = `
-        <a class="px-wallet-shortcut" href="/wallet.html">◈ Wallet</a>
+        ${walletShortcut}
         <span class="px-status">Signed in</span>
 
         <button class="px-btn" type="button" aria-expanded="false">
@@ -259,7 +263,7 @@
 
         <div class="px-menu">
           <div class="px-email"></div>
-          <a href="/wallet.html" style="display:block;padding:11px;color:white;text-decoration:none;border-radius:9px">My Wallet</a>
+          ${walletMenuLink}
           <button type="button" id="pxSignOut">
             Sign Out
           </button>
