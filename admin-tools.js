@@ -432,13 +432,13 @@
         const status=record.status||"pending";
 
         const actions=status==="pending"
-          ? `<button class="success" data-referral-action="successful" data-id="${escapeHTML(record.id)}">Approve</button><button class="danger" data-referral-action="rejected" data-id="${escapeHTML(record.id)}">Reject</button>`
-          : `<span class="muted">Reviewed</span>`;
+          ? `<button class="success" data-referral-action="award" data-id="${escapeHTML(record.id)}">Confirm payment & award ₦1,000</button><button class="danger" data-referral-action="rejected" data-id="${escapeHTML(record.id)}">Reject</button>`
+          : `<span class="muted">${escapeHTML(record.rewardStatus==="approved"?"Reward credited: ₦"+Number(record.rewardAmount||1000).toLocaleString("en-NG"):status==="successful"?"Successful — reward pending":"Reviewed")}</span>`;
 
         return `<tr>
           <td><strong>${escapeHTML(record.referredName||"PAXORA member")}</strong><br><span class="muted">${escapeHTML(record.referredEmail||"")}</span></td>
           <td>${escapeHTML(record.referralCode||"—")}</td>
-          <td>${escapeHTML(status)}</td>
+          <td>${escapeHTML(status)}<br><span class="muted">Payment: ₦${Number(record.qualifyingPaymentAmount||0).toLocaleString("en-NG")}</span></td>
           <td>${escapeHTML(dateText(record.createdAt))}</td>
           <td><div class="actions">${actions}</div></td>
         </tr>`;
@@ -457,37 +457,56 @@
     if(!button)return;
 
     const id=button.dataset.id;
-    const status=button.dataset.referralAction;
+    const action=button.dataset.referralAction;
 
-    if(!id||!["successful","rejected"].includes(status))return;
+    if(!id||!["award","rejected"].includes(action))return;
 
-    if(!confirm(status==="successful"?"Confirm this referral is genuine and eligible?":"Reject this referral?"))return;
+    if(action==="rejected"){
+      if(!confirm("Reject this referral as ineligible? No wallet reward will be issued."))return;
+      button.disabled=true;
+      try{
+        await db.collection("referralAttributions").doc(id).update({status:"rejected",rewardStatus:"rejected",reviewedAt:timestamp(),reviewedBy:auth.currentUser.uid});
+        await loadReferrals();
+      }catch(error){showMessage("referralMessage",error.message||"Could not reject referral.",true);button.disabled=false;}
+      return;
+    }
+
+    const amountText=prompt("Enter the amount the referred customer paid (NGN). Minimum qualifying payment is ₦10,000. Confirm only after payment has cleared.");
+    if(amountText===null)return;
+    const paidAmount=Number(amountText.trim());
+    if(!Number.isSafeInteger(paidAmount)||paidAmount<10000){
+      showMessage("referralMessage","Referral requires a verified cleared payment of at least ₦10,000.",true);
+      return;
+    }
+    const paymentReference=prompt("Enter the verified payment/invoice reference:");
+    if(paymentReference===null||!paymentReference.trim()){
+      showMessage("referralMessage","A payment reference is required to record the verified payment.",true);
+      return;
+    }
+    if(!confirm("I confirm ₦"+paidAmount.toLocaleString("en-NG")+" has cleared, is not refunded, and belongs to this referred customer. Award ₦1,000 to the referrer's wallet?"))return;
 
     button.disabled=true;
-
-    try {
-      await db.collection("referralAttributions").doc(id).update({
-        status,
-        reviewedAt:timestamp(),
-        reviewedBy:auth.currentUser.uid
+    button.textContent="Crediting reward...";
+    try{
+      const token=await auth.currentUser.getIdToken();
+      const response=await fetch("/api/referral-reward-approve",{
+        method:"POST",
+        headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
+        body:JSON.stringify({referralId:id,paidAmount,paymentReference:paymentReference.trim()})
       });
-
-      try {
-        const token = await auth.currentUser.getIdToken();
-        const notice = await fetch("/api/referral-notification", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
-          body: JSON.stringify({ referralId: id, status, eventId: (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)) })
-        });
-        if (!notice.ok) console.warn("PAXORA referral email notification:", await notice.text());
-      } catch (noticeError) {
-        console.warn("PAXORA referral email notification:", noticeError);
-      }
-
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok||!result.success)throw new Error(result.error||"Referral reward could not be credited.");
+      showMessage("referralMessage","Verified referral approved. ₦1,000 credited to referrer's wallet.");
       await loadReferrals();
-    } catch(error) {
-      showMessage("referralMessage",error.message||"Could not update referral.",true);
+      try{
+        const eventId=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+        const notice=await fetch("/api/referral-notification",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({referralId:id,status:"successful",eventId})});
+        if(!notice.ok)console.warn("PAXORA referral email notification:",await notice.text());
+      }catch(noticeError){console.warn("PAXORA referral notification:",noticeError);}
+    }catch(error){
+      showMessage("referralMessage",error.message||"Could not credit referral reward.",true);
       button.disabled=false;
+      button.textContent="Confirm payment & award ₦1,000";
     }
   }
 
