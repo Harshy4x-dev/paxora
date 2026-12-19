@@ -23,7 +23,8 @@ const handlers = {
   "service-invoice-issue": require("./_handlers/service-invoice-issue"),
   "service-invoice-pay": require("./_handlers/service-invoice-pay"),
   "business-portal": require("./_handlers/business-portal"),
-  "enquiry-notification": require("./_handlers/enquiry-notification")
+  "enquiry-notification": require("./_handlers/enquiry-notification"),
+  "project-notification": require("./_handlers/project-notification")
 };
 
 module.exports = async function handler(req, res) {
