@@ -135,6 +135,22 @@ module.exports = async function handler(req, res) {
       return { alreadyProcessed: false, balance: after, amount };
     });
 
+    if (!result.alreadyProcessed) {
+      try {
+        const { emailLayout, sendPaxoraEmailOnce } = require("../_lib/email");
+        const purchasedItem = await itemRef.get();
+        const item = purchasedItem.exists ? purchasedItem.data() : {};
+        await sendPaxoraEmailOnce(db, "wallet-purchase:" + user.uid + ":" + requestId + ":customer", {
+          to: user.email,
+          subject: type === "academy" ? "PAXORA Academy enrolment confirmed" : "PAXORA Store purchase confirmed",
+          html: emailLayout(type === "academy" ? "Your course is unlocked" : "Your digital purchase is ready",
+            "<p>Your PAXORA wallet payment was successful.</p><p><b>Item:</b> " + String(item.title || (type === "academy" ? "Academy course" : "Store product")).replace(/[&<>"]/g, "") + "</p><p><b>Amount:</b> ₦" + Number(result.amount || 0).toLocaleString("en-NG") + "</p><p><b>Wallet balance:</b> ₦" + Number(result.balance || 0).toLocaleString("en-NG") + "</p>")
+        });
+      } catch (emailError) {
+        console.error("PAXORA wallet purchase email:", emailError.message);
+      }
+    }
+
     return res.status(200).json({
       success: true,
       alreadyProcessed: result.alreadyProcessed,
