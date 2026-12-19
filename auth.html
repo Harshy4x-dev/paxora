@@ -68,6 +68,17 @@ body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-
 #verificationStatus a{color:var(--accent)}
 @media(max-width:480px){body{padding:25px 16px}.auth-container{padding:29px 21px;border-radius:25px}.brand{font-size:31px}.heading h1{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+/* PX midnight-chrome auth refinement */
+:root{--accent:#cbd3e2;--white:#f4f6fb;--muted:#9ba8bc}
+body{background:radial-gradient(ellipse at 85% 12%,rgba(145,164,194,.14),transparent 35%),radial-gradient(ellipse at 8% 90%,rgba(75,93,140,.2),transparent 38%),linear-gradient(145deg,#070b18,#0b1026 55%,#080d1d)}
+.ambient.one{background:#8c9bb8}.ambient.two{background:#596a99}
+.auth-container{border-color:rgba(210,220,239,.22);background:radial-gradient(circle at 12% 0%,rgba(255,255,255,.12),transparent 38%),linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 48%,rgba(155,174,210,.045));box-shadow:0 35px 100px rgba(0,0,0,.4),0 0 45px rgba(125,145,190,.06),inset 0 1.5px 1px rgba(255,255,255,.22)}
+.tab.active{color:#101526;background:linear-gradient(135deg,#e1e6ef,#aebbd0)}
+.main-btn{border-color:rgba(190,204,228,.4);color:#101526;background:linear-gradient(135deg,#e1e6ef,#aebbd0)}
+.field input:focus,.verify-password input:focus{border-color:#bdc9df;box-shadow:0 0 0 4px rgba(180,196,223,.08)}
+.forgot,.back-link:hover{color:#cbd3e2}
+.mail-icon{color:#cbd3e2;background:linear-gradient(145deg,rgba(180,196,223,.14),rgba(255,255,255,.025));border-color:rgba(180,196,223,.25);box-shadow:0 15px 45px rgba(125,145,190,.07),inset 0 1px rgba(255,255,255,.16)}
+@media(prefers-reduced-motion:reduce){.auth-container{animation:none}}
 </style>
   <link rel="stylesheet" href="/paxora-theme.css?v=1">
 </head>
@@ -609,7 +620,23 @@ $("googleButton").addEventListener("click",async()=>{
    clearPending();
   }
 
-  await auth.signInWithRedirect(provider);
+  const result=await auth.signInWithPopup(provider);
+  await result.user.reload();
+  const isNewUser=!!(result.additionalUserInfo&&result.additionalUserInfo.isNewUser);
+  if(result.user.emailVerified){
+   if(isNewUser){
+    try{await recordReferralAttribution(result.user);}
+    catch(error){console.error("PAXORA Google referral attribution:",error);}
+   }else{
+    clearPending();
+   }
+   redirectAfterAuth();
+  }else{
+   pendingEmail=result.user.email||"";
+   verificationFlow=true;
+   await auth.signOut();
+   showVerification(pendingEmail);
+  }
  }catch(error){
   console.error("PAXORA Google sign-in error:",error);
   showStatus(friendlyError(error),true);
