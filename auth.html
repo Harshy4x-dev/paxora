@@ -411,6 +411,10 @@ if(incomingCode){
 }
 
 showMode("signup");
+if(new URLSearchParams(window.location.search).get("verified")==="1"){
+ showMode("signin");
+ showStatus("Your email has been verified. You can now sign in.");
+}
 
 $("signupTab").addEventListener("click",()=>showMode("signup"));
 $("signinTab").addEventListener("click",()=>showMode("signin"));
@@ -452,8 +456,7 @@ $("authForm").addEventListener("submit",async event=>{
     clearPending();
    }
 
-   await result.user.sendEmailVerification();
-
+   let noticeFailure="";
    try{
     const accountToken=await result.user.getIdToken();
     const accountNotice=await fetch("/api/account-notification",{
@@ -463,15 +466,17 @@ $("authForm").addEventListener("submit",async event=>{
     });
     if(!accountNotice.ok){
      const noticeError=await accountNotice.json().catch(()=>({}));
-     console.warn("PAXORA welcome email:",noticeError.error||"Notification unavailable.");
+     noticeFailure=noticeError.error||"The verification email could not be sent yet.";
     }
    }catch(noticeError){
-    console.warn("PAXORA welcome email could not be requested:",noticeError);
+    console.warn("PAXORA verification email request failed:",noticeError);
+    noticeFailure="The verification email could not be sent yet.";
    }
 
    await auth.signOut();
    verificationFlow=true;
    showVerification(cleanEmail);
+   if(noticeFailure)verificationMessage(noticeFailure+" Please use the resend button to try again.",true);
   }else{
    await auth.setPersistence(
     $("rememberMe").checked
@@ -548,9 +553,16 @@ $("resendButton").addEventListener("click",async()=>{
    return;
   }
 
-  await user.sendEmailVerification();
+  const token=await user.getIdToken();
+  const response=await fetch("/api/account-notification",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+   body:JSON.stringify({resend:true})
+  });
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(payload.error||"Could not resend the verification email.");
   await auth.signOut();
-  verificationMessage("A new verification link has been sent. Check your inbox and spam folder.");
+  verificationMessage("A new PAXORA verification email has been sent. Check your inbox and spam folder.");
  }catch(error){
   console.error("PAXORA resend verification error:",error);
   verificationMessage(friendlyError(error),true);
