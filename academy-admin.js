@@ -114,7 +114,7 @@
                 <option>Intermediate</option>
                 <option>Professional</option>
                 <option>Advanced</option>
-                <option>All levels</option>
+                <option>Masterclass</option>
               </select>
             </label>
 
@@ -170,7 +170,7 @@
               <p>Review, edit, publish, unpublish or delete Academy courses.</p>
             </div>
             <div class="academy-actions">
-              <button type="button" id="academyImportPack">Import complete course pack (15)</button>
+              <button type="button" id="academyImportPack">Apply updated course pack & prices (15)</button>
               <button type="button" id="academyRefresh">Refresh courses</button>
             </div>
           </div>
@@ -207,10 +207,10 @@
         message("Administrator verification failed.", true);
         return;
       }
-      if (!confirm("Import 15 complete Academy courses with 90 lessons? Existing pack courses with matching IDs will be updated.")) return;
+      if (!confirm("Apply the updated pricing and refresh all 15 Academy pack courses (including their lessons)? Existing pack courses with matching IDs will be updated.")) return;
       const button = $("academyImportPack");
       button.disabled = true;
-      button.textContent = "Importing course content...";
+      button.textContent = "Updating courses and prices...";
       try {
         const token = await auth.currentUser.getIdToken(true);
         const response = await fetch("/api/academy-course-pack", {
@@ -248,7 +248,7 @@
         "Intermediate": 3500,
         "Advanced": 5000,
         "Professional": 7500,
-        "All levels": 10000
+        "Masterclass": 10000
       };
       return prices[level] || 2000;
     }
