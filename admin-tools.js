@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const ADMIN_UID = "ZhH0ahUDdgTppa7l1aimdDO89nx1";
+  const ADMIN_UID = "SZm8BK66HDfcI9SsWyHfeLTyxvh2";
   const db = firebase.firestore();
   const auth = firebase.auth();
   const $ = id => document.getElementById(id);
