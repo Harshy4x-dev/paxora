@@ -184,6 +184,19 @@ module.exports = async function handler(req, res) {
       });
     });
 
+    try {
+      const { emailLayout, sendPaxoraEmailOnce } = require("../_lib/email");
+      if (decoded.email) {
+        await sendPaxoraEmailOnce(db, "academy-payment:" + tx_ref + ":customer", {
+          to: decoded.email,
+          subject: "PAXORA Academy enrolment confirmed",
+          html: emailLayout("Your course is unlocked", "<p>Your payment was verified and your Academy enrolment is active.</p><p><b>Course:</b> " + String(payment.courseTitle || "PAXORA Academy course").replace(/[&<>"]/g, "") + "</p><p>You can continue learning from your PAXORA account.</p>")
+        });
+      }
+    } catch (emailError) {
+      console.error("PAXORA Academy receipt email:", emailError.message);
+    }
+
     return res.status(200).json({
       success: true,
       message: "Payment verified. Your course is now unlocked.",
