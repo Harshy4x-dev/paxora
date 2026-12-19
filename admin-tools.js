@@ -77,6 +77,7 @@
       <div class="admin-tools">
         <div class="admin-tools-panel">
           <div class="toolbar"><div><h3>Incoming project enquiries</h3><p>Submissions from the PAXORA contact form.</p></div><button id="refreshEnquiries">Refresh enquiries</button></div>
+          <div id="enquiryNotice" style="display:none;padding:12px 14px;margin:0 0 12px;border:1px solid #53d6c266;border-radius:10px;background:#53d6c211;color:#53d6c2;font-size:12px;font-weight:800"></div>
           <div id="enquiryMessage" class="message"></div>
           <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Service</th><th>Budget / Timeline</th><th>Details</th><th>Promo code</th><th>Status</th><th>Actions</th></tr></thead><tbody id="enquiryRows"><tr><td colspan="7">Loading enquiries...</td></tr></tbody></table></div>
         </div>
@@ -126,7 +127,7 @@
         ` : `<span class="muted">No actions</span>`;
 
         return `<tr>
-          <td><strong>${escapeHTML(record.customerName||"Customer")}</strong><br><span class="muted">${escapeHTML(record.customerEmail||"")}</span></td>
+          <td><strong>${escapeHTML(record.customerName||"Customer")}</strong><br><span class="muted">${escapeHTML(record.customerEmail||"")}</span><br>${record.customerWhatsApp ? '<a href="https://wa.me/'+escapeHTML(String(record.customerWhatsApp).replace(/\\D/g,''))+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;color:#53d6c2;font-weight:800">WhatsApp customer ↗</a>' : '<span class="muted">No WhatsApp number on this enquiry</span>'}</td>
           <td>${escapeHTML(record.service||"—")}</td>
           <td>${escapeHTML(record.budget||"Not specified")}<br><span class="muted">${escapeHTML(record.timeline||"Not specified")}</span></td>
           <td class="detail-cell">${escapeHTML(record.details||"")}</td>
@@ -136,7 +137,13 @@
         </tr>`;
       }).join("");
 
-      showMessage("enquiryMessage",`${records.length} enquiry record(s) loaded.`);
+      const unreadCount = records.filter(record => (record.status || "new") === "new").length;
+      const notice = $("enquiryNotice");
+      if (notice) {
+        notice.style.display = unreadCount ? "block" : "none";
+        notice.textContent = unreadCount === 1 ? "1 new enquiry needs your attention." : unreadCount + " new enquiries need your attention.";
+      }
+      showMessage("enquiryMessage",`${records.length} enquiry record(s) loaded · ${unreadCount} new.`);
     } catch(error) {
       console.error(error);
       rows.innerHTML=`<tr><td colspan="7">Unable to load enquiries.</td></tr>`;
