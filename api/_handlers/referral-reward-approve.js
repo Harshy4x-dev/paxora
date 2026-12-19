@@ -1,3 +1,4 @@
+const crypto = require("crypto");
 const { getFirebaseAdmin, getFirestore } = require("../_lib/firebase-admin");
 const ADMIN_UID = "ZhH0ahUDdgTppa7l1aimdDO89nx1";
 const REWARD_NGN = 1000;
@@ -36,12 +37,14 @@ module.exports = async function handler(req, res) {
 
     const walletRef = db.collection("wallets").doc(referrerUid);
     const ledgerRef = db.collection("walletTransactions").doc("REFERRAL-" + referralId);
+    const paymentReferenceRef = db.collection("referralRewardPaymentReferences").doc(crypto.createHash("sha256").update(paymentReference.toUpperCase()).digest("hex"));
     const now = admin.firestore.FieldValue.serverTimestamp();
     const result = await db.runTransaction(async tx => {
-      const [currentReferral, walletSnap, ledgerSnap] = await Promise.all([tx.get(referralRef), tx.get(walletRef), tx.get(ledgerRef)]);
+      const [currentReferral, walletSnap, ledgerSnap, paymentReferenceSnap] = await Promise.all([tx.get(referralRef), tx.get(walletRef), tx.get(ledgerRef), tx.get(paymentReferenceRef)]);
       if (!currentReferral.exists) throw new Error("Referral record not found.");
       const current = currentReferral.data() || {};
       if (current.status !== "pending" || current.rewardStatus === "approved" || ledgerSnap.exists) throw new Error("Referral reward has already been processed or is no longer pending.");
+      if (paymentReferenceSnap.exists) throw new Error("This payment reference has already been used for a referral reward.");
       if (current.referrerUid !== referrerUid || (current.referredUid || current.userUid) !== referredUid) throw new Error("Referral attribution changed. Refresh and retry.");
       const before = Number(walletSnap.exists ? walletSnap.data().balance || 0 : 0);
       if (!Number.isFinite(before) || before < 0) throw new Error("Referrer wallet balance is invalid.");
