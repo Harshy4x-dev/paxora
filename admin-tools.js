@@ -1056,6 +1056,27 @@
     catch(error){showMessage("servicesAdminMessage",error.message||"Save failed.",true);button.disabled=false;button.textContent="Save service settings";}
   }
 
+  async function walletAdminLoad(){
+    const section=$("module-wallet-admin");if(!section)return;
+    section.innerHTML=`<div class="module-intro"><h2>Wallet Management</h2><p>View customer balances and recent ledger activity. Funding is credited only after provider-confirmed payment; this dashboard does not manually alter balances.</p></div>
+    <div class="admin-tools"><div class="admin-tools-panel"><div class="toolbar"><h3>Customer wallet balances</h3><button id="walletAdminRefresh" type="button">Refresh</button></div><div id="walletAdminMessage" class="message"></div><div id="walletAdminBalances"></div></div>
+    <div class="admin-tools-panel"><h3>Recent wallet transactions</h3><div id="walletAdminTransactions"></div></div></div>`;
+    $("walletAdminRefresh").addEventListener("click",loadWalletAdminData);loadWalletAdminData();
+  }
+  async function loadWalletAdminData(){
+    const balances=$("walletAdminBalances"),ledger=$("walletAdminTransactions");if(!balances||!ledger)return;
+    balances.innerHTML="<p>Loading balances…</p>";ledger.innerHTML="<p>Loading transactions…</p>";
+    try{
+      const user=auth.currentUser;if(!user||user.uid!==ADMIN_UID)throw new Error("Master Admin access required.");
+      const response=await fetch("/api/wallet-admin-overview",{headers:{Authorization:"Bearer "+await user.getIdToken(true)},cache:"no-store"});
+      const data=await response.json();if(!response.ok)throw new Error(data.error||"Wallet data unavailable.");
+      const money=v=>"₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});
+      balances.innerHTML=(data.balances||[]).map(w=>`<div style="padding:12px;border-bottom:1px solid #ffffff16;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>${escapeHTML(w.uid)}</span><strong style="color:#53d6c2">${money(w.balance)}</strong></div>`).join("")||"<p>No wallet accounts yet.</p>";
+      ledger.innerHTML=(data.transactions||[]).map(t=>`<div style="padding:12px;border-bottom:1px solid #ffffff16"><strong>${escapeHTML(t.type)} · ${money(t.amount)}</strong><p>Member UID: ${escapeHTML(t.uid)} | Status: ${escapeHTML(t.status)} | Ref: ${escapeHTML(t.txRef||t.id)}</p></div>`).join("")||"<p>No transactions recorded yet.</p>";
+      showMessage("walletAdminMessage","Wallet records loaded.");
+    }catch(error){balances.innerHTML="<p>Could not load wallet balances.</p>";ledger.innerHTML="<p>Could not load transactions.</p>";showMessage("walletAdminMessage",error.message||"Wallet data unavailable.",true);}
+  }
+
   // INITIALIZE ALL CONNECTED ADMIN TOOLS
 
   function portalMarkup() {
@@ -1080,6 +1101,7 @@
     addStyles();
     projectsMarkup();
     servicesMarkup();
+    walletAdminLoad();
     referralMarkup();
     loyaltyMarkup();
     storeMarkup();
