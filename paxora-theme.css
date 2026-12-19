@@ -101,3 +101,20 @@ footer p,footer a{color:#C9C5BA}
 @media(max-width:600px){
  .brand::before,.wordmark::before,.logo::before{width:27px;height:27px;margin-right:8px}
 }
+
+
+/* Accessibility: improve text contrast across legacy pages and PAXORA AI */
+body{color:#171717!important}
+body p,body li,body label,body small,body summary,body figcaption{color:#55534d}
+body h1,body h2,body h3,body h4,body h5,body h6{color:#171717}
+body input::placeholder,body textarea::placeholder{color:#68665f!important;opacity:1}
+.chat-window{background:rgba(8,18,30,.98)!important;color:#f5f8fb!important;border-color:rgba(255,255,255,.22)!important}
+.chat-window .chat-header strong,.chat-window .chat-message,.chat-window .chat-close{color:#f5f8fb!important}
+.chat-window .chat-brand small{color:#80e6d5!important}
+.chat-window .chat-message{background:rgba(255,255,255,.09)!important;border-color:rgba(255,255,255,.14)!important;color:#f3f6f9!important}
+.chat-window .chat-message.user{background:rgba(83,214,194,.2)!important;border-color:rgba(83,214,194,.42)!important;color:#ffffff!important}
+.chat-window .chat-suggestions button{color:#d9fff7!important;background:rgba(83,214,194,.12)!important;border-color:rgba(83,214,194,.42)!important}
+.chat-window .chat-form input{color:#fff!important;background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.24)!important}
+.chat-window .chat-form input::placeholder{color:#c3ced8!important;opacity:1}
+.chat-window .chat-disclaimer{color:#b6c2ce!important}
+.chat-window .chat-close{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.22)!important}
