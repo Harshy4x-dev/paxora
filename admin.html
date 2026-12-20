@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#EAE8DF">
+<meta name="theme-color" content="#08121e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Admin Control Centre">
+<meta name="apple-mobile-web-app-title" content="PAXORA Admin">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="/icon.svg">
 <link rel="manifest" href="/admin.webmanifest">
-<title>Executive Control Centre | Admin</title>
+<title>PAXORA Master Admin Dashboard</title>
 
 <style>
 :root{
@@ -215,12 +215,39 @@ footer{border-color:var(--border)!important;color:var(--muted)!important}
 .admin-tools-form input,.admin-tools-form select,.admin-tools-form textarea,.admin-tools .project-status{background:#08121e!important;color:var(--text)!important;border:1px solid var(--border)!important}.admin-tools-form label,.admin-tools .checkline{color:#c2d0dc!important}.admin-tools .status-pill{background:#ffffff12!important;color:#cbd8e2!important}.admin-tools .message{background:#53d6c215!important;color:#a8eee3!important}.admin-tools .message.error{background:#ff777715!important;color:#ffaaaa!important}
 @media(max-width:1000px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.content{padding:20px 14px!important}.stats-grid{gap:9px}.stat-card{padding:14px}.stat-card strong{font-size:24px}.section-title{align-items:flex-start}.admin-refresh{white-space:nowrap}}@media(max-width:380px){.stats-grid{grid-template-columns:1fr}}
 </style>
-</head>
+<style id="paxora-minimal-admin">
+:root{--bg:#08121e;--panel:#0d1925;--panel2:#122333;--accent:#53d6c2;--text:#f5f7f8;--muted:#9aa9b6;--border:rgba(255,255,255,.09)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;background:#08121e!important}
+.sidebar{background:#0a1622!important;padding:22px 12px!important}
+.brand{font-size:21px!important;letter-spacing:1.3px!important;padding:0 12px 8px!important}
+.admin-label{margin:4px 12px 20px!important;letter-spacing:1px!important}
+.nav-label{padding:15px 12px 6px!important;letter-spacing:1px!important}
+.nav-item{border-radius:7px!important;padding:10px 12px!important;margin:1px 0!important;font-size:12px!important;gap:10px!important}
+.nav-item:hover,.nav-item.active{background:#53d6c214!important}
+.topbar{min-height:64px!important;padding:12px 24px!important;background:#08121e!important;backdrop-filter:none!important}
+.content{max-width:1440px!important;padding:25px!important}
+.welcome{margin-bottom:20px!important}
+h1{font-size:clamp(23px,3vw,30px)!important;letter-spacing:-.5px!important}
+.grid{gap:10px!important}
+.card,.module-card,.stat-card{background:#0d1925!important;border:1px solid var(--border)!important;border-radius:10px!important;box-shadow:none!important}
+.card{padding:16px!important}
+.card-icon{width:32px!important;height:32px!important;border-radius:8px!important;margin-bottom:11px!important}
+.module-card{padding:17px!important}
+.stat-card{padding:15px!important}
+.stats-grid{gap:10px!important}
+.notice,.analytics-note{border-radius:8px!important;box-shadow:none!important}
+.status-pill{border-radius:6px!important}
+.logout,.back,.mobile-menu,.admin-refresh{border-radius:7px!important}
+.section-title{margin:23px 0 12px!important}
+.module-grid{gap:10px!important}
+footer{margin-top:28px!important}
+@media(max-width:700px){.content{padding:18px 13px!important}.topbar{padding:11px 13px!important}.sidebar{padding:18px 12px!important}}
+</style></head>
 
 <body>
 
 <div id="loadingScreen" class="loading">
-<strong>Securing Control Desk</strong>
+<strong>Securing PAXORA Admin</strong>
 Verifying administrator permissions...
 </div>
 
@@ -228,7 +255,7 @@ Verifying administrator permissions...
 <div class="eyebrow">Restricted area</div>
 <h2>Administrator access required</h2>
 <p id="deniedMessage">
-This account is not authorised to access the Executive Control Centre.
+This account is not authorised to access the PAXORA Master Admin Dashboard.
 </p>
 <a href="admin-signin.html">Return to sign in</a>
 </div>
@@ -237,7 +264,7 @@ This account is not authorised to access the Executive Control Centre.
 <div class="eyebrow">Master administrator verification</div>
 <h2>Confirm your identity</h2>
 <p>
-For security, enter your account password again before opening the Executive Control Centre.
+For security, enter your account password again before opening the PAXORA Master Admin Dashboard.
 </p>
 
 <form id="reauthForm">
@@ -261,8 +288,8 @@ Return to sign in
 <div class="layout">
 
 <aside class="sidebar" id="sidebar">
-<div class="brand">CONTROL<span>DESK</span></div>
-<div class="admin-label">Executive administration</div>
+<div class="brand">PAXORA</div>
+<div class="admin-label">Master Administrator</div>
 
 <button class="nav-item active" data-module="overview">
 <span class="ico">◈</span> Overview
@@ -304,7 +331,7 @@ Return to sign in
 
 <div>
 <div class="top-title" id="pageTitle">Master Overview</div>
-<div class="top-subtitle">Operations & Analytics</div>
+<div class="top-subtitle">Platform overview</div>
 </div>
 
 <div class="top-actions">
@@ -317,8 +344,8 @@ Return to sign in
 
 <section class="module active" id="module-overview">
 <div class="welcome">
-<div class="eyebrow">Master control centre</div>
-<h1>Executive overview</h1>
+<div class="eyebrow">PAXORA administration</div>
+<h1>Dashboard overview</h1>
 <p>Your website, customers, transactions and platform operations in one organised workspace.</p>
 </div>
 
@@ -381,7 +408,7 @@ Return to sign in
 </div>
 </section>
 
-<footer>© <span id="year"></span> · Executive Control Desk</footer>
+<footer>© <span id="year"></span> · PAXORA Admin Dashboard</footer>
 </main>
 </div>
 </div>
