@@ -58,7 +58,7 @@ module.exports = async function handler(req, res) {
           const paidDetails = paidLedger.exists ? paidLedger.data() : {};
           await sendReceipt(db, {
             to: user.email,
-            number: "PAX-RCP-" + projectId,
+            number: "PAX-RCP-" + projectId + "-" + requestId,
             customer: user.name || user.email,
             description: paidDetails.itemTitle || "PAXORA service invoice",
             amount: paidDetails.amount || 0,
