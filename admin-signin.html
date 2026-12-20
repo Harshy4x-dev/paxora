@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08121e"><title>Admin Sign In | PAXORA</title>
+<link rel="stylesheet" href="/paxora-theme.css?v=4">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:#08121e;color:#f4f7fa;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.panel{width:100%;max-width:420px;padding:32px;border:1px solid #ffffff18;border-radius:22px;background:#0e1c2a;box-shadow:0 25px 70px #0005}
+.brand{text-align:center;font-size:27px;font-weight:900;letter-spacing:3px;margin-bottom:24px}.brand span{color:#53d6c2}
+.eyebrow{text-align:center;color:#53d6c2;font-size:10px;letter-spacing:2px;font-weight:900;text-transform:uppercase;margin-bottom:10px}
+h1{text-align:center;font-size:25px;margin:0 0 10px}p{color:#91a2b2;text-align:center;font-size:13px;line-height:1.7;margin:0 0 24px}
+label{display:block;color:#c5d0d9;font-size:12px;font-weight:700;margin:0 0 8px}
+input{width:100%;padding:14px;margin:0 0 17px;border:1px solid #ffffff18;border-radius:12px;background:#08121e;color:#fff;font-size:14px;outline:none}
+input:focus{border-color:#53d6c2}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#53d6c2;color:#07151e;font-weight:900;font-size:13px;cursor:pointer}
+button:disabled{opacity:.6}
+#status{display:none;margin-top:15px;padding:12px;border-radius:10px;background:#ff5b5b12;color:#ffaaaa;font-size:12px;line-height:1.6;text-align:center}
+.forgot{display:block;margin-top:16px;text-align:center;color:#91a2b2;font-size:12px;text-decoration:none}.back{display:block;margin-top:22px;text-align:center;color:#91a2b2;font-size:12px;text-decoration:none}
+</style></head>
+<body><main class="panel">
+<div class="brand">PAX<span>ORA</span></div><div class="eyebrow">Restricted administrator access</div>
+<h1>Admin Sign In</h1><p>Sign in with your authorized PAXORA administrator account. Account creation is not available here.</p>
+<form id="form"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" placeholder="Admin email address" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your account password" required>
+<button id="submit" type="submit">Sign In to Admin</button></form><div id="status" role="alert"></div>
+<a class="forgot" href="#" id="forgot">Forgot password?</a><a class="back" href="/">← Back to PAXORA</a>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script>
+"use strict";
+const MASTER_ADMIN_UID="SZm8BK66HDfcI9SsWyHfeLTyxvh2";
+const config={apiKey:"AIzaSyBy1VdnQJpO6jCYBiw1oznv0VrzEvQNHqo",authDomain:"paxora-1.firebaseapp.com",databaseURL:"https://paxora-1-default-rtdb.europe-west1.firebasedatabase.app",projectId:"paxora-1",storageBucket:"paxora-1.firebasestorage.app",messagingSenderId:"830462568125",appId:"1:830462568125:web:607adb12a531b51157b9d4",measurementId:"G-8VJ9B49G2G"};
+if(!firebase.apps.length)firebase.initializeApp(config);const auth=firebase.auth();
+const status=document.getElementById("status"),button=document.getElementById("submit");
+function message(t){status.textContent=t;status.style.display="block";}
+auth.onAuthStateChanged(user=>{if(user&&user.uid===MASTER_ADMIN_UID)location.replace("/admin.html");});
+document.getElementById("form").addEventListener("submit",async e=>{e.preventDefault();button.disabled=true;button.textContent="Signing in...";status.style.display="none";
+try{await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);const result=await auth.signInWithEmailAndPassword(document.getElementById("email").value.trim().toLowerCase(),document.getElementById("password").value);
+if(result.user.uid!==MASTER_ADMIN_UID){await auth.signOut();message("This account is not authorized for PAXORA Admin.");return;}
+await result.user.reload();if(!result.user.emailVerified){await auth.signOut();message("Please verify the email for this administrator account first.");return;}
+location.replace("/admin.html");
+}catch(error){const msg=error.code==="auth/too-many-requests"?"Too many attempts. Please wait and try again.":error.code==="auth/network-request-failed"?"Network error. Check your connection.":"The email or password is incorrect. Please try again.";message(msg);}
+finally{button.disabled=false;button.textContent="Sign In to Admin";document.getElementById("password").value="";}
+});
+document.getElementById("forgot").addEventListener("click",async e=>{e.preventDefault();const email=document.getElementById("email").value.trim().toLowerCase();if(!email){message("Enter your admin email first, then tap Forgot password.");return;}try{await auth.sendPasswordResetEmail(email);message("If this email has an account, a password reset email has been sent.");}catch(error){message("Unable to send reset email. Check the email and try again.");}});
+</script></body></html>
