@@ -167,6 +167,25 @@ footer{border-top-color:rgba(207,229,235,.09)}
 <div class="muted" id="memberEmail">Loading account…</div>
 </section>
 
+<section class="panel" style="margin-top:18px">
+<div class="eyebrow">PAXORA Wallet ID</div>
+<h2>Receive or send money</h2>
+<p class="muted">Share your Wallet ID to receive transfers. Transfers are instant and currently have no fee.</p>
+<div class="field"><label for="walletId">Your Wallet ID (Firebase UID)</label><input id="walletId" readonly value="Loading Wallet ID…"></div>
+<button class="btn secondary full" id="copyWalletId" type="button">Copy Wallet ID</button>
+<div style="height:1px;background:var(--line);margin:22px 0"></div>
+<div class="eyebrow">Send money</div>
+<form id="transferForm">
+<div class="field"><label for="recipientUid">Recipient Wallet ID</label><input id="recipientUid" autocomplete="off" placeholder="Paste recipient's Wallet ID" required></div>
+<button class="btn secondary full" id="confirmRecipient" type="button">Confirm Recipient</button>
+<div class="account" id="recipientConfirmation"><div class="account-row"><span>Recipient</span><strong id="recipientName">—</strong></div><div class="account-row"><span>Wallet ID</span><strong id="recipientIdDisplay">—</strong></div></div>
+<div class="field"><label for="transferAmount">Amount (NGN)</label><input id="transferAmount" type="number" min="1" max="10000000" step="1" inputmode="numeric" placeholder="e.g. 1000" required></div>
+<button class="btn full" id="sendTransfer" type="submit" disabled>Send Money</button>
+</form>
+<div class="status" id="transferStatus" role="status"></div>
+<div class="notice">Check the recipient's name and Wallet ID before sending. Wallet transfers cannot be reversed automatically.</div>
+</section>
+
 <section class="panel" style="margin-top:18px;border-color:#53d6c244;background:linear-gradient(145deg,#53d6c212,#ffffff04)">
 <div class="eyebrow">PAXORA Loyalty</div>
 <h2 style="font-size:25px;color:var(--teal)"><span id="loyaltyBalance">0</span> PTS</h2>
@@ -334,12 +353,75 @@ async function loadBalance(user) {
   }
 }
 
+function showTransferStatus(message, error) {
+  const el = $("transferStatus");
+  el.textContent = message;
+  el.className = "status" + (error ? " error" : "");
+  el.style.display = "block";
+}
+let confirmedRecipientUid = "";
+$("copyWalletId").addEventListener("click", async () => {
+  if (!currentUser) return;
+  try {
+    await navigator.clipboard.writeText(currentUser.uid);
+    $("copyWalletId").textContent = "Copied!";
+    setTimeout(() => $("copyWalletId").textContent = "Copy Wallet ID", 1800);
+  } catch (_) {
+    showTransferStatus("Your Wallet ID: " + currentUser.uid, true);
+  }
+});
+$("recipientUid").addEventListener("input", () => {
+  confirmedRecipientUid = "";
+  $("recipientConfirmation").style.display = "none";
+  $("sendTransfer").disabled = true;
+});
+$("confirmRecipient").addEventListener("click", async () => {
+  const uid = $("recipientUid").value.trim();
+  if (!currentUser || !uid) return showTransferStatus("Paste a recipient Wallet ID first.", true);
+  const button = $("confirmRecipient");
+  button.disabled = true; button.textContent = "Checking…";
+  try {
+    const token = await currentUser.getIdToken();
+    const response = await fetch("/api/wallet-transfer", {method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action:"lookup",recipientUid:uid}),cache:"no-store"});
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || "Recipient could not be confirmed.");
+    confirmedRecipientUid = result.recipient.uid;
+    $("recipientName").textContent = result.recipient.displayName;
+    $("recipientIdDisplay").textContent = result.recipient.uid;
+    $("recipientConfirmation").style.display = "block";
+    $("sendTransfer").disabled = false;
+    showTransferStatus("Recipient confirmed. Review the name and amount before sending.", false);
+  } catch (error) { showTransferStatus(error.message || "Recipient check failed.", true); }
+  finally { button.disabled = false; button.textContent = "Confirm Recipient"; }
+});
+$("transferForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!currentUser || !currentUser.emailVerified) return showTransferStatus("Sign in with your verified PAXORA account.", true);
+  const uid = $("recipientUid").value.trim();
+  const amount = Number($("transferAmount").value);
+  if (!confirmedRecipientUid || uid !== confirmedRecipientUid) return showTransferStatus("Confirm the recipient before sending.", true);
+  if (!Number.isSafeInteger(amount) || amount < 1 || amount > 10000000) return showTransferStatus("Enter a valid amount in NGN.", true);
+  if (!confirm("Send ₦" + amount.toLocaleString("en-NG") + " to " + $("recipientName").textContent + "?")) return;
+  const button = $("sendTransfer"); button.disabled = true; button.textContent = "Sending…";
+  try {
+    const token = await currentUser.getIdToken();
+    const response = await fetch("/api/wallet-transfer", {method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({action:"send",recipientUid:uid,amount,requestId:crypto.randomUUID()}),cache:"no-store"});
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || "Transfer failed.");
+    $("balance").textContent = formatMoney(result.balance);
+    $("transferAmount").value = "";
+    showTransferStatus("Transfer successful. ₦" + amount.toLocaleString("en-NG") + " sent to " + $("recipientName").textContent + ".", false);
+  } catch (error) { showTransferStatus(error.message || "Transfer failed. Please retry.", true); }
+  finally { button.disabled = !confirmedRecipientUid; button.textContent = "Send Money"; }
+});
+
 auth.onAuthStateChanged(async user => {
   currentUser = user;
   $("loginGate").hidden = !!(user && user.emailVerified);
   $("memberArea").hidden = !(user && user.emailVerified);
   if (!user || !user.emailVerified) return;
   $("memberEmail").textContent = user.email || "Verified PAXORA member";
+  $("walletId").value = user.uid;
   await loadBalance(user);
   await loadServiceInvoices(user);
 });
