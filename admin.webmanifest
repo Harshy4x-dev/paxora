@@ -1,9 +1,9 @@
 {
-  "id": "/admin.html",
+  "id": "/admin-launch.html",
   "name": "PAXORA Master Admin",
   "short_name": "PAXORA Admin",
   "description": "PAXORA Master Administration Dashboard",
-  "start_url": "/admin.html",
+  "start_url": "/admin-launch.html",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
