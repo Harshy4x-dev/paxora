@@ -1115,6 +1115,28 @@
     }catch(error){balances.innerHTML="<p>Could not load wallet balances.</p>";ledger.innerHTML="<p>Could not load transactions.</p>";showMessage("walletAdminMessage",error.message||"Wallet data unavailable.",true);}
   }
 
+  // LIVE WEBSITE STATISTICS — read-only and master-admin authorized
+  async function loadDashboardStats() {
+    const ids = ["statUsers","statEnquiries","statProjects","statWallets","statPayments","statProducts","statCourses","statSupport"];
+    const format = value => value === null || value === undefined ? "—" : Number(value).toLocaleString("en-NG");
+    const note = $("statVisits");
+    ids.forEach(id => { if ($(id)) $(id).textContent = "…"; });
+    try {
+      const user = auth.currentUser;
+      if (!user || user.uid !== ADMIN_UID) throw new Error("Master Admin access required.");
+      const response = await fetch("/api/admin-dashboard-overview", { headers: { Authorization: "Bearer " + await user.getIdToken(true) }, cache: "no-store" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.success) throw new Error(data.error || "Statistics are unavailable.");
+      const s = data.stats || {};
+      const values = { statUsers:s.totalUsers, statEnquiries:s.enquiries, statProjects:s.projects, statWallets:s.wallets, statPayments:s.paymentRecords, statProducts:s.publishedProducts == null || s.products == null ? null : s.publishedProducts + " / " + s.products, statCourses:s.publishedCourses == null || s.courses == null ? null : s.publishedCourses + " / " + s.courses, statSupport:s.openSupportTickets == null || s.supportTickets == null ? null : s.openSupportTickets + " / " + s.supportTickets };
+      Object.entries(values).forEach(([id,value]) => { if ($(id)) $(id).textContent = typeof value === "string" && value.includes(" / ") ? value.split(" / ").map(format).join(" / ") : format(value); });
+      if (note) note.textContent = "Page views and unique visitors are not currently being collected. These will appear after visitor analytics is installed."; 
+    } catch (error) {
+      ids.forEach(id => { if ($(id)) $(id).textContent = "—"; });
+      if (note) note.textContent = "Website statistics could not be loaded: " + (error.message || "Please refresh.");
+      console.error("Admin dashboard statistics:", error);
+    }
+  }
   // INITIALIZE ALL CONNECTED ADMIN TOOLS
 
   function portalMarkup() {
@@ -1195,6 +1217,9 @@
     if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
 
     addStyles();
+    loadDashboardStats();
+    const statsRefresh = $("dashboardStatsRefresh");
+    if (statsRefresh && !statsRefresh.dataset.bound) { statsRefresh.dataset.bound = "true"; statsRefresh.addEventListener("click", loadDashboardStats); }
     projectsMarkup();
     servicesMarkup();
     walletAdminLoad();
