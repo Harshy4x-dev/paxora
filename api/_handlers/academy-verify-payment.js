@@ -185,12 +185,16 @@ module.exports = async function handler(req, res) {
     });
 
     try {
-      const { emailLayout, sendPaxoraEmailOnce } = require("../_lib/email");
+      const { sendReceipt } = require("../_lib/billing");
       if (decoded.email) {
-        await sendPaxoraEmailOnce(db, "academy-payment:" + tx_ref + ":customer", {
+        await sendReceipt(db, {
           to: decoded.email,
-          subject: "PAXORA Academy enrolment confirmed",
-          html: emailLayout("Your course is unlocked", "<p>Your payment was verified and your Academy enrolment is active.</p><p><b>Course:</b> " + String(payment.courseTitle || "PAXORA Academy course").replace(/[&<>"]/g, "") + "</p><p>You can continue learning from your PAXORA account.</p>")
+          number: "PAX-RCP-" + tx_ref,
+          customer: decoded.name || decoded.email,
+          description: payment.courseTitle || "PAXORA Academy course",
+          amount: payment.amount,
+          currency: payment.currency || "NGN",
+          reference: String(verified.id)
         });
       }
     } catch (emailError) {
