@@ -144,6 +144,20 @@ module.exports = async function handler(req, res) {
 
     await paymentRef.update({ paymentLink: gatewayResponse.data.link });
 
+    try {
+      const { sendInvoice } = require("../_lib/billing");
+      await sendInvoice(db, {
+        to: decoded.email,
+        number: "PAX-INV-" + txRef,
+        customer: decoded.name || decoded.email,
+        description: course.title || "PAXORA Academy course",
+        amount,
+        currency: "NGN"
+      });
+    } catch (emailError) {
+      console.error("PAXORA Academy invoice email:", emailError.message);
+    }
+
     return res.status(200).json({
       status: "success",
       paymentLink: gatewayResponse.data.link,
