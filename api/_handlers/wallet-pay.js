@@ -137,17 +137,20 @@ module.exports = async function handler(req, res) {
 
     if (!result.alreadyProcessed) {
       try {
-        const { emailLayout, sendPaxoraEmailOnce } = require("../_lib/email");
+        const { sendReceipt } = require("../_lib/billing");
         const purchasedItem = await itemRef.get();
         const item = purchasedItem.exists ? purchasedItem.data() : {};
-        await sendPaxoraEmailOnce(db, "wallet-purchase:" + user.uid + ":" + requestId + ":customer", {
+        await sendReceipt(db, {
           to: user.email,
-          subject: type === "academy" ? "PAXORA Academy enrolment confirmed" : "PAXORA Store purchase confirmed",
-          html: emailLayout(type === "academy" ? "Your course is unlocked" : "Your digital purchase is ready",
-            "<p>Your PAXORA wallet payment was successful.</p><p><b>Item:</b> " + String(item.title || (type === "academy" ? "Academy course" : "Store product")).replace(/[&<>"]/g, "") + "</p><p><b>Amount:</b> ₦" + Number(result.amount || 0).toLocaleString("en-NG") + "</p><p><b>Wallet balance:</b> ₦" + Number(result.balance || 0).toLocaleString("en-NG") + "</p>")
+          number: "PAX-RCP-WALLET-" + requestId,
+          customer: user.name || user.email,
+          description: item.title || (type === "academy" ? "Academy course" : "Store product"),
+          amount: result.amount || 0,
+          currency: "NGN",
+          reference: "WALLET-" + requestId
         });
       } catch (emailError) {
-        console.error("PAXORA wallet purchase email:", emailError.message);
+        console.error("PAXORA wallet purchase receipt email:", emailError.message);
       }
     }
 
