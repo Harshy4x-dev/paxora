@@ -50,12 +50,16 @@ module.exports = async function handler(req, res) {
       transaction.update(paymentRef, { status: "verified", transactionId: String(data.id), verifiedAt: admin.firestore.FieldValue.serverTimestamp() });
     });
     try {
-      const { emailLayout, sendPaxoraEmailOnce } = require("../_lib/email");
+      const { sendReceipt } = require("../_lib/billing");
       if (user.email) {
-        await sendPaxoraEmailOnce(db, "store-payment:" + txRef + ":customer", {
+        await sendReceipt(db, {
           to: user.email,
-          subject: "Your PAXORA Store purchase is confirmed",
-          html: emailLayout("Your purchase is ready", "<p>Your payment was verified and your digital product is now available in your PAXORA account.</p><p><b>Product:</b> " + String(payment.productTitle || "PAXORA digital product").replace(/[&<>"]/g, "") + "</p><p>Open the Store in your account to access your purchase.</p>")
+          number: "PAX-RCP-" + txRef,
+          customer: user.name || user.email,
+          description: payment.productTitle || "PAXORA digital product",
+          amount: payment.amount,
+          currency: payment.currency || "NGN",
+          reference: String(data.id)
         });
       }
     } catch (emailError) {
