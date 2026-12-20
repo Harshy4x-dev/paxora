@@ -1133,6 +1133,64 @@
     $("portalGoProjects").addEventListener("click",()=>document.querySelector('.nav-item[data-module="projects"]')?.click());
   }
 
+
+  // FINANCE & PAYMENTS — read-only, server-authorized reporting
+  function financeMarkup() {
+    const section = $("module-finance");
+    if (!section) return;
+    section.innerHTML = `
+      <div class="module-intro"><h2>Finance & Payments</h2><p>Verified payment activity, revenue, wallet funding and service invoices. Customer wallet balances cannot be edited here.</p></div>
+      <div class="admin-tools">
+        <div class="admin-tools-panel">
+          <div class="toolbar"><div><h3>Financial overview</h3><p>Figures are calculated from verified payment and wallet ledger records.</p></div><button type="button" id="financeRefresh">Refresh records</button></div>
+          <div id="financeMessage" class="message"></div>
+          <div id="financeSummary" class="store-form-grid"><p>Loading financial summary…</p></div>
+        </div>
+        <div class="admin-tools-panel"><h3>Payment records</h3><p>Successful, pending and failed transactions across wallet purchases, Academy and Store.</p><div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer UID</th><th>Type</th><th>Description</th><th>Amount</th><th>Status</th><th>Reference</th></tr></thead><tbody id="financeRows"><tr><td colspan="7">Loading…</td></tr></tbody></table></div></div>
+        <div class="admin-tools-panel"><h3>Service invoices</h3><p>Invoices issued through PAXORA Projects & Orders.</p><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Description</th><th>Amount</th><th>Status</th><th>Payment reference</th></tr></thead><tbody id="financeInvoiceRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div></div>
+      </div>`;
+    $("financeRefresh").addEventListener("click", loadFinanceOverview);
+    loadFinanceOverview();
+  }
+
+  async function loadFinanceOverview() {
+    const summary = $("financeSummary"), rows = $("financeRows"), invoices = $("financeInvoiceRows");
+    if (!summary || !rows || !invoices) return;
+    summary.innerHTML = "<p>Loading…</p>";
+    rows.innerHTML = '<tr><td colspan="7">Loading…</td></tr>';
+    invoices.innerHTML = '<tr><td colspan="6">Loading…</td></tr>';
+    try {
+      const user = auth.currentUser;
+      if (!user || user.uid !== ADMIN_UID) throw new Error("Master Admin access required.");
+      const response = await fetch("/api/finance-admin-overview", {
+        headers: { Authorization: "Bearer " + await user.getIdToken(true) },
+        cache: "no-store"
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.success) throw new Error(data.error || "Finance records are unavailable.");
+      const s = data.summary || {};
+      const money = value => "₦" + Number(value || 0).toLocaleString("en-NG", {minimumFractionDigits:2, maximumFractionDigits:2});
+      const tiles = [
+        ["Verified sales revenue", money(s.paidRevenue)],
+        ["Successful payments", Number(s.successfulPayments || 0).toLocaleString("en-NG")],
+        ["Pending payments", Number(s.pendingPayments || 0).toLocaleString("en-NG")],
+        ["Wallet funding received", money(s.walletFunding)],
+        ["Invoices paid", Number(s.paidInvoices || 0).toLocaleString("en-NG")],
+        ["Outstanding invoices", Number(s.outstandingInvoices || 0).toLocaleString("en-NG")]
+      ];
+      summary.innerHTML = tiles.map(([label,value]) => '<div style="padding:15px;border:1px solid #ffffff18;border-radius:12px;background:#08121e"><p style="margin:0 0 7px;color:#91a2b2;font-size:11px">' + escapeHTML(label) + '</p><strong style="font-size:19px;color:#53d6c2">' + escapeHTML(value) + '</strong></div>').join("");
+      const date = value => value ? dateText(value) : "—";
+      rows.innerHTML = (data.transactions || []).map(item => '<tr><td>' + escapeHTML(date(item.createdAt)) + '</td><td>' + escapeHTML(item.customerUid || "—") + '</td><td>' + escapeHTML(item.type) + '</td><td>' + escapeHTML(item.description) + '</td><td>' + escapeHTML(money(item.amount)) + '</td><td><span class="status-pill">' + escapeHTML(item.status) + '</span></td><td>' + escapeHTML(item.reference || item.id) + '</td></tr>').join("") || '<tr><td colspan="7">No payment records found.</td></tr>';
+      invoices.innerHTML = (data.invoices || []).map(item => '<tr><td>' + escapeHTML(item.reference) + '</td><td>' + escapeHTML(item.customer) + '<br><span class="muted">' + escapeHTML(item.customerUid) + '</span></td><td>' + escapeHTML(item.description) + '</td><td>' + escapeHTML(money(item.amount)) + '</td><td><span class="status-pill">' + escapeHTML(item.status) + '</span></td><td>' + escapeHTML(item.paymentReference || "—") + '</td></tr>').join("") || '<tr><td colspan="6">No service invoices found.</td></tr>';
+      showMessage("financeMessage", "Finance records refreshed. Showing up to 500 records per payment collection.");
+    } catch (error) {
+      summary.innerHTML = "<p>Financial summary could not be loaded.</p>";
+      rows.innerHTML = '<tr><td colspan="7">Unable to load payment records.</td></tr>';
+      invoices.innerHTML = '<tr><td colspan="6">Unable to load invoices.</td></tr>';
+      showMessage("financeMessage", error.message || "Finance records unavailable.", true);
+    }
+  }
+
   function initialize() {
     if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
 
@@ -1140,6 +1198,7 @@
     projectsMarkup();
     servicesMarkup();
     walletAdminLoad();
+    financeMarkup();
     referralMarkup();
     loyaltyMarkup();
     storeMarkup();
