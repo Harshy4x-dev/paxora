@@ -40,16 +40,16 @@ module.exports = async function handler(req, res) {
 
     try {
       const customer = await admin.auth().getUser(project.customerUid);
-      const { emailLayout, sendPaxoraEmailOnce } = require("../_lib/email");
+      const { sendInvoice } = require("../_lib/billing");
       if (customer.email) {
-        await sendPaxoraEmailOnce(db, "invoice-issued:" + projectId + ":" + invoiceNotificationId, {
+        await sendInvoice(db, {
           to: customer.email,
-          subject: "A new PAXORA service invoice is ready",
-          html: emailLayout("Your service invoice is ready",
-            "<p>A new invoice has been issued for your PAXORA project.</p>" +
-            "<p><b>Service:</b> " + String(invoiceDescription).replace(/[&<>"]/g, "") + "</p>" +
-            "<p><b>Amount due:</b> ₦" + amount.toLocaleString("en-NG") + "</p>" +
-            "<p>Sign in to your PAXORA account and open your Business Portal to review and pay the invoice.</p>")
+          number: "PAX-INV-" + projectId,
+          customer: customer.displayName || customer.email,
+          description: invoiceDescription,
+          amount,
+          currency: "NGN",
+          note: "Sign in to your PAXORA account and open your Business Portal to review and pay this invoice."
         });
       }
     } catch (emailError) {
