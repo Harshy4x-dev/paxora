@@ -23,6 +23,7 @@ const handlers = {
   "wallet-transfer": require("./_handlers/wallet-transfer"),
   "service-catalogue-admin": require("./_handlers/service-catalogue-admin"),
   "service-catalogue-public": require("./_handlers/service-catalogue-public"),
+  "admin-dashboard-overview": require("./_handlers/admin-dashboard-overview"),
   "wallet-admin-overview": require("./_handlers/wallet-admin-overview"),
   "finance-admin-overview": require("./_handlers/finance-admin-overview"),
   "service-invoice-issue": require("./_handlers/service-invoice-issue"),
