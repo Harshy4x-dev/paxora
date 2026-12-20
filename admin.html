@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#EAE8DF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PAXORA Admin">
+<meta name="apple-mobile-web-app-title" content="Admin Control Centre">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="/icon.svg">
 <link rel="manifest" href="/admin.webmanifest">
-<title>Master Admin | PAXORA</title>
+<title>Executive Control Centre | Admin</title>
 
 <style>
 :root{
@@ -191,7 +191,52 @@ padding:8px 11px;font-size:17px
 }
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
 </style>
-  <link rel="stylesheet" href="/paxora-theme.css?v=4">
+
+<style id="admin-executive-theme">
+:root{--bg:#f1f4f8;--panel:#ffffff;--panel2:#e8edf4;--accent:#315fea;--text:#172338;--muted:#66758a;--border:#dce3ec;--ink:#172338}
+*{box-sizing:border-box}
+body{background:var(--bg)!important;color:var(--text)!important;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+.sidebar{background:#172338!important;border-right:1px solid #26364d!important;color:#fff!important}
+.brand{color:#fff!important;font-size:21px!important;letter-spacing:1.4px!important}
+.brand span{color:#8fb0ff!important}
+.admin-label{color:#b8c5d8!important}
+.nav-label{color:#9cacc1!important}
+.nav-item{color:#d4deeb!important;border-radius:9px!important;font-size:13px!important;font-weight:600!important}
+.nav-item:hover,.nav-item.active{color:#fff!important;background:#315fea!important}
+.main{background:#f1f4f8!important}
+.topbar{background:#fff!important;border-bottom:1px solid #dce3ec!important;backdrop-filter:none!important}
+.top-title{color:#172338!important;font-size:16px!important}
+.top-subtitle,.welcome p,.module-intro p,.section-title p{color:#66758a!important}
+.status-pill{background:#eaf0ff!important;border:1px solid #d5e1ff!important;color:#315fea!important}
+.logout,.back{background:#fff!important;color:#172338!important;border:1px solid #dce3ec!important}
+.mobile-menu{background:#fff!important;color:#172338!important;border:1px solid #dce3ec!important}
+.content{padding:28px!important}
+.eyebrow{color:#315fea!important}
+h1,h2,h3{color:#172338!important}
+.notice{background:#fff!important;border:1px solid #dce3ec!important;color:#46566c!important}
+.card,.module-card{background:#fff!important;border:1px solid #dce3ec!important;box-shadow:0 4px 14px rgba(27,45,72,.045)!important}
+.card-icon{background:#eaf0ff!important;color:#315fea!important}
+.card p,.module-card p{color:#66758a!important}
+.card button{color:#315fea!important}
+.module-tag{background:#edf1f6!important;color:#52637a!important}
+footer{border-color:#dce3ec!important;color:#66758a!important}
+#accessDenied,#reauthGate{background:#fff!important;border-color:#dce3ec!important;box-shadow:0 12px 35px rgba(27,45,72,.08)!important}
+#accessDenied p,#reauthGate p{color:#66758a!important}
+#accessDenied a,#reauthGate button{background:#315fea!important;color:#fff!important}
+#reauthGate input{background:#f8fafc!important;color:#172338!important;border-color:#dce3ec!important}
+#reauthGate input:focus{border-color:#315fea!important}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat-card{min-width:0;background:#fff;border:1px solid #dce3ec;border-radius:14px;padding:18px;box-shadow:0 4px 14px rgba(27,45,72,.04)}
+.stat-card span{display:block;color:#66758a;font-size:12px;font-weight:700}
+.stat-card strong{display:block;color:#172338;font-size:clamp(24px,3vw,31px);line-height:1.2;margin:12px 0 6px;font-weight:800;letter-spacing:-.6px}
+.stat-card small{display:block;color:#7a899d;font-size:11px;line-height:1.5}
+.analytics-note{margin-top:14px;padding:14px 16px;border-radius:12px;background:#eaf0ff;border:1px solid #d5e1ff;color:#435574;font-size:12px;line-height:1.6}
+.analytics-note strong{color:#2449ae}
+.admin-refresh{padding:9px 12px;border:1px solid #d5e1ff;border-radius:9px;background:#eaf0ff;color:#315fea;font-size:12px;font-weight:800}
+@media(max-width:1000px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.content{padding:20px 14px!important}.stats-grid{gap:9px}.stat-card{padding:14px}.stat-card strong{font-size:24px}.section-title{align-items:flex-start}.admin-refresh{white-space:nowrap}}
+@media(max-width:380px){.stats-grid{grid-template-columns:1fr}}
+</style>
 </head>
 
 <body>
@@ -238,8 +283,8 @@ Return to sign in
 <div class="layout">
 
 <aside class="sidebar" id="sidebar">
-<a class="brand" href="index.html"><img src="/icon.svg" alt="" class="brand-mark"><span class="brand-name">PAXORA</span></a>
-<div class="admin-label">Master administration</div>
+<div class="brand">CONTROL<span>DESK</span></div>
+<div class="admin-label">Executive administration</div>
 
 <button class="nav-item active" data-module="overview">
 <span class="ico">◈</span> Overview
@@ -281,7 +326,7 @@ Return to sign in
 
 <div>
 <div class="top-title" id="pageTitle">Master Overview</div>
-<div class="top-subtitle">PAXORA Business Control Centre</div>
+<div class="top-subtitle">Operations & Analytics</div>
 </div>
 
 <div class="top-actions">
@@ -295,16 +340,25 @@ Return to sign in
 <section class="module active" id="module-overview">
 <div class="welcome">
 <div class="eyebrow">Master control centre</div>
-<h1>Welcome to PAXORA Admin.</h1>
-<p>Manage your business operations, customers, projects, rewards and platform from one place.</p>
+<h1>Executive overview</h1>
+<p>Your website, customers, transactions and platform operations in one organised workspace.</p>
 </div>
 
 <div class="notice">
-<strong>Admin status:</strong> Your master account is verified.
-Referral reviews and loyalty-point management are connected to Firestore.
-Other sections will be activated as their backend services are connected.
-No financial figures or customer records are fabricated.
+<strong>Live data only:</strong> Statistics below are retrieved from your connected Firebase records. Website visitor and page-view analytics will be shown once visit tracking is installed.
 </div>
+<div class="section-title"><div><h2>Website performance</h2><p>Live totals from your connected platform records.</p></div><button type="button" class="admin-refresh" id="dashboardStatsRefresh">Refresh stats</button></div>
+<div class="stats-grid" id="dashboardStats">
+  <article class="stat-card"><span>Total accounts</span><strong id="statUsers">—</strong><small>Registered Firebase accounts</small></article>
+  <article class="stat-card"><span>Project enquiries</span><strong id="statEnquiries">—</strong><small>All submitted enquiries</small></article>
+  <article class="stat-card"><span>Projects</span><strong id="statProjects">—</strong><small>Projects in the workspace</small></article>
+  <article class="stat-card"><span>Wallet accounts</span><strong id="statWallets">—</strong><small>Customer wallets created</small></article>
+  <article class="stat-card"><span>Payment records</span><strong id="statPayments">—</strong><small>Wallet, Store and Academy records</small></article>
+  <article class="stat-card"><span>Store products</span><strong id="statProducts">—</strong><small>Published products / total</small></article>
+  <article class="stat-card"><span>Academy courses</span><strong id="statCourses">—</strong><small>Published courses / total</small></article>
+  <article class="stat-card"><span>Support tickets</span><strong id="statSupport">—</strong><small>Open tickets / total</small></article>
+</div>
+<div class="analytics-note"><strong>Visitor analytics:</strong> <span id="statVisits">Page views are not currently being collected. No visitor count will be estimated.</span></div>
 
 <div class="section-title">
 <div><h2>Business control</h2><p>Choose an area to manage.</p></div>
