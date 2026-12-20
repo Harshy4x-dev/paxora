@@ -161,16 +161,21 @@ module.exports = async function handler(req, res) {
     if (!result.duplicate) {
       try {
         const account = await admin.auth().getUser(funding.uid);
-        const { emailLayout, sendPaxoraEmailOnce } = require("../_lib/email");
+        const { sendReceipt } = require("../_lib/billing");
         if (account.email) {
-          await sendPaxoraEmailOnce(db, "wallet-funding:" + paymentId + ":customer", {
+          await sendReceipt(db, {
             to: account.email,
-            subject: "PAXORA wallet funded successfully",
-            html: emailLayout("Your wallet has been funded", "<p>Your PAXORA wallet has been credited successfully.</p><p><b>Amount:</b> ₦" + amount.toLocaleString("en-NG") + "</p><p><b>New balance:</b> ₦" + Number(result.newBalance).toLocaleString("en-NG") + "</p>")
+            number: "PAX-RCP-FUND-" + paymentId,
+            customer: account.displayName || account.email,
+            description: "PAXORA wallet funding",
+            amount,
+            currency: "NGN",
+            reference: txRef,
+            note: "Wallet balance after funding: " + Number(result.newBalance).toLocaleString("en-NG") + " NGN."
           });
         }
       } catch (emailError) {
-        console.error("PAXORA wallet funding email:", emailError.message);
+        console.error("PAXORA wallet funding receipt email:", emailError.message);
       }
     }
 
