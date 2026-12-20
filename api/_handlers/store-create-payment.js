@@ -55,6 +55,19 @@ module.exports = async function handler(req, res) {
       return res.status(502).json({ error: gateway.message || "Flutterwave could not start checkout." });
     }
     await paymentRef.update({ paymentLink: gateway.data.link });
+    try {
+      const { sendInvoice } = require("../_lib/billing");
+      await sendInvoice(db, {
+        to: user.email,
+        number: "PAX-INV-" + txRef,
+        customer: user.name || user.email,
+        description: product.title || "PAXORA digital product",
+        amount,
+        currency: "NGN"
+      });
+    } catch (emailError) {
+      console.error("PAXORA Store invoice email:", emailError.message);
+    }
     return res.status(200).json({ paymentLink: gateway.data.link, txRef });
   } catch (error) {
     console.error("Store create payment:", error);
