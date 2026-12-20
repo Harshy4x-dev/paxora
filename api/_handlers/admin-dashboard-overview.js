@@ -1,5 +1,5 @@
 const { getFirebaseAdmin, getFirestore } = require("../_lib/firebase-admin");
-const ADMIN_UID = "SZm8BK66HDfcI9SsWyHfeLTyxvh2");
+const ADMIN_UID = "SZm8BK66HDfcI9SsWyHfeLTyxvh2";
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed." });
