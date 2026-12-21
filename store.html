@@ -485,6 +485,17 @@ async function downloadOwnedProduct(productId, button) {
   finally { button.disabled = false; }
 }
 
+
+function viewStoreReceipt(purchase) {
+  const safe = value => String(value == null || value === "" ? "—" : value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const date = purchase.purchasedAt ? new Date(purchase.purchasedAt).toLocaleString("en-NG") : "Date not available";
+  const amount = Number(purchase.amount || 0).toLocaleString("en-NG", { style: "currency", currency: purchase.currency || "NGN" });
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>PAXORA Payment Receipt</title><style>body{font-family:Arial,sans-serif;background:#eef2f5;padding:24px;color:#17232e}.paper{max-width:680px;margin:auto;background:#fff;padding:34px;border:1px solid #dce3e9}.brand{background:#08121e;color:#fff;padding:22px;font-size:24px;font-weight:bold;letter-spacing:3px}.brand span{color:#53d6c2}h1{font-size:25px;margin:28px 0 8px}.muted{color:#657483;font-size:13px}.line{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid #e5eaee}.total{margin-top:22px;background:#08121e;color:#fff;padding:18px;display:flex;justify-content:space-between;font-weight:bold}.total strong{color:#53d6c2}@media print{body{background:#fff;padding:0}.paper{border:0}}</style></head><body><main class="paper"><div class="brand">PAX<span>ORA</span></div><h1>PAYMENT RECEIPT</h1><p class="muted">PAYMENT CONFIRMED · PAXORA DIGITAL STORE</p><div class="line"><span>Receipt number</span><b>${safe(purchase.receiptNumber)}</b></div><div class="line"><span>Date</span><b>${safe(date)}</b></div><div class="line"><span>Item</span><b>${safe(purchase.title)}</b></div><div class="line"><span>Payment reference</span><b>${safe(purchase.reference)}</b></div><div class="total"><span>TOTAL AMOUNT PAID</span><strong>${safe(amount)}</strong></div><p class="muted" style="margin-top:24px">This receipt confirms that your payment has been successfully recorded by PAXORA. Thank you for choosing PAXORA.</p><button onclick="window.print()" style="margin-top:18px;padding:12px 18px;background:#53d6c2;border:0;font-weight:bold">Print / Save receipt</button></main></body></html>`;
+  const win = window.open("", "_blank");
+  if (!win) { alert("Please allow pop-ups to view your receipt."); return; }
+  win.document.open(); win.document.write(html); win.document.close();
+}
+
 async function loadMyPurchases(user) {
   const section = document.getElementById("myPurchases"), list = document.getElementById("purchaseList");
   if (!section || !list) return;
@@ -501,9 +512,17 @@ async function loadMyPurchases(user) {
       const row = document.createElement("div");
       row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff06";
       const title = document.createElement("strong"); title.textContent = purchase.title;
+      const actions = document.createElement("div");
+      actions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
+      const receipt = document.createElement("button");
+      receipt.type = "button";
+      receipt.textContent = "View receipt";
+      receipt.style.cssText = "background:#ffffff10;color:#dce8ed;border:1px solid #ffffff25;border-radius:9px;padding:10px 13px";
+      receipt.addEventListener("click", () => viewStoreReceipt(purchase));
       const button = document.createElement("button"); button.type = "button"; button.textContent = "Download"; button.style.cssText = "background:#53d6c2;color:#07151e;font-weight:800;border:0;border-radius:9px;padding:10px 15px";
       button.addEventListener("click", () => downloadOwnedProduct(purchase.productId, button));
-      row.append(title, button); list.appendChild(row);
+      actions.append(receipt, button);
+      row.append(title, actions); list.appendChild(row);
     });
   } catch (error) { console.error("PAXORA purchases:", error); }
 }
