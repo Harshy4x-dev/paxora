@@ -21,10 +21,10 @@ function printPaxoraBilling(projectId){
  const node=document.getElementById("paxora-billing-"+projectId);
  if(!node)return;
  const clone=node.cloneNode(true);
- const actions=clone.querySelector("button")?.parentElement;
- if(actions)actions.remove();
- const logo=clone.querySelector("img");
- if(logo)logo.src=window.location.origin+"/icon.svg";
+ const receipt=document.getElementById("paxora-receipt-"+projectId);
+ if(receipt)clone.appendChild(receipt.cloneNode(true));
+ clone.querySelectorAll("button").forEach(button=>button.parentElement?.remove());
+ clone.querySelectorAll("img").forEach(logo=>logo.src=window.location.origin+"/icon.svg");
  const w=window.open("","_blank");
  if(!w){alert("Allow pop-ups to print or save your invoice.");return;}
  const page='<!doctype html><html><head><title>PAXORA billing document</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:14px Arial,sans-serif;color:#111;background:#fff;padding:32px}.invoice{max-width:760px;margin:20px auto;border:1px solid #ddd;padding:24px;border-radius:8px}.invoice img{width:42px;height:42px;object-fit:contain}.invoice button,.invoice a,.status{display:none!important}*{box-sizing:border-box}@media print{body{padding:0}.invoice{border:0;margin:0;max-width:none}}</style></head><body>'+clone.outerHTML+'</body></html>';
