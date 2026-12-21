@@ -243,6 +243,12 @@ footer{border-top-color:rgba(207,229,235,.09)}
     Secure checkout is available through Flutterwave. Sign in with your verified PAXORA account to purchase and download your resources.
   </div>
 
+  <section id="myStoreInvoices" style="display:none;margin:0 0 18px;padding:20px;border:1px solid #ffffff25;border-radius:18px;background:#ffffff08">
+    <h2 style="margin:0 0 6px">My Store Invoices</h2>
+    <p style="margin:0 0 14px;color:#9aabba;font-size:12px">Your payment requests and paid invoices are saved here.</p>
+    <div id="storeInvoiceList" style="display:grid;gap:10px"></div>
+  </section>
+
   <section id="myPurchases" style="display:none;margin:0 0 28px;padding:20px;border:1px solid #53d6c244;border-radius:18px;background:#53d6c20a">
     <h2 style="margin:0 0 6px">My Purchases</h2>
     <p style="margin:0 0 14px;color:#9aabba;font-size:12px">Your purchased resources are ready to download here.</p>
@@ -486,6 +492,51 @@ async function downloadOwnedProduct(productId, button) {
 }
 
 
+
+function viewStoreInvoice(invoice) {
+  const safe = value => String(value == null || value === "" ? "—" : value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const date = invoice.createdAt ? new Date(invoice.createdAt).toLocaleString("en-NG") : "Date not available";
+  const amount = Number(invoice.amount || 0).toLocaleString("en-NG", { style: "currency", currency: invoice.currency || "NGN" });
+  const paid = invoice.status === "paid";
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>PAXORA Invoice</title><style>body{font-family:Arial,sans-serif;background:#eef2f5;padding:24px;color:#17232e}.paper{max-width:680px;margin:auto;background:#fff;padding:34px;border:1px solid #dce3e9}.brand{background:#08121e;color:#fff;padding:22px;font-size:24px;font-weight:bold;letter-spacing:3px}.brand span{color:#53d6c2}h1{font-size:25px;margin:28px 0 8px}.muted{color:#657483;font-size:13px}.line{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid #e5eaee}.total{margin-top:22px;background:#08121e;color:#fff;padding:18px;display:flex;justify-content:space-between;font-weight:bold}.total strong{color:#53d6c2}.status{font-weight:bold;color:${paid ? "#126b5e" : "#805b16"}}@media print{body{background:#fff;padding:0}.paper{border:0}}</style></head><body><main class="paper"><div class="brand">PAX<span>ORA</span></div><h1>INVOICE</h1><p class="muted">PAXORA DIGITAL STORE · <span class="status">${paid ? "PAID" : "PAYMENT DUE"}</span></p><div class="line"><span>Invoice number</span><b>${safe(invoice.invoiceNumber)}</b></div><div class="line"><span>Issue date</span><b>${safe(date)}</b></div><div class="line"><span>Item</span><b>${safe(invoice.description)}</b></div><div class="line"><span>Payment reference</span><b>${safe(paid ? invoice.paymentReference : "Pending")}</b></div><div class="total"><span>${paid ? "TOTAL AMOUNT INVOICED" : "TOTAL AMOUNT DUE"}</span><strong>${safe(amount)}</strong></div><p class="muted" style="margin-top:24px">${paid ? "This invoice has been marked paid. Your separate payment receipt is available in My Purchases." : "This invoice is a request for payment and is not proof of payment. A separate receipt will be issued after successful payment confirmation."}</p><button onclick="window.print()" style="margin-top:18px;padding:12px 18px;background:#53d6c2;border:0;font-weight:bold">Print / Save invoice</button></main></body></html>`;
+  const win = window.open("", "_blank");
+  if (!win) { alert("Please allow pop-ups to view your invoice."); return; }
+  win.document.open(); win.document.write(html); win.document.close();
+}
+
+async function loadMyStoreInvoices(user) {
+  const section = document.getElementById("myStoreInvoices");
+  const list = document.getElementById("storeInvoiceList");
+  if (!section || !list) return;
+  if (!user || !user.emailVerified) { section.style.display = "none"; return; }
+  try {
+    const token = await user.getIdToken();
+    const response = await fetch("/api/store-my-invoices", { headers: { Authorization: "Bearer " + token }, cache: "no-store" });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || "Could not load invoices.");
+    list.replaceChildren();
+    if (!result.invoices.length) { section.style.display = "none"; return; }
+    section.style.display = "block";
+    result.invoices.forEach(invoice => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff06";
+      const detail = document.createElement("div");
+      const title = document.createElement("strong"); title.textContent = invoice.description;
+      const meta = document.createElement("div"); meta.style.cssText = "font-size:11px;color:#9aabba"; meta.textContent = invoice.invoiceNumber + " · " + (invoice.status === "paid" ? "Paid" : "Payment due");
+      detail.append(title, meta);
+      const actions = document.createElement("div"); actions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
+      const view = document.createElement("button"); view.type = "button"; view.textContent = "View invoice"; view.addEventListener("click", () => viewStoreInvoice(invoice));
+      actions.appendChild(view);
+      if (invoice.paymentLink) {
+        const pay = document.createElement("button"); pay.type = "button"; pay.textContent = "Pay now"; pay.style.cssText = "background:#53d6c2;color:#07151e;font-weight:800;border:0";
+        pay.addEventListener("click", () => { location.href = invoice.paymentLink; });
+        actions.appendChild(pay);
+      }
+      row.append(detail, actions); list.appendChild(row);
+    });
+  } catch (error) { console.error("PAXORA Store invoices:", error); }
+}
+
 function viewStoreReceipt(purchase) {
   const safe = value => String(value == null || value === "" ? "—" : value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const date = purchase.purchasedAt ? new Date(purchase.purchasedAt).toLocaleString("en-NG") : "Date not available";
@@ -557,7 +608,7 @@ document.getElementById("filters").addEventListener("click", event => {
 search.addEventListener("input", renderProducts);
 
 loadProducts();
-auth.onAuthStateChanged(user => loadMyPurchases(user));
+auth.onAuthStateChanged(user => { loadMyPurchases(user); loadMyStoreInvoices(user); });
 </script>
 
 <script src="/paxora-account.js" defer></script>
