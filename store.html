@@ -424,9 +424,22 @@ async function beginPurchase(product, button) {
     const token = await user.getIdToken();
     const response = await fetch("/api/store-create-payment", { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token }, body: JSON.stringify({ productId: product.id }), cache: "no-store" });
     const result = await response.json();
-    if (!response.ok || !result.paymentLink) throw new Error(result.error || "Could not start checkout.");
+    if (!response.ok || !result.paymentLink) {
+      const error = new Error(result.error || "Could not start checkout.");
+      error.alreadyOwned = result.code === "ALREADY_OWNED" || result.alreadyOwned === true;
+      throw error;
+    }
     location.href = result.paymentLink;
-  } catch (error) { alert(error.message || "Payment could not be started."); button.disabled = false; button.textContent = "Buy now"; }
+  } catch (error) {
+    if (error.alreadyOwned) {
+      button.textContent = "Opening your download...";
+      await downloadOwnedProduct(product.id, button);
+      return;
+    }
+    alert(error.message || "Payment could not be started.");
+    button.disabled = false;
+    button.textContent = "Buy now";
+  }
 }
 
 async function beginWalletPurchase(product, button) {
