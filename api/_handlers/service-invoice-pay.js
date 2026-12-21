@@ -39,6 +39,7 @@ module.exports = async function handler(req, res) {
         paidAmount:amount,
         paidAt:admin.firestore.FieldValue.serverTimestamp(),
         paymentReference:"WALLET-" + requestId,
+        receiptNumber:"PAX-RCP-" + projectId + "-" + requestId,
         updatedAt:admin.firestore.FieldValue.serverTimestamp()
       });
       tx.create(ledgerRef, {
