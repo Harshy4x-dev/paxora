@@ -27,11 +27,13 @@ module.exports = async function handler(req, res) {
     if (project.invoiceStatus === "paid") return res.status(409).json({ error: "This project invoice is already paid." });
     const invoiceDescription = description || project.service || "PAXORA project service";
     const invoiceNotificationId = crypto.randomUUID();
+    const invoiceNumber = "PAX-INV-" + projectId + "-" + invoiceNotificationId.slice(0, 8).toUpperCase();
     await ref.set({
       invoiceAmount: amount,
       invoiceCurrency: "NGN",
       invoiceDescription,
       invoiceNotificationId,
+      invoiceNumber,
       invoiceStatus: "issued",
       invoiceIssuedAt: admin.firestore.FieldValue.serverTimestamp(),
       invoiceIssuedBy: user.uid,
@@ -55,7 +57,7 @@ module.exports = async function handler(req, res) {
     } catch (emailError) {
       console.error("PAXORA invoice-issued email:", emailError.message);
     }
-    return res.status(200).json({ success: true, message: "Invoice issued and available in the customer's PAXORA wallet." });
+    return res.status(200).json({ success: true, message: "Invoice issued and available in the customer's PAXORA Business Portal.", invoiceNumber });
   } catch (error) {
     console.error("PAXORA invoice issue failed:", error.message);
     return res.status(500).json({ error: "Could not issue this invoice." });
