@@ -28,10 +28,21 @@ module.exports = async function handler(req, res) {
     if (owned.exists && owned.data().status === "active") return res.status(409).json({ code: "ALREADY_OWNED", alreadyOwned: true, productId, error: "You already own this product. Your existing purchase is being opened for download." });
     const txRef = "PAXORA_STORE_" + crypto.randomUUID();
     const paymentRef = db.collection("storePayments").doc(txRef);
+    const invoiceNumber = "PAX-INV-" + txRef;
+    const invoiceRef = db.collection("storeInvoices").doc(txRef);
     await paymentRef.set({
       tx_ref: txRef, userId: user.uid, email: user.email, productId,
       productTitle: String(product.title || "PAXORA digital product"), amount,
       currency: "NGN", status: "pending", gateway: "flutterwave",
+      invoiceNumber, invoiceStatus: "issued",
+      createdAt: admin.firestore.FieldValue.serverTimestamp()
+    });
+    await invoiceRef.set({
+      userId: user.uid, email: user.email, productId,
+      description: String(product.title || "PAXORA digital product"),
+      amount, currency: "NGN", invoiceNumber,
+      status: "issued", gateway: "flutterwave", txRef,
+      paymentLink: null,
       createdAt: admin.firestore.FieldValue.serverTimestamp()
     });
     const returnUrl = new URL(process.env.STORE_RETURN_URL || "https://paxora.icu/store-payment.html");
@@ -55,11 +66,12 @@ module.exports = async function handler(req, res) {
       return res.status(502).json({ error: gateway.message || "Flutterwave could not start checkout." });
     }
     await paymentRef.update({ paymentLink: gateway.data.link });
+    await invoiceRef.update({ paymentLink: gateway.data.link });
     try {
       const { sendInvoice } = require("../_lib/billing");
       await sendInvoice(db, {
         to: user.email,
-        number: "PAX-INV-" + txRef,
+        number: invoiceNumber,
         customer: user.name || user.email,
         description: product.title || "PAXORA digital product",
         amount,
