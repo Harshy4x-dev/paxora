@@ -46,7 +46,7 @@ module.exports = async function handler(req, res) {
       if (customer.email) {
         await sendInvoice(db, {
           to: customer.email,
-          number: "PAX-INV-" + projectId + "-" + invoiceNotificationId,
+          number: invoiceNumber,
           customer: customer.displayName || customer.email,
           description: invoiceDescription,
           amount,
