@@ -7,7 +7,7 @@ const blobToken =
 if (blobToken) process.env.BLOB_READ_WRITE_TOKEN = blobToken;
 
 const crypto = require("crypto");
-const ADMIN_UID = "ZhH0ahUDdgTppa7l1aimdDO89nx1";
+const ADMIN_UID = "SZm8BK66HDfcI9SsWyHfeLTyxvh2";
 const PROJECT_ID = "paxora-1";
 
 let certCache = null;
