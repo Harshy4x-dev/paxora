@@ -243,6 +243,12 @@ footer{border-top-color:rgba(207,229,235,.09)}
     Secure checkout is available through Flutterwave. Sign in with your verified PAXORA account to purchase and download your resources.
   </div>
 
+  <section id="myPurchases" style="display:none;margin:0 0 28px;padding:20px;border:1px solid #53d6c244;border-radius:18px;background:#53d6c20a">
+    <h2 style="margin:0 0 6px">My Purchases</h2>
+    <p style="margin:0 0 14px;color:#9aabba;font-size:12px">Your purchased resources are ready to download here.</p>
+    <div id="purchaseList" style="display:grid;gap:10px"></div>
+  </section>
+
   <div class="toolbar">
     <input
       id="search"
@@ -450,6 +456,45 @@ async function beginWalletPurchase(product, button) {
   }
 }
 
+async function downloadOwnedProduct(productId, button) {
+  const user = auth.currentUser;
+  if (!user) { location.href = "auth.html?next=" + encodeURIComponent("store.html"); return; }
+  button.disabled = true; button.textContent = "Preparing download...";
+  try {
+    const token = await user.getIdToken();
+    const response = await fetch("/api/store-download?productId=" + encodeURIComponent(productId), { headers: { Authorization: "Bearer " + token }, cache: "no-store" });
+    if (!response.ok) { const result = await response.json().catch(() => ({})); throw new Error(result.error || "Download failed."); }
+    const blob = await response.blob(), url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = "PAXORA-" + productId; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    button.textContent = "Download again";
+  } catch (error) { alert(error.message || "Could not download this product."); button.textContent = "Download"; }
+  finally { button.disabled = false; }
+}
+
+async function loadMyPurchases(user) {
+  const section = document.getElementById("myPurchases"), list = document.getElementById("purchaseList");
+  if (!section || !list) return;
+  if (!user || !user.emailVerified) { section.style.display = "none"; return; }
+  try {
+    const token = await user.getIdToken();
+    const response = await fetch("/api/store-my-purchases", { headers: { Authorization: "Bearer " + token }, cache: "no-store" });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || "Could not load purchases.");
+    list.replaceChildren();
+    if (!result.purchases.length) { section.style.display = "none"; return; }
+    section.style.display = "block";
+    result.purchases.forEach(purchase => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff06";
+      const title = document.createElement("strong"); title.textContent = purchase.title;
+      const button = document.createElement("button"); button.type = "button"; button.textContent = "Download"; button.style.cssText = "background:#53d6c2;color:#07151e;font-weight:800;border:0;border-radius:9px;padding:10px 15px";
+      button.addEventListener("click", () => downloadOwnedProduct(purchase.productId, button));
+      row.append(title, button); list.appendChild(row);
+    });
+  } catch (error) { console.error("PAXORA purchases:", error); }
+}
+
 async function loadProducts() {
   try {
     const response = await fetch("/api/store-catalogue", { cache: "no-store" });
@@ -480,6 +525,7 @@ document.getElementById("filters").addEventListener("click", event => {
 search.addEventListener("input", renderProducts);
 
 loadProducts();
+auth.onAuthStateChanged(user => loadMyPurchases(user));
 </script>
 
 <script src="/paxora-account.js" defer></script>
