@@ -33,6 +33,35 @@ module.exports = async function handler(req, res) {
     const accessRef = db.collection("academyAccess").doc(user.uid);
     const fileRef = db.collection("storeProductFiles").doc(itemId);
 
+    // Issue the Store invoice before wallet funds are deducted.
+    if (type === "store") {
+      const priorLedger = await ledgerRef.get();
+      if (!priorLedger.exists) {
+        const [walletPreflight, itemPreflight] = await Promise.all([walletRef.get(), itemRef.get()]);
+        if (!itemPreflight.exists || itemPreflight.data().status !== "published") {
+          return res.status(404).json({ error: "This product is not currently available." });
+        }
+        const preflightAmount = Number(itemPreflight.data().priceNGN);
+        const preflightBalance = Number(walletPreflight.exists ? walletPreflight.data().balance || 0 : 0);
+        if (!Number.isFinite(preflightAmount) || preflightAmount <= 0) return res.status(400).json({ error: "This product has an invalid payment amount." });
+        if (preflightBalance + 0.000001 < preflightAmount) return res.status(400).json({ error: "Insufficient wallet balance. Please fund your PAXORA wallet first." });
+        try {
+          const { sendInvoice } = require("../_lib/billing");
+          await sendInvoice(db, {
+            to: user.email,
+            number: "PAX-INV-WALLET-" + requestId,
+            customer: user.name || user.email,
+            description: itemPreflight.data().title || "PAXORA digital product",
+            amount: preflightAmount,
+            currency: "NGN",
+            note: "This invoice is issued before your PAXORA Wallet payment. A separate receipt will be available after successful payment."
+          });
+        } catch (invoiceError) {
+          console.error("PAXORA Store wallet invoice email:", invoiceError.message);
+        }
+      }
+    }
+
     const result = await db.runTransaction(async transaction => {
       const ledgerSnap = await transaction.get(ledgerRef);
       if (ledgerSnap.exists) {
