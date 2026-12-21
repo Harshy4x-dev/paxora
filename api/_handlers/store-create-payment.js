@@ -25,7 +25,7 @@ module.exports = async function handler(req, res) {
     const amount = Number(product.priceNGN);
     if (!Number.isFinite(amount) || amount <= 0) return res.status(400).json({ error: "This product has an invalid price." });
     const owned = await db.collection("storePurchases").doc(user.uid + "_" + productId).get();
-    if (owned.exists && owned.data().status === "active") return res.status(409).json({ error: "You already own this product. Contact PAXORA support if you need the download link again." });
+    if (owned.exists && owned.data().status === "active") return res.status(409).json({ code: "ALREADY_OWNED", alreadyOwned: true, productId, error: "You already own this product. Your existing purchase is being opened for download." });
     const txRef = "PAXORA_STORE_" + crypto.randomUUID();
     const paymentRef = db.collection("storePayments").doc(txRef);
     await paymentRef.set({
