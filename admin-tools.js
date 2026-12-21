@@ -717,7 +717,7 @@
   async function storeApi(method, payload = {}) {
     const user = auth.currentUser;
     if (!user || user.uid !== ADMIN_UID) throw new Error("Master Admin access required.");
-    const token = await user.getIdToken(true);
+    const token = await user.getIdToken();
     const response = await fetch("/api/store-products", {
       method,
       headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
@@ -747,7 +747,7 @@
         15000
       ))
     ]);
-    const token = await user.getIdToken(true);
+    const token = await user.getIdToken();
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
     const pathname = "paxora-store/" + user.uid + "/" + Date.now() + "-" + safeName;
     const uploaded = await blobClient.upload(pathname, file, {
