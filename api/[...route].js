@@ -20,6 +20,7 @@ const handlers = {
   "store-verify-payment": require("./_handlers/store-verify-payment"),
   "store-download": require("./_handlers/store-download"),
   "store-my-purchases": require("./_handlers/store-my-purchases"),
+  "store-my-invoices": require("./_handlers/store-my-invoices"),
   "wallet-pay": require("./_handlers/wallet-pay"),
   "wallet-transfer": require("./_handlers/wallet-transfer"),
   "service-catalogue-admin": require("./_handlers/service-catalogue-admin"),
