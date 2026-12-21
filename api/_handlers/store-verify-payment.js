@@ -48,6 +48,15 @@ module.exports = async function handler(req, res) {
         txRef, transactionId: String(data.id), purchasedAt: admin.firestore.FieldValue.serverTimestamp()
       });
       transaction.update(paymentRef, { status: "verified", transactionId: String(data.id), verifiedAt: admin.firestore.FieldValue.serverTimestamp() });
+      transaction.set(db.collection("storeInvoices").doc(txRef), {
+        userId: user.uid, email: user.email, productId: payment.productId,
+        description: payment.productTitle || "PAXORA digital product",
+        amount: payment.amount, currency: "NGN",
+        invoiceNumber: payment.invoiceNumber || ("PAX-INV-" + txRef),
+        status: "paid", gateway: "flutterwave", txRef,
+        paymentReference: String(data.id),
+        paidAt: admin.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
     });
     try {
       const { sendReceipt } = require("../_lib/billing");
