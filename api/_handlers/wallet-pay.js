@@ -32,6 +32,7 @@ module.exports = async function handler(req, res) {
       : db.collection("storePurchases").doc(user.uid + "_" + itemId);
     const accessRef = db.collection("academyAccess").doc(user.uid);
     const fileRef = db.collection("storeProductFiles").doc(itemId);
+    const storeInvoiceRef = type === "store" ? db.collection("storeInvoices").doc("WALLET-" + user.uid + "-" + requestId) : null;
 
     // Issue the Store invoice before wallet funds are deducted.
     if (type === "store") {
@@ -45,11 +46,19 @@ module.exports = async function handler(req, res) {
         const preflightBalance = Number(walletPreflight.exists ? walletPreflight.data().balance || 0 : 0);
         if (!Number.isFinite(preflightAmount) || preflightAmount <= 0) return res.status(400).json({ error: "This product has an invalid payment amount." });
         if (preflightBalance + 0.000001 < preflightAmount) return res.status(400).json({ error: "Insufficient wallet balance. Please fund your PAXORA wallet first." });
+        const invoiceNumber = "PAX-INV-WALLET-" + requestId;
+        await storeInvoiceRef.set({
+          userId: user.uid, email: user.email, productId: itemId,
+          description: itemPreflight.data().title || "PAXORA digital product",
+          amount: preflightAmount, currency: "NGN", invoiceNumber,
+          status: "issued", gateway: "paxora_wallet", txRef: "WALLET-" + requestId,
+          createdAt: admin.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
         try {
           const { sendInvoice } = require("../_lib/billing");
           await sendInvoice(db, {
             to: user.email,
-            number: "PAX-INV-WALLET-" + requestId,
+            number: invoiceNumber,
             customer: user.name || user.email,
             description: itemPreflight.data().title || "PAXORA digital product",
             amount: preflightAmount,
@@ -143,6 +152,11 @@ module.exports = async function handler(req, res) {
           txRef: "WALLET-" + requestId,
           purchasedAt: admin.firestore.FieldValue.serverTimestamp()
         });
+        transaction.set(storeInvoiceRef, {
+          status: "paid",
+          paymentReference: "WALLET-" + requestId,
+          paidAt: admin.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
       }
 
       transaction.create(ledgerRef, {
