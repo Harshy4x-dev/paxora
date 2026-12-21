@@ -14,7 +14,15 @@ module.exports = async function handler(req, res) {
       .filter(doc => doc.data().status === "active" && ["verified", "wallet"].includes(doc.data().paymentStatus))
       .map(doc => {
         const p = doc.data();
-        return { productId: p.productId || doc.id.slice(user.uid.length + 1), title: p.productTitle || "PAXORA digital product" };
+        return {
+          productId: p.productId || doc.id.slice(user.uid.length + 1),
+          title: p.productTitle || "PAXORA digital product",
+          amount: Number(p.amount || 0),
+          currency: p.currency || "NGN",
+          reference: p.transactionId || p.txRef || "PAXORA wallet payment",
+          receiptNumber: "PAX-RCP-" + String(p.txRef || p.transactionId || doc.id).replace(/[^a-z0-9-]/gi, "").slice(-32),
+          purchasedAt: p.purchasedAt && p.purchasedAt.toDate ? p.purchasedAt.toDate().toISOString() : null
+        };
       })
       .filter(p => p.productId);
     return res.status(200).json({ success: true, purchases });
