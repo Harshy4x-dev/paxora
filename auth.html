@@ -361,48 +361,22 @@ function redirectAfterAuth(){
  */
 async function recordReferralAttribution(user){
  const pending=readPending();
-
  if(!pending||!pending.code)return;
  if(pending.email&&pending.email!==String(user.email||"").toLowerCase())return;
 
  const code=pending.code.toUpperCase();
  const token=await user.getIdToken();
- const lookup=await fetch("/api/referral-code-lookup",{
+ const response=await fetch("/api/referral-code-lookup",{
   method:"POST",
   headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
   body:JSON.stringify({code})
  });
- const lookupData=await lookup.json().catch(()=>({}));
- if(!lookup.ok||!lookupData.valid){
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok||!result.valid){
   clearPending();
   console.warn("PAXORA referral code was not found or is inactive:",code);
   return;
  }
- const referrerUid=String(lookupData.ownerUid||"").trim();
- if(!referrerUid||referrerUid===user.uid){
-  clearPending();
-  return;
- }
-
- const attributionRef=db.collection("referralAttributions").doc(user.uid);
- const existing=await attributionRef.get();
-
- if(existing.exists){
-  clearPending();
-  return;
- }
-
- await attributionRef.set({
-  referredUid:user.uid,
-  referrerUid:referrerUid,
-  referralCode:code,
-  referredName:user.displayName||"",
-  referredEmail:user.email||"",
-  status:"pending",
-  rewardStatus:"not_earned",
-  createdAt:firebase.firestore.FieldValue.serverTimestamp()
- });
-
  clearPending();
 }
 
