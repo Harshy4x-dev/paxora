@@ -37,7 +37,8 @@ const handlers = {
   "account-notification": require("./_handlers/account-notification"),
   "loyalty-notification": require("./_handlers/loyalty-notification"),
   "referral-notification": require("./_handlers/referral-notification"),
-  "referral-reward-approve": require("./_handlers/referral-reward-approve")
+  "referral-reward-approve": require("./_handlers/referral-reward-approve"),
+  "referral-code-lookup": require("./_handlers/referral-code-lookup")
 };
 
 module.exports = async function handler(req, res) {
