@@ -282,6 +282,60 @@ footer{border-color:#e3dccf!important}
 @media(max-width:700px){.sidebar{box-shadow:12px 0 30px #17171718!important}.topbar{background:#fffdf8!important}}
 </style>
 <link rel="stylesheet" href="/paxora-site-theme.css">
+
+<style id="admin-v2-theme">
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Sora:wght@500;600&display=swap");
+html body{background:#EAE8DF!important;color:#111!important;font-family:Manrope,system-ui,sans-serif!important}
+html body .main{background:#EAE8DF!important}
+body h1,body h2,body h3,body .top-title,body .brand{font-family:Sora,system-ui,sans-serif!important;font-weight:600!important}
+body .main h1,body .main h2,body .main h3,body .top-title{color:#111!important}
+html body .sidebar{background:#111!important;color:#EAE8DF!important;border:0!important;padding:24px 14px!important}
+html body .sidebar .brand{color:#EAE8DF!important;letter-spacing:4px!important}
+html body .sidebar .admin-label,html body .sidebar .nav-label,html body .sidebar .account-email{color:#9d9a90!important;text-transform:none;letter-spacing:0!important;font-size:12px!important}
+html body .sidebar .nav-item{color:#D8D3C6!important;background:transparent!important;border-radius:0!important;border-left:2px solid transparent!important;font-size:13px!important;padding:11px 12px!important}
+html body .sidebar .nav-item:hover{background:#ffffff0d!important}
+html body .sidebar .nav-item.active{color:#C8B77A!important;border-left-color:#C8B77A!important;background:#C8B77A14!important}
+html body .sidebar-bottom{border-color:#ffffff1f!important}
+html body .topbar{background:#EAE8DF!important;border-bottom:1px solid #111!important}
+html body .content{padding:32px!important}
+body .eyebrow,body .top-subtitle{display:none}
+body #accessDenied .eyebrow,body #reauthGate .eyebrow{display:block;color:#6f6030!important}
+body h1{font-size:clamp(28px,5vw,42px)!important;letter-spacing:-1px!important}
+body .main p,body .main small,body .stat-card span{color:#55524a!important}
+body .status-pill{background:transparent!important;border:1px solid #C8B77A!important;color:#111!important;border-radius:30px!important}
+body .logout,body .admin-refresh,body .mobile-menu{background:#111!important;color:#EAE8DF!important;border:0!important;border-radius:30px!important;padding:9px 15px!important}
+body .notice,body .analytics-note{background:transparent!important;border:0!important;border-left:3px solid #C8B77A!important;border-radius:0!important;color:#333!important}
+body .analytics-note strong{color:#111!important}
+html body .stats-grid{gap:1px!important;background:#C9CDD1!important;border:1px solid #C9CDD1!important;border-radius:18px!important;overflow:hidden}
+html body .stats-grid .stat-card{background:#f8f7f2!important;border:0!important;border-radius:0!important;padding:20px!important}
+html body .stat-card strong{font-family:Sora,system-ui,sans-serif!important;font-size:34px!important;font-weight:500!important}
+html body .grid .card,html body .module-card,html body .admin-tools-panel{background:#f8f7f2!important;border:1px solid #D8D3C6!important;border-radius:18px!important;box-shadow:none!important}
+html body .card-icon{background:#111!important;color:#C8B77A!important;border-radius:50%!important}
+body .card button{color:#111!important;border-bottom:2px solid #C8B77A!important;padding-bottom:2px}
+body .module-tag{background:#D8D3C6!important;color:#111!important}
+body .admin-tools th{background:#D8D3C6!important;color:#111!important}
+body .admin-tools td{color:#111!important;border-color:#D8D3C6!important}
+body .admin-tools input,body .admin-tools select,body .admin-tools textarea,body #reauthGate input{background:#fff!important;color:#111!important;border:1px solid #C9CDD1!important;border-radius:10px!important}
+body .admin-tools button,body #reauthGate button,body #accessDenied a{background:#111!important;color:#EAE8DF!important;border:0!important;border-radius:30px!important}
+body .admin-tools button.danger{background:#9b2c22!important;color:#fff!important}
+body .admin-tools button.success{background:#1f6b4f!important;color:#fff!important}
+body #reauthGate,body #accessDenied{background:#f8f7f2!important;border:1px solid #D8D3C6!important}
+body footer{border-color:#111!important}
+body :focus-visible{outline:2px solid #8a7838!important;outline-offset:2px}
+#mainCards,#expansionCards,#module-overview .section-title:has(+ .grid){display:none!important}
+.v2-list{border-radius:16px;overflow:hidden;margin-bottom:8px}
+.v2-row{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;background:#f8f7f2;color:#111;border:0;border-left:4px solid #C8B77A;border-bottom:1px solid #D8D3C6;font:inherit;text-align:left}
+.v2-row b{font-size:20px}
+#v2bar{display:none}
+@media(max-width:700px){
+html body .content{padding:20px 14px 100px!important}
+html body .sidebar{padding-bottom:90px!important}
+#v2bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+#v2bar button{flex:1;background:none;border:0;border-radius:12px;color:#D8D3C6;font-family:inherit;font-size:12px;font-weight:600;padding:12px 0}
+#v2bar button.on{background:#C8B77A;color:#111}
+.mobile-menu{display:none!important}
+}
+</style>
 </head>
 
 <body>
@@ -779,5 +833,57 @@ auth.onAuthStateChanged(async user => {
 });
 </script>
 
+
+
+<script id="admin-v2-layout">
+(() => {
+  const app = document.getElementById("adminApp");
+  const home = document.getElementById("module-overview");
+  if (!app || !home) return;
+  const go = name => document.querySelector(`.nav-item[data-module="${name}"]`)?.click();
+  const list = document.createElement("div");
+  list.innerHTML = '<div class="section-title"><h2>Needs attention</h2></div><div class="v2-list"></div>';
+  [["Support tickets (open / total)", "statSupport", "support"],
+   ["Project enquiries", "statEnquiries", "projects"],
+   ["Payment records", "statPayments", "finance"]].forEach(([label, id, module]) => {
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "v2-row";
+    row.innerHTML = `<span>${label}</span><b>—</b>`;
+    row.onclick = () => go(module);
+    const source = document.getElementById(id);
+    if (source) {
+      const copy = () => row.querySelector("b").textContent = source.textContent;
+      new MutationObserver(copy).observe(source, {childList:true,characterData:true,subtree:true});
+      copy();
+    }
+    list.querySelector(".v2-list").appendChild(row);
+  });
+  const welcome = home.querySelector(".welcome");
+  if (welcome && !home.querySelector(".v2-list")) welcome.after(list);
+  const bar = document.createElement("nav");
+  bar.id = "v2bar";
+  bar.setAttribute("aria-label","Quick navigation");
+  const sidebar = document.getElementById("sidebar");
+  [["Home","overview"],["Projects","projects"],["Money","finance"],["Support","support"],["More",null]].forEach(([label,module]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    if (module === "overview") button.className = "on";
+    button.onclick = event => {
+      event.stopPropagation();
+      if (module) {
+        go(module);
+        sidebar.classList.remove("open");
+      } else {
+        sidebar.classList.toggle("open");
+      }
+      bar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === button));
+    };
+    bar.appendChild(button);
+  });
+  if (!document.getElementById("v2bar")) app.appendChild(bar);
+})();
+</script>
 </body>
 </html>
