@@ -111,7 +111,7 @@
       border-radius: 15px;
       font-size: 13px;
       line-height: 1.65;
-      #E4E7F5-space: pre-wrap;
+      white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
 
