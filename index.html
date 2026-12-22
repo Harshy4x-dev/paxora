@@ -45,6 +45,7 @@ body{background-color:var(--bg)}
 .picks button[aria-pressed=true]{background:var(--ink)}
 @media(prefers-color-scheme:dark){.cut,.picks button,.btn{border-color:rgba(255,255,255,.18);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.22),0 14px 36px rgba(0,0,0,.3)}.cut{background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.03))}.lav{background:linear-gradient(135deg,rgba(130,112,255,.3),rgba(255,255,255,.04))}.mint{background:linear-gradient(135deg,rgba(72,196,170,.26),rgba(255,255,255,.04))}.picks button{background:rgba(255,255,255,.08)}.picks button[aria-pressed=true]{background:var(--ink)}}
 </style>
+  <link rel="stylesheet" href="/paxora-site-theme.css">
 </head>
 <body>
 <div class="w">
@@ -88,5 +89,6 @@ document.getElementById("s").innerHTML=steps.map((x,i)=>`<li><b>${i+1}</b>${x}</
 Object.keys(plans).forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=k;b.onclick=()=>show(k);picks.append(b)});
 show("A website");
 </script>
+  <script src="/chat-widget.js" defer></script>
 </body>
 </html>
