@@ -3,93 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PAXORA | Build your idea</title>
-<meta name="claude:search" content="A light, futuristic homepage concept for PAXORA, a creative technology company. Visitors pick what they want to build and see a matching plan, then browse the Academy, Store and other platforms.">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<title>PAXORA | Your idea, built</title>
+<meta name="description" content="Websites, apps, brands and digital growth from PAXORA — one creative technology team. We Create. We Innovate. We Elevate.">
+<meta name="claude:search" content="PAXORA is a creative technology company building websites, apps, brands and digital growth solutions.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/paxora-site-theme.css">
+<link rel="stylesheet" href="/paxora-neon.css">
 <style>
-:root{--bg:#F3F5FA;--card:#fff;--ink:#101936;--mute:#535E7C;--blue:#2F4BD6;--lav:#E6E1FF;--mint:#D8F1EA;--line:#D9DEEC;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0E1322;--card:#171E31;--ink:#F1F3FA;--mute:#AEB7CF;--blue:#8E9FFF;--lav:#2C2752;--mint:#17372F}}
-*{box-sizing:border-box;margin:0}
-html{background-color:var(--bg)}
-body{font-family:Sora,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px}
-.w{max-width:1040px;margin:auto;padding:0 18px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-weight:700;letter-spacing:3px}
-.btn{display:inline-block;background:var(--blue);color:var(--bg);border-radius:40px;padding:11px 20px;font-size:14px;font-weight:600;letter-spacing:0;text-decoration:none}
-h1{font-size:clamp(36px,7vw,68px);line-height:1.1;letter-spacing:-.04em;margin:42px 0 14px}
-h2{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:70px 0 20px}
-.lead{color:var(--mute);max-width:520px}
-.picks{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 14px}
-.picks button{font:600 14px Sora,system-ui,sans-serif;padding:11px 17px;border-radius:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.picks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.cut{background:var(--card);border:1px solid var(--line);padding:24px;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px))}
-ol{list-style:none;padding:0;margin:18px 0}
-li{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line);animation:in .45s both}
-li:nth-child(2){animation-delay:.12s}li:nth-child(3){animation-delay:.24s}
-li b{color:var(--blue)}
-@keyframes in{from{opacity:0;transform:translateX(-14px)}}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.g a{color:inherit;text-decoration:none}
-.g h3{font-size:19px}.g p{font-size:13px;color:var(--mute)}
-.lav{background:var(--lav)}.mint{background:var(--mint)}
-footer{margin-top:70px;padding:40px 0;border-top:1px solid var(--line)}
-@media(prefers-reduced-motion:reduce){li{animation:none}}
-/* Liquid glass */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 90% 12%,rgba(122,108,255,.38),transparent 34%),radial-gradient(circle at 0% 45%,rgba(72,196,190,.34),transparent 36%),radial-gradient(circle at 80% 85%,rgba(255,170,140,.28),transparent 34%),var(--bg)}
-body{background-color:var(--bg)}
-.cut,.picks button,.btn{border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.75),inset 0 -8px 20px rgba(255,255,255,.12),0 14px 36px rgba(30,45,110,.13)}
-.cut{clip-path:none;border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.66),rgba(255,255,255,.24))}
-.lav{background:linear-gradient(135deg,rgba(190,178,255,.55),rgba(255,255,255,.24))}
-.mint{background:linear-gradient(135deg,rgba(150,226,205,.55),rgba(255,255,255,.24))}
-.picks button{background:rgba(255,255,255,.45)}
-.picks button[aria-pressed=true]{background:var(--ink)}
-@media(prefers-color-scheme:dark){.cut,.picks button,.btn{border-color:rgba(255,255,255,.18);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.22),0 14px 36px rgba(0,0,0,.3)}.cut{background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.03))}.lav{background:linear-gradient(135deg,rgba(130,112,255,.3),rgba(255,255,255,.04))}.mint{background:linear-gradient(135deg,rgba(72,196,170,.26),rgba(255,255,255,.04))}.picks button{background:rgba(255,255,255,.08)}.picks button[aria-pressed=true]{background:var(--ink)}}
+:root{--bg:#08121e;--card:#101f2d;--ink:#edf8f7;--mute:#a8bfbd;--blue:#53d6c2;--lav:#123b3a;--mint:#123b36;--line:rgba(132,205,194,.18);color-scheme:dark}
+html{background:var(--bg)}
+body{font-family:Sora,system-ui,sans-serif!important;background:var(--bg)!important;color:var(--ink)!important;line-height:1.65;background-image:linear-gradient(rgba(83,214,194,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(83,214,194,.045) 1px,transparent 1px)!important;background-size:64px 64px!important;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 88% 12%,rgba(83,214,194,.18),transparent 34%),radial-gradient(circle at 5% 48%,rgba(22,143,145,.20),transparent 38%),radial-gradient(circle at 78% 88%,rgba(83,214,194,.10),transparent 34%)!important}
+.w{max-width:1080px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-weight:800;letter-spacing:3px;background:transparent!important;border:0!important;backdrop-filter:none!important}
+.brand{color:var(--ink);font-size:20px;letter-spacing:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#53d6c2,#168f91)!important;color:#06151a!important;border:1px solid rgba(153,255,237,.48)!important;border-radius:40px;padding:12px 21px;font-size:14px;font-weight:700;letter-spacing:0;text-decoration:none;box-shadow:0 0 24px rgba(83,214,194,.13),inset 0 1px rgba(255,255,255,.45)!important;backdrop-filter:blur(20px) saturate(170%);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(83,214,194,.24)!important}
+.hero{text-align:center;padding:66px 0 58px}
+h1{font-size:clamp(40px,8vw,76px);line-height:1.08;letter-spacing:-.055em;margin:0 auto 20px;max-width:900px;color:var(--ink)!important}
+h1 span{color:var(--blue)}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:66px 0 20px;letter-spacing:-.035em;color:var(--ink)!important}
+.lead{color:var(--mute)!important;max-width:570px;margin:0 auto 28px;font-size:clamp(15px,2vw,18px)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#83e9d8;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#53d6c2;box-shadow:0 0 12px #53d6c2}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.cut{position:relative;overflow:hidden;padding:25px;border-radius:24px!important;border:1px solid var(--line)!important;background:linear-gradient(145deg,rgba(20,49,59,.84),rgba(9,25,37,.76))!important;color:var(--ink)!important;backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);box-shadow:inset 0 1px rgba(255,255,255,.07),0 16px 42px rgba(0,0,0,.16)!important}
+.cut:after{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(transparent,rgba(83,214,194,.7),transparent);opacity:.55}
+.cut h3{font-size:19px;margin:0 0 7px;color:var(--ink)!important}
+.cut p{font-size:13px;color:var(--mute)!important;margin:0}
+.lav{background:linear-gradient(145deg,rgba(22,66,68,.88),rgba(9,25,37,.76))!important}
+.mint{background:linear-gradient(145deg,rgba(17,61,57,.88),rgba(9,25,37,.76))!important}
+.steps{padding:20px 25px}
+ol{list-style:none;padding:0;margin:4px 0 20px}
+li{display:flex;gap:15px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);color:var(--mute)}
+li:first-child{border-top:0}
+li b{color:#53d6c2;min-width:22px}
+.g a{color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}
+.g a:hover{transform:translateY(-3px);border-color:rgba(83,214,194,.48)!important}
+footer{margin-top:72px;padding:30px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#83e9d8!important;text-decoration:none}
+#ld{position:fixed;inset:0;z-index:999;display:grid;place-content:center;justify-items:center;gap:17px;background:#08121e;color:#edf8f7;transition:opacity .55s,visibility .55s}
+#ld.off{opacity:0;visibility:hidden;pointer-events:none}
+#ld .o{width:92px;height:92px;border-radius:28px;display:grid;place-items:center;font-size:27px;font-weight:800;letter-spacing:1px;background:linear-gradient(135deg,rgba(83,214,194,.3),rgba(22,143,145,.12));border:1px solid rgba(83,214,194,.42);box-shadow:0 0 34px rgba(83,214,194,.16),inset 0 1px rgba(255,255,255,.24);animation:bob 1.6s ease-in-out infinite}
+#ld i{width:148px;height:3px;border-radius:4px;background:rgba(83,214,194,.15);overflow:hidden}
+#ld i:after{content:"";display:block;height:100%;background:#53d6c2;animation:fill 1.5s ease forwards}
+#ld small{color:#a8bfbd;font-size:11px;letter-spacing:1px}
+@keyframes bob{50%{transform:translateY(-7px)}}@keyframes fill{to{width:100%}}
+@media(max-width:600px){.hero{padding:48px 0 42px}h2{margin-top:52px}.cut{padding:21px}.w{padding:0 17px}footer{margin-top:55px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-  <link rel="stylesheet" href="/paxora-site-theme.css">
-  <link rel="stylesheet" href="/paxora-neon.css">
 </head>
 <body>
+<div id="ld" role="status" aria-label="Loading PAXORA"><div class="o">PX</div><i></i><small>IDEAS INTO POSSIBILITIES</small></div>
+<script>window.addEventListener("load",function(){setTimeout(function(){var l=document.getElementById("ld");if(l)l.classList.add("off")},450)});</script>
 <div class="w">
-<nav>PAXORA<a class="btn" href="contact.html">Let’s talk</a></nav>
-<h1>What do you want to build?</h1>
-<p class="lead">Pick one and see how PAXORA takes it from idea to launch.</p>
-<div class="picks" id="picks"></div>
-<div class="cut" aria-live="polite">
-<h3 id="t"></h3>
-<ol id="s"></ol>
-<a class="btn" href="contact.html">Start this project</a>
+<nav><span class="brand">PAXORA</span><a class="btn" href="contact.html">Let’s talk</a></nav>
+<header class="hero">
+<div class="eyebrow">Creative technology collective</div>
+<h1>Your idea.<br><span>Built to elevate.</span></h1>
+<p class="lead">Websites, apps, brands and digital growth from one creative technology team.</p>
+<a class="btn" href="paxora-concept.html">Build your idea</a>
+</header>
+<section class="g" aria-label="What we create">
+<div class="cut lav"><h3>Create</h3><p>Websites, software, mobile apps and UI/UX design.</p></div>
+<div class="cut mint"><h3>Stand out</h3><p>Branding, graphic design and digital marketing.</p></div>
+<div class="cut"><h3>Work smarter</h3><p>Automation and IT solutions for your business.</p></div>
+</section>
+<h2>How it works</h2>
+<section class="cut steps">
+<ol><li><b>01</b><span>Tell us your idea and what you want to achieve.</span></li><li><b>02</b><span>We plan, design and build the right solution.</span></li><li><b>03</b><span>We launch, support and help you grow.</span></li></ol>
+<a class="btn" href="contact.html">Start a project</a>
+</section>
+<h2>Explore PAXORA</h2>
+<section class="g">
+<a class="cut lav" href="academy.html"><h3>Academy</h3><p>Learn practical digital skills through courses and projects.</p></a>
+<a class="cut mint" href="store.html"><h3>Store</h3><p>Discover useful digital products, templates and resources.</p></a>
+<a class="cut" href="insights.html"><h3>Insights</h3><p>Ideas, guides and perspectives on technology and growth.</p></a>
+<a class="cut" href="business-portal.html"><h3>Business Portal</h3><p>Access project updates, quotations and invoices.</p></a>
+<a class="cut" href="support.html"><h3>Support Centre</h3><p>Get help, answers and assistance from our team.</p></a>
+</section>
+<footer><span>We Create. We Innovate. We Elevate.</span><a href="https://t.me/thepaxora" target="_blank" rel="noopener">Telegram</a></footer>
 </div>
-
-<h2>Learn it or get it ready-made</h2>
-<div class="g">
-<a class="cut lav" href="academy.html"><h3>PAXORA Academy</h3><p>Structured courses, projects and certificates.</p></a>
-<a class="cut mint" href="store.html"><h3>PAXORA Store</h3><p>Business resources, templates and creative tools.</p></a>
-</div>
-
-<h2>Stay connected</h2>
-<div class="g">
-<a class="cut" href="insights.html"><h3>Insights</h3><p>Practical guides on technology and design.</p></a>
-<a class="cut" href="business-portal.html"><h3>Business Portal</h3><p>Track projects, quotations and invoices.</p></a>
-<a class="cut" href="support.html"><h3>Support Centre</h3><p>Find answers and send requests.</p></a>
-</div>
-<footer>We Create. We Innovate. We Elevate.</footer>
-</div>
-<script>
-const plans={
-"A website":["Your website plan","Understand your goals and visitors","Design and build the site","Launch and improve it"],
-"A mobile app":["Your app plan","Map what your users need","Design and develop the app","Test, release and refine"],
-"A brand":["Your brand plan","Learn your audience and story","Create your identity and graphics","Roll it out consistently"],
-"More customers":["Your growth plan","Find who you need to reach","Plan content, campaigns and SEO","Measure results and adjust"]};
-const picks=document.getElementById("picks");
-function show(k){
-const[t,...steps]=plans[k];
-document.getElementById("t").textContent=t;
-document.getElementById("s").innerHTML=steps.map((x,i)=>`<li><b>${i+1}</b>${x}</li>`).join("");
-[...picks.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===k));
-}
-Object.keys(plans).forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=k;b.onclick=()=>show(k);picks.append(b)});
-show("A website");
-</script>
-  <script src="/chat-widget.js" defer></script>
+<script src="/chat-widget.js" defer></script>
 </body>
 </html>
