@@ -1094,25 +1094,58 @@
     catch(error){showMessage("servicesAdminMessage",error.message||"Save failed.",true);button.disabled=false;button.textContent="Save service settings";}
   }
 
+  let walletAdminWalletCursor = null;
+  let walletAdminTransactionCursor = null;
+
   async function walletAdminLoad(){
     const section=$("module-wallet-admin");if(!section)return;
     section.innerHTML=`<div class="module-intro"><h2>Wallet Management</h2><p>View customer balances and recent ledger activity. Funding is credited only after provider-confirmed payment; this dashboard does not manually alter balances.</p></div>
-    <div class="admin-tools"><div class="admin-tools-panel"><div class="toolbar"><h3>Customer wallet balances</h3><button id="walletAdminRefresh" type="button">Refresh</button></div><div id="walletAdminMessage" class="message"></div><div id="walletAdminBalances"></div></div>
-    <div class="admin-tools-panel"><h3>Recent wallet transactions</h3><div id="walletAdminTransactions"></div></div></div>`;
-    $("walletAdminRefresh").addEventListener("click",loadWalletAdminData);loadWalletAdminData();
+    <div class="admin-tools"><div class="admin-tools-panel"><div class="toolbar"><h3>Customer wallet balances</h3><button id="walletAdminRefresh" type="button">Refresh</button></div><div id="walletAdminMessage" class="message"></div><div id="walletAdminBalances"></div><button id="walletAdminMoreBalances" type="button" style="margin-top:12px;display:none">Load more balances</button></div>
+    <div class="admin-tools-panel"><h3>Recent wallet transactions</h3><div id="walletAdminTransactions"></div><button id="walletAdminMoreTransactions" type="button" style="margin-top:12px;display:none">Load more transactions</button></div></div>`;
+    $("walletAdminRefresh").addEventListener("click",()=>loadWalletAdminData(false));
+    $("walletAdminMoreBalances").addEventListener("click",()=>loadWalletAdminData(true,"balances"));
+    $("walletAdminMoreTransactions").addEventListener("click",()=>loadWalletAdminData(true,"transactions"));
+    loadWalletAdminData(false);
   }
-  async function loadWalletAdminData(){
+
+  async function loadWalletAdminData(append=false,only=null){
     const balances=$("walletAdminBalances"),ledger=$("walletAdminTransactions");if(!balances||!ledger)return;
-    balances.innerHTML="<p>Loading balances…</p>";ledger.innerHTML="<p>Loading transactions…</p>";
+    if(!append){
+      walletAdminWalletCursor=null;walletAdminTransactionCursor=null;
+      balances.innerHTML="<p>Loading balances…</p>";ledger.innerHTML="<p>Loading transactions…</p>";
+    }else if(only==="balances"){
+      $("walletAdminMoreBalances").disabled=true;$("walletAdminMoreBalances").textContent="Loading…";
+    }else if(only==="transactions"){
+      $("walletAdminMoreTransactions").disabled=true;$("walletAdminMoreTransactions").textContent="Loading…";
+    }
     try{
       const user=auth.currentUser;if(!user||user.uid!==ADMIN_UID)throw new Error("Master Admin access required.");
-      const response=await fetch("/api/wallet-admin-overview",{headers:{Authorization:"Bearer "+await user.getIdToken(true)},cache:"no-store"});
+      const params=new URLSearchParams();
+      if(append&&only!=="transactions"&&walletAdminWalletCursor)params.set("walletCursor",walletAdminWalletCursor);
+      if(append&&only!=="balances"&&walletAdminTransactionCursor)params.set("transactionCursor",walletAdminTransactionCursor);
+      const response=await fetch("/api/wallet-admin-overview?"+params.toString(),{headers:{Authorization:"Bearer "+await user.getIdToken(true)},cache:"no-store"});
       const data=await response.json();if(!response.ok)throw new Error(data.error||"Wallet data unavailable.");
       const money=v=>"₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});
-      balances.innerHTML=(data.balances||[]).map(w=>`<div style="padding:12px;border-bottom:1px solid #ffffff16;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>${escapeHTML(w.uid)}</span><strong style="color:#53d6c2">${money(w.balance)}</strong></div>`).join("")||"<p>No wallet accounts yet.</p>";
-      ledger.innerHTML=(data.transactions||[]).map(t=>`<div style="padding:12px;border-bottom:1px solid #ffffff16"><strong>${escapeHTML(t.type)} · ${money(t.amount)}</strong><p>Member UID: ${escapeHTML(t.uid)} | Status: ${escapeHTML(t.status)} | Ref: ${escapeHTML(t.txRef||t.id)}</p></div>`).join("")||"<p>No transactions recorded yet.</p>";
+      const balanceMarkup=(data.balances||[]).map(w=>`<div style="padding:12px;border-bottom:1px solid #ffffff16;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>${escapeHTML(w.uid)}</span><strong style="color:#53d6c2">${money(w.balance)}</strong></div>`).join("");
+      const transactionMarkup=(data.transactions||[]).map(t=>`<div style="padding:12px;border-bottom:1px solid #ffffff16"><strong>${escapeHTML(t.type)} · ${money(t.amount)}</strong><p>Member UID: ${escapeHTML(t.uid)} | Status: ${escapeHTML(t.status)} | Ref: ${escapeHTML(t.txRef||t.id)}</p></div>`).join("");
+      if(!append||only!=="transactions")balances.insertAdjacentHTML(append?"beforeend":"afterbegin",balanceMarkup);
+      if(!append||only!=="balances")ledger.insertAdjacentHTML(append?"beforeend":"afterbegin",transactionMarkup);
+      if(!append||only!=="transactions")walletAdminWalletCursor=data.nextWalletCursor||null;
+      if(!append||only!=="balances")walletAdminTransactionCursor=data.nextTransactionCursor||null;
+      const moreBalances=$("walletAdminMoreBalances"),moreTransactions=$("walletAdminMoreTransactions");
+      moreBalances.style.display=walletAdminWalletCursor?"inline-flex":"none";
+      moreTransactions.style.display=walletAdminTransactionCursor?"inline-flex":"none";
+      moreBalances.disabled=false;moreBalances.textContent="Load more balances";
+      moreTransactions.disabled=false;moreTransactions.textContent="Load more transactions";
+      if(!append&&!data.balances?.length)balances.innerHTML="<p>No wallet accounts yet.</p>";
+      if(!append&&!data.transactions?.length)ledger.innerHTML="<p>No transactions recorded yet.</p>";
       showMessage("walletAdminMessage","Wallet records loaded.");
-    }catch(error){balances.innerHTML="<p>Could not load wallet balances.</p>";ledger.innerHTML="<p>Could not load transactions.</p>";showMessage("walletAdminMessage",error.message||"Wallet data unavailable.",true);}
+    }catch(error){
+      if(!append){balances.innerHTML="<p>Could not load wallet balances.</p>";ledger.innerHTML="<p>Could not load transactions.</p>";}
+      $("walletAdminMoreBalances").disabled=false;$("walletAdminMoreBalances").textContent="Load more balances";
+      $("walletAdminMoreTransactions").disabled=false;$("walletAdminMoreTransactions").textContent="Load more transactions";
+      showMessage("walletAdminMessage",error.message||"Wallet data unavailable.",true);
+    }
   }
 
   // LIVE WEBSITE STATISTICS — read-only and master-admin authorized
