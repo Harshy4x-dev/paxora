@@ -4,7 +4,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#0E1322;--card:#171E31;--ink:#F1F3FA;--mute:#AEB7CF;--blue:#8E9FFF;--lav:#2C2752;--mint:#17372F;--line:#303A55;color-scheme:dark}}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:100px}
-body{position:relative;background-color:var(--bg)!important;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)!important;background-size:64px 64px!important;color:var(--ink)!important;font-family:Sora,system-ui,sans-serif!important;line-height:1.6}
+body{position:relative;background-color:var(--bg)!important;background-image:none!important;background-size:auto!important;color:var(--ink)!important;font-family:Sora,system-ui,sans-serif!important;line-height:1.6}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 90% 12%,rgba(122,108,255,.25),transparent 34%),radial-gradient(circle at 0% 45%,rgba(72,196,190,.22),transparent 36%),radial-gradient(circle at 80% 85%,rgba(255,170,140,.18),transparent 34%)}
 a{color:inherit}button,input,select,textarea{font:inherit}
 h1,h2,h3,h4,h5,h6,.brand,.brand-name{font-family:Sora,system-ui,sans-serif!important;color:var(--ink)}
