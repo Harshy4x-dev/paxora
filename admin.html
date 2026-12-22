@@ -409,7 +409,8 @@ Return to sign in
 <button class="nav-item" data-module="projects"><span class="ico">▤</span> Projects & Orders</button>
 <button class="nav-item" data-module="services"><span class="ico">◇</span> Services & Pricing</button>
 <button class="nav-item" data-module="finance"><span class="ico">₦</span> Finance & Payments</button>
-<button class="nav-item" data-module="wallet-admin"><span class="ico">◈</span> Wallet Management</button>
+<button class="nav-item" data-module="business-wallet"><span class="ico">₦</span> PAXORA Admin Wallet</button>
+<button class="nav-item" data-module="wallet-admin"><span class="ico">◈</span> Customer Wallets</button>
 
 <div class="nav-label">Growth & rewards</div>
 <button class="nav-item" data-module="referrals"><span class="ico">↗</span> Referrals</button>
@@ -615,7 +616,8 @@ const moduleInfo = {
   projects:["Projects & Orders","▤","Review enquiries, project progress, delivery and completion.","Project backend required"],
   services:["Services & Pricing","◇","Manage PAXORA service descriptions, categories and published pricing.","Website integration required"],
   finance:["Finance & Payments","₦","Review verified transactions, revenue, refunds and payment records.","Payment integration required"],
-  "wallet-admin":["Wallet Management","◈","Review member wallet balances and wallet ledger transactions.","Connected to secured wallet backend"],
+  "wallet-admin":["Customer Wallets","◈","Review member wallet balances and wallet ledger transactions.","Connected to secured wallet backend"],
+  "business-wallet":["PAXORA Admin Wallet","₦","Review confirmed PAXORA collections and settlement records.","Flutterwave collection reporting"],
   referrals:["Referral Programme","↗","Review referral signups and approve eligible referral activity.","Connected to Firestore"],
   loyalty:["Loyalty Rewards","✦","Review loyalty balances and award verified project-completion points.","Connected to Firestore"],
   promotions:["Promo Codes","%","Create and manage promotional codes, expiry dates and usage limits.","Promotion backend required"],
@@ -632,7 +634,7 @@ const moduleInfo = {
 
 const mainCardIds = [
   "users","projects","finance","loyalty",
-  "referrals","promotions","services","wallet-admin","settings"
+  "referrals","promotions","services","business-wallet","wallet-admin","settings"
 ];
 
 const expansionCardIds = [
