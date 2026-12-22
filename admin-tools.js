@@ -1168,6 +1168,9 @@
       ids.forEach(id => { if ($(id)) $(id).textContent = "—"; });
       if (note) note.textContent = "Website statistics could not be loaded: " + (error.message || "Please refresh.");
       console.error("Admin dashboard statistics:", error);
+    } finally {
+      // Release the startup loader only after the authenticated dashboard data request settles.
+      window.dispatchEvent(new Event("paxora-admin-data-ready"));
     }
   }
   // INITIALIZE ALL CONNECTED ADMIN TOOLS
