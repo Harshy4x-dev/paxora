@@ -1,0 +1,21 @@
+/* PAXORA unified site theme — derived from the approved homepage */
+:root{
+ --bg:#F3F5FA;--card:#fff;--ink:#101936;--mute:#535E7C;--blue:#2F4BD6;--lav:#E6E1FF;--mint:#D8F1EA;--line:#D9DEEC;
+ --surface:var(--card);--surface2:var(--lav);--accent:var(--blue);--accent2:#5269E8;--white:var(--ink);--muted:var(--mute);--border:var(--line);
+ color-scheme:light;
+}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0E1322;--card:#171E31;--ink:#F1F3FA;--mute:#AEB7CF;--blue:#8E9FFF;--lav:#2C2752;--mint:#17372F;--line:#303A55;}}
+html{scroll-behavior:smooth}
+body{background-color:var(--bg)!important;color:var(--ink)!important;font-family:Sora,system-ui,sans-serif!important;line-height:1.6}
+body:before{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)!important;background-size:64px 64px!important;opacity:.55}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+header,nav,.navbar,.nav,.nav-inner{background-color:color-mix(in srgb,var(--card) 86%,transparent)!important;color:var(--ink)!important;backdrop-filter:blur(22px) saturate(145%)!important;-webkit-backdrop-filter:blur(22px) saturate(145%)!important;border-color:var(--line)!important}
+h1,h2,h3,h4,h5,h6,.brand{font-family:Sora,system-ui,sans-serif!important;color:var(--ink)!important;letter-spacing:-.035em}
+p,small,.muted,.subtitle,.description{color:var(--mute)}
+a,button{transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+button,.btn,.button,.cta,.glass-btn,[type=submit]{background:var(--blue)!important;color:var(--bg)!important;border:1px solid var(--blue)!important;border-radius:40px!important;box-shadow:none!important}
+button:hover,.btn:hover,.button:hover,.cta:hover,.glass-btn:hover,[type=submit]:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.card,.panel,.box,.service-card,.course-card,.product-card,.article-card,.feature-card,.glass,.cut,.modal-content{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:0 8px 28px color-mix(in srgb,var(--ink) 5%,transparent)!important}
+input,select,textarea{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:14px!important}
+::selection{background:var(--blue);color:var(--bg)}
