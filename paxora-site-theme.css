@@ -1,45 +1,167 @@
-/* PAXORA GLOBAL DESIGN SYSTEM — derived from the approved homepage. */
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap');
-:root{--bg:#F3F5FA;--card:#E9ECF8;--ink:#101936;--mute:#535E7C;--blue:#2F4BD6;--lav:#E6E1FF;--mint:#E1E5FA;--line:#D9DEEC;--surface:var(--card);--surface2:var(--lav);--accent:var(--blue);--accent2:var(--blue);--white:var(--ink);--muted:var(--mute);--border:var(--line);color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0E1322;--card:#171E31;--ink:#F1F3FA;--mute:#AEB7CF;--blue:#8E9FFF;--lav:#2C2752;--mint:#292F55;--line:#303A55;color-scheme:dark}}
-*{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:100px}
-body{position:relative;background-color:var(--bg)!important;background-image:none!important;background-size:auto!important;color:var(--ink)!important;font-family:Sora,system-ui,sans-serif!important;line-height:1.6}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 90% 12%,rgba(122,108,255,.25),transparent 34%),radial-gradient(circle at 0% 45%,rgba(116,132,230,.16),transparent 36%),radial-gradient(circle at 80% 85%,rgba(255,170,140,.18),transparent 34%)}
-a{color:inherit}button,input,select,textarea{font:inherit}
-h1,h2,h3,h4,h5,h6,.brand,.brand-name{font-family:Sora,system-ui,sans-serif!important;color:var(--ink)}
-p,small,.muted,.subtitle,.description{color:var(--mute)}
-::selection{background:var(--blue);color:var(--bg)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-header,nav,.navbar,.nav,.nav-inner{background-color:color-mix(in srgb,var(--card) 76%,transparent);color:var(--ink);border-color:var(--line);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%)}
-.nav-links a:not(.glass-btn){color:var(--mute)}.nav-links a:hover,.nav-links a.active{color:var(--blue)}
-button,.btn,.button,.cta,.glass-btn,.primary-btn,.nav-store,[type=submit]{border-radius:40px;border:1px solid color-mix(in srgb,var(--blue) 28%,var(--line));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1.5px 1px rgba(142,159,255,.58),0 10px 28px rgba(30,45,110,.09);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s;background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 90%,var(--lav)),var(--blue));color:#F0EEFF}
-button:hover,.btn:hover,.button:hover,.cta:hover,.glass-btn:hover,.primary-btn:hover,.nav-store:hover,[type=submit]:hover{transform:translateY(-1px)}
-button:disabled,[type=submit]:disabled{opacity:.58;transform:none}
-.card,.panel,.box,.service-card,.course-card,.product-card,.article-card,.feature-card,.glass,.cut,.modal-content,.contact-info,.form-panel,.community,.contact-item,.pricing-disclaimer,.process-card,.cta-box,.store-tile,.extension-card,.why-card,.capability,.approach-card,.about-visual,.collective-panel{color:var(--ink);border:1px solid var(--line);border-radius:26px;background:linear-gradient(135deg,color-mix(in srgb,var(--card) 78%,transparent),color-mix(in srgb,var(--card) 48%,transparent));backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 1.5px 1px rgba(142,159,255,.58),0 14px 36px rgba(30,45,110,.08)}
-.lav,.store-spotlight{background:linear-gradient(135deg,color-mix(in srgb,var(--lav) 76%,transparent),color-mix(in srgb,var(--card) 42%,transparent))}
-.mint{background:linear-gradient(135deg,color-mix(in srgb,var(--mint) 78%,transparent),color-mix(in srgb,var(--card) 42%,transparent))}
-input,select,textarea{color:var(--ink)!important;background:color-mix(in srgb,var(--card) 82%,transparent)!important;border:1px solid var(--line)!important;border-radius:14px!important}
-input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
-input:focus,select:focus,textarea:focus{border-color:var(--blue)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 15%,transparent)}
-select option{background:var(--card);color:var(--ink)}
-.chat-window,#chatWindow{background:#0E1322!important;color:#F1F3FA!important}
-.chat-window .chat-header strong,.chat-window .chat-message,.chat-window .chat-close,#chatWindow .chat-header,#chatWindow .chat-brand,#chatWindow .chat-brand strong,#chatWindow .chat-message,#chatWindow .chat-close{color:#F1F3FA!important}
-#chatWindow .chat-message{background:#171E31!important;border-color:#303A55!important}#chatWindow .chat-message.user{background:#2C2752!important;color:#F0EEFF!important}
-#chatWindow .chat-suggestions button{background:#2C2752!important;color:#F1F3FA!important;border-color:#8E9FFF!important}
-#chatWindow .chat-form input{background:#171E31!important;color:#F0EEFF!important;border-color:#52607D!important}
-#chatWindow .chat-form input::placeholder{color:#AEB7CF!important}#chatWindow .chat-form button{background:#8E9FFF!important;color:#0E1322!important}
-#chatLauncher{background:var(--blue)!important;color:#F0EEFF!important}
-@media(prefers-color-scheme:dark){body::before{background:radial-gradient(circle at 90% 12%,rgba(122,108,255,.18),transparent 34%),radial-gradient(circle at 0% 45%,rgba(116,132,230,.12),transparent 36%),radial-gradient(circle at 80% 85%,rgba(255,170,140,.1),transparent 34%)}button,.btn,.button,.cta,.glass-btn,.primary-btn,.nav-store,[type=submit]{border-color:rgba(142,159,255,.18);box-shadow:inset 0 1.5px 1px rgba(142,159,255,.18),0 14px 36px rgba(0,0,0,.25)}.card,.panel,.box,.service-card,.course-card,.product-card,.article-card,.feature-card,.glass,.cut,.modal-content,.contact-info,.form-panel,.community,.contact-item,.pricing-disclaimer,.process-card,.cta-box,.store-tile,.extension-card,.why-card,.capability,.approach-card,.about-visual,.collective-panel{box-shadow:inset 0 1.5px 1px rgba(142,159,255,.13),0 14px 36px rgba(0,0,0,.25)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* PAXORA GLOBAL DESIGN SYSTEM — unified with the approved Liquid Glass landing page.
+   Public pages only. Admin dashboards are not linked to this stylesheet. */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
 
-/* PAXORA unified blue/lavender finish — no green or pure-white surfaces. */
-:root{--bg:#F3F5FA;--card:#E9ECF8;--ink:#101936;--mute:#535E7C;--blue:#2F4BD6;--lav:#E6E1FF;--mint:#E1E5FA;--line:#D9DEEC;--surface:var(--card);--surface2:var(--lav);--accent:var(--blue);--accent2:var(--blue);--white:var(--ink);--muted:var(--mute);--border:var(--line);color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0E1322;--card:#171E31;--ink:#E4E7F5;--mute:#AEB7CF;--blue:#8E9FFF;--lav:#2C2752;--mint:#292F55;--line:#303A55;color-scheme:dark}}
-html,body{background-color:var(--bg)!important;background-image:none!important}
-body::before{background:radial-gradient(circle at 90% 12%,rgba(122,108,255,.18),transparent 34%),radial-gradient(circle at 0% 45%,rgba(116,132,230,.13),transparent 36%),radial-gradient(circle at 80% 85%,rgba(150,155,220,.10),transparent 34%)!important}
-.card,.panel,.box,.service-card,.course-card,.product-card,.article-card,.feature-card,.glass,.cut,.modal-content,.contact-info,.form-panel,.community,.contact-item,.pricing-disclaimer,.process-card,.cta-box,.store-tile,.extension-card,.why-card,.capability,.approach-card,.about-visual,.collective-panel{background:linear-gradient(135deg,color-mix(in srgb,var(--card) 92%,var(--lav)),color-mix(in srgb,var(--card) 78%,var(--lav)))!important;color:var(--ink)!important;border-color:var(--line)!important}
-.lav,.mint,.store-spotlight{background:linear-gradient(135deg,color-mix(in srgb,var(--lav) 88%,var(--card)),color-mix(in srgb,var(--card) 82%,var(--lav)))!important}
-button,.btn,.button,.cta,.glass-btn,.primary-btn,.nav-store,[type=submit]{background:linear-gradient(135deg,var(--blue),color-mix(in srgb,var(--blue) 78%,var(--lav)))!important;color:#F0EEFF!important;border-color:color-mix(in srgb,var(--blue) 48%,var(--line))!important}
-button *, .btn *, .button *, .cta *, .glass-btn *, .primary-btn *{color:inherit}
-input,select,textarea{background:color-mix(in srgb,var(--card) 88%,var(--lav))!important;color:var(--ink)!important}
-.badge,.tag,.pill{border-color:var(--line)!important;background:var(--lav)!important;color:var(--blue)!important}
+:root{
+  color-scheme:dark;
+  --paxora-bg:#08121e;
+  --paxora-bg-deep:#061019;
+  --paxora-panel:#101f2d;
+  --paxora-panel-2:#132b38;
+  --paxora-ink:#edf8f7;
+  --paxora-muted:#a8bfbd;
+  --paxora-accent:#53d6c2;
+  --paxora-accent-2:#168f91;
+  --paxora-line:rgba(132,205,194,.18);
+  --paxora-glass:rgba(13,34,46,.72);
+  --bg:var(--paxora-bg);
+  --card:var(--paxora-panel);
+  --panel:var(--paxora-panel);
+  --panel2:var(--paxora-panel-2);
+  --ink:var(--paxora-ink);
+  --text:var(--paxora-ink);
+  --white:var(--paxora-ink);
+  --mute:var(--paxora-muted);
+  --muted:var(--paxora-muted);
+  --accent:var(--paxora-accent);
+  --accent2:var(--paxora-accent-2);
+  --teal:var(--paxora-accent);
+  --mint:var(--paxora-accent);
+  --blue:var(--paxora-accent);
+  --line:var(--paxora-line);
+  --border:var(--paxora-line);
+  --surface:var(--paxora-panel);
+  --surface2:var(--paxora-panel-2);
+}
+
+*{box-sizing:border-box}
+html{background:var(--paxora-bg)!important;scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+  position:relative;isolation:isolate;min-height:100vh;
+  background-color:var(--paxora-bg)!important;
+  background-image:linear-gradient(rgba(83,214,194,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(83,214,194,.035) 1px,transparent 1px)!important;
+  background-size:64px 64px!important;
+  color:var(--paxora-ink)!important;
+  font-family:Sora,"DM Sans",system-ui,sans-serif!important;
+  line-height:1.65;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 720px 500px at 86% 5%,rgba(83,214,194,.16),transparent 72%),
+    radial-gradient(ellipse 620px 460px at 8% 42%,rgba(22,143,145,.14),transparent 74%),
+    radial-gradient(ellipse 680px 420px at 52% 100%,rgba(83,214,194,.09),transparent 76%);
+}
+::selection{background:rgba(83,214,194,.35);color:#fff}
+:focus-visible{outline:2px solid var(--paxora-accent)!important;outline-offset:3px}
+a{color:inherit}
+h1,h2,h3,h4,h5,h6,.brand,.brand-name{font-family:Sora,Manrope,system-ui,sans-serif!important;color:var(--paxora-ink)}
+p,small,.muted,.subtitle,.description{color:var(--paxora-muted)}
+strong,b{color:inherit}
+
+/* Navigation and floating glass surfaces */
+header,nav,.navbar,.nav,.nav-inner,.site-header{
+  background:rgba(8,18,30,.72)!important;color:var(--paxora-ink);
+  border-color:var(--paxora-line)!important;
+  backdrop-filter:blur(22px) saturate(165%);
+  -webkit-backdrop-filter:blur(22px) saturate(165%);
+}
+header{border-bottom:1px solid var(--paxora-line)}
+.nav-links a:not(.glass-btn),.navlinks a{color:#bfd0d0}
+.nav-links a:hover,.nav-links a.active,.navlinks a:hover{color:var(--paxora-accent)}
+
+/* Glass cards — consistent surface treatment without changing page layouts */
+.card,.panel,.box,.service-card,.course-card,.product-card,.article-card,.feature-card,
+.glass,.cut,.modal-content,.contact-info,.form-panel,.community,.contact-item,
+.pricing-disclaimer,.process-card,.cta-box,.store-tile,.extension-card,.why-card,
+.capability,.approach-card,.about-visual,.collective-panel,.stat-card,.project,
+.article,.modal-card,.notice,.invoice,.welcome-card,.dashboard-card,.support-card{
+  color:var(--paxora-ink);
+  border:1px solid var(--paxora-line);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(20,49,59,.82),rgba(9,25,37,.76));
+  backdrop-filter:blur(22px) saturate(165%);
+  -webkit-backdrop-filter:blur(22px) saturate(165%);
+  box-shadow:inset 0 1px rgba(255,255,255,.07),0 16px 42px rgba(0,0,0,.16);
+}
+.lav,.mint,.store-spotlight,.feature-highlight{
+  background:linear-gradient(145deg,rgba(22,66,68,.82),rgba(9,25,37,.76))!important;
+}
+.card p,.panel p,.box p,.service-card p,.course-card p,.product-card p,
+.article-card p,.feature-card p,.glass p,.cut p,.contact-info p,
+.contact-item p,.process-card p,.extension-card p,.why-card p,.capability p,
+.project p,.article p{color:var(--paxora-muted)}
+
+/* Buttons: translucent glass by default; primary actions get a restrained turquoise fill */
+button,.btn,.button,.cta,.glass-btn,.primary-btn,.nav-store,[type=submit],
+a.button,a.btn{
+  border:1px solid rgba(83,214,194,.34);
+  border-radius:999px;
+  background:linear-gradient(135deg,rgba(83,214,194,.16),rgba(22,143,145,.10));
+  color:var(--paxora-accent);
+  font:600 13px/1.2 Sora,"DM Sans",sans-serif;
+  box-shadow:inset 0 1px rgba(255,255,255,.10),0 8px 26px rgba(0,0,0,.14);
+  backdrop-filter:blur(18px) saturate(165%);
+  -webkit-backdrop-filter:blur(18px) saturate(165%);
+  transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;
+}
+button:hover,.btn:hover,.button:hover,.cta:hover,.glass-btn:hover,.primary-btn:hover,
+.nav-store:hover,[type=submit]:hover,a.button:hover,a.btn:hover{
+  transform:translateY(-2px);border-color:rgba(83,214,194,.62);
+  box-shadow:0 0 22px rgba(83,214,194,.13),0 12px 30px rgba(0,0,0,.18);
+}
+.btn-primary,.button.primary,.primary-btn,.cta.primary,[type=submit]{
+  background:linear-gradient(135deg,#53d6c2,#168f91);
+  color:#06151a!important;border-color:rgba(153,255,237,.48);
+}
+button:disabled,[type=submit]:disabled{opacity:.58;transform:none;cursor:not-allowed}
+
+/* Inputs and selection controls */
+input,select,textarea{
+  color:var(--paxora-ink)!important;
+  background:rgba(9,25,37,.78)!important;
+  border:1px solid var(--paxora-line)!important;
+  border-radius:13px!important;
+  font-family:inherit;
+}
+input::placeholder,textarea::placeholder{color:#829b9c!important;opacity:1}
+input:focus,select:focus,textarea:focus{
+  border-color:rgba(83,214,194,.72)!important;
+  box-shadow:0 0 0 3px rgba(83,214,194,.12)!important;outline:none;
+}
+select option{background:#101f2d;color:var(--paxora-ink)}
+.badge,.tag,.pill,.status,.category{
+  border-color:rgba(83,214,194,.28)!important;
+  background:rgba(83,214,194,.09)!important;color:var(--paxora-accent)!important;
+}
+hr,footer{border-color:var(--paxora-line)!important}
+footer{color:var(--paxora-muted)}
+footer a{color:var(--paxora-accent)}
+
+/* Keep chat widget visually integrated with the site */
+.chat-window,#chatWindow{background:#0b1b28!important;color:var(--paxora-ink)!important;border:1px solid var(--paxora-line)!important;backdrop-filter:blur(24px)}
+.chat-window .chat-header strong,.chat-window .chat-message,.chat-window .chat-close,
+#chatWindow .chat-header,#chatWindow .chat-brand,#chatWindow .chat-brand strong,
+#chatWindow .chat-message,#chatWindow .chat-close{color:var(--paxora-ink)!important}
+#chatWindow .chat-message{background:#132b38!important;border-color:var(--paxora-line)!important}
+#chatWindow .chat-message.user{background:rgba(83,214,194,.16)!important;color:var(--paxora-ink)!important}
+#chatWindow .chat-suggestions button{background:rgba(83,214,194,.12)!important;color:var(--paxora-accent)!important;border-color:rgba(83,214,194,.3)!important}
+#chatWindow .chat-form input{background:#101f2d!important;color:var(--paxora-ink)!important;border-color:var(--paxora-line)!important}
+#chatWindow .chat-form input::placeholder{color:var(--paxora-muted)!important}
+#chatWindow .chat-form button,#chatLauncher{background:linear-gradient(135deg,#53d6c2,#168f91)!important;color:#06151a!important}
+
+/* Subtle ambient movement only; respect reduced-motion preferences */
+@media(hover:hover){
+  :where(.hero-panel,.feature-card,.service-card,.project-card,.work-card,.course-card,
+  .product-card,.article-card,.extension-card,.why-card,.glass,.panel,.card,
+  .contact-info,.contact-item,.pricing-card,.process-card,.collective-panel,.stat-card):hover{
+    border-color:rgba(83,214,194,.42);
+    box-shadow:0 14px 40px rgba(0,0,0,.18),0 0 22px rgba(83,214,194,.08);
+  }
+}
+@media(max-width:600px){
+  body{background-size:48px 48px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
