@@ -1148,6 +1148,77 @@
     }
   }
 
+  // PAXORA BUSINESS WALLET — verified collections only; customer wallet deposits are excluded.
+  function businessWalletMarkup() {
+    const section = $("module-business-wallet");
+    if (!section) return;
+    section.innerHTML = `
+      <div class="module-intro"><h2>PAXORA Admin Wallet</h2><p>Business-side collection overview. Only provider-confirmed Store and Academy payments are counted here. Customer wallet deposits are held as customer balances and are not treated as PAXORA revenue.</p></div>
+      <div class="admin-tools">
+        <div class="admin-tools-panel">
+          <div class="toolbar"><div><h3>Business collections</h3><p>Read-only figures reconciled from verified Flutterwave payment records.</p></div><button type="button" id="businessWalletRefresh">Refresh wallet</button></div>
+          <div id="businessWalletMessage" class="message"></div>
+          <div id="businessWalletSummary" class="store-form-grid"><p>Loading verified collections…</p></div>
+        </div>
+        <div class="admin-tools-panel"><h3>Confirmed collection history</h3><p>Direct Store and Academy payments only. Internal wallet movements are excluded to prevent double-counting.</p><div class="table-wrap"><table><thead><tr><th>Date</th><th>Source</th><th>Description</th><th>Amount</th><th>Status</th><th>Reference</th></tr></thead><tbody id="businessWalletRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div></div>
+        <div class="admin-tools-panel"><h3>Settlements and withdrawals</h3><p id="businessWalletSettlementNote">Settlement balances and withdrawals have not yet been connected to Flutterwave's settlement records. No available cash balance or withdrawal status will be estimated here.</p></div>
+      </div>`;
+    $("businessWalletRefresh").addEventListener("click", loadBusinessWallet);
+    loadBusinessWallet();
+  }
+
+  async function loadBusinessWallet() {
+    const summary = $("businessWalletSummary"), rows = $("businessWalletRows");
+    if (!summary || !rows) return;
+    summary.innerHTML = "<p>Loading…</p>";
+    rows.innerHTML = '<tr><td colspan="6">Loading…</td></tr>';
+    try {
+      const user = auth.currentUser;
+      if (!user || user.uid !== ADMIN_UID) throw new Error("Master Admin access required.");
+      const response = await fetch("/api/finance-admin-overview", {
+        headers: { Authorization: "Bearer " + await user.getIdToken(true) },
+        cache: "no-store"
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.success) throw new Error(data.error || "Business collection records are unavailable.");
+      const all = Array.isArray(data.transactions) ? data.transactions : [];
+      const direct = all.filter(item =>
+        (item.type === "Store purchase" || item.type === "Academy enrolment") &&
+        (item.status === "successful" || item.status === "verified")
+      );
+      const pending = all.filter(item =>
+        (item.type === "Store purchase" || item.type === "Academy enrolment") &&
+        item.status === "pending"
+      );
+      const total = direct.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      const storeTotal = direct.filter(item => item.type === "Store purchase").reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      const academyTotal = direct.filter(item => item.type === "Academy enrolment").reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      const money = value => "₦" + Number(value || 0).toLocaleString("en-NG", {minimumFractionDigits:2, maximumFractionDigits:2});
+      const tiles = [
+        ["Confirmed Store + Academy collections", money(total)],
+        ["Store collections", money(storeTotal)],
+        ["Academy collections", money(academyTotal)],
+        ["Pending direct payments", pending.length.toLocaleString("en-NG")]
+      ];
+      summary.innerHTML = tiles.map(([label,value]) =>
+        '<div style="padding:15px;border:1px solid #ffffff18;border-radius:12px;background:#08121e"><p style="margin:0 0 7px;color:#91a2b2;font-size:11px">' + escapeHTML(label) + '</p><strong style="font-size:19px;color:#53d6c2">' + escapeHTML(value) + '</strong></div>'
+      ).join("");
+      const date = value => value ? dateText(value) : "—";
+      rows.innerHTML = direct.sort((x,y) => {
+        const tx = x.timestamp || (x.createdAt && typeof x.createdAt.toMillis === "function" ? x.createdAt.toMillis() : new Date(x.createdAt || 0).getTime());
+        const ty = y.timestamp || (y.createdAt && typeof y.createdAt.toMillis === "function" ? y.createdAt.toMillis() : new Date(y.createdAt || 0).getTime());
+        return ty - tx;
+      }).map(item =>
+        '<tr><td>' + escapeHTML(date(item.createdAt)) + '</td><td>' + escapeHTML(item.type) + '</td><td>' + escapeHTML(item.description || "—") + '</td><td>' + escapeHTML(money(item.amount)) + '</td><td><span class="status-pill">' + escapeHTML(item.status) + '</span></td><td>' + escapeHTML(item.reference || item.id) + '</td></tr>'
+      ).join("") || '<tr><td colspan="6">No confirmed direct Store or Academy collections found.</td></tr>';
+      showMessage("businessWalletMessage", "Verified collection records refreshed. Customer wallet deposits are excluded.");
+    } catch (error) {
+      summary.innerHTML = "<p>Could not load verified collections.</p>";
+      rows.innerHTML = '<tr><td colspan="6">Unable to load collection records.</td></tr>';
+      showMessage("businessWalletMessage", error.message || "Business wallet data unavailable.", true);
+    }
+  }
+
   // LIVE WEBSITE STATISTICS — read-only and master-admin authorized
   async function loadDashboardStats() {
     const ids = ["statUsers","statEnquiries","statProjects","statWallets","statPayments","statProducts","statCourses","statSupport"];
@@ -1259,6 +1330,7 @@
     projectsMarkup();
     servicesMarkup();
     walletAdminLoad();
+    businessWalletMarkup();
     financeMarkup();
     referralMarkup();
     loyaltyMarkup();
