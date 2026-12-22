@@ -138,5 +138,6 @@ auth.onAuthStateChanged(async user=>{
 document.getElementById("search").addEventListener("input",render);document.getElementById("category").addEventListener("change",render);document.getElementById("level").addEventListener("change",render);
 db.collection("academyCourses").where("status","==","published").get().then(snapshot=>{courses=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(c=>c.isFree===true||Number(c.price||0)>=0);render();}).catch(error=>{console.error(error);grid.innerHTML='<div class="message">Courses could not be loaded right now. Please refresh the page.</div>';document.getElementById("courseTotal").textContent="Unavailable";});
 </script>
+  <script src="/chat-widget.js" defer></script>
 </body>
 </html>
