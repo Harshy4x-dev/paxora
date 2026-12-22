@@ -7,7 +7,7 @@
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0E1322;--card:#171E31;--ink:#F1F3FA;--mute:#AEB7CF;--blue:#8E9FFF;--lav:#2C2752;--mint:#17372F;--line:#303A55;}}
 html{scroll-behavior:smooth}
 body{background-color:var(--bg)!important;color:var(--ink)!important;font-family:Sora,system-ui,sans-serif!important;line-height:1.6}
-body:before{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)!important;background-size:64px 64px!important;opacity:.55}
+/* Grid texture stays on the approved homepage only; avoid a site-wide overlay. */
 a{color:inherit}
 button,input,select,textarea{font:inherit}
 header,nav,.navbar,.nav,.nav-inner{background-color:color-mix(in srgb,var(--card) 86%,transparent)!important;color:var(--ink)!important;backdrop-filter:blur(22px) saturate(145%)!important;-webkit-backdrop-filter:blur(22px) saturate(145%)!important;border-color:var(--line)!important}
