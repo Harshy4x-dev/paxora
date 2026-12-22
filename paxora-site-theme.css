@@ -1,21 +1,33 @@
-/* PAXORA unified site theme — derived from the approved homepage */
-:root{
- --bg:#F3F5FA;--card:#fff;--ink:#101936;--mute:#535E7C;--blue:#2F4BD6;--lav:#E6E1FF;--mint:#D8F1EA;--line:#D9DEEC;
- --surface:var(--card);--surface2:var(--lav);--accent:var(--blue);--accent2:#5269E8;--white:var(--ink);--muted:var(--mute);--border:var(--line);
- color-scheme:light;
-}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0E1322;--card:#171E31;--ink:#F1F3FA;--mute:#AEB7CF;--blue:#8E9FFF;--lav:#2C2752;--mint:#17372F;--line:#303A55;}}
-html{scroll-behavior:smooth}
-body{background-color:var(--bg)!important;color:var(--ink)!important;font-family:Sora,system-ui,sans-serif!important;line-height:1.6}
-/* Grid texture stays on the approved homepage only; avoid a site-wide overlay. */
-a{color:inherit}
-button,input,select,textarea{font:inherit}
-header,nav,.navbar,.nav,.nav-inner{background-color:color-mix(in srgb,var(--card) 86%,transparent)!important;color:var(--ink)!important;backdrop-filter:blur(22px) saturate(145%)!important;-webkit-backdrop-filter:blur(22px) saturate(145%)!important;border-color:var(--line)!important}
-h1,h2,h3,h4,h5,h6,.brand{font-family:Sora,system-ui,sans-serif!important;color:var(--ink)!important;letter-spacing:-.035em}
+/* PAXORA GLOBAL DESIGN SYSTEM — derived from the approved homepage. */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap');
+:root{--bg:#F3F5FA;--card:#fff;--ink:#101936;--mute:#535E7C;--blue:#2F4BD6;--lav:#E6E1FF;--mint:#D8F1EA;--line:#D9DEEC;--surface:var(--card);--surface2:var(--lav);--accent:var(--blue);--accent2:var(--blue);--white:var(--ink);--muted:var(--mute);--border:var(--line);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0E1322;--card:#171E31;--ink:#F1F3FA;--mute:#AEB7CF;--blue:#8E9FFF;--lav:#2C2752;--mint:#17372F;--line:#303A55;color-scheme:dark}}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:100px}
+body{position:relative;background-color:var(--bg)!important;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)!important;background-size:64px 64px!important;color:var(--ink)!important;font-family:Sora,system-ui,sans-serif!important;line-height:1.6}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 90% 12%,rgba(122,108,255,.25),transparent 34%),radial-gradient(circle at 0% 45%,rgba(72,196,190,.22),transparent 36%),radial-gradient(circle at 80% 85%,rgba(255,170,140,.18),transparent 34%)}
+a{color:inherit}button,input,select,textarea{font:inherit}
+h1,h2,h3,h4,h5,h6,.brand,.brand-name{font-family:Sora,system-ui,sans-serif!important;color:var(--ink)}
 p,small,.muted,.subtitle,.description{color:var(--mute)}
-a,button{transition:background-color .2s,color .2s,border-color .2s,transform .2s}
-button,.btn,.button,.cta,.glass-btn,[type=submit]{background:var(--blue)!important;color:var(--bg)!important;border:1px solid var(--blue)!important;border-radius:40px!important;box-shadow:none!important}
-button:hover,.btn:hover,.button:hover,.cta:hover,.glass-btn:hover,[type=submit]:hover{transform:translateY(-1px);filter:brightness(1.06)}
-.card,.panel,.box,.service-card,.course-card,.product-card,.article-card,.feature-card,.glass,.cut,.modal-content{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:0 8px 28px color-mix(in srgb,var(--ink) 5%,transparent)!important}
-input,select,textarea{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:14px!important}
-::selection{background:var(--blue);color:var(--bg)}
+::selection{background:var(--blue);color:var(--bg)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header,nav,.navbar,.nav,.nav-inner{background-color:color-mix(in srgb,var(--card) 76%,transparent);color:var(--ink);border-color:var(--line);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%)}
+.nav-links a:not(.glass-btn){color:var(--mute)}.nav-links a:hover,.nav-links a.active{color:var(--blue)}
+button,.btn,.button,.cta,.glass-btn,.primary-btn,.nav-store,[type=submit]{border-radius:40px;border:1px solid color-mix(in srgb,var(--blue) 28%,var(--line));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.58),0 10px 28px rgba(30,45,110,.09);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s;background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 90%,white),var(--blue));color:#fff}
+button:hover,.btn:hover,.button:hover,.cta:hover,.glass-btn:hover,.primary-btn:hover,.nav-store:hover,[type=submit]:hover{transform:translateY(-1px)}
+button:disabled,[type=submit]:disabled{opacity:.58;transform:none}
+.card,.panel,.box,.service-card,.course-card,.product-card,.article-card,.feature-card,.glass,.cut,.modal-content,.contact-info,.form-panel,.community,.contact-item,.pricing-disclaimer,.process-card,.cta-box,.store-tile,.extension-card,.why-card,.capability,.approach-card,.about-visual,.collective-panel{color:var(--ink);border:1px solid var(--line);border-radius:26px;background:linear-gradient(135deg,color-mix(in srgb,var(--card) 78%,transparent),color-mix(in srgb,var(--card) 48%,transparent));backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.58),0 14px 36px rgba(30,45,110,.08)}
+.lav,.store-spotlight{background:linear-gradient(135deg,color-mix(in srgb,var(--lav) 76%,transparent),color-mix(in srgb,var(--card) 42%,transparent))}
+.mint{background:linear-gradient(135deg,color-mix(in srgb,var(--mint) 78%,transparent),color-mix(in srgb,var(--card) 42%,transparent))}
+input,select,textarea{color:var(--ink)!important;background:color-mix(in srgb,var(--card) 82%,transparent)!important;border:1px solid var(--line)!important;border-radius:14px!important}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 15%,transparent)}
+select option{background:var(--card);color:var(--ink)}
+.chat-window,#chatWindow{background:#0E1322!important;color:#F1F3FA!important}
+.chat-window .chat-header strong,.chat-window .chat-message,.chat-window .chat-close,#chatWindow .chat-header,#chatWindow .chat-brand,#chatWindow .chat-brand strong,#chatWindow .chat-message,#chatWindow .chat-close{color:#F1F3FA!important}
+#chatWindow .chat-message{background:#171E31!important;border-color:#303A55!important}#chatWindow .chat-message.user{background:#2C2752!important;color:#fff!important}
+#chatWindow .chat-suggestions button{background:#2C2752!important;color:#F1F3FA!important;border-color:#8E9FFF!important}
+#chatWindow .chat-form input{background:#171E31!important;color:#fff!important;border-color:#52607D!important}
+#chatWindow .chat-form input::placeholder{color:#AEB7CF!important}#chatWindow .chat-form button{background:#8E9FFF!important;color:#0E1322!important}
+#chatLauncher{background:var(--blue)!important;color:#fff!important}
+@media(prefers-color-scheme:dark){body::before{background:radial-gradient(circle at 90% 12%,rgba(122,108,255,.18),transparent 34%),radial-gradient(circle at 0% 45%,rgba(72,196,190,.14),transparent 36%),radial-gradient(circle at 80% 85%,rgba(255,170,140,.1),transparent 34%)}button,.btn,.button,.cta,.glass-btn,.primary-btn,.nav-store,[type=submit]{border-color:rgba(255,255,255,.18);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.18),0 14px 36px rgba(0,0,0,.25)}.card,.panel,.box,.service-card,.course-card,.product-card,.article-card,.feature-card,.glass,.cut,.modal-content,.contact-info,.form-panel,.community,.contact-item,.pricing-disclaimer,.process-card,.cta-box,.store-tile,.extension-card,.why-card,.capability,.approach-card,.about-visual,.collective-panel{box-shadow:inset 0 1.5px 1px rgba(255,255,255,.13),0 14px 36px rgba(0,0,0,.25)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
