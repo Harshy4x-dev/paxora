@@ -1,0 +1,11 @@
+/* PAXORA subtle neon finish — public-facing pages only. Admin pages intentionally excluded. */
+:root{--paxora-neon:#53d6c2;--paxora-neon-soft:rgba(83,214,194,.16);--paxora-neon-line:rgba(83,214,194,.34)}
+html{scroll-behavior:smooth}
+body{position:relative;isolation:isolate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 520px 360px at 88% 8%,rgba(83,214,194,.075),transparent 72%),radial-gradient(ellipse 420px 300px at 4% 58%,rgba(22,143,145,.055),transparent 74%);opacity:1}
+:where(.hero,.hero-content,.hero-panel,.feature-card,.service-card,.project-card,.work-card,.course-card,.product-card,.article-card,.extension-card,.why-card,.glass,.panel,.card,.contact-info,.contact-item,.pricing-card,.process-card,.collective-panel,.stat-card){transition:border-color .28s ease,box-shadow .28s ease,transform .28s ease}
+:where(.hero-panel,.feature-card,.service-card,.project-card,.work-card,.course-card,.product-card,.article-card,.extension-card,.why-card,.glass,.panel,.card,.contact-info,.contact-item,.pricing-card,.process-card,.collective-panel,.stat-card):hover{border-color:var(--paxora-neon-line);box-shadow:0 12px 38px rgba(0,0,0,.16),0 0 22px rgba(83,214,194,.075)}
+:where(button,.btn,.button,.cta,.glass-btn,.primary-btn,.pill,[type=submit]):hover{box-shadow:0 0 0 1px rgba(83,214,194,.14),0 0 18px rgba(83,214,194,.14),0 10px 28px rgba(0,0,0,.18)}
+:where(a,button,input,select,textarea):focus-visible{outline-color:var(--paxora-neon);outline-offset:3px}
+:where(.brand span,.eyebrow,.kicker,.hero h1 span,.hero-title span){text-shadow:0 0 18px rgba(83,214,194,.14)}
+@media(prefers-reduced-motion:reduce){:where(.hero-panel,.feature-card,.service-card,.project-card,.work-card,.course-card,.product-card,.article-card,.extension-card,.why-card,.glass,.panel,.card,.contact-info,.contact-item,.pricing-card,.process-card,.collective-panel,.stat-card){transition:none}}
