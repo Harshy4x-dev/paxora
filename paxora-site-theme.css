@@ -1,11 +1,11 @@
 /* PAXORA GLOBAL DESIGN SYSTEM — derived from the approved homepage. */
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap');
-:root{--bg:#F3F5FA;--card:#fff;--ink:#101936;--mute:#535E7C;--blue:#2F4BD6;--lav:#E6E1FF;--mint:#D8F1EA;--line:#D9DEEC;--surface:var(--card);--surface2:var(--lav);--accent:var(--blue);--accent2:var(--blue);--white:var(--ink);--muted:var(--mute);--border:var(--line);color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0E1322;--card:#171E31;--ink:#F1F3FA;--mute:#AEB7CF;--blue:#8E9FFF;--lav:#2C2752;--mint:#17372F;--line:#303A55;color-scheme:dark}}
+:root{--bg:#F3F5FA;--card:#E9ECF8;--ink:#101936;--mute:#535E7C;--blue:#2F4BD6;--lav:#E6E1FF;--mint:#E1E5FA;--line:#D9DEEC;--surface:var(--card);--surface2:var(--lav);--accent:var(--blue);--accent2:var(--blue);--white:var(--ink);--muted:var(--mute);--border:var(--line);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0E1322;--card:#171E31;--ink:#F1F3FA;--mute:#AEB7CF;--blue:#8E9FFF;--lav:#2C2752;--mint:#292F55;--line:#303A55;color-scheme:dark}}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:100px}
 body{position:relative;background-color:var(--bg)!important;background-image:none!important;background-size:auto!important;color:var(--ink)!important;font-family:Sora,system-ui,sans-serif!important;line-height:1.6}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 90% 12%,rgba(122,108,255,.25),transparent 34%),radial-gradient(circle at 0% 45%,rgba(72,196,190,.22),transparent 36%),radial-gradient(circle at 80% 85%,rgba(255,170,140,.18),transparent 34%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 90% 12%,rgba(122,108,255,.25),transparent 34%),radial-gradient(circle at 0% 45%,rgba(116,132,230,.16),transparent 36%),radial-gradient(circle at 80% 85%,rgba(255,170,140,.18),transparent 34%)}
 a{color:inherit}button,input,select,textarea{font:inherit}
 h1,h2,h3,h4,h5,h6,.brand,.brand-name{font-family:Sora,system-ui,sans-serif!important;color:var(--ink)}
 p,small,.muted,.subtitle,.description{color:var(--mute)}
@@ -29,5 +29,17 @@ select option{background:var(--card);color:var(--ink)}
 #chatWindow .chat-form input{background:#171E31!important;color:#fff!important;border-color:#52607D!important}
 #chatWindow .chat-form input::placeholder{color:#AEB7CF!important}#chatWindow .chat-form button{background:#8E9FFF!important;color:#0E1322!important}
 #chatLauncher{background:var(--blue)!important;color:#fff!important}
-@media(prefers-color-scheme:dark){body::before{background:radial-gradient(circle at 90% 12%,rgba(122,108,255,.18),transparent 34%),radial-gradient(circle at 0% 45%,rgba(72,196,190,.14),transparent 36%),radial-gradient(circle at 80% 85%,rgba(255,170,140,.1),transparent 34%)}button,.btn,.button,.cta,.glass-btn,.primary-btn,.nav-store,[type=submit]{border-color:rgba(255,255,255,.18);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.18),0 14px 36px rgba(0,0,0,.25)}.card,.panel,.box,.service-card,.course-card,.product-card,.article-card,.feature-card,.glass,.cut,.modal-content,.contact-info,.form-panel,.community,.contact-item,.pricing-disclaimer,.process-card,.cta-box,.store-tile,.extension-card,.why-card,.capability,.approach-card,.about-visual,.collective-panel{box-shadow:inset 0 1.5px 1px rgba(255,255,255,.13),0 14px 36px rgba(0,0,0,.25)}}
+@media(prefers-color-scheme:dark){body::before{background:radial-gradient(circle at 90% 12%,rgba(122,108,255,.18),transparent 34%),radial-gradient(circle at 0% 45%,rgba(116,132,230,.12),transparent 36%),radial-gradient(circle at 80% 85%,rgba(255,170,140,.1),transparent 34%)}button,.btn,.button,.cta,.glass-btn,.primary-btn,.nav-store,[type=submit]{border-color:rgba(255,255,255,.18);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.18),0 14px 36px rgba(0,0,0,.25)}.card,.panel,.box,.service-card,.course-card,.product-card,.article-card,.feature-card,.glass,.cut,.modal-content,.contact-info,.form-panel,.community,.contact-item,.pricing-disclaimer,.process-card,.cta-box,.store-tile,.extension-card,.why-card,.capability,.approach-card,.about-visual,.collective-panel{box-shadow:inset 0 1.5px 1px rgba(255,255,255,.13),0 14px 36px rgba(0,0,0,.25)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* PAXORA unified blue/lavender finish — no green or pure-white surfaces. */
+:root{--bg:#F3F5FA;--card:#E9ECF8;--ink:#101936;--mute:#535E7C;--blue:#2F4BD6;--lav:#E6E1FF;--mint:#E1E5FA;--line:#D9DEEC;--surface:var(--card);--surface2:var(--lav);--accent:var(--blue);--accent2:var(--blue);--white:var(--ink);--muted:var(--mute);--border:var(--line);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0E1322;--card:#171E31;--ink:#E4E7F5;--mute:#AEB7CF;--blue:#8E9FFF;--lav:#2C2752;--mint:#292F55;--line:#303A55;color-scheme:dark}}
+html,body{background-color:var(--bg)!important;background-image:none!important}
+body::before{background:radial-gradient(circle at 90% 12%,rgba(122,108,255,.18),transparent 34%),radial-gradient(circle at 0% 45%,rgba(116,132,230,.13),transparent 36%),radial-gradient(circle at 80% 85%,rgba(150,155,220,.10),transparent 34%)!important}
+.card,.panel,.box,.service-card,.course-card,.product-card,.article-card,.feature-card,.glass,.cut,.modal-content,.contact-info,.form-panel,.community,.contact-item,.pricing-disclaimer,.process-card,.cta-box,.store-tile,.extension-card,.why-card,.capability,.approach-card,.about-visual,.collective-panel{background:linear-gradient(135deg,color-mix(in srgb,var(--card) 92%,var(--lav)),color-mix(in srgb,var(--card) 78%,var(--lav)))!important;color:var(--ink)!important;border-color:var(--line)!important}
+.lav,.mint,.store-spotlight{background:linear-gradient(135deg,color-mix(in srgb,var(--lav) 88%,var(--card)),color-mix(in srgb,var(--card) 82%,var(--lav)))!important}
+button,.btn,.button,.cta,.glass-btn,.primary-btn,.nav-store,[type=submit]{background:linear-gradient(135deg,var(--blue),color-mix(in srgb,var(--blue) 78%,var(--lav)))!important;color:#F0EEFF!important;border-color:color-mix(in srgb,var(--blue) 48%,var(--line))!important}
+button *, .btn *, .button *, .cta *, .glass-btn *, .primary-btn *{color:inherit}
+input,select,textarea{background:color-mix(in srgb,var(--card) 88%,var(--lav))!important;color:var(--ink)!important}
+.badge,.tag,.pill{border-color:var(--line)!important;background:var(--lav)!important;color:var(--blue)!important}
