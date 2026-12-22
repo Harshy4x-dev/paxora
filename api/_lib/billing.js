@@ -29,6 +29,7 @@ function receiptDocument({ kind, number, date, customer, description, amount, cu
     "PAXORA", "We Create. We Innovate. We Elevate.", title,
     "Document number: " + (number || "—"), "Issue date: " + issuedDate,
     "Customer: " + (customer || "PAXORA customer"),
+    ...(isInvoice ? ["Beneficiary: PAXORA ADMIN"] : []),
     "Service / item: " + (description || "PAXORA service"),
     ...(originalAmount != null && Number(originalAmount) !== Number(amount) ? ["Original amount: " + money(originalAmount, code)] : []),
     ...(discount != null && Number(discount) > 0 ? ["Discount: -" + money(discount, code)] : []),
@@ -66,7 +67,7 @@ function receiptDocument({ kind, number, date, customer, description, amount, cu
           <table role="presentation" style="width:100%;border-collapse:collapse;font-size:12px;line-height:1.8">
             <tr><td style="color:#71808d;width:42%">DOCUMENT NUMBER</td><td style="text-align:right;font-weight:700;color:#142231;word-break:break-word">${safe(number)}</td></tr>
             <tr><td style="color:#71808d">ISSUE DATE</td><td style="text-align:right;font-weight:700;color:#142231">${safe(issuedDate)}</td></tr>
-            ${!isInvoice ? '<tr><td style="color:#71808d">PAYMENT REFERENCE</td><td style="text-align:right;font-weight:700;color:#142231;word-break:break-word">' + safe(reference || "—") + '</td></tr>' : ""}
+            ${isInvoice ? '<tr><td style="color:#71808d">BENEFICIARY</td><td style="text-align:right;font-weight:700;color:#142231">PAXORA ADMIN</td></tr>' : '<tr><td style="color:#71808d">PAYMENT REFERENCE</td><td style="text-align:right;font-weight:700;color:#142231;word-break:break-word">' + safe(reference || "—") + '</td></tr>'}
           </table>
         </div>
 
