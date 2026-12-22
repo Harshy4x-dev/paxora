@@ -30,6 +30,8 @@ const handlers = {
   "finance-admin-overview": require("./_handlers/finance-admin-overview"),
   "service-invoice-issue": require("./_handlers/service-invoice-issue"),
   "service-invoice-pay": require("./_handlers/service-invoice-pay"),
+  "service-invoice-create-payment": require("./_handlers/service-invoice-create-payment"),
+  "service-invoice-verify-payment": require("./_handlers/service-invoice-verify-payment"),
   "service-invoice-email": require("./_handlers/service-invoice-email"),
   "business-portal": require("./_handlers/business-portal"),
   "enquiry-notification": require("./_handlers/enquiry-notification"),
