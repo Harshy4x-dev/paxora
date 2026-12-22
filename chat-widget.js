@@ -21,9 +21,9 @@
       width: 62px;
       height: 62px;
       border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.35);
-      background: linear-gradient(135deg, #53d6c2, #168f91);
-      color: #071923;
+      border: 1px solid rgba(190,198,235,.35);
+      background: linear-gradient(135deg, #8E9FFF, #2F4BD6);
+      color: #0E1322;
       font-size: 25px;
       cursor: pointer;
       box-shadow: 0 10px 35px rgba(0,0,0,.35);
@@ -43,9 +43,9 @@
       display: none;
       flex-direction: column;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,.15);
+      border: 1px solid rgba(190,198,235,.15);
       border-radius: 22px;
-      background: #0b1927;
+      background: #0E1322;
       box-shadow: 0 20px 65px rgba(0,0,0,.48);
     }
 
@@ -65,23 +65,23 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      background: linear-gradient(120deg, #102c3b, #102536);
-      border-bottom: 1px solid rgba(255,255,255,.1);
+      background: linear-gradient(120deg, #20294A, #171E31);
+      border-bottom: 1px solid rgba(190,198,235,.1);
     }
 
     .paxora-chat-brand {
-      color: white;
+      color: #E4E7F5;
       font-size: 16px;
       font-weight: 800;
       letter-spacing: 1px;
     }
 
     .paxora-chat-brand span {
-      color: #53d6c2;
+      color: #8E9FFF;
     }
 
     .paxora-chat-status {
-      color: #a6b8c4;
+      color: #AEB7CF;
       font-size: 11px;
       margin-top: 3px;
     }
@@ -89,7 +89,7 @@
     #paxora-chat-close {
       border: 0;
       background: transparent;
-      color: white;
+      color: #E4E7F5;
       font-size: 25px;
       cursor: pointer;
       padding: 3px 8px;
@@ -111,22 +111,22 @@
       border-radius: 15px;
       font-size: 13px;
       line-height: 1.65;
-      white-space: pre-wrap;
+      #E4E7F5-space: pre-wrap;
       overflow-wrap: anywhere;
     }
 
     .paxora-message.bot {
       align-self: flex-start;
-      background: #142b3b;
-      color: #edf5f7;
+      background: #202944;
+      color: #E4E7F5;
       border-bottom-left-radius: 4px;
     }
 
     .paxora-message.user {
       align-self: flex-end;
-      background: rgba(83,214,194,.17);
-      border: 1px solid rgba(83,214,194,.22);
-      color: white;
+      background: rgba(142,159,255,.17);
+      border: 1px solid rgba(142,159,255,.22);
+      color: #E4E7F5;
       border-bottom-right-radius: 4px;
     }
 
@@ -138,9 +138,9 @@
     }
 
     .paxora-chat-suggestions button {
-      border: 1px solid rgba(83,214,194,.3);
-      background: rgba(83,214,194,.07);
-      color: #8de6d8;
+      border: 1px solid rgba(142,159,255,.3);
+      background: rgba(142,159,255,.07);
+      color: #B9C4FF;
       border-radius: 20px;
       padding: 7px 10px;
       font-size: 11px;
@@ -152,8 +152,8 @@
       align-items: center;
       gap: 8px;
       padding: 12px;
-      border-top: 1px solid rgba(255,255,255,.1);
-      background: #0d1d2b;
+      border-top: 1px solid rgba(190,198,235,.1);
+      background: #121A30;
     }
 
     #paxora-chat-input {
@@ -161,16 +161,16 @@
       min-width: 0;
       padding: 12px;
       border-radius: 12px;
-      border: 1px solid rgba(255,255,255,.13);
+      border: 1px solid rgba(190,198,235,.13);
       outline: none;
-      background: #132638;
-      color: white;
+      background: #171E31;
+      color: #E4E7F5;
       font: inherit;
       font-size: 13px;
     }
 
     #paxora-chat-input:focus {
-      border-color: #53d6c2;
+      border-color: #8E9FFF;
     }
 
     #paxora-chat-send {
@@ -179,8 +179,8 @@
       flex-shrink: 0;
       border: 0;
       border-radius: 12px;
-      background: #53d6c2;
-      color: #071923;
+      background: #8E9FFF;
+      color: #0E1322;
       font-size: 19px;
       font-weight: 800;
       cursor: pointer;
@@ -193,9 +193,9 @@
 
     .paxora-chat-footer {
       padding: 0 12px 10px;
-      background: #0d1d2b;
+      background: #121A30;
       text-align: center;
-      color: #718697;
+      color: #8E9AB8;
       font-size: 10px;
     }
 
