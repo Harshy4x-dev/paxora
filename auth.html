@@ -366,17 +366,19 @@ async function recordReferralAttribution(user){
  if(pending.email&&pending.email!==String(user.email||"").toLowerCase())return;
 
  const code=pending.code.toUpperCase();
- const referrerCode=await db.collection("referralCodes").doc(code).get();
-
- if(!referrerCode.exists){
+ const token=await user.getIdToken();
+ const lookup=await fetch("/api/referral-code-lookup",{
+  method:"POST",
+  headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
+  body:JSON.stringify({code})
+ });
+ const lookupData=await lookup.json().catch(()=>({}));
+ if(!lookup.ok||!lookupData.valid){
   clearPending();
-  console.warn("PAXORA referral code was not found:",code);
+  console.warn("PAXORA referral code was not found or is inactive:",code);
   return;
  }
-
- const codeData=referrerCode.data();
- const referrerUid=codeData.ownerUid;
-
+ const referrerUid=String(lookupData.ownerUid||"").trim();
  if(!referrerUid||referrerUid===user.uid){
   clearPending();
   return;
