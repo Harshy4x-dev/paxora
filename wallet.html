@@ -359,7 +359,6 @@ async function loadWalletTransactions(user) {
   try {
     const snap = await db.collection("walletTransactions")
       .where("uid", "==", user.uid)
-      .limit(40)
       .get();
     const rows = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
     rows.sort((a, b) => {
