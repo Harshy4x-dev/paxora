@@ -10,6 +10,7 @@
 :root{--bg:#F3F5FA;--card:#fff;--ink:#101936;--mute:#535E7C;--blue:#2F4BD6;--lav:#E6E1FF;--mint:#D8F1EA;--line:#D9DEEC;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0E1322;--card:#171E31;--ink:#F1F3FA;--mute:#AEB7CF;--blue:#8E9FFF;--lav:#2C2752;--mint:#17372F}}
 *{box-sizing:border-box;margin:0}
+html{background-color:var(--bg)}
 body{font-family:Sora,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px}
 .w{max-width:1040px;margin:auto;padding:0 18px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-weight:700;letter-spacing:3px}
@@ -35,7 +36,7 @@ footer{margin-top:70px;padding:40px 0;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){li{animation:none}}
 /* Liquid glass */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 90% 12%,rgba(122,108,255,.38),transparent 34%),radial-gradient(circle at 0% 45%,rgba(72,196,190,.34),transparent 36%),radial-gradient(circle at 80% 85%,rgba(255,170,140,.28),transparent 34%),var(--bg)}
-body{background-color:transparent}
+body{background-color:var(--bg)}
 .cut,.picks button,.btn{border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.75),inset 0 -8px 20px rgba(255,255,255,.12),0 14px 36px rgba(30,45,110,.13)}
 .cut{clip-path:none;border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.66),rgba(255,255,255,.24))}
 .lav{background:linear-gradient(135deg,rgba(190,178,255,.55),rgba(255,255,255,.24))}
