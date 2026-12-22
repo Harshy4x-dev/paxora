@@ -161,7 +161,7 @@ footer{border-top-color:rgba(207,229,235,.09)}
 <body>
 <header><div class="wrap"><nav>
 <a class="brand" href="index.html"><img src="/icon.svg" alt="" class="brand-mark"><span class="brand-name">PAXORA</span></a>
-<div class="navlinks"><a href="/">Home</a><a href="/services.html">Services</a><a href="/store.html">Store</a><a href="/academy.html">Academy</a><a href="/loyalty.html">Rewards</a></div>
+<div class="navlinks"><a href="/">Home</a><a href="/services.html">Services</a><a href="/store.html">Store</a><a href="/academy.html">Academy</a><a href="/business-portal.html">Business Portal</a><a href="/support.html">Support</a><a href="/loyalty.html">Rewards</a><a href="/auth.html">My Account</a></div>
 </nav></div></header>
 <main class="wrap">
 <div class="eyebrow">PAXORA member account</div>
@@ -250,6 +250,12 @@ footer{border-top-color:rgba(207,229,235,.09)}
 <h2>Outstanding PAXORA invoices</h2>
 <p class="muted">When PAXORA issues a project invoice, it will appear here. Pay it directly from your wallet balance.</p>
 <div id="serviceInvoices" style="margin-top:15px"><p class="muted">Loading invoices…</p></div>
+</section>
+<section class="panel" style="margin-top:18px">
+<div class="eyebrow">Wallet activity</div>
+<h2>Recent transactions</h2>
+<p class="muted">Your latest wallet funding, payments, transfers and rewards.</p>
+<div id="walletTransactions" style="margin-top:15px"><p class="muted">Loading transactions…</p></div>
 </section>
 </div>
 </main>
@@ -346,6 +352,60 @@ async function loadServiceInvoices(user) {
   }
 }
 
+async function loadWalletTransactions(user) {
+  const target = $("walletTransactions");
+  if (!target) return;
+  target.textContent = "Loading transactions…";
+  try {
+    const snap = await db.collection("walletTransactions")
+      .where("uid", "==", user.uid)
+      .limit(40)
+      .get();
+    const rows = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    rows.sort((a, b) => {
+      const at = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+      const bt = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+      return bt - at;
+    });
+    if (!rows.length) {
+      target.innerHTML = '<div class="muted">No wallet transactions yet. Your funding and payments will appear here.</div>';
+      return;
+    }
+    target.replaceChildren();
+    rows.forEach(item => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)";
+      const left = document.createElement("div");
+      left.style.minWidth = "0";
+      const title = document.createElement("strong");
+      title.style.cssText = "display:block;font-size:13px";
+      const labels = {
+        wallet_funding: "Wallet funding",
+        transfer_sent: "Money sent",
+        transfer_received: "Money received",
+        purchase: item.itemType === "service_invoice" ? "Service invoice payment" : item.itemType === "academy" ? "Academy payment" : item.itemType === "store" ? "Store purchase" : "Wallet payment",
+        credit: item.itemType === "referral_reward" ? "Referral reward" : "Wallet credit"
+      };
+      title.textContent = item.itemTitle || labels[item.type] || "Wallet transaction";
+      const meta = document.createElement("span");
+      meta.className = "muted";
+      meta.style.cssText = "display:block;font-size:11px";
+      const date = item.createdAt && item.createdAt.toDate ? item.createdAt.toDate().toLocaleString("en-NG") : "Recently";
+      meta.textContent = date + " · " + String(item.status || "processed");
+      left.append(title, meta);
+      const amount = document.createElement("strong");
+      amount.style.cssText = "white-space:nowrap;font-size:13px;color:" + (["transfer_sent","purchase"].includes(item.type) ? "#ff9b9b" : "var(--teal)");
+      const negative = ["transfer_sent","purchase"].includes(item.type);
+      amount.textContent = (negative ? "−" : "+") + "₦" + formatMoney(item.amount);
+      row.append(left, amount);
+      target.append(row);
+    });
+  } catch (error) {
+    console.error("Wallet transaction history could not load:", error);
+    target.textContent = "Wallet activity is temporarily unavailable.";
+  }
+}
+
 async function loadBalance(user) {
   try {
     const snap = await db.collection("wallets").doc(user.uid).get();
@@ -438,6 +498,7 @@ auth.onAuthStateChanged(async user => {
   $("walletId").value = user.uid;
   await loadBalance(user);
   await loadServiceInvoices(user);
+  await loadWalletTransactions(user);
 });
 
 $("fundForm").addEventListener("submit", async event => {
