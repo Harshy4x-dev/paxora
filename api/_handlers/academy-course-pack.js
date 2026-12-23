@@ -131,6 +131,56 @@ module.exports = async function handler(req, res) {
       lessonCount += lessons.length;
     }
 
+    // Migrate legacy courses not included in the current pack as well.
+    const packCourseIds = new Set(sourceCourses.map((course) => String(course.id || "").trim()));
+    const existingCourses = await db.collection("academyCourses").get();
+    let legacyCoursesMigrated = 0;
+
+    for (const existingCourseDoc of existingCourses.docs) {
+      if (packCourseIds.has(existingCourseDoc.id)) continue;
+
+      const existingCourse = existingCourseDoc.data();
+      if (!Array.isArray(existingCourse.lessons)) continue;
+
+      const legacyLessons = existingCourse.lessons;
+      const desiredLessonIds = new Set();
+
+      operations.push({
+        type: "set",
+        ref: existingCourseDoc.ref,
+        data: {
+          lessonCount: legacyLessons.length,
+          lessons: admin.firestore.FieldValue.delete(),
+          updatedBy: decoded.uid,
+          updatedAt: admin.firestore.FieldValue.serverTimestamp()
+        },
+        options: { merge: true }
+      });
+
+      legacyLessons.forEach((lesson, lessonIndex) => {
+        const lessonId = String(lesson?.id || `lesson-${lessonIndex + 1}`);
+        if (desiredLessonIds.has(lessonId)) {
+          throw new Error(`Legacy course ${existingCourseDoc.id} contains duplicate lesson ID: ${lessonId}`);
+        }
+        desiredLessonIds.add(lessonId);
+        operations.push({
+          type: "set",
+          ref: existingCourseDoc.ref.collection("lessons").doc(lessonId),
+          data: { ...lesson, id: lessonId, sortOrder: lessonIndex + 1 },
+          options: { merge: true }
+        });
+      });
+
+      const oldLessonSnapshot = await existingCourseDoc.ref.collection("lessons").get();
+      oldLessonSnapshot.docs.forEach((lessonDoc) => {
+        if (!desiredLessonIds.has(lessonDoc.id)) {
+          operations.push({ type: "delete", ref: lessonDoc.ref });
+        }
+      });
+
+      legacyCoursesMigrated += 1;
+    }
+
     // Firestore batches are limited to 500 writes. Chunk conservatively.
     for (let offset = 0; offset < operations.length; offset += 450) {
       const batch = db.batch();
@@ -149,6 +199,7 @@ module.exports = async function handler(req, res) {
       success: true,
       courses: sourceCourses.length,
       lessons: lessonCount,
+      legacyCoursesMigrated,
       message: "PAXORA's current practice-based course pack was imported successfully."
     });
   } catch (error) {
