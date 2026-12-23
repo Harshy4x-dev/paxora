@@ -101,18 +101,6 @@ module.exports=async function handler(req,res){
    const outgoing=await Promise.all(outgoingSnap.docs.filter(doc=>doc.data().status==="pending").map(async doc=>{const id=doc.data().receiverUid,p=await db.collection("memberProfiles").doc(id).get(),d=p.exists?p.data():{};return{uid:id,name:d.displayName||"PAXORA Member",photoURL:d.photoURL||"",tag:id.slice(-6).toUpperCase()};}));
    return send(res,200,{friends:friendProfiles,requests:requestProfiles,outgoing});
   }
-  if(action==="lookup"){
-   const email=clean(body.email).toLowerCase();
-   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254)return send(res,400,{error:"Enter a valid member email address."});
-   let target;try{target=await admin.auth().getUserByEmail(email);}catch(error){if(error.code==="auth/user-not-found")return send(res,404,{error:"No discoverable PAXORA member was found with that email."});throw error;}
-   if(target.uid===uid)return send(res,400,{error:"You cannot start a chat with yourself."});
-   if(!target.emailVerified)return send(res,404,{error:"That account is not eligible for member messaging."});
-   const profile=await db.collection("memberProfiles").doc(target.uid).get();
-   if(profile.exists&&profile.data().discoverable===false)return send(res,404,{error:"That member has turned off email discovery."});
-   const state=await blockState(db,uid,target.uid);
-   if(state.blocked)return send(res,403,{error:"Messaging is unavailable between these accounts."});
-   return send(res,200,{member:{uid:target.uid,name:target.displayName||"PAXORA Member",photoURL:target.photoURL||""}});
-  }
   if(action==="start"){
    const targetUid=clean(body.targetUid);
    if(!targetUid||targetUid===uid)return send(res,400,{error:"Choose another PAXORA member."});
