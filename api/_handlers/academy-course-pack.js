@@ -1,7 +1,7 @@
 const { getFirebaseAdmin, getFirestore } = require("../_lib/firebase-admin");
 const coursePack = require("../../academy-course-pack.json");
 
-const ADMIN_UID = "ZhH0ahUDdgTppa7l1aimdDO89nx1";
+const ADMIN_UID = "SZm8BK66HDfcI9SsWyHfeLTyxvh2";
 
 function categoryLabel(value) {
   const labels = {
@@ -88,7 +88,7 @@ module.exports = async function handler(req, res) {
         sortOrder: index + 1,
         status: "published",
         learningOutcomes: Array.isArray(source.learningOutcomes) ? source.learningOutcomes : [],
-        lessons,
+        lessonCount: lessons.length,
         finalExam: source.finalExam || null,
         practicalProject: source.practicalProject || null,
         certificateEligibility: source.certificateEligibility || null,
@@ -99,7 +99,17 @@ module.exports = async function handler(req, res) {
         updatedAt: admin.firestore.FieldValue.serverTimestamp()
       };
 
+      // Keep lesson material out of the publicly readable course document.
+      courseData.lessons = admin.firestore.FieldValue.delete();
       batch.set(courseRef, courseData, { merge: true });
+      lessons.forEach((lesson, lessonIndex) => {
+        const lessonId = String(lesson.id || `lesson-${lessonIndex + 1}`);
+        batch.set(courseRef.collection("lessons").doc(lessonId), {
+          ...lesson,
+          id: lessonId,
+          sortOrder: lessonIndex + 1
+        }, { merge: true });
+      });
       lessonCount += lessons.length;
     });
 
