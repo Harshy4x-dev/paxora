@@ -38,6 +38,69 @@ module.exports=async function handler(req,res){
    return send(res,200,{conversations:items});
   }
   const body=req.body||{},action=clean(body.action);
+  if(action==="search-members"){
+   const term=clean(body.query).toLowerCase();
+   if(term.length<2||term.length>50)return send(res,400,{error:"Enter at least two characters to find a member."});
+   const found=await db.collection("memberProfiles").orderBy("displayNameLower").startAt(term).endAt(term+"\\uf8ff").limit(12).get();
+   const members=found.docs.filter(doc=>doc.id!==uid).map(doc=>{const p=doc.data();return{uid:doc.id,name:p.displayName||"PAXORA Member",photoURL:p.photoURL||"",tag:doc.id.slice(-6).toUpperCase()};});
+   const [friendsSnap,sentSnap,receivedSnap]=await Promise.all([
+    db.collection("memberFriends").where("memberUids","array-contains",uid).get(),
+    db.collection("memberFriendRequests").where("senderUid","==",uid).where("status","==","pending").get(),
+    db.collection("memberFriendRequests").where("receiverUid","==",uid).where("status","==","pending").get()
+   ]);
+   const friendIds=new Set(friendsSnap.docs.map(d=>(d.data().memberUids||[]).find(x=>x!==uid)));
+   const sentIds=new Set(sentSnap.docs.map(d=>d.data().receiverUid));
+   const receivedIds=new Set(receivedSnap.docs.map(d=>d.data().senderUid));
+   return send(res,200,{members:members.map(item=>({...item,isFriend:friendIds.has(item.uid),requestSent:sentIds.has(item.uid),requestReceived:receivedIds.has(item.uid)}))});
+  }
+  if(action==="friend-request"){
+   const targetUid=clean(body.targetUid);
+   if(!targetUid||targetUid===uid)return send(res,400,{error:"Choose another PAXORA member."});
+   const target=await admin.auth().getUser(targetUid);
+   if(!target.emailVerified)return send(res,403,{error:"That member is not eligible for PAXORA community features."});
+   const state=await blockState(db,uid,targetUid);
+   if(state.blocked)return send(res,403,{error:"A friend request cannot be sent between these accounts."});
+   const pair=[uid,targetUid].sort(),friendId=pair.join("__");
+   if((await db.collection("memberFriends").doc(friendId).get()).exists)return send(res,409,{error:"You are already friends."});
+   const requestRef=db.collection("memberFriendRequests").doc(uid+"__"+targetUid);
+   const existing=await requestRef.get();
+   if(existing.exists&&existing.data().status==="pending")return send(res,409,{error:"Your friend request is already pending."});
+   const reverse=await db.collection("memberFriendRequests").doc(targetUid+"__"+uid).get();
+   if(reverse.exists&&reverse.data().status==="pending")return send(res,409,{error:"This member has already sent you a request. Accept it from Friend requests."});
+   await requestRef.set({senderUid:uid,receiverUid:targetUid,status:"pending",createdAt:admin.firestore.FieldValue.serverTimestamp(),updatedAt:admin.firestore.FieldValue.serverTimestamp()});
+   return send(res,200,{success:true});
+  }
+  if(action==="friend-respond"){
+   const requestId=clean(body.requestId),accept=body.accept===true;
+   if(!requestId)return send(res,400,{error:"Friend request not found."});
+   const ref=db.collection("memberFriendRequests").doc(requestId),snap=await ref.get();
+   if(!snap.exists||snap.data().receiverUid!==uid||snap.data().status!=="pending")return send(res,404,{error:"This friend request is no longer available."});
+   const request=snap.data(),senderUid=request.senderUid;
+   if(accept){
+    if((await blockState(db,uid,senderUid)).blocked)return send(res,403,{error:"Unblock this member before accepting the request."});
+    const pair=[uid,senderUid].sort(),friendId=pair.join("__");
+    const [me,them]=await Promise.all([admin.auth().getUser(uid),admin.auth().getUser(senderUid)]);
+    const profiles={};profiles[uid]={name:me.displayName||"PAXORA Member",photoURL:me.photoURL||""};profiles[senderUid]={name:them.displayName||"PAXORA Member",photoURL:them.photoURL||""};
+    await db.collection("memberFriends").doc(friendId).set({memberUids:pair,memberProfiles:profiles,createdAt:admin.firestore.FieldValue.serverTimestamp()});
+   }
+   await ref.update({status:accept?"accepted":"declined",updatedAt:admin.firestore.FieldValue.serverTimestamp()});
+   return send(res,200,{success:true,accepted:accept});
+  }
+  if(action==="friends"){
+   const [friendsSnap,incomingSnap]=await Promise.all([
+    db.collection("memberFriends").where("memberUids","array-contains",uid).get(),
+    db.collection("memberFriendRequests").where("receiverUid","==",uid).where("status","==","pending").get()
+   ]);
+   const friendIds=friendsSnap.docs.map(doc=>(doc.data().memberUids||[]).find(id=>id!==uid)).filter(Boolean);
+   const incoming=incomingSnap.docs.map(doc=>({id:doc.id,senderUid:doc.data().senderUid,createdAt:safeTime(doc.data().createdAt)}));
+   const [friendProfiles,requestProfiles]=await Promise.all([
+    Promise.all(friendIds.map(async id=>{const p=await db.collection("memberProfiles").doc(id).get();const d=p.exists?p.data():{};return{uid:id,name:d.displayName||"PAXORA Member",photoURL:d.photoURL||"",tag:id.slice(-6).toUpperCase()};})),
+    Promise.all(incoming.map(async item=>{const p=await db.collection("memberProfiles").doc(item.senderUid).get();const d=p.exists?p.data():{};return{...item,name:d.displayName||"PAXORA Member",photoURL:d.photoURL||"",tag:item.senderUid.slice(-6).toUpperCase()};}))
+   ]);
+   const outgoingSnap=await db.collection("memberFriendRequests").where("senderUid","==",uid).where("status","==","pending").get();
+   const outgoing=await Promise.all(outgoingSnap.docs.map(async doc=>{const id=doc.data().receiverUid,p=await db.collection("memberProfiles").doc(id).get(),d=p.exists?p.data():{};return{uid:id,name:d.displayName||"PAXORA Member",photoURL:d.photoURL||"",tag:id.slice(-6).toUpperCase()};}));
+   return send(res,200,{friends:friendProfiles,requests:requestProfiles,outgoing});
+  }
   if(action==="lookup"){
    const email=clean(body.email).toLowerCase();
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254)return send(res,400,{error:"Enter a valid member email address."});
