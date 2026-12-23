@@ -91,6 +91,17 @@ module.exports=async function handler(req,res){
     tx.create(messageRef,{senderUid:uid,text,createdAt:admin.firestore.FieldValue.serverTimestamp()});
     tx.update(ref,{lastMessage:text.slice(0,160),updatedAt:admin.firestore.FieldValue.serverTimestamp(),["unreadCounts."+otherUid]:admin.firestore.FieldValue.increment(1)});
    });
+   // PAXORA push delivery: notification failures must never block message delivery.
+   try{
+    const tokenSnap=await db.collection("memberPushTokens").doc(otherUid).collection("tokens").get();
+    const tokens=tokenSnap.docs.map(doc=>({id:doc.id,token:doc.data().token})).filter(item=>item.token);
+    if(tokens.length){
+     const result=await admin.messaging().sendEachForMulticast({tokens:tokens.map(item=>item.token),data:{title:"New PAXORA message",body:text.slice(0,120),url:"/chat.html",conversationId,senderUid:uid}});
+     const stale=[];
+     result.responses.forEach((response,index)=>{if(!response.success&&["messaging/registration-token-not-registered","messaging/invalid-registration-token"].includes(response.error&&response.error.code))stale.push(tokenSnap.docs.find(doc=>doc.id===tokens[index].id).ref.delete());});
+     if(stale.length)await Promise.all(stale);
+    }
+   }catch(pushError){console.error("PAXORA push delivery:",pushError.message);}
    return send(res,200,{success:true,messageId:messageRef.id});
   }
   return send(res,400,{error:"Unknown messaging action."});
