@@ -15,7 +15,6 @@ module.exports=async function handler(req,res){
   if(Object.prototype.hasOwnProperty.call(body,"bio")){if(typeof body.bio!=="string"||body.bio.length>180)return send(res,400,{error:"Bio must be 180 characters or fewer."});update.bio=body.bio.trim();}
   if(Object.prototype.hasOwnProperty.call(body,"mood")){if(!MOODS.has(body.mood))return send(res,400,{error:"Choose a valid mood."});update.mood=body.mood;}
   if(Object.prototype.hasOwnProperty.call(body,"status")){if(typeof body.status!=="string"||body.status.length>80)return send(res,400,{error:"Status must be 80 characters or fewer."});update.status=body.status.trim();}
-  if(Object.prototype.hasOwnProperty.call(body,"discoverable")){if(typeof body.discoverable!=="boolean")return send(res,400,{error:"Choose a valid discovery setting."});update.discoverable=body.discoverable;}
   if(Object.keys(update).length===1)return send(res,400,{error:"No profile changes were supplied."});
   await ref.set(update,{merge:true});return send(res,200,{success:true});
  }catch(error){console.error("PAXORA member profile:",error.message);return send(res,500,{error:"Your member profile is temporarily unavailable."});}
