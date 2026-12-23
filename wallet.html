@@ -210,8 +210,8 @@ footer{border-top-color:rgba(231,198,110,.09)}
 <div class="muted" id="memberEmail">Loading account…</div>
 </section>
 <div class="fund-grid">
-<section class="panel">
-<div class="eyebrow">Add funds</div>
+<section class="panel fund-panel">
+<div class="eyebrow">FUNDS / ADD MONEY</div>
 <h2>Fund your wallet</h2>
 <p class="fund-copy">Choose how much you want to add. We’ll generate a secure, one-time bank account just for this deposit.</p>
 <form id="fundForm">
@@ -219,7 +219,8 @@ footer{border-top-color:rgba(231,198,110,.09)}
 <label for="amount">Amount (NGN)</label>
 <input id="amount" type="number" min="1" max="10000000" step="1" inputmode="numeric" placeholder="e.g. 5000" required>
 </div>
-<button class="btn full" id="fundButton" type="submit">Generate Transfer Details&nbsp; →</button>\n<p class="fund-footnote">Secure transfer powered by Flutterwave. Your wallet is credited only after payment verification.</p>
+<button class="btn full" id="fundButton" type="submit">Generate Transfer Details&nbsp; →</button>
+<p class="fund-footnote">Secure transfer powered by Flutterwave. Your wallet is credited only after payment verification.</p>
 </form>
 <div class="status" id="fundStatus" role="status"></div>
 <div class="account" id="accountDetails">
@@ -235,13 +236,13 @@ footer{border-top-color:rgba(231,198,110,.09)}
 </div>
 </section>
 
-<section class="panel">
-<div class="eyebrow">How it works</div>
+<section class="panel how-panel">
+<div class="eyebrow">YOUR DEPOSIT / IN FOUR STEPS</div>
 <h2>Simple and secure</h2>
-<p class="muted">1. Enter the amount you want to add.</p>
-<p class="muted" style="margin-top:12px">2. Copy the temporary bank account details generated for your deposit.</p>
-<p class="muted" style="margin-top:12px">3. Make the bank transfer before the account expires.</p>
-<p class="muted" style="margin-top:12px">4. Flutterwave verifies the payment and PAXORA credits your wallet automatically.</p>
+<div class="how-step"><b>1</b><span>Enter the amount you want to add.</span></div>
+<div class="how-step"><b>2</b><span>Copy the temporary bank account details generated for your deposit.</span></div>
+<div class="how-step"><b>3</b><span>Make the bank transfer before the account expires.</span></div>
+<div class="how-step"><b>4</b><span>Flutterwave verifies the payment and PAXORA credits your wallet automatically.</span></div>
 <div class="notice">Temporary account numbers cannot be reused. Generate new details whenever you want to make another deposit.</div>
 </section>
 </div>
