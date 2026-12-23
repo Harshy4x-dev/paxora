@@ -41,7 +41,7 @@ module.exports=async function handler(req,res){
   if(action==="search-members"){
    const term=clean(body.query).toLowerCase();
    if(term.length<2||term.length>50)return send(res,400,{error:"Enter at least two characters to find a member."});
-   const found=await db.collection("memberProfiles").orderBy("displayNameLower").startAt(term).endAt(term+"\\uf8ff").limit(12).get();
+   const found=await db.collection("memberProfiles").orderBy("displayNameLower").startAt(term).endAt(term+"\uf8ff").limit(12).get();
    const members=found.docs.filter(doc=>doc.id!==uid).map(doc=>{const p=doc.data();return{uid:doc.id,name:p.displayName||"PAXORA Member",photoURL:p.photoURL||"",tag:doc.id.slice(-6).toUpperCase()};});
    const [friendsSnap,sentSnap,receivedSnap]=await Promise.all([
     db.collection("memberFriends").where("memberUids","array-contains",uid).get(),
