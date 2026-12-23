@@ -119,7 +119,6 @@ module.exports=async function handler(req,res){
    const target=await admin.auth().getUser(targetUid);
    if(!target.emailVerified)return send(res,403,{error:"That member has not verified their email."});
    const targetProfile=await db.collection("memberProfiles").doc(targetUid).get();
-   if(targetProfile.exists&&targetProfile.data().discoverable===false)return send(res,404,{error:"That member has turned off email discovery."});
    if((await blockState(db,uid,targetUid)).blocked)return send(res,403,{error:"Messaging is unavailable between these accounts."});
    const memberUids=[uid,targetUid].sort(),conversationId=memberUids.join("_"),ref=conversations.doc(conversationId),snap=await ref.get();
    if(!snap.exists){const profiles={};profiles[uid]={name:user.name||user.email||"PAXORA Member",photoURL:user.picture||""};profiles[targetUid]={name:target.displayName||"PAXORA Member",photoURL:target.photoURL||""};try{await ref.create({memberUids,memberProfiles:profiles,lastMessage:"",unreadCounts:{[uid]:0,[targetUid]:0},createdAt:admin.firestore.FieldValue.serverTimestamp(),updatedAt:admin.firestore.FieldValue.serverTimestamp()});}catch(error){if(error.code!=="already-exists")throw error;}}
