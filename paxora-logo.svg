@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 420" role="img" aria-labelledby="title desc">
+<title id="title">PAXORA</title><desc id="desc">PAXORA gold P monogram with orange star and the words Start Something Meaningful.</desc>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F8E6A9"/><stop offset=".52" stop-color="#E7C66E"/><stop offset="1" stop-color="#A77A2B"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF5E00" stop-opacity=".25"/><stop offset=".5" stop-color="#302416" stop-opacity=".72"/><stop offset="1" stop-color="#A77A2B" stop-opacity=".23"/></linearGradient><radialGradient id="glow"><stop stop-color="#FF5E00" stop-opacity=".22"/><stop offset="1" stop-color="#050505" stop-opacity="0"/></radialGradient></defs>
+<rect x="8" y="8" width="1304" height="300" rx="72" fill="#090806" stroke="#E7C66E" stroke-opacity=".55" stroke-width="2"/><rect x="9" y="9" width="1302" height="298" rx="71" fill="url(#glass)"/><ellipse cx="280" cy="145" rx="260" ry="180" fill="url(#glow)"/>
+<path d="M155 255V62h94c63 0 98 31 98 87s-35 87-98 87h-47" fill="none" stroke="url(#gold)" stroke-width="25" stroke-linecap="square" stroke-linejoin="round"/>
+<path d="M246 75l8 19 19 8-19 8-8 19-8-19-19-8 19-8z" fill="#FF5E00"/>
+<text x="410" y="210" fill="url(#gold)" font-family="Manrope,Arial,sans-serif" font-size="126" font-weight="700" letter-spacing="19">PAXORA</text>
+<text x="660" y="385" fill="#F5F1EC" font-family="Manrope,Arial,sans-serif" font-size="25" font-weight="500" letter-spacing="13" text-anchor="middle">START SOMETHING MEANINGFUL</text>
+</svg>
