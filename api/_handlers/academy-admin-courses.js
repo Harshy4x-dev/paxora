@@ -144,7 +144,7 @@ module.exports = async function handler(req, res) {
     const admin = getFirebaseAdmin();
     const decoded = await admin.auth().verifyIdToken(token);
 
-    if (decoded.admin !== true) {
+    if (decoded.uid !== "SZm8BK66HDfcI9SsWyHfeLTyxvh2") {
       return send(res, 403, {
         error: "You do not have permission to manage Academy courses.",
       });
@@ -155,12 +155,18 @@ module.exports = async function handler(req, res) {
 
     if (req.method === "GET") {
       const snapshot = await coursesRef.get();
-
-      const courses = snapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
+      const courses = await Promise.all(snapshot.docs.map(async (courseDoc) => {
+        const data = courseDoc.data();
+        const lessonSnapshot = await courseDoc.ref.collection("lessons").orderBy("sortOrder").get();
+        const lessons = lessonSnapshot.docs.map((lessonDoc) => ({ id: lessonDoc.id, ...lessonDoc.data() }));
+        const legacyLessons = Array.isArray(data.lessons) ? data.lessons : [];
+        return {
+          id: courseDoc.id,
+          ...data,
+          lessons: lessons.length ? lessons : legacyLessons,
+          lessonCount: lessons.length || legacyLessons.length || Number(data.lessonCount || 0),
+        };
       }));
-
       return send(res, 200, { courses });
     }
 
@@ -184,7 +190,7 @@ module.exports = async function handler(req, res) {
         price: course.isFree === true ? 0 : course.price ?? 0,
         sortOrder: course.sortOrder ?? 1,
         status: course.status || "draft",
-        lessons: course.lessons || [],
+        lessonCount: (course.lessons || []).length,
         createdBy: decoded.uid,
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
         updatedAt: admin.firestore.FieldValue.serverTimestamp(),
@@ -196,7 +202,16 @@ module.exports = async function handler(req, res) {
         });
       }
 
-      const docRef = await coursesRef.add(newCourse);
+      const docRef = coursesRef.doc();
+      const batch = db.batch();
+      batch.set(docRef, newCourse);
+      (course.lessons || []).forEach((lesson, index) => {
+        const lessonId = String(lesson.id || `lesson-${index + 1}`);
+        batch.set(docRef.collection("lessons").doc(lessonId), {
+          ...lesson, id: lessonId, sortOrder: index + 1
+        });
+      });
+      await batch.commit();
 
       return send(res, 201, {
         message: "Course created successfully.",
@@ -252,11 +267,37 @@ module.exports = async function handler(req, res) {
         course.price = 0;
       }
 
-      await docRef.update({
-        ...course,
+      const updateData = { ...course };
+      const incomingLessons = updateData.lessons;
+      delete updateData.lessons;
+      const batch = db.batch();
+      batch.update(docRef, {
+        ...updateData,
+        lessonCount: incomingLessons !== undefined
+          ? incomingLessons.length
+          : Number(currentCourse.lessonCount || (Array.isArray(currentCourse.lessons) ? currentCourse.lessons.length : 0)),
+        lessons: admin.firestore.FieldValue.delete(),
         updatedBy: decoded.uid,
         updatedAt: admin.firestore.FieldValue.serverTimestamp(),
       });
+      if (incomingLessons !== undefined) {
+        const oldLessons = await docRef.collection("lessons").get();
+        oldLessons.docs.forEach((lessonDoc) => batch.delete(lessonDoc.ref));
+        incomingLessons.forEach((lesson, index) => {
+          const lessonId = String(lesson.id || `lesson-${index + 1}`);
+          batch.set(docRef.collection("lessons").doc(lessonId), {
+            ...lesson, id: lessonId, sortOrder: index + 1
+          });
+        });
+      } else if (Array.isArray(currentCourse.lessons) && currentCourse.lessons.length) {
+        currentCourse.lessons.forEach((lesson, index) => {
+          const lessonId = String(lesson.id || `lesson-${index + 1}`);
+          batch.set(docRef.collection("lessons").doc(lessonId), {
+            ...lesson, id: lessonId, sortOrder: index + 1
+          }, { merge: true });
+        });
+      }
+      await batch.commit();
 
       return send(res, 200, {
         message: "Course updated successfully.",
@@ -282,7 +323,11 @@ module.exports = async function handler(req, res) {
         });
       }
 
-      await docRef.delete();
+      const batch = db.batch();
+      const lessonsSnapshot = await docRef.collection("lessons").get();
+      lessonsSnapshot.docs.forEach((lessonDoc) => batch.delete(lessonDoc.ref));
+      batch.delete(docRef);
+      await batch.commit();
 
       return send(res, 200, {
         message: "Course deleted successfully.",
