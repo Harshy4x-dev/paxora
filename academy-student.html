@@ -711,7 +711,7 @@ body{background:radial-gradient(ellipse at 88% 0%,rgba(83,214,194,.075),transpar
 
       <section class="welcome">
         <small>PAXORA ACADEMY</small>
-        <h2>Welcome back, <span id="welcomeName">Student</span> 👋</h2>
+        <h2>Welcome back, <span id="welcomeName">Student</span> </h2>
         <p>
           Every skill you learn brings you closer to your goals.
           Continue where you stopped and keep building your future.
@@ -889,7 +889,7 @@ body{background:radial-gradient(ellipse at 88% 0%,rgba(83,214,194,.075),transpar
 
           coursesContainer.innerHTML = `
             <div class="empty-state">
-              <div class="empty-icon">📚</div>
+              <div class="empty-icon">▤</div>
               <h3>Your learning journey starts here</h3>
               <p>
                 You haven't enrolled in any courses yet.
@@ -944,7 +944,7 @@ body{background:radial-gradient(ellipse at 88% 0%,rgba(83,214,194,.075),transpar
 
         coursesContainer.innerHTML = `
           <div class="empty-state">
-            <div class="empty-icon">⚠️</div>
+            <div class="empty-icon">!</div>
             <h3>Unable to load your courses</h3>
             <p>
               Please check your connection and try again.
@@ -978,7 +978,7 @@ body{background:radial-gradient(ellipse at 88% 0%,rgba(83,214,194,.075),transpar
       if (courses.length === 0) {
         coursesContainer.innerHTML = `
           <div class="empty-state">
-            <div class="empty-icon">📖</div>
+            <div class="empty-icon">▥</div>
             <h3>No active courses found</h3>
             <p>
               Your enrolled courses may be unpublished or inactive.
@@ -1001,8 +1001,8 @@ body{background:radial-gradient(ellipse at 88% 0%,rgba(83,214,194,.075),transpar
           ? `<img src="${escapeHTML(course.image)}"
                   alt="${title}"
                   loading="lazy"
-                  onerror="this.parentElement.innerHTML='📚'">`
-          : "📚";
+                  onerror="this.parentElement.innerHTML='▤'">`
+          : "▤";
 
         const status = course.completed
           ? "Completed"
