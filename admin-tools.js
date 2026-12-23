@@ -180,7 +180,7 @@
     try {
       const update={updatedAt:timestamp(),pipelineUpdatedBy:auth.currentUser.uid};
       if(stage){if(!GLOBAL_LEAD_STAGES.some(item=>item[0]===value))throw new Error("Invalid pipeline stage.");update.pipelineStage=value;}
-      else {if(value&&!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))throw new Error("Choose a valid follow-up date.");update.followUpAt:value||null;}
+      else {if(value&&!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))throw new Error("Choose a valid follow-up date.");update.followUpAt=value||null;}
       await db.collection("projectEnquiries").doc(id).update(update);
       showMessage("globalLeadMessage",stage?"Lead stage updated.":"Follow-up date saved.");
       await loadGlobalLeads();
