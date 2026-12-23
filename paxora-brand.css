@@ -1,0 +1,10 @@
+/* PAXORA SIGNATURE IDENTITY — shared brand treatment */
+.brand{display:inline-flex!important;align-items:center!important;gap:9px!important;color:#F5F1EC!important;font-family:Manrope,"DM Sans",sans-serif!important;font-weight:800!important;letter-spacing:1.1px!important;text-decoration:none!important;white-space:nowrap}
+.brand:before{content:"";display:inline-block;width:30px;height:30px;flex:0 0 30px;background:url("/icon.svg") center/contain no-repeat;filter:drop-shadow(0 0 9px rgba(255,94,0,.16))}
+.brand:has(.brand-mark):before{display:none}
+.brand-mark{display:block!important;width:31px!important;height:31px!important;object-fit:contain!important;flex:0 0 31px!important}
+.brand-name{color:#F5F1EC!important;font:800 21px/1 Manrope,"DM Sans",sans-serif!important;letter-spacing:1.2px!important}
+.brand span:not(.brand-name){color:#E7C66E!important}
+.brand i{color:#E7C66E!important;font-style:normal}
+@media(max-width:520px){.brand:before{width:27px;height:27px;flex-basis:27px}.brand-mark{width:27px!important;height:27px!important;flex-basis:27px!important}.brand-name{font-size:18px!important}}
+@media(prefers-reduced-motion:no-preference){.brand:before{transition:filter .2s ease}.brand:hover:before{filter:drop-shadow(0 0 12px rgba(255,94,0,.42))}}
