@@ -78,3 +78,19 @@ table{color:#F5F1EC!important;border-color:rgba(231,198,110,.16)!important}th{co
 .filters button{background:rgba(255,255,255,.045)!important;color:#AAA39A!important;border-color:rgba(231,198,110,.18)!important}
 .filters button.active{background:rgba(255,94,0,.12)!important;color:#FF5E00!important;border-color:rgba(255,94,0,.35)!important}
 .toolbar input{background:rgba(10,9,8,.9)!important;color:#F5F1EC!important;border-color:rgba(231,198,110,.22)!important}
+
+
+/* FINAL QUALITY PASS — accessibility, mobile overflow and consistent interaction states */
+:root{color-scheme:dark;scrollbar-color:rgba(231,198,110,.42) #080706;accent-color:#FF5E00}
+::selection{background:rgba(255,94,0,.34);color:#fff}
+html{scroll-padding-top:88px;overscroll-behavior-x:none}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,video,canvas,svg{max-width:100%}
+a,button,input,select,textarea{-webkit-tap-highlight-color:transparent}
+:where(a,button,[role="button"],input,select,textarea,[tabindex]):focus-visible{outline:2px solid #E7C66E!important;outline-offset:3px!important}
+:where(button,[type="button"],[type="submit"],[role="button"]){touch-action:manipulation}
+:where(input,select,textarea){color-scheme:dark}
+:where(input,textarea,select):-webkit-autofill,:where(input,textarea,select):-webkit-autofill:hover,:where(input,textarea,select):-webkit-autofill:focus{-webkit-text-fill-color:#F5F1EC!important;box-shadow:0 0 0 1000px #100d0a inset!important;transition:background-color 9999s ease-out}
+:where(button,a){transition:color .2s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease,transform .2s ease}
+@media(max-width:650px){html{scroll-padding-top:72px}body{max-width:100vw} :where(input,select,textarea){font-size:16px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
