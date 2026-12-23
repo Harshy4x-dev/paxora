@@ -82,10 +82,11 @@ module.exports=async function handler(req,res){
    const conversationId=clean(body.conversationId),text=clean(body.text);
    if(!conversationId||!text||text.length>2000)return send(res,400,{error:"Write a message of up to 2,000 characters."});
    const ref=conversations.doc(conversationId),messageRef=ref.collection("messages").doc();
+   let recipientUid="";
    await db.runTransaction(async tx=>{
     const snap=await tx.get(ref);if(!snap.exists)throw Object.assign(new Error("Conversation not found."),{statusCode:404});
     const data=snap.data();if(!Array.isArray(data.memberUids)||data.memberUids.length!==2||!data.memberUids.includes(uid))throw Object.assign(new Error("You do not have access to this conversation."),{statusCode:403});
-    const otherUid=data.memberUids.find(id=>id!==uid);
+    const otherUid=data.memberUids.find(id=>id!==uid);recipientUid=otherUid;
     const [ab,ba]=await Promise.all([tx.get(db.collection("memberBlocks").doc(blockId(uid,otherUid))),tx.get(db.collection("memberBlocks").doc(blockId(otherUid,uid)))]);
     if(ab.exists||ba.exists)throw Object.assign(new Error("Messaging is paused because one member has blocked the other."),{statusCode:403});
     tx.create(messageRef,{senderUid:uid,text,createdAt:admin.firestore.FieldValue.serverTimestamp()});
@@ -93,7 +94,7 @@ module.exports=async function handler(req,res){
    });
    // PAXORA push delivery: notification failures must never block message delivery.
    try{
-    const tokenSnap=await db.collection("memberPushTokens").doc(otherUid).collection("tokens").get();
+    const tokenSnap=await db.collection("memberPushTokens").doc(recipientUid).collection("tokens").get();
     const tokens=tokenSnap.docs.map(doc=>({id:doc.id,token:doc.data().token})).filter(item=>item.token);
     if(tokens.length){
      const result=await admin.messaging().sendEachForMulticast({tokens:tokens.map(item=>item.token),data:{title:"New PAXORA message",body:text.slice(0,120),url:"/chat.html",conversationId,senderUid:uid}});
