@@ -185,6 +185,22 @@ footer{border-top-color:rgba(231,198,110,.09)}
 .fund-panel .account-row{font-size:13px;color:#fff}
 .fund-panel .account-row span:first-child{color:#d2b9a8}
 @media(max-width:760px){.fund-grid{grid-template-columns:1fr;gap:14px}.fund-panel,.how-panel{padding:22px!important}.fund-panel h2{font-size:27px}.fund-panel input{font-size:18px}}
+
+/* Wallet activity controls and at-a-glance totals */
+.wallet-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 16px}
+.wallet-stat{min-width:0;padding:15px;border:1px solid rgba(231,198,110,.16);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018))}
+.wallet-stat span{display:block;color:#b8aea3;font-size:11px;font-weight:700;letter-spacing:.35px}
+.wallet-stat strong{display:block;margin-top:6px;color:#F5F1EC;font:800 clamp(15px,3vw,21px) Manrope,sans-serif;overflow-wrap:anywhere}
+#walletTotalIn{color:#E7C66E}#walletTotalOut{color:#FF9A62}
+.wallet-filters{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center}
+.wallet-filters select{min-width:0;width:100%;padding:12px 13px;border:1px solid rgba(231,198,110,.2);border-radius:12px;background:#100e0c;color:#F5F1EC;font:600 12px "DM Sans",sans-serif}
+.wallet-filters .btn{padding:11px 15px;font-size:12px;white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wallet-transaction{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 2px;border-top:1px solid rgba(231,198,110,.11)}
+.wallet-transaction strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.wallet-transaction .muted{display:block;font-size:11px;line-height:1.6}
+.wallet-transaction .txn-amount{white-space:nowrap;font:800 13px Manrope,sans-serif}
+@media(max-width:560px){.wallet-overview{gap:7px}.wallet-stat{padding:12px 10px}.wallet-stat span{font-size:10px}.wallet-filters{grid-template-columns:1fr 1fr}.wallet-filters .btn{grid-column:1/-1;width:100%}}
 </style>
 </head>
 <body>
@@ -286,6 +302,22 @@ footer{border-top-color:rgba(231,198,110,.09)}
 <div class="eyebrow">Wallet activity</div>
 <h2>Recent transactions</h2>
 <p class="muted">Your latest wallet funding, payments, transfers and rewards.</p>
+<div class="wallet-overview" id="walletOverview">
+  <div class="wallet-stat"><span>Total received</span><strong id="walletTotalIn">₦0.00</strong></div>
+  <div class="wallet-stat"><span>Total spent / sent</span><strong id="walletTotalOut">₦0.00</strong></div>
+  <div class="wallet-stat"><span>Transactions</span><strong id="walletTxnCount">0</strong></div>
+</div>
+<div class="wallet-filters">
+  <label class="sr-only" for="walletTypeFilter">Transaction type</label>
+  <select id="walletTypeFilter" aria-label="Filter transaction type">
+    <option value="all">All activity</option><option value="in">Money in</option><option value="out">Money out</option>
+  </select>
+  <label class="sr-only" for="walletPeriodFilter">Time period</label>
+  <select id="walletPeriodFilter" aria-label="Filter transaction period">
+    <option value="all">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option>
+  </select>
+  <button class="btn secondary" id="refreshTransactions" type="button">Refresh activity</button>
+</div>
 <div id="walletTransactions" style="margin-top:15px"><p class="muted">Loading transactions…</p></div>
 </section>
 </div>
@@ -383,6 +415,75 @@ async function loadServiceInvoices(user) {
   }
 }
 
+let walletTransactionRows = [];
+
+function transactionTime(item) {
+  if (item.createdAt && typeof item.createdAt.toMillis === "function") return item.createdAt.toMillis();
+  if (item.createdAt && typeof item.createdAt.toDate === "function") return item.createdAt.toDate().getTime();
+  if (item.createdAt && typeof item.createdAt.seconds === "number") return item.createdAt.seconds * 1000;
+  return 0;
+}
+
+function transactionDirection(item) {
+  return ["transfer_sent", "purchase"].includes(item.type) ? "out" : "in";
+}
+
+function renderWalletTransactions() {
+  const target = $("walletTransactions");
+  const type = $("walletTypeFilter")?.value || "all";
+  const days = $("walletPeriodFilter")?.value || "all";
+  const now = Date.now();
+  const filtered = walletTransactionRows.filter(item => {
+    if (type !== "all" && transactionDirection(item) !== type) return false;
+    if (days !== "all") {
+      const stamp = transactionTime(item);
+      if (!stamp || stamp < now - Number(days) * 86400000) return false;
+    }
+    return true;
+  });
+  const incoming = walletTransactionRows.filter(item => transactionDirection(item) === "in")
+    .reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+  const outgoing = walletTransactionRows.filter(item => transactionDirection(item) === "out")
+    .reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+  $("walletTotalIn").textContent = "₦" + formatMoney(incoming);
+  $("walletTotalOut").textContent = "₦" + formatMoney(outgoing);
+  $("walletTxnCount").textContent = walletTransactionRows.length.toLocaleString("en-NG");
+  if (!filtered.length) {
+    target.innerHTML = '<div class="muted" style="padding:18px 0">No transactions match these filters.</div>';
+    return;
+  }
+  target.replaceChildren();
+  filtered.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "wallet-transaction";
+    const left = document.createElement("div");
+    left.style.minWidth = "0";
+    const title = document.createElement("strong");
+    const labels = {
+      wallet_funding: "Wallet funding",
+      transfer_sent: "Money sent",
+      transfer_received: "Money received",
+      purchase: item.itemType === "service_invoice" ? "Service invoice payment" : item.itemType === "academy" ? "Academy payment" : item.itemType === "store" ? "Store purchase" : "Wallet payment",
+      credit: item.itemType === "referral_reward" ? "Referral reward" : "Wallet credit"
+    };
+    title.textContent = item.itemTitle || labels[item.type] || "Wallet transaction";
+    const meta = document.createElement("span");
+    meta.className = "muted";
+    const stamp = transactionTime(item);
+    const date = stamp ? new Date(stamp).toLocaleString("en-NG") : "Date unavailable";
+    const reference = item.txRef || item.transferId || item.transactionId || item.requestId || "";
+    meta.textContent = date + " · " + String(item.status || "processed") + (reference ? " · Ref: " + reference : "");
+    left.append(title, meta);
+    const amount = document.createElement("strong");
+    amount.className = "txn-amount";
+    const negative = transactionDirection(item) === "out";
+    amount.style.color = negative ? "#FF9A62" : "#E7C66E";
+    amount.textContent = (negative ? "−" : "+") + "₦" + formatMoney(item.amount);
+    row.append(left, amount);
+    target.appendChild(row);
+  });
+}
+
 async function loadWalletTransactions(user) {
   const target = $("walletTransactions");
   if (!target) return;
@@ -391,51 +492,26 @@ async function loadWalletTransactions(user) {
     const snap = await db.collection("walletTransactions")
       .where("uid", "==", user.uid)
       .get();
-    const rows = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-    rows.sort((a, b) => {
-      const at = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
-      const bt = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
-      return bt - at;
-    });
-    if (!rows.length) {
-      target.innerHTML = '<div class="muted">No wallet transactions yet. Your funding and payments will appear here.</div>';
-      return;
-    }
-    target.replaceChildren();
-    rows.forEach(item => {
-      const row = document.createElement("div");
-      row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)";
-      const left = document.createElement("div");
-      left.style.minWidth = "0";
-      const title = document.createElement("strong");
-      title.style.cssText = "display:block;font-size:13px";
-      const labels = {
-        wallet_funding: "Wallet funding",
-        transfer_sent: "Money sent",
-        transfer_received: "Money received",
-        purchase: item.itemType === "service_invoice" ? "Service invoice payment" : item.itemType === "academy" ? "Academy payment" : item.itemType === "store" ? "Store purchase" : "Wallet payment",
-        credit: item.itemType === "referral_reward" ? "Referral reward" : "Wallet credit"
-      };
-      title.textContent = item.itemTitle || labels[item.type] || "Wallet transaction";
-      const meta = document.createElement("span");
-      meta.className = "muted";
-      meta.style.cssText = "display:block;font-size:11px";
-      const date = item.createdAt && item.createdAt.toDate ? item.createdAt.toDate().toLocaleString("en-NG") : "Recently";
-      meta.textContent = date + " · " + String(item.status || "processed");
-      left.append(title, meta);
-      const amount = document.createElement("strong");
-      amount.style.cssText = "white-space:nowrap;font-size:13px;color:" + (["transfer_sent","purchase"].includes(item.type) ? "#ff9b9b" : "var(--teal)");
-      const negative = ["transfer_sent","purchase"].includes(item.type);
-      amount.textContent = (negative ? "−" : "+") + "₦" + formatMoney(item.amount);
-      row.append(left, amount);
-      target.append(row);
-    });
+    walletTransactionRows = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    walletTransactionRows.sort((a, b) => transactionTime(b) - transactionTime(a));
+    renderWalletTransactions();
   } catch (error) {
     console.error("Wallet transaction history could not load:", error);
     target.textContent = "Wallet activity is temporarily unavailable.";
   }
 }
 
+$("walletTypeFilter").addEventListener("change", renderWalletTransactions);
+$("walletPeriodFilter").addEventListener("change", renderWalletTransactions);
+$("refreshTransactions").addEventListener("click", async () => {
+  if (!currentUser) return;
+  const button = $("refreshTransactions");
+  button.disabled = true;
+  button.textContent = "Refreshing…";
+  await loadWalletTransactions(currentUser);
+  button.disabled = false;
+  button.textContent = "Refresh activity";
+});
 async function loadBalance(user) {
   try {
     const snap = await db.collection("wallets").doc(user.uid).get();
