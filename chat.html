@@ -21,6 +21,28 @@
 .composer{border-color:rgba(231,198,110,.17)!important}
 .btn,.composer button{background:linear-gradient(110deg,#FF5E00,#C94700)!important;color:white!important}
 
+/* BLACK EMBER — complete chat surface and control contrast */
+:root{--paper:#050505;--ink:#F5F1EC;--blue:#FF5E00;--lime:#E7C66E;--line:rgba(231,198,110,.19)}
+body{background:#050505!important;color:#F5F1EC!important}
+.messenger{background:linear-gradient(145deg,#15110d,#080706)!important}
+.sidebar,.thread{background:rgba(12,10,8,.92)!important;color:#F5F1EC!important}
+.search input,.composer textarea,.input{background:#090807!important;border:1px solid rgba(231,198,110,.24)!important;color:#F5F1EC!important;border-radius:12px}
+.input::placeholder,.composer textarea::placeholder,.search input::placeholder{color:#817970!important}
+.thread-head,.conv-copy strong{color:#F5F1EC!important}
+.conv-copy small,.empty,.notice{color:#AFA69B!important}
+.conversation{color:#F5F1EC!important;border-color:rgba(231,198,110,.13)!important}
+.conversation.active{background:linear-gradient(110deg,rgba(255,94,0,.24),rgba(231,198,110,.12))!important;outline:1px solid rgba(255,94,0,.5)}
+.avatar{background:linear-gradient(135deg,#FF5E00,#E7C66E)!important;color:#050505!important}
+.bubble{background:#1B1712!important;border:1px solid rgba(231,198,110,.17)!important;color:#F5F1EC!important;border-radius:15px 15px 15px 4px}
+.bubble.mine{background:linear-gradient(120deg,#FF5E00,#C94700)!important;border-color:#FF5E00!important;color:#fff!important;border-radius:15px 15px 4px 15px}
+#reportPanel{color:#F5F1EC!important;border-radius:14px}
+#reportPanel label{color:#D7CBBE!important}
+#reportMember{color:#F5F1EC!important;border-color:rgba(231,198,110,.35)!important}
+#blockMember{background:rgba(255,94,0,.13)!important;border-color:#FF5E00!important;color:#F5F1EC!important}
+#submitReport{background:linear-gradient(110deg,#FF5E00,#C94700)!important}
+.result{background:#17120e!important;color:#F5F1EC!important;border:1px solid rgba(231,198,110,.2)!important;border-radius:12px}
+.notice{padding:8px 10px;border-radius:8px}
+@media(max-width:720px){.messenger{border-radius:16px;overflow:hidden}.thread{padding:16px}.sidebar{padding:16px}}
 </style>
 <link rel="stylesheet" href="/paxora-brand.css">
 </head><body><div class="shell"><header class="top"><a class="logo" href="/">PAXORA<i>®</i></a><a href="/profile.html">← My profile</a></header><main><div class="eyebrow">PX / MEMBER COMMUNITY</div><h1>Private<br>conversations.</h1><section class="messenger"><aside class="sidebar"><div class="eyebrow">YOUR INBOX</div><div class="search"><input class="input" id="memberEmail" type="email" placeholder="Member's email" autocomplete="off"><button class="btn" id="findMember">Find</button></div><div class="result" id="lookupResult"></div><div class="notice" id="sideNotice"></div><div class="eyebrow" style="margin-top:20px">RECENT CHATS</div><div class="list" id="conversationList"><p class="empty">Loading your conversations…</p></div></aside><section class="thread"><div class="thread-head" id="threadTitle">Choose a conversation<small>Private member messaging</small></div><div id="safetyBar" style="display:none;gap:8px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)"><button class="btn" id="blockMember" type="button" style="background:#a32c25;border-color:#a32c25">Block member</button><button class="btn" id="reportMember" type="button" style="background:transparent;color:var(--ink);border-color:var(--line)">Report member</button></div><section id="reportPanel" style="display:none;padding:14px;margin:12px 0;border:1px solid rgba(231,198,110,.25);background:rgba(255,94,0,.06)"><strong style="display:block;margin-bottom:10px;font-size:12px">Report this member</strong><label for="reportReason" style="display:block;font-size:10px;margin-bottom:6px">Reason</label><select class="input" id="reportReason"><option value="spam">Spam or scams</option><option value="harassment">Harassment or abuse</option><option value="impersonation">Impersonation</option><option value="other">Other concern</option></select><label for="reportDetails" style="display:block;font-size:10px;margin:10px 0 6px">Additional details (optional)</label><textarea class="input" id="reportDetails" maxlength="1000" rows="3" placeholder="Tell us what happened…"></textarea><button class="btn" id="submitReport" type="button" style="margin-top:10px">Submit report</button></section>
