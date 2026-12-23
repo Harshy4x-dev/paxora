@@ -1050,20 +1050,13 @@ body{background-image:radial-gradient(ellipse 70% 45% at 88% 0%,rgba(255,94,0,.1
         document.getElementById("courseDescription").textContent =
           courseData.description || "";
 
-        lessons = Array.isArray(courseData.lessons)
-          ? courseData.lessons
-          : [];
-
-        // Older imports stored lessons in a Firestore subcollection.
-        // Read those as a fallback so previously imported courses do not appear empty.
-        if (!lessons.length) {
-          const legacyLessons = await getDocs(
-            collection(db, "academyCourses", courseId, "lessons")
-          );
-          lessons = legacyLessons.docs
-            .map(item => ({ id: item.id, ...item.data() }))
-            .sort((a, b) => Number(a.sortOrder || 0) - Number(b.sortOrder || 0));
-        }
+        // Lesson content is stored separately and is readable only to active enrollees.
+        const lessonSnapshot = await getDocs(
+          collection(db, "academyCourses", courseId, "lessons")
+        );
+        lessons = lessonSnapshot.docs
+          .map(item => ({ id: item.id, ...item.data() }))
+          .sort((a, b) => Number(a.sortOrder || 0) - Number(b.sortOrder || 0));
 
         if (progressSnapshot.exists()) {
           const progressData = progressSnapshot.data();
