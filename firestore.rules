@@ -16,6 +16,47 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == uid;
     }
 
+    function validEnquiryBase() {
+      return request.resource.data.keys().hasAll([
+          "customerUid", "customerName", "customerEmail", "customerWhatsApp",
+          "service", "budget", "timeline", "details", "status", "source",
+          "createdAt", "updatedAt"
+        ])
+        && request.resource.data.customerUid == null
+          || (
+            request.resource.data.keys().hasAll([
+              "customerUid", "customerName", "customerEmail", "customerWhatsApp",
+              "service", "budget", "timeline", "details", "status", "source",
+              "createdAt", "updatedAt"
+            ])
+            && isSignedIn()
+            && request.resource.data.customerUid == request.auth.uid
+          );
+    }
+
+    function validEnquiryFields() {
+      return request.resource.data.customerName is string
+        && request.resource.data.customerName.size() >= 2
+        && request.resource.data.customerName.size() <= 100
+        && request.resource.data.customerEmail is string
+        && request.resource.data.customerEmail.size() <= 254
+        && request.resource.data.customerWhatsApp is string
+        && request.resource.data.customerWhatsApp.size() <= 30
+        && request.resource.data.service is string
+        && request.resource.data.service.size() >= 2
+        && request.resource.data.service.size() <= 120
+        && request.resource.data.budget is string
+        && request.resource.data.budget.size() <= 100
+        && request.resource.data.timeline is string
+        && request.resource.data.timeline.size() <= 100
+        && request.resource.data.details is string
+        && request.resource.data.details.size() >= 10
+        && request.resource.data.details.size() <= 5000
+        && request.resource.data.status == "new"
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+    }
+
     function hasActiveAcademyEnrollment(courseId) {
       return isSignedIn()
         && exists(/databases/$(database)/documents/academyEnrollments/$(request.auth.uid + "_" + courseId))
@@ -44,10 +85,8 @@ service cloud.firestore {
           resource.data.referredUid == request.auth.uid
           || resource.data.referrerUid == request.auth.uid
         ));
-
       allow list: if isMasterAdmin()
         || (isSignedIn() && resource.data.referrerUid == request.auth.uid);
-
       allow create: if false;
       allow update, delete: if isMasterAdmin();
     }
@@ -77,17 +116,44 @@ service cloud.firestore {
     }
 
     match /projectEnquiries/{enquiryId} {
-      allow create: if
-        request.resource.data.keys().hasAll([
-          "customerUid", "customerName", "customerEmail", "customerWhatsApp",
-          "service", "budget", "timeline", "details", "status", "source",
-          "createdAt", "updatedAt"
-        ])
-        && request.resource.data.customerUid == null
-          || (isSignedIn() && request.resource.data.customerUid == request.auth.uid);
-    }
+      allow create: if validEnquiryBase()
+        && validEnquiryFields()
+        && (
+          (
+            request.resource.data.source == "website"
+            && request.resource.data.keys().hasOnly([
+              "customerUid", "customerName", "customerEmail", "customerWhatsApp",
+              "service", "budget", "timeline", "promoCode", "details", "status",
+              "source", "createdAt", "updatedAt"
+            ])
+            && request.resource.data.keys().hasAll(["promoCode"])
+            && request.resource.data.promoCode is string
+            && request.resource.data.promoCode.size() <= 40
+          )
+          ||
+          (
+            request.resource.data.source == "global-website"
+            && request.resource.data.keys().hasOnly([
+              "customerUid", "customerName", "customerEmail", "customerWhatsApp",
+              "customerCompany", "customerCountry", "service", "budget",
+              "budgetCurrency", "timeline", "details", "status", "source",
+              "market", "createdAt", "updatedAt"
+            ])
+            && request.resource.data.keys().hasAll([
+              "customerCompany", "customerCountry", "budgetCurrency", "market"
+            ])
+            && request.resource.data.customerCompany is string
+            && request.resource.data.customerCompany.size() <= 160
+            && request.resource.data.customerCountry is string
+            && request.resource.data.customerCountry.size() >= 2
+            && request.resource.data.customerCountry.size() <= 100
+            && request.resource.data.budgetCurrency is string
+            && request.resource.data.budgetCurrency.size() >= 3
+            && request.resource.data.budgetCurrency.size() <= 8
+            && request.resource.data.market == "international"
+          )
+        );
 
-    match /projectEnquiries/{enquiryId} {
       allow read, update, delete: if isMasterAdmin();
     }
 
