@@ -80,7 +80,7 @@ document.querySelectorAll(".mood").forEach(b=>b.addEventListener("click",()=>{se
 async function enablePushNotifications(){
  const button=$("enablePush"),status=$("pushStatus");
  if(!member)return;
- if(!("Notification" in window)||!("serviceWorker" in navigator)||!firebase.messaging.isSupported()){status.textContent="Push notifications are not supported by this browser or device.";return;}
+ if(!("Notification" in window)||!("serviceWorker" in navigator)||!(await firebase.messaging.isSupported())){status.textContent="Push notifications are not supported by this browser or device.";return;}
  button.disabled=true;button.textContent="Enabling…";
  try{
   const permission=await Notification.requestPermission();
