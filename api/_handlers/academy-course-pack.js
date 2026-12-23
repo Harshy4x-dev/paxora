@@ -63,14 +63,17 @@ module.exports = async function handler(req, res) {
       return res.status(500).json({ error: "The Academy course pack contains no courses." });
     }
 
-    const batch = db.batch();
+    const operations = [];
     let lessonCount = 0;
 
-    sourceCourses.forEach((source, index) => {
+    for (let index = 0; index < sourceCourses.length; index += 1) {
+      const source = sourceCourses[index];
       const courseId = String(source.id || "").trim();
       if (!courseId) throw new Error("A course in the pack is missing its ID.");
+
       const lessons = Array.isArray(source.lessons) ? source.lessons : [];
       const courseRef = db.collection("academyCourses").doc(courseId);
+      const desiredLessonIds = new Set();
 
       const courseData = {
         id: courseId,
@@ -101,19 +104,47 @@ module.exports = async function handler(req, res) {
 
       // Keep lesson material out of the publicly readable course document.
       courseData.lessons = admin.firestore.FieldValue.delete();
-      batch.set(courseRef, courseData, { merge: true });
+      operations.push({ type: "set", ref: courseRef, data: courseData, options: { merge: true } });
+
       lessons.forEach((lesson, lessonIndex) => {
         const lessonId = String(lesson.id || `lesson-${lessonIndex + 1}`);
-        batch.set(courseRef.collection("lessons").doc(lessonId), {
-          ...lesson,
-          id: lessonId,
-          sortOrder: lessonIndex + 1
-        }, { merge: true });
+        if (desiredLessonIds.has(lessonId)) {
+          throw new Error(`Course ${courseId} contains duplicate lesson ID: ${lessonId}`);
+        }
+        desiredLessonIds.add(lessonId);
+        operations.push({
+          type: "set",
+          ref: courseRef.collection("lessons").doc(lessonId),
+          data: { ...lesson, id: lessonId, sortOrder: lessonIndex + 1 },
+          options: { merge: true }
+        });
       });
-      lessonCount += lessons.length;
-    });
 
-    await batch.commit();
+      // Remove obsolete lesson documents so re-imports cannot leave old content accessible.
+      const existingLessons = await courseRef.collection("lessons").get();
+      existingLessons.docs.forEach((lessonDoc) => {
+        if (!desiredLessonIds.has(lessonDoc.id)) {
+          operations.push({ type: "delete", ref: lessonDoc.ref });
+        }
+      });
+
+      lessonCount += lessons.length;
+    }
+
+    // Firestore batches are limited to 500 writes. Chunk conservatively.
+    for (let offset = 0; offset < operations.length; offset += 450) {
+      const batch = db.batch();
+      const chunk = operations.slice(offset, offset + 450);
+      chunk.forEach((operation) => {
+        if (operation.type === "delete") {
+          batch.delete(operation.ref);
+        } else {
+          batch.set(operation.ref, operation.data, operation.options);
+        }
+      });
+      await batch.commit();
+    }
+
     return res.status(200).json({
       success: true,
       courses: sourceCourses.length,
