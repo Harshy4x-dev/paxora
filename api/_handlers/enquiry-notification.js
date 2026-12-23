@@ -17,6 +17,9 @@ module.exports = async function handler(req, res) {
     const email = String(item.customerEmail || "").trim();
     const whatsapp = String(item.customerWhatsApp || "").trim();
     const service = String(item.service || "Not specified").slice(0, 160);
+    const country = String(item.customerCountry || "").slice(0, 100);
+    const company = String(item.customerCompany || "").slice(0, 120);
+    const budgetCurrency = String(item.budgetCurrency || "").slice(0, 12);
     const details = String(item.details || "").slice(0, 5000);
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return res.status(400).json({ error: "The enquiry email address is invalid." });
@@ -24,8 +27,10 @@ module.exports = async function handler(req, res) {
 
     const adminBody = '<p><b>Customer:</b> ' + escapeHtml(name) + '</p>' +
       '<p><b>Email:</b> ' + escapeHtml(email) + '</p><p><b>WhatsApp:</b> ' + escapeHtml(whatsapp) + '</p>' +
+      '<p><b>Company:</b> ' + escapeHtml(company || "Not provided") + '</p>' +
+      '<p><b>Country / region:</b> ' + escapeHtml(country || "Not provided") + '</p>' +
       '<p><b>Service:</b> ' + escapeHtml(service) + '</p>' +
-      '<p><b>Budget:</b> ' + escapeHtml(item.budget || "Not specified") + '</p>' +
+      '<p><b>Budget:</b> ' + escapeHtml(item.budget || "Not specified") + (budgetCurrency ? ' ' + escapeHtml(budgetCurrency) : '') + '</p>' +
       '<p><b>Timeline:</b> ' + escapeHtml(item.timeline || "Not specified") + '</p>' +
       '<p><b>Details:</b><br>' + escapeHtml(details).replace(/\n/g, "<br>") + '</p>' +
       '<p><a href="https://www.paxora.icu/admin.html" style="color:#168f91">Open PAXORA Admin</a></p>';
