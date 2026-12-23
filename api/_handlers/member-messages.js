@@ -86,6 +86,13 @@ module.exports=async function handler(req,res){
    await ref.update({status:accept?"accepted":"declined",updatedAt:admin.firestore.FieldValue.serverTimestamp()});
    return send(res,200,{success:true,accepted:accept});
   }
+  if(action==="friend-cancel"){
+   const targetUid=clean(body.targetUid);
+   if(!targetUid||targetUid===uid)return send(res,400,{error:"Choose a valid member."});
+   const ref=db.collection("memberFriendRequests").doc(uid+"__"+targetUid),snap=await ref.get();
+   if(!snap.exists||snap.data().senderUid!==uid||snap.data().status!=="pending")return send(res,404,{error:"This pending request could not be found."});
+   await ref.delete();return send(res,200,{success:true});
+  }
   if(action==="friends"){
    const [friendsSnap,incomingSnap]=await Promise.all([
     db.collection("memberFriends").where("memberUids","array-contains",uid).get(),
