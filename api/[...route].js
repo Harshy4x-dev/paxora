@@ -34,6 +34,7 @@ const handlers = {
   "service-invoice-verify-payment": require("./_handlers/service-invoice-verify-payment"),
   "service-invoice-email": require("./_handlers/service-invoice-email"),
   "business-portal": require("./_handlers/business-portal"),
+  "member-profile": require("./_handlers/member-profile"),
   "enquiry-notification": require("./_handlers/enquiry-notification"),
   "project-notification": require("./_handlers/project-notification"),
   "account-notification": require("./_handlers/account-notification"),
