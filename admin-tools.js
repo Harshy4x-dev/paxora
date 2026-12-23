@@ -89,6 +89,17 @@
       <div class="module-intro"><h2>Projects & Orders</h2><p>Review incoming enquiries, approve projects and track delivery.</p></div>
       <div class="admin-tools">
         <div class="admin-tools-panel">
+          <div class="toolbar"><div><h3>International client pipeline</h3><p>Manage global leads from PAXORA Global. Update stages, follow-ups, proposal values and internal notes.</p></div><button id="refreshGlobalLeads">Refresh global leads</button></div>
+          <div class="stats-grid" id="globalLeadStats" style="margin:12px 0">
+            <article class="stat-card"><span>All global leads</span><strong id="globalLeadTotal">—</strong></article>
+            <article class="stat-card"><span>Needs follow-up</span><strong id="globalLeadFollowups">—</strong></article>
+            <article class="stat-card"><span>Proposals sent</span><strong id="globalLeadProposals">—</strong></article>
+            <article class="stat-card"><span>Won</span><strong id="globalLeadWon">—</strong></article>
+          </div>
+          <div id="globalLeadMessage" class="message"></div>
+          <div class="table-wrap"><table><thead><tr><th>Lead / location</th><th>Service / budget</th><th>Pipeline stage</th><th>Follow-up</th><th>Proposal</th><th>Internal notes</th></tr></thead><tbody id="globalLeadRows"><tr><td colspan="6">Loading international leads...</td></tr></tbody></table></div>
+        </div>
+        <div class="admin-tools-panel">
           <div class="toolbar"><div><h3>Incoming project enquiries</h3><p>Submissions from the PAXORA contact form.</p></div><button id="refreshEnquiries">Refresh enquiries</button></div>
           <div id="enquiryNotice" style="display:none;padding:12px 14px;margin:0 0 12px;border:1px solid #53d6c266;border-radius:10px;background:#53d6c211;color:#53d6c2;font-size:12px;font-weight:800"></div>
           <div id="enquiryMessage" class="message"></div>
@@ -103,6 +114,9 @@
 
     $("refreshEnquiries").addEventListener("click", loadEnquiries);
     $("refreshProjects").addEventListener("click", loadProjects);
+    $("refreshGlobalLeads").addEventListener("click", loadGlobalLeads);
+    $("globalLeadRows").addEventListener("change", handleGlobalLeadChange);
+    $("globalLeadRows").addEventListener("click", handleGlobalLeadAction);
     $("enquiryRows").addEventListener("click", handleEnquiryAction);
     $("projectRows").addEventListener("change", handleProjectStatusChange);
     $("projectRows").addEventListener("click", handleProjectInvoiceAction);
@@ -110,6 +124,103 @@
 
     loadEnquiries();
     loadProjects();
+    loadGlobalLeads();
+  }
+
+  const GLOBAL_LEAD_STAGES = [
+    ["new","New lead"],["qualified","Qualified"],["contacted","Contacted"],
+    ["discovery","Discovery call"],["proposal","Proposal"],["negotiation","Negotiation"],
+    ["won","Won"],["lost","Lost"]
+  ];
+
+  async function loadGlobalLeads() {
+    const rows=$("globalLeadRows");
+    if(!rows)return;
+    rows.innerHTML='<tr><td colspan="6">Loading international leads...</td></tr>';
+    try {
+      const snapshot=await db.collection("projectEnquiries").where("market","==","international").get();
+      const leads=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
+      leads.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+      const today=new Date().toISOString().slice(0,10);
+      const needsFollowup=leads.filter(x=>x.followUpAt&&x.followUpAt<=today&&!["won","lost"].includes(x.pipelineStage||"new")).length;
+      $("globalLeadTotal").textContent=String(leads.length);
+      $("globalLeadFollowups").textContent=String(needsFollowup);
+      $("globalLeadProposals").textContent=String(leads.filter(x=>["proposal","negotiation"].includes(x.pipelineStage)).length);
+      $("globalLeadWon").textContent=String(leads.filter(x=>x.pipelineStage==="won").length);
+      if(!leads.length){rows.innerHTML='<tr><td colspan="6">No international enquiries yet. New submissions from /global.html will appear here.</td></tr>';showMessage("globalLeadMessage","International pipeline is ready. No leads received yet.");return;}
+      rows.innerHTML=leads.map(lead=>{
+        const stage=lead.pipelineStage||"new";
+        const stageOptions=GLOBAL_LEAD_STAGES.map(([value,label])=>'<option value="'+value+'" '+(stage===value?"selected":"")+'>'+label+'</option>').join("");
+        const budget=[lead.budget||"Not specified",lead.budgetCurrency||""].filter(Boolean).join(" ");
+        const proposal=lead.proposalValue?String(lead.proposalCurrency||"USD")+" "+Number(lead.proposalValue).toLocaleString("en-US"):"Not prepared";
+        const follow=lead.followUpAt||"";
+        return '<tr data-global-lead="'+escapeHTML(lead.id)+'">'+
+          '<td><strong>'+escapeHTML(lead.customerName||"Prospect")+'</strong><br><span class="muted">'+escapeHTML(lead.customerEmail||"")+'</span><br><span class="muted">'+escapeHTML([lead.customerCompany,lead.customerCountry].filter(Boolean).join(" · ")||"Country not supplied")+'</span></td>'+
+          '<td>'+escapeHTML(lead.service||"—")+'<br><span class="muted">Budget: '+escapeHTML(budget)+'</span><br><span class="muted">Timeline: '+escapeHTML(lead.timeline||"Not specified")+'</span></td>'+
+          '<td><select class="project-status" data-global-stage="'+escapeHTML(lead.id)+'">'+stageOptions+'</select></td>'+
+          '<td><input type="date" value="'+escapeHTML(follow)+'" data-global-followup="'+escapeHTML(lead.id)+'" style="min-width:135px;padding:8px;border:1px solid #ffffff25;border-radius:8px"></td>'+
+          '<td>'+escapeHTML(proposal)+'<br><button data-global-proposal="'+escapeHTML(lead.id)+'" style="margin-top:7px">Set proposal</button></td>'+
+          '<td><span class="muted">'+escapeHTML(lead.internalNotes||"No notes yet")+'</span><br><button data-global-note="'+escapeHTML(lead.id)+'" style="margin-top:7px">Edit notes</button></td>'+
+          '</tr>';
+      }).join("");
+      showMessage("globalLeadMessage",leads.length+" international lead(s) loaded · "+needsFollowup+" follow-up(s) due.");
+    } catch(error) {
+      console.error(error);
+      rows.innerHTML='<tr><td colspan="6">Unable to load international leads.</td></tr>';
+      showMessage("globalLeadMessage",error.message||"Could not load global leads. Check Firestore read permissions.",true);
+    }
+  }
+
+  async function handleGlobalLeadChange(event) {
+    const stage=event.target.closest("[data-global-stage]");
+    const follow=event.target.closest("[data-global-followup]");
+    if(!stage&&!follow)return;
+    const id=stage?stage.dataset.globalStage:follow.dataset.globalFollowup;
+    const value=stage?stage.value:follow.value;
+    try {
+      const update={updatedAt:timestamp(),pipelineUpdatedBy:auth.currentUser.uid};
+      if(stage){if(!GLOBAL_LEAD_STAGES.some(item=>item[0]===value))throw new Error("Invalid pipeline stage.");update.pipelineStage=value;}
+      else {if(value&&!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))throw new Error("Choose a valid follow-up date.");update.followUpAt:value||null;}
+      await db.collection("projectEnquiries").doc(id).update(update);
+      showMessage("globalLeadMessage",stage?"Lead stage updated.":"Follow-up date saved.");
+      await loadGlobalLeads();
+    } catch(error) {
+      showMessage("globalLeadMessage",error.message||"Could not update lead.",true);
+      await loadGlobalLeads();
+    }
+  }
+
+  async function handleGlobalLeadAction(event) {
+    const proposal=event.target.closest("[data-global-proposal]");
+    const note=event.target.closest("[data-global-note]");
+    if(!proposal&&!note)return;
+    const id=proposal?proposal.dataset.globalProposal:note.dataset.globalNote;
+    const ref=db.collection("projectEnquiries").doc(id);
+    try {
+      const snap=await ref.get();
+      if(!snap.exists)throw new Error("Lead record not found.");
+      const lead=snap.data()||{};
+      if(proposal){
+        const valueText=prompt("Proposal value (numbers only):",lead.proposalValue||"");
+        if(valueText===null)return;
+        const value=Number(valueText.trim());
+        if(!Number.isFinite(value)||value<0||value>1000000000)throw new Error("Enter a valid proposal value.");
+        const currency=(prompt("Proposal currency (USD, GBP, EUR, CAD, AUD, NGN):",lead.proposalCurrency||lead.budgetCurrency||"USD")||"").trim().toUpperCase();
+        if(!["USD","GBP","EUR","CAD","AUD","NGN"].includes(currency))throw new Error("Choose a supported currency code.");
+        const proposalStatus=(prompt("Proposal status: draft, sent, accepted, declined",lead.proposalStatus||"draft")||"").trim().toLowerCase();
+        if(!["draft","sent","accepted","declined"].includes(proposalStatus))throw new Error("Choose draft, sent, accepted or declined.");
+        await ref.update({proposalValue:value,proposalCurrency:currency,proposalStatus,updatedAt:timestamp(),pipelineUpdatedBy:auth.currentUser.uid});
+        showMessage("globalLeadMessage","Proposal details saved. This records proposal tracking only; it does not send a proposal or create an invoice.");
+      }else{
+        const value=prompt("Internal lead notes (visible only in this admin pipeline):",lead.internalNotes||"");
+        if(value===null)return;
+        await ref.update({internalNotes:value.trim().slice(0,4000),updatedAt:timestamp(),pipelineUpdatedBy:auth.currentUser.uid});
+        showMessage("globalLeadMessage","Internal notes saved.");
+      }
+      await loadGlobalLeads();
+    } catch(error) {
+      showMessage("globalLeadMessage",error.message||"Could not update lead details.",true);
+    }
   }
 
   async function loadEnquiries() {
