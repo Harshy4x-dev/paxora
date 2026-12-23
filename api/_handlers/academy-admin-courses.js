@@ -157,7 +157,7 @@ module.exports = async function handler(req, res) {
       const snapshot = await coursesRef.get();
       const courses = await Promise.all(snapshot.docs.map(async (courseDoc) => {
         const data = courseDoc.data();
-        const lessonSnapshot = await courseDoc.ref.collection("lessons").orderBy("sortOrder").get();
+        const lessonSnapshot = await courseDoc.ref.collection("lessons").get();
         const lessons = lessonSnapshot.docs.map((lessonDoc) => ({ id: lessonDoc.id, ...lessonDoc.data() }));
         const legacyLessons = Array.isArray(data.lessons) ? data.lessons : [];
         return {
