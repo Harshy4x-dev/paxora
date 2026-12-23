@@ -213,6 +213,28 @@
         height: min(570px, calc(100dvh - 110px));
       }
     }
+
+    /* Expanded Black Ember AI conversation workspace */
+    #paxora-ai{right:24px;bottom:22px}
+    #paxora-chat-toggle{width:64px;height:64px;border:1px solid rgba(231,198,110,.65);background:linear-gradient(135deg,#FF5E00,#B94300 58%,#E7C66E);color:#050505;font-size:24px;box-shadow:0 12px 38px rgba(255,94,0,.24),inset 0 1px rgba(255,255,255,.35)}
+    #paxora-chat-window{width:min(570px,calc(100vw - 36px));height:min(760px,calc(100dvh - 112px));bottom:86px;right:0;border:1px solid rgba(231,198,110,.3);border-radius:24px;background:linear-gradient(150deg,#15110d,#070707 70%);box-shadow:0 28px 90px rgba(0,0,0,.65),0 0 34px rgba(255,94,0,.09)}
+    .paxora-chat-header{min-height:78px;padding:20px 22px;background:linear-gradient(115deg,rgba(255,94,0,.19),rgba(231,198,110,.07),rgba(12,10,8,.94));border-bottom:1px solid rgba(231,198,110,.2)}
+    .paxora-chat-brand{color:#F5F1EC;font:800 17px Manrope,"DM Sans",sans-serif;letter-spacing:1.3px}
+    .paxora-chat-brand span{color:#FF5E00}.paxora-chat-status{color:#AAA39A;font-size:11px}#paxora-chat-close{color:#E7C66E}
+    #paxora-chat-messages{padding:22px;gap:15px;overscroll-behavior:contain}
+    .paxora-message{max-width:88%;padding:14px 16px;border-radius:17px;font-size:14px;line-height:1.7}
+    .paxora-message.bot{background:rgba(255,255,255,.055);border:1px solid rgba(231,198,110,.14);color:#F5F1EC;border-bottom-left-radius:5px}
+    .paxora-message.user{background:linear-gradient(130deg,rgba(255,94,0,.24),rgba(231,198,110,.13));border:1px solid rgba(255,94,0,.3);color:#FFF8F1;border-bottom-right-radius:5px}
+    .paxora-chat-suggestions{padding:0 18px 14px;gap:8px}
+    .paxora-chat-suggestions button{border:1px solid rgba(231,198,110,.24);background:rgba(231,198,110,.06);color:#E7C66E;padding:9px 12px;font-size:11px}
+    .paxora-chat-form{padding:15px 16px;background:rgba(15,12,10,.98);border-top:1px solid rgba(231,198,110,.18);align-items:center}
+    #paxora-chat-input{min-height:48px;padding:14px 15px;background:#090807;border:1px solid rgba(231,198,110,.2);border-radius:14px;color:#F5F1EC;font-size:14px}
+    #paxora-chat-input:focus{border-color:#FF5E00;box-shadow:0 0 0 3px rgba(255,94,0,.11)}
+    #paxora-chat-send{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#FF5E00,#D94D00);color:#fff}
+    .paxora-chat-footer{padding:0 14px 12px;background:#0F0C0A;color:#8F8378}
+    #paxora-chat-window.has-conversation .paxora-chat-suggestions{display:none}
+    @media(max-width:600px){#paxora-ai{right:14px;bottom:14px}#paxora-chat-window{position:fixed;right:10px;bottom:86px;width:calc(100vw - 20px);height:calc(100dvh - 112px);max-height:none;border-radius:21px}#paxora-chat-messages{padding:16px;gap:12px}.paxora-message{max-width:92%;font-size:13px}.paxora-chat-header{min-height:68px;padding:16px}.paxora-chat-suggestions{flex-wrap:nowrap;overflow-x:auto}.paxora-chat-suggestions button{white-space:nowrap;flex-shrink:0}}
+
   `;
 
   document.head.appendChild(style);
@@ -313,6 +335,7 @@
 
   suggestions.forEach(button => {
     button.addEventListener("click", () => {
+      chatWindow.classList.add("has-conversation");
       input.value = button.textContent;
       form.requestSubmit();
     });
@@ -325,6 +348,7 @@
 
     if (!message || send.disabled) return;
 
+    chatWindow.classList.add("has-conversation");
     addMessage(message, "user");
     conversation.push({ role: "user", content: message });
 
