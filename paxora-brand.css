@@ -8,3 +8,9 @@
 .brand i{color:#E7C66E!important;font-style:normal}
 @media(max-width:520px){.brand:before{width:27px;height:27px;flex-basis:27px}.brand-mark{width:27px!important;height:27px!important;flex-basis:27px!important}.brand-name{font-size:18px!important}}
 @media(prefers-reduced-motion:no-preference){.brand:before{transition:filter .2s ease}.brand:hover:before{filter:drop-shadow(0 0 12px rgba(255,94,0,.42))}}
+
+/* Compact header marks used by member spaces */
+.logo{display:inline-flex!important;align-items:center!important;gap:9px!important;color:#F5F1EC!important;font-family:Manrope,"DM Sans",sans-serif!important;font-weight:800!important;letter-spacing:1px!important;text-decoration:none!important;white-space:nowrap}
+.logo:before{content:"";display:inline-block;width:30px;height:30px;flex:0 0 30px;background:url("/icon.svg") center/contain no-repeat;filter:drop-shadow(0 0 9px rgba(255,94,0,.16))}
+.logo i{font-style:normal!important;color:#E7C66E!important}
+@media(max-width:520px){.logo:before{width:27px;height:27px;flex-basis:27px}}
