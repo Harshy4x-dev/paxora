@@ -346,7 +346,7 @@ function redirectAfterAuth(){
   return;
  }
  const requestedRedirect = new URLSearchParams(window.location.search).get("redirect");
- const allowedRedirects = new Set(["business-portal.html","wallet.html","academy-student.html","store.html","admin.html","index.html"]);
+ const allowedRedirects = new Set(["business-portal.html","wallet.html","profile.html","academy-student.html","store.html","admin.html","index.html"]);
  if(requestedRedirect && allowedRedirects.has(requestedRedirect)){
   window.location.replace("/"+requestedRedirect);
   return;
