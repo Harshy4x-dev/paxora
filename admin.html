@@ -381,19 +381,18 @@ html body #loadingScreen .px-bar i{background:#FF5E00!important}
 <style id="paxora-admin-loader">
 #loadingScreen{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#EAE8DF;color:#111;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transition:opacity .5s,visibility .5s;padding:24px}
 #loadingScreen.done{opacity:0;visibility:hidden;pointer-events:none}
-#loadingScreen .px-mark{position:relative;width:104px;height:104px;display:grid;place-items:center;font-size:42px;font-weight:700}
-#loadingScreen .px-mark::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#C8B77A,#C9CDD1,#D8D3C6 55%,transparent 75%,#C8B77A);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:px-spin 1.4s linear infinite}
-#loadingScreen .px-name{margin:0;font-size:20px;font-weight:600;letter-spacing:.3em;text-indent:.3em}
+#loadingScreen .px-logo{display:block;width:min(420px,88vw);height:auto;max-height:140px;object-fit:contain;filter:drop-shadow(0 16px 40px rgba(255,94,0,.12))}
+
+
 #loadingScreen .px-status{margin:-16px 0 0;font-size:14px}
 #loadingScreen .px-bar{width:180px;height:2px;background:#D8D3C6;overflow:hidden}
 #loadingScreen .px-bar i{display:block;width:40%;height:100%;background:#111;animation:px-slide 1.3s ease-in-out infinite}
 @keyframes px-spin{to{transform:rotate(360deg)}}
 @keyframes px-slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
-@media(prefers-reduced-motion:reduce){#loadingScreen .px-mark::before,#loadingScreen .px-bar i{animation-duration:4s}}
+@media(prefers-reduced-motion:reduce){#loadingScreen .px-bar i{animation-duration:4s}}
 </style>
 <div id="loadingScreen" role="status" aria-live="polite">
-  <div class="px-mark" aria-hidden="true">P</div>
-  <p class="px-name">PAXORA</p>
+  <img class="px-logo" src="/paxora-logo.svg" alt="PAXORA — Start Something Meaningful">
   <div class="px-bar" aria-hidden="true"><i></i></div>
   <p class="px-status" id="px-status">Loading admin dashboard</p>
 </div>
