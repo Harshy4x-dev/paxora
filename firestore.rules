@@ -1,0 +1,141 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isMasterAdmin() {
+      return request.auth != null
+        && request.auth.uid == "SZm8BK66HDfcI9SsWyHfeLTyxvh2";
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function hasActiveAcademyEnrollment(courseId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/academyEnrollments/$(request.auth.uid + "_" + courseId))
+        && get(/databases/$(database)/documents/academyEnrollments/$(request.auth.uid + "_" + courseId)).data.studentUid == request.auth.uid
+        && get(/databases/$(database)/documents/academyEnrollments/$(request.auth.uid + "_" + courseId)).data.status == "active";
+    }
+
+    match /referralCodes/{code} {
+      allow get, list: if isMasterAdmin()
+        || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly(["ownerUid", "code", "active", "createdAt"])
+        && request.resource.data.keys().hasAll(["ownerUid", "code", "active", "createdAt"])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.code == code
+        && request.resource.data.active == true
+        && request.resource.data.createdAt == request.time;
+
+      allow update, delete: if isMasterAdmin();
+    }
+
+    match /referralAttributions/{referredUid} {
+      allow get: if isMasterAdmin()
+        || (isSignedIn() && (
+          resource.data.referredUid == request.auth.uid
+          || resource.data.referrerUid == request.auth.uid
+        ));
+
+      allow list: if isMasterAdmin()
+        || (isSignedIn() && resource.data.referrerUid == request.auth.uid);
+
+      allow create: if false;
+      allow update, delete: if isMasterAdmin();
+    }
+
+    match /loyaltyAccounts/{userUid} {
+      allow get: if isMasterAdmin() || isOwner(userUid);
+      allow list: if isMasterAdmin();
+      allow create, update, delete: if isMasterAdmin();
+    }
+
+    match /loyaltyTransactions/{transactionId} {
+      allow get, list: if isMasterAdmin()
+        || (isSignedIn() && resource.data.userUid == request.auth.uid);
+      allow create, update, delete: if isMasterAdmin();
+    }
+
+    match /wallets/{userUid} {
+      allow get: if isMasterAdmin() || isOwner(userUid);
+      allow list: if isMasterAdmin();
+      allow create, update, delete: if isMasterAdmin();
+    }
+
+    match /walletTransactions/{transactionId} {
+      allow get, list: if isMasterAdmin()
+        || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create, update, delete: if isMasterAdmin();
+    }
+
+    match /projectEnquiries/{enquiryId} {
+      allow create: if
+        request.resource.data.keys().hasAll([
+          "customerUid", "customerName", "customerEmail", "customerWhatsApp",
+          "service", "budget", "timeline", "details", "status", "source",
+          "createdAt", "updatedAt"
+        ])
+        && request.resource.data.customerUid == null
+          || (isSignedIn() && request.resource.data.customerUid == request.auth.uid);
+    }
+
+    match /projectEnquiries/{enquiryId} {
+      allow read, update, delete: if isMasterAdmin();
+    }
+
+    match /projects/{projectId} {
+      allow get, list: if isMasterAdmin()
+        || (isSignedIn() && resource.data.customerUid == request.auth.uid);
+      allow create, update, delete: if isMasterAdmin();
+    }
+
+    match /storeProducts/{productId} {
+      allow get, list: if isMasterAdmin() || resource.data.status == "published";
+      allow create, update, delete: if isMasterAdmin();
+    }
+
+    match /storeProductFiles/{productId} {
+      allow read, write: if isMasterAdmin();
+    }
+
+    match /academyCourses/{courseId} {
+      allow get, list: if isMasterAdmin() || resource.data.status == "published";
+      allow create, update, delete: if isMasterAdmin();
+
+      match /lessons/{lessonId} {
+        allow get, list: if isMasterAdmin() || hasActiveAcademyEnrollment(courseId);
+        allow create, update, delete: if isMasterAdmin();
+      }
+    }
+
+    match /academyEnrollments/{enrollmentId} {
+      allow get, list: if isMasterAdmin()
+        || (isSignedIn() && resource.data.studentUid == request.auth.uid);
+      allow create, update, delete: if isMasterAdmin();
+    }
+
+    match /academyProgress/{progressId} {
+      allow get, list: if isMasterAdmin()
+        || (isSignedIn() && resource.data.studentUid == request.auth.uid);
+      allow create, update, delete: if isMasterAdmin();
+    }
+
+    match /academyCertificates/{certificateId} {
+      allow get, list: if isMasterAdmin()
+        || (isSignedIn() && resource.data.studentUid == request.auth.uid);
+      allow create, update, delete: if isMasterAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if isMasterAdmin();
+    }
+  }
+}
