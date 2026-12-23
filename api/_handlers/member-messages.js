@@ -22,8 +22,9 @@ module.exports=async function handler(req,res){
     const ref=conversations.doc(conversationId),snap=await ref.get();
     if(!snap.exists)return send(res,404,{error:"Conversation not found."});
     const data=snap.data();
-    if(!Array.isArray(data.memberUids)||!data.memberUids.includes(uid))return send(res,403,{error:"You do not have access to this conversation."});
+    if(!Array.isArray(data.memberUids)||data.memberUids.length!==2||!data.memberUids.includes(uid))return send(res,403,{error:"You do not have access to this conversation."});
     const otherUid=data.memberUids.find(id=>id!==uid)||"",state=await blockState(db,uid,otherUid);
+    await ref.update({["unreadCounts."+uid]:0});
     const messagesSnap=await ref.collection("messages").orderBy("createdAt","desc").limit(60).get();
     const messages=messagesSnap.docs.map(doc=>{const item=doc.data();return{id:doc.id,senderUid:item.senderUid,text:item.text,createdAt:safeTime(item.createdAt)};}).reverse();
     return send(res,200,{conversation:{id:snap.id,memberUids:data.memberUids,memberProfiles:data.memberProfiles||{},lastMessage:data.lastMessage||"",updatedAt:safeTime(data.updatedAt),...state},messages});
@@ -31,7 +32,7 @@ module.exports=async function handler(req,res){
    const snap=await conversations.where("memberUids","array-contains",uid).limit(100).get();
    const items=await Promise.all(snap.docs.map(async doc=>{
     const item=doc.data(),otherUid=(item.memberUids||[]).find(id=>id!==uid)||"",other=item.memberProfiles&&item.memberProfiles[otherUid]||{},state=await blockState(db,uid,otherUid);
-    return{id:doc.id,otherUid,otherName:other.name||"PAXORA Member",otherPhoto:other.photoURL||"",lastMessage:item.lastMessage||"",updatedAt:safeTime(item.updatedAt),...state};
+    return{id:doc.id,otherUid,otherName:other.name||"PAXORA Member",otherPhoto:other.photoURL||"",lastMessage:item.lastMessage||"",updatedAt:safeTime(item.updatedAt),unreadCount:Number(item.unreadCounts&&item.unreadCounts[uid]||0),...state};
    }));
    items.sort((a,b)=>String(b.updatedAt||"").localeCompare(String(a.updatedAt||"")));
    return send(res,200,{conversations:items});
@@ -58,7 +59,7 @@ module.exports=async function handler(req,res){
    if(targetProfile.exists&&targetProfile.data().discoverable===false)return send(res,404,{error:"That member has turned off email discovery."});
    if((await blockState(db,uid,targetUid)).blocked)return send(res,403,{error:"Messaging is unavailable between these accounts."});
    const memberUids=[uid,targetUid].sort(),conversationId=memberUids.join("_"),ref=conversations.doc(conversationId),snap=await ref.get();
-   if(!snap.exists){const profiles={};profiles[uid]={name:user.name||user.email||"PAXORA Member",photoURL:user.picture||""};profiles[targetUid]={name:target.displayName||"PAXORA Member",photoURL:target.photoURL||""};try{await ref.create({memberUids,memberProfiles:profiles,lastMessage:"",createdAt:admin.firestore.FieldValue.serverTimestamp(),updatedAt:admin.firestore.FieldValue.serverTimestamp()});}catch(error){if(error.code!=="already-exists")throw error;}}
+   if(!snap.exists){const profiles={};profiles[uid]={name:user.name||user.email||"PAXORA Member",photoURL:user.picture||""};profiles[targetUid]={name:target.displayName||"PAXORA Member",photoURL:target.photoURL||""};try{await ref.create({memberUids,memberProfiles:profiles,lastMessage:"",unreadCounts:{[uid]:0,[targetUid]:0},createdAt:admin.firestore.FieldValue.serverTimestamp(),updatedAt:admin.firestore.FieldValue.serverTimestamp()});}catch(error){if(error.code!=="already-exists")throw error;}}
    else if(!Array.isArray(snap.data().memberUids)||snap.data().memberUids.length!==2||!snap.data().memberUids.includes(uid)||!snap.data().memberUids.includes(targetUid))return send(res,403,{error:"Conversation access denied."});
    return send(res,200,{success:true,conversationId});
   }
@@ -83,12 +84,12 @@ module.exports=async function handler(req,res){
    const ref=conversations.doc(conversationId),messageRef=ref.collection("messages").doc();
    await db.runTransaction(async tx=>{
     const snap=await tx.get(ref);if(!snap.exists)throw Object.assign(new Error("Conversation not found."),{statusCode:404});
-    const data=snap.data();if(!Array.isArray(data.memberUids)||!data.memberUids.includes(uid))throw Object.assign(new Error("You do not have access to this conversation."),{statusCode:403});
+    const data=snap.data();if(!Array.isArray(data.memberUids)||data.memberUids.length!==2||!data.memberUids.includes(uid))throw Object.assign(new Error("You do not have access to this conversation."),{statusCode:403});
     const otherUid=data.memberUids.find(id=>id!==uid);
     const [ab,ba]=await Promise.all([tx.get(db.collection("memberBlocks").doc(blockId(uid,otherUid))),tx.get(db.collection("memberBlocks").doc(blockId(otherUid,uid)))]);
     if(ab.exists||ba.exists)throw Object.assign(new Error("Messaging is paused because one member has blocked the other."),{statusCode:403});
     tx.create(messageRef,{senderUid:uid,text,createdAt:admin.firestore.FieldValue.serverTimestamp()});
-    tx.update(ref,{lastMessage:text.slice(0,160),updatedAt:admin.firestore.FieldValue.serverTimestamp()});
+    tx.update(ref,{lastMessage:text.slice(0,160),updatedAt:admin.firestore.FieldValue.serverTimestamp(),["unreadCounts."+otherUid]:admin.firestore.FieldValue.increment(1)});
    });
    return send(res,200,{success:true,messageId:messageRef.id});
   }
