@@ -960,8 +960,9 @@ body{background-image:radial-gradient(ellipse 70% 45% at 88% 0%,rgba(255,94,0,.1
           const progressData = progressSnapshot.exists() ? progressSnapshot.data() : {};
           const completedLessonIds = Array.isArray(progressData.completedLessonIds)
             ? progressData.completedLessonIds : [];
-          const lessons = Array.isArray(courseData.lessons) ? courseData.lessons : [];
-          const totalLessons = lessons.length;
+          const totalLessons = Number(courseData.lessonCount || (
+            Array.isArray(courseData.lessons) ? courseData.lessons.length : 0
+          ));
           const progressPercent = totalLessons > 0
             ? Math.min(100, Math.round((completedLessonIds.length / totalLessons) * 100))
             : 0;
