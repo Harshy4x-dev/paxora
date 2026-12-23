@@ -15,10 +15,10 @@
 :root {
   --bg:#08121e;
   --panel:#0e1c2a;
-  --accent:#2F4BD6;
+  --accent:#FF5E00;
   --text:#f4f7fa;
   --muted:#9aabba;
-  --border:#D9DEEC;
+  --border:rgba(231,198,110,.19);
 }
 *{box-sizing:border-box}
 body{
@@ -64,8 +64,8 @@ h1{
   max-width:900px;
   margin:0 auto 28px;
   padding:14px 17px;
-  border:1px solid #2F4BD644;
-  background:#2F4BD60d;
+  border:1px solid #FF5E0044;
+  background:#FF5E000d;
   border-radius:14px;
   color:#c8e9e4;
   text-align:center;
@@ -85,22 +85,22 @@ input{
   padding:12px 14px;
   border:1px solid var(--border);
   border-radius:12px;
-  background:#E9ECF8;
+  background:#11100F;
   color:white;
 }
 .filters{display:flex;gap:7px;flex-wrap:wrap}
 button{
   cursor:pointer;
   border:1px solid var(--border);
-  background:#E9ECF8;
+  background:#11100F;
   color:#c2cdd6;
   border-radius:24px;
   padding:9px 13px;
   font-size:11px;
 }
 button.active{
-  border-color:#2F4BD677;
-  background:#2F4BD61b;
+  border-color:#FF5E0077;
+  background:#FF5E001b;
   color:var(--accent);
 }
 .grid{
@@ -123,7 +123,7 @@ button.active{
   display:flex;
   align-items:flex-end;
   background:
-    radial-gradient(circle at 80% 15%,#2F4BD644,transparent 42%),
+    radial-gradient(circle at 80% 15%,#FF5E0044,transparent 42%),
     linear-gradient(135deg,#102b3b,#0c1725);
   font:800 12px Manrope;
   letter-spacing:3px;
@@ -188,7 +188,7 @@ footer{
 }
 
 /* PAXORA 2.0 — premium Store refinement */
-:root{--bg:#07111d;--panel:#0c1a28;--accent:#2F4BD6;--text:#f2f6f8;--muted:#a4b2bd;--border:rgba(207,229,235,.11)}
+:root{--bg:#07111d;--panel:#0c1a28;--accent:#FF5E00;--text:#f2f6f8;--muted:#a4b2bd;--border:rgba(207,229,235,.11)}
 body{background:radial-gradient(ellipse at 85% 0%,rgba(83,214,194,.09),transparent 34%),radial-gradient(ellipse at 8% 60%,rgba(22,143,145,.06),transparent 38%),var(--bg)}
 header{background:rgba(7,17,29,.84);backdrop-filter:blur(26px) saturate(160%);border-bottom-color:rgba(207,229,235,.09)}
 .brand{letter-spacing:2.8px}
@@ -198,7 +198,7 @@ h1{letter-spacing:-2.8px;text-wrap:balance}
 input{border-color:rgba(207,229,235,.15);border-radius:14px;background:rgba(255,255,255,.045);outline:none}
 input:focus{border-color:rgba(83,214,194,.65);box-shadow:0 0 0 3px rgba(83,214,194,.08)}
 button{border-color:rgba(207,229,235,.14);background:rgba(255,255,255,.045);transition:all .25s}
-button:hover{border-color:rgba(83,214,194,.4);color:#2F4BD6}
+button:hover{border-color:rgba(83,214,194,.4);color:#FF5E00}
 button.active{border-color:rgba(83,214,194,.48);background:rgba(83,214,194,.12)}
 .card{border-color:rgba(207,229,235,.12);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 68%,rgba(83,214,194,.025));box-shadow:inset 0 1px rgba(255,255,255,.11),0 18px 42px rgba(0,0,0,.16);transition:transform .35s,border-color .35s,box-shadow .35s}
 .card:hover{transform:translateY(-5px);border-color:rgba(83,214,194,.38);box-shadow:inset 0 1px rgba(255,255,255,.15),0 25px 50px rgba(0,0,0,.23)}
@@ -210,8 +210,8 @@ footer{border-top-color:rgba(207,229,235,.09)}
 
 
 /* PAXORA Store customer account panels — clean blue/lavender presentation */
-:root{--store-bg:#F3F5FA;--store-card:#E9ECF8;--store-ink:#101936;--store-muted:#535E7C;--store-blue:#2F4BD6;--store-lav:#E6E1FF;--store-line:#D9DEEC}
-body{background:var(--bg,#F3F5FA)!important;color:var(--store-ink)!important}
+:root{--store-bg:#050505;--store-card:#11100F;--store-ink:#F5F1EC;--store-muted:#AAA39A;--store-blue:#FF5E00;--store-lav:#21170F;--store-line:rgba(231,198,110,.19)}
+body{background:var(--bg,#050505)!important;color:var(--store-ink)!important}
 .notice{background:var(--store-lav)!important;border:1px solid var(--store-line)!important;color:var(--store-ink)!important}
 .notice b{color:var(--store-blue)!important}
 #myStoreInvoices,#myPurchases{padding:22px!important;border:1px solid var(--store-line)!important;border-radius:18px!important;background:var(--store-card)!important;box-shadow:0 12px 32px rgba(31,48,100,.06)!important}
@@ -220,19 +220,19 @@ body{background:var(--bg,#F3F5FA)!important;color:var(--store-ink)!important}
 #storeInvoiceList>div,#purchaseList>div{background:var(--store-bg)!important;border:1px solid var(--store-line)!important;border-radius:13px!important;padding:15px!important}
 #storeInvoiceList strong,#purchaseList strong{color:var(--store-ink)!important;font-size:13px}
 #storeInvoiceList div[style*="font-size"],#purchaseList div[style*="font-size"]{color:var(--store-muted)!important}
-#myStoreInvoices button,#myPurchases button{background:var(--store-lav)!important;color:var(--store-blue)!important;border:1px solid #C8C2F2!important;border-radius:10px!important;padding:10px 14px!important;font-weight:800!important}
-#myStoreInvoices button:last-child,#myPurchases button:last-child{background:var(--store-blue)!important;color:#F0EEFF!important;border-color:var(--store-blue)!important}
+#myStoreInvoices button,#myPurchases button{background:var(--store-lav)!important;color:var(--store-blue)!important;border:1px solid rgba(231,198,110,.3)!important;border-radius:10px!important;padding:10px 14px!important;font-weight:800!important}
+#myStoreInvoices button:last-child,#myPurchases button:last-child{background:var(--store-blue)!important;color:#F5F1EC!important;border-color:var(--store-blue)!important}
 #grid .card{background:var(--store-card)!important;border:1px solid var(--store-line)!important;box-shadow:0 12px 30px rgba(31,48,100,.06)!important}
-#grid .cover{background:linear-gradient(135deg,#252F66,#4B56A4)!important;color:#F0EEFF!important}
+#grid .cover{background:linear-gradient(135deg,#252F66,#4B56A4)!important;color:#F5F1EC!important}
 #grid .cover small,#grid .body small{color:#6B70B8!important}
 #grid .body h2,#grid .price{color:var(--store-ink)!important}
 #grid .body p,#grid .price-usd{color:var(--store-muted)!important}
-#grid .status{background:var(--store-lav)!important;color:var(--store-blue)!important;border:1px solid #C8C2F2!important}
-#grid .card button{background:var(--store-blue)!important;color:#F0EEFF!important;border:1px solid var(--store-blue)!important;border-radius:11px!important}
-#grid .card button+button{background:var(--store-lav)!important;color:var(--store-blue)!important;border:1px solid #C8C2F2!important}
+#grid .status{background:var(--store-lav)!important;color:var(--store-blue)!important;border:1px solid rgba(231,198,110,.3)!important}
+#grid .card button{background:var(--store-blue)!important;color:#F5F1EC!important;border:1px solid var(--store-blue)!important;border-radius:11px!important}
+#grid .card button+button{background:var(--store-lav)!important;color:var(--store-blue)!important;border:1px solid rgba(231,198,110,.3)!important}
 .toolbar input{background:var(--store-card)!important;color:var(--store-ink)!important;border-color:var(--store-line)!important}
 .filters button{background:var(--store-card)!important;color:var(--store-muted)!important;border-color:var(--store-line)!important}
-.filters button.active{background:var(--store-lav)!important;color:var(--store-blue)!important;border-color:#C8C2F2!important}
+.filters button.active{background:var(--store-lav)!important;color:var(--store-blue)!important;border-color:rgba(231,198,110,.3)!important}
 footer{color:var(--store-muted)!important;border-color:var(--store-line)!important}
 
 
@@ -322,13 +322,13 @@ footer{color:#AAA39A!important;border-color:rgba(231,198,110,.16)!important}
     Secure checkout is available through Flutterwave. Sign in with your verified PAXORA account to purchase and download your resources.
   </div>
 
-  <section id="myStoreInvoices" style="display:none;margin:0 0 18px;padding:20px;border:1px solid #C8C2F2;border-radius:18px;background:#E9ECF8">
+  <section id="myStoreInvoices" style="display:none;margin:0 0 18px;padding:20px;border:1px solid rgba(231,198,110,.3);border-radius:18px;background:#11100F">
     <h2 style="margin:0 0 6px">My Store Invoices</h2>
     <p style="margin:0 0 14px;color:#9aabba;font-size:12px">Your payment requests and paid invoices are saved here.</p>
     <div id="storeInvoiceList" style="display:grid;gap:10px"></div>
   </section>
 
-  <section id="myPurchases" style="display:none;margin:0 0 28px;padding:20px;border:1px solid #2F4BD644;border-radius:18px;background:#2F4BD60a">
+  <section id="myPurchases" style="display:none;margin:0 0 28px;padding:20px;border:1px solid #FF5E0044;border-radius:18px;background:#FF5E000a">
     <h2 style="margin:0 0 6px">My Purchases</h2>
     <p style="margin:0 0 14px;color:#9aabba;font-size:12px">Your purchased resources are ready to download here.</p>
     <div id="purchaseList" style="display:grid;gap:10px"></div>
@@ -455,14 +455,14 @@ function createProductCard(product) {
   const buy = document.createElement("button");
   buy.type = "button";
   buy.textContent = "Buy now";
-  buy.style.cssText = "margin-top:14px;border:0;border-radius:10px;background:#2F4BD6;color:#F0EEFF;font-weight:800;padding:12px 16px;width:100%;";
+  buy.style.cssText = "margin-top:14px;border:0;border-radius:10px;background:#FF5E00;color:#F5F1EC;font-weight:800;padding:12px 16px;width:100%;";
   buy.addEventListener("click", function() { beginPurchase(product, buy); });
   body.appendChild(buy);
 
   const walletBuy = document.createElement("button");
   walletBuy.type = "button";
   walletBuy.textContent = "Pay with PAXORA Wallet";
-  walletBuy.style.cssText = "margin-top:8px;border:1px solid #2F4BD6;border-radius:10px;background:#E6E1FF;color:#2F4BD6;font-weight:800;padding:12px 16px;width:100%;";
+  walletBuy.style.cssText = "margin-top:8px;border:1px solid #FF5E00;border-radius:10px;background:#21170F;color:#FF5E00;font-weight:800;padding:12px 16px;width:100%;";
   walletBuy.addEventListener("click", function() { beginWalletPurchase(product, walletBuy); });
   body.appendChild(walletBuy);
 
@@ -577,7 +577,7 @@ function viewStoreInvoice(invoice) {
   const date = invoice.createdAt ? new Date(invoice.createdAt).toLocaleString("en-NG") : "Date not available";
   const amount = Number(invoice.amount || 0).toLocaleString("en-NG", { style: "currency", currency: invoice.currency || "NGN" });
   const paid = invoice.status === "paid";
-  const html = `<!doctype html><html><head><meta charset="utf-8"><title>PAXORA Invoice</title><style>body{font-family:Arial,sans-serif;background:#F3F5FA;padding:24px;color:#101936}.paper{max-width:680px;margin:auto;background:#E9ECF8;padding:34px;border:1px solid #D9DEEC}.brand{background:#0E1322;color:#F0EEFF;padding:22px;font-size:24px;font-weight:bold;letter-spacing:3px}.brand span{color:#2F4BD6}h1{font-size:25px;margin:28px 0 8px}.muted{color:#535E7C;font-size:13px}.line{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid #D9DEEC}.total{margin-top:22px;background:#0E1322;color:#F0EEFF;padding:18px;display:flex;justify-content:space-between;font-weight:bold}.total strong{color:#2F4BD6}.status{font-weight:bold;color:${paid ? "#126b5e" : "#805b16"}}@media print{body{background:#F3F5FA;padding:0}.paper{border:0}}</style></head><body><main class="paper"><div class="brand">PAX<span>ORA</span></div><h1>INVOICE</h1><p class="muted">PAXORA DIGITAL STORE · <span class="status">${paid ? "PAID" : "PAYMENT DUE"}</span></p><div class="line"><span>Invoice number</span><b>${safe(invoice.invoiceNumber)}</b></div><div class="line"><span>Issue date</span><b>${safe(date)}</b></div><div class="line"><span>Item</span><b>${safe(invoice.description)}</b></div><div class="line"><span>Payment reference</span><b>${safe(paid ? invoice.paymentReference : "Pending")}</b></div><div class="total"><span>${paid ? "TOTAL AMOUNT INVOICED" : "TOTAL AMOUNT DUE"}</span><strong>${safe(amount)}</strong></div><p class="muted" style="margin-top:24px">${paid ? "This invoice has been marked paid. Your separate payment receipt is available in My Purchases." : "This invoice is a request for payment and is not proof of payment. A separate receipt will be issued after successful payment confirmation."}</p><button onclick="window.print()" style="margin-top:18px;padding:12px 18px;background:#2F4BD6;border:0;font-weight:bold">Print / Save invoice</button></main>  
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>PAXORA Invoice</title><style>body{font-family:Arial,sans-serif;background:#050505;padding:24px;color:#F5F1EC}.paper{max-width:680px;margin:auto;background:#11100F;padding:34px;border:1px solid rgba(231,198,110,.19)}.brand{background:#050505;color:#F5F1EC;padding:22px;font-size:24px;font-weight:bold;letter-spacing:3px}.brand span{color:#FF5E00}h1{font-size:25px;margin:28px 0 8px}.muted{color:#AAA39A;font-size:13px}.line{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid rgba(231,198,110,.19)}.total{margin-top:22px;background:#050505;color:#F5F1EC;padding:18px;display:flex;justify-content:space-between;font-weight:bold}.total strong{color:#FF5E00}.status{font-weight:bold;color:${paid ? "#E7C66E" : "#FF8A4D"}}@media print{body{background:#050505;padding:0}.paper{border:0}}</style></head><body><main class="paper"><div class="brand">PAX<span>ORA</span></div><h1>INVOICE</h1><p class="muted">PAXORA DIGITAL STORE · <span class="status">${paid ? "PAID" : "PAYMENT DUE"}</span></p><div class="line"><span>Invoice number</span><b>${safe(invoice.invoiceNumber)}</b></div><div class="line"><span>Issue date</span><b>${safe(date)}</b></div><div class="line"><span>Item</span><b>${safe(invoice.description)}</b></div><div class="line"><span>Payment reference</span><b>${safe(paid ? invoice.paymentReference : "Pending")}</b></div><div class="total"><span>${paid ? "TOTAL AMOUNT INVOICED" : "TOTAL AMOUNT DUE"}</span><strong>${safe(amount)}</strong></div><p class="muted" style="margin-top:24px">${paid ? "This invoice has been marked paid. Your separate payment receipt is available in My Purchases." : "This invoice is a request for payment and is not proof of payment. A separate receipt will be issued after successful payment confirmation."}</p><button onclick="window.print()" style="margin-top:18px;padding:12px 18px;background:#FF5E00;border:0;font-weight:bold">Print / Save invoice</button></main>  
 </body></html>`;
   const win = window.open("", "_blank");
   if (!win) { alert("Please allow pop-ups to view your invoice."); return; }
@@ -599,7 +599,7 @@ async function loadMyStoreInvoices(user) {
     section.style.display = "block";
     result.invoices.forEach(invoice => {
       const row = document.createElement("div");
-      row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid #D9DEEC;border-radius:12px;background:#E9ECF8";
+      row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid rgba(231,198,110,.19);border-radius:12px;background:#11100F";
       const detail = document.createElement("div");
       const title = document.createElement("strong"); title.textContent = invoice.description;
       const meta = document.createElement("div"); meta.style.cssText = "font-size:11px;color:#9aabba"; meta.textContent = invoice.invoiceNumber + " · " + (invoice.status === "paid" ? "Paid" : "Payment due");
@@ -608,7 +608,7 @@ async function loadMyStoreInvoices(user) {
       const view = document.createElement("button"); view.type = "button"; view.textContent = "View invoice"; view.addEventListener("click", () => viewStoreInvoice(invoice));
       actions.appendChild(view);
       if (invoice.paymentLink) {
-        const pay = document.createElement("button"); pay.type = "button"; pay.textContent = "Pay now"; pay.style.cssText = "background:#2F4BD6;color:#F0EEFF;font-weight:800;border:0";
+        const pay = document.createElement("button"); pay.type = "button"; pay.textContent = "Pay now"; pay.style.cssText = "background:#FF5E00;color:#F5F1EC;font-weight:800;border:0";
         pay.addEventListener("click", () => { location.href = invoice.paymentLink; });
         actions.appendChild(pay);
       }
@@ -621,7 +621,7 @@ function viewStoreReceipt(purchase) {
   const safe = value => String(value == null || value === "" ? "—" : value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const date = purchase.purchasedAt ? new Date(purchase.purchasedAt).toLocaleString("en-NG") : "Date not available";
   const amount = Number(purchase.amount || 0).toLocaleString("en-NG", { style: "currency", currency: purchase.currency || "NGN" });
-  const html = `<!doctype html><html><head><meta charset="utf-8"><title>PAXORA Payment Receipt</title><style>body{font-family:Arial,sans-serif;background:#F3F5FA;padding:24px;color:#101936}.paper{max-width:680px;margin:auto;background:#E9ECF8;padding:34px;border:1px solid #D9DEEC}.brand{background:#0E1322;color:#F0EEFF;padding:22px;font-size:24px;font-weight:bold;letter-spacing:3px}.brand span{color:#2F4BD6}h1{font-size:25px;margin:28px 0 8px}.muted{color:#535E7C;font-size:13px}.line{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid #D9DEEC}.total{margin-top:22px;background:#0E1322;color:#F0EEFF;padding:18px;display:flex;justify-content:space-between;font-weight:bold}.total strong{color:#2F4BD6}@media print{body{background:#F3F5FA;padding:0}.paper{border:0}}</style></head><body><main class="paper"><div class="brand">PAX<span>ORA</span></div><h1>PAYMENT RECEIPT</h1><p class="muted">PAYMENT CONFIRMED · PAXORA DIGITAL STORE</p><div class="line"><span>Receipt number</span><b>${safe(purchase.receiptNumber)}</b></div><div class="line"><span>Date</span><b>${safe(date)}</b></div><div class="line"><span>Item</span><b>${safe(purchase.title)}</b></div><div class="line"><span>Payment reference</span><b>${safe(purchase.reference)}</b></div><div class="total"><span>TOTAL AMOUNT PAID</span><strong>${safe(amount)}</strong></div><p class="muted" style="margin-top:24px">This receipt confirms that your payment has been successfully recorded by PAXORA. Thank you for choosing PAXORA.</p><button onclick="window.print()" style="margin-top:18px;padding:12px 18px;background:#2F4BD6;border:0;font-weight:bold">Print / Save receipt</button></main></body></html>`;
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>PAXORA Payment Receipt</title><style>body{font-family:Arial,sans-serif;background:#050505;padding:24px;color:#F5F1EC}.paper{max-width:680px;margin:auto;background:#11100F;padding:34px;border:1px solid rgba(231,198,110,.19)}.brand{background:#050505;color:#F5F1EC;padding:22px;font-size:24px;font-weight:bold;letter-spacing:3px}.brand span{color:#FF5E00}h1{font-size:25px;margin:28px 0 8px}.muted{color:#AAA39A;font-size:13px}.line{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid rgba(231,198,110,.19)}.total{margin-top:22px;background:#050505;color:#F5F1EC;padding:18px;display:flex;justify-content:space-between;font-weight:bold}.total strong{color:#FF5E00}@media print{body{background:#050505;padding:0}.paper{border:0}}</style></head><body><main class="paper"><div class="brand">PAX<span>ORA</span></div><h1>PAYMENT RECEIPT</h1><p class="muted">PAYMENT CONFIRMED · PAXORA DIGITAL STORE</p><div class="line"><span>Receipt number</span><b>${safe(purchase.receiptNumber)}</b></div><div class="line"><span>Date</span><b>${safe(date)}</b></div><div class="line"><span>Item</span><b>${safe(purchase.title)}</b></div><div class="line"><span>Payment reference</span><b>${safe(purchase.reference)}</b></div><div class="total"><span>TOTAL AMOUNT PAID</span><strong>${safe(amount)}</strong></div><p class="muted" style="margin-top:24px">This receipt confirms that your payment has been successfully recorded by PAXORA. Thank you for choosing PAXORA.</p><button onclick="window.print()" style="margin-top:18px;padding:12px 18px;background:#FF5E00;border:0;font-weight:bold">Print / Save receipt</button></main></body></html>`;
   const win = window.open("", "_blank");
   if (!win) { alert("Please allow pop-ups to view your receipt."); return; }
   win.document.open(); win.document.write(html); win.document.close();
@@ -641,16 +641,16 @@ async function loadMyPurchases(user) {
     section.style.display = "block";
     result.purchases.forEach(purchase => {
       const row = document.createElement("div");
-      row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid #D9DEEC;border-radius:12px;background:#E9ECF8";
+      row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid rgba(231,198,110,.19);border-radius:12px;background:#11100F";
       const title = document.createElement("strong"); title.textContent = purchase.title;
       const actions = document.createElement("div");
       actions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
       const receipt = document.createElement("button");
       receipt.type = "button";
       receipt.textContent = "View receipt";
-      receipt.style.cssText = "background:#E6E1FF;color:#2F4BD6;border:1px solid #C8C2F2;border-radius:9px;padding:10px 13px";
+      receipt.style.cssText = "background:#21170F;color:#FF5E00;border:1px solid rgba(231,198,110,.3);border-radius:9px;padding:10px 13px";
       receipt.addEventListener("click", () => viewStoreReceipt(purchase));
-      const button = document.createElement("button"); button.type = "button"; button.textContent = "Download"; button.style.cssText = "background:#2F4BD6;color:#F0EEFF;font-weight:800;border:0;border-radius:9px;padding:10px 15px";
+      const button = document.createElement("button"); button.type = "button"; button.textContent = "Download"; button.style.cssText = "background:#FF5E00;color:#F5F1EC;font-weight:800;border:0;border-radius:9px;padding:10px 15px";
       button.addEventListener("click", () => downloadOwnedProduct(purchase.productId, button));
       actions.append(receipt, button);
       row.append(title, actions); list.appendChild(row);
