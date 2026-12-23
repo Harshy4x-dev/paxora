@@ -45,12 +45,12 @@ module.exports=async function handler(req,res){
    const members=found.docs.filter(doc=>doc.id!==uid).map(doc=>{const p=doc.data();return{uid:doc.id,name:p.displayName||"PAXORA Member",photoURL:p.photoURL||"",tag:doc.id.slice(-6).toUpperCase()};});
    const [friendsSnap,sentSnap,receivedSnap]=await Promise.all([
     db.collection("memberFriends").where("memberUids","array-contains",uid).get(),
-    db.collection("memberFriendRequests").where("senderUid","==",uid).where("status","==","pending").get(),
-    db.collection("memberFriendRequests").where("receiverUid","==",uid).where("status","==","pending").get()
+    db.collection("memberFriendRequests").where("senderUid","==",uid).get(),
+    db.collection("memberFriendRequests").where("receiverUid","==",uid).get()
    ]);
    const friendIds=new Set(friendsSnap.docs.map(d=>(d.data().memberUids||[]).find(x=>x!==uid)));
-   const sentIds=new Set(sentSnap.docs.map(d=>d.data().receiverUid));
-   const receivedIds=new Set(receivedSnap.docs.map(d=>d.data().senderUid));
+   const sentIds=new Set(sentSnap.docs.filter(d=>d.data().status==="pending").map(d=>d.data().receiverUid));
+   const receivedIds=new Set(receivedSnap.docs.filter(d=>d.data().status==="pending").map(d=>d.data().senderUid));
    return send(res,200,{members:members.map(item=>({...item,isFriend:friendIds.has(item.uid),requestSent:sentIds.has(item.uid),requestReceived:receivedIds.has(item.uid)}))});
   }
   if(action==="friend-request"){
@@ -92,13 +92,13 @@ module.exports=async function handler(req,res){
     db.collection("memberFriendRequests").where("receiverUid","==",uid).where("status","==","pending").get()
    ]);
    const friendIds=friendsSnap.docs.map(doc=>(doc.data().memberUids||[]).find(id=>id!==uid)).filter(Boolean);
-   const incoming=incomingSnap.docs.map(doc=>({id:doc.id,senderUid:doc.data().senderUid,createdAt:safeTime(doc.data().createdAt)}));
+   const incoming=incomingSnap.docs.filter(doc=>doc.data().status==="pending").map(doc=>({id:doc.id,senderUid:doc.data().senderUid,createdAt:safeTime(doc.data().createdAt)}));
    const [friendProfiles,requestProfiles]=await Promise.all([
     Promise.all(friendIds.map(async id=>{const p=await db.collection("memberProfiles").doc(id).get();const d=p.exists?p.data():{};return{uid:id,name:d.displayName||"PAXORA Member",photoURL:d.photoURL||"",tag:id.slice(-6).toUpperCase()};})),
     Promise.all(incoming.map(async item=>{const p=await db.collection("memberProfiles").doc(item.senderUid).get();const d=p.exists?p.data():{};return{...item,name:d.displayName||"PAXORA Member",photoURL:d.photoURL||"",tag:item.senderUid.slice(-6).toUpperCase()};}))
    ]);
    const outgoingSnap=await db.collection("memberFriendRequests").where("senderUid","==",uid).where("status","==","pending").get();
-   const outgoing=await Promise.all(outgoingSnap.docs.map(async doc=>{const id=doc.data().receiverUid,p=await db.collection("memberProfiles").doc(id).get(),d=p.exists?p.data():{};return{uid:id,name:d.displayName||"PAXORA Member",photoURL:d.photoURL||"",tag:id.slice(-6).toUpperCase()};}));
+   const outgoing=await Promise.all(outgoingSnap.docs.filter(doc=>doc.data().status==="pending").map(async doc=>{const id=doc.data().receiverUid,p=await db.collection("memberProfiles").doc(id).get(),d=p.exists?p.data():{};return{uid:id,name:d.displayName||"PAXORA Member",photoURL:d.photoURL||"",tag:id.slice(-6).toUpperCase()};}));
    return send(res,200,{friends:friendProfiles,requests:requestProfiles,outgoing});
   }
   if(action==="lookup"){
