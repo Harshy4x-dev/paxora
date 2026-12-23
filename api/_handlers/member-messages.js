@@ -118,9 +118,9 @@ module.exports=async function handler(req,res){
    if(!targetUid||targetUid===uid)return send(res,400,{error:"Choose another PAXORA member."});
    const target=await admin.auth().getUser(targetUid);
    if(!target.emailVerified)return send(res,403,{error:"That member has not verified their email."});
-   const targetProfile=await db.collection("memberProfiles").doc(targetUid).get();
    if((await blockState(db,uid,targetUid)).blocked)return send(res,403,{error:"Messaging is unavailable between these accounts."});
    const memberUids=[uid,targetUid].sort(),conversationId=memberUids.join("_"),ref=conversations.doc(conversationId),snap=await ref.get();
+   if(!snap.exists&&!(await db.collection("memberFriends").doc(memberUids.join("__")).get()).exists)return send(res,403,{error:"Add this member as a friend and wait for them to accept before starting a chat."});
    if(!snap.exists){const profiles={};profiles[uid]={name:user.name||user.email||"PAXORA Member",photoURL:user.picture||""};profiles[targetUid]={name:target.displayName||"PAXORA Member",photoURL:target.photoURL||""};try{await ref.create({memberUids,memberProfiles:profiles,lastMessage:"",unreadCounts:{[uid]:0,[targetUid]:0},createdAt:admin.firestore.FieldValue.serverTimestamp(),updatedAt:admin.firestore.FieldValue.serverTimestamp()});}catch(error){if(error.code!=="already-exists")throw error;}}
    else if(!Array.isArray(snap.data().memberUids)||snap.data().memberUids.length!==2||!snap.data().memberUids.includes(uid)||!snap.data().memberUids.includes(targetUid))return send(res,403,{error:"Conversation access denied."});
    return send(res,200,{success:true,conversationId});
