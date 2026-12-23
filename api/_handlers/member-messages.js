@@ -54,16 +54,18 @@ module.exports=async function handler(req,res){
    if(!targetUid||targetUid===uid)return send(res,400,{error:"Choose another PAXORA member."});
    const target=await admin.auth().getUser(targetUid);
    if(!target.emailVerified)return send(res,403,{error:"That member has not verified their email."});
+   const targetProfile=await db.collection("memberProfiles").doc(targetUid).get();
+   if(targetProfile.exists&&targetProfile.data().discoverable===false)return send(res,404,{error:"That member has turned off email discovery."});
    if((await blockState(db,uid,targetUid)).blocked)return send(res,403,{error:"Messaging is unavailable between these accounts."});
    const memberUids=[uid,targetUid].sort(),conversationId=memberUids.join("_"),ref=conversations.doc(conversationId),snap=await ref.get();
    if(!snap.exists){const profiles={};profiles[uid]={name:user.name||user.email||"PAXORA Member",photoURL:user.picture||""};profiles[targetUid]={name:target.displayName||"PAXORA Member",photoURL:target.photoURL||""};try{await ref.create({memberUids,memberProfiles:profiles,lastMessage:"",createdAt:admin.firestore.FieldValue.serverTimestamp(),updatedAt:admin.firestore.FieldValue.serverTimestamp()});}catch(error){if(error.code!=="already-exists")throw error;}}
-   else if(!Array.isArray(snap.data().memberUids)||!snap.data().memberUids.includes(uid))return send(res,403,{error:"Conversation access denied."});
+   else if(!Array.isArray(snap.data().memberUids)||snap.data().memberUids.length!==2||!snap.data().memberUids.includes(uid)||!snap.data().memberUids.includes(targetUid))return send(res,403,{error:"Conversation access denied."});
    return send(res,200,{success:true,conversationId});
   }
   if(action==="block"||action==="unblock"){
    const targetUid=clean(body.targetUid);
    if(!targetUid||targetUid===uid)return send(res,400,{error:"Choose a valid member."});
-   const target=await admin.auth().getUser(targetUid),ref=db.collection("memberBlocks").doc(blockId(uid,targetUid));
+   const ref=db.collection("memberBlocks").doc(blockId(uid,targetUid));
    if(action==="block")await ref.set({blockerUid:uid,blockedUid:targetUid,createdAt:admin.firestore.FieldValue.serverTimestamp()});
    else await ref.delete();
    return send(res,200,{success:true,blocked:action==="block"});
