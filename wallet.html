@@ -209,6 +209,18 @@ footer{border-top-color:rgba(231,198,110,.09)}
 .wallet-transaction-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .wallet-receipt-btn{padding:8px 11px!important;border-radius:10px!important;font-size:11px!important;white-space:nowrap}
 .wallet-transaction .txn-amount{display:block;text-align:right}
+.wallet-search{margin-top:12px}
+.wallet-search input{width:100%;min-height:48px;padding:13px 15px;border:1px solid rgba(231,198,110,.2);border-radius:13px;background:#100e0c;color:#F5F1EC;font:500 13px "DM Sans",sans-serif}
+.wallet-search input::placeholder{color:#a99f94}
+.wallet-details-dialog{width:min(560px,calc(100% - 28px));max-height:85vh;margin:auto;padding:0;border:1px solid rgba(231,198,110,.3);border-radius:22px;background:#100e0c;color:#F5F1EC;box-shadow:0 25px 90px #000b}
+.wallet-details-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(5px)}
+.wallet-details-head{padding:22px 22px 15px;border-bottom:1px solid rgba(231,198,110,.13);display:flex;justify-content:space-between;gap:15px;align-items:center}
+.wallet-details-body{padding:8px 22px 22px}
+.wallet-detail-row{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid rgba(231,198,110,.1);font-size:13px}
+.wallet-detail-row span{color:#aaa39a;flex:0 0 38%}
+.wallet-detail-row strong{text-align:right;overflow-wrap:anywhere}
+.wallet-details-close{border:1px solid rgba(231,198,110,.25);border-radius:10px;background:#ffffff0b;color:#fff;padding:8px 12px;cursor:pointer}
+.wallet-details-btn{padding:8px 11px!important;border-radius:10px!important;font-size:11px!important;white-space:nowrap}
 @media(max-width:560px){
  .wallet-transaction{display:block;padding:15px 0}
  .wallet-transaction-main{align-items:flex-start}
@@ -333,9 +345,18 @@ footer{border-top-color:rgba(231,198,110,.09)}
   </select>
   <button class="btn secondary" id="refreshTransactions" type="button">Refresh activity</button>
 </div>
+<div class="wallet-search">
+  <label class="sr-only" for="walletSearch">Search transactions</label>
+  <input id="walletSearch" type="search" placeholder="Search by description, amount, status or reference…" autocomplete="off">
+</div>
 <div id="walletTransactions" style="margin-top:15px"><p class="muted">Loading transactions…</p></div>
 </section>
 </div>
+<dialog class="wallet-details-dialog" id="walletDetailsDialog" aria-labelledby="walletDetailsTitle">
+  <div class="wallet-details-head"><div><div class="eyebrow">PAXORA WALLET</div><h2 id="walletDetailsTitle">Transaction details</h2></div><button class="wallet-details-close" id="walletDetailsClose" type="button">Close</button></div>
+  <div class="wallet-details-body" id="walletDetailsBody"></div>
+</dialog>
+
 </main>
 <footer><div class="wrap">© <span id="year"></span> PAXORA. We Create. We Innovate. We Elevate.</div></footer>
 
@@ -447,12 +468,21 @@ function renderWalletTransactions() {
   const target = $("walletTransactions");
   const type = $("walletTypeFilter")?.value || "all";
   const days = $("walletPeriodFilter")?.value || "all";
+  const search = ($("walletSearch")?.value || "").trim().toLowerCase();
   const now = Date.now();
   const filtered = walletTransactionRows.filter(item => {
     if (type !== "all" && transactionDirection(item) !== type) return false;
     if (days !== "all") {
       const stamp = transactionTime(item);
       if (!stamp || stamp < now - Number(days) * 86400000) return false;
+    }
+    if (search) {
+      const haystack = [
+        item.itemTitle,item.type,item.itemType,item.status,item.txRef,
+        item.transferId,item.transactionId,item.requestId,item.amount,
+        item.description,item.reference,item.paymentMethod
+      ].join(" ").toLowerCase();
+      if (!haystack.includes(search)) return false;
     }
     return true;
   });
@@ -501,18 +531,58 @@ function renderWalletTransactions() {
     info.append(left);
     const actions = document.createElement("div");
     actions.className = "wallet-transaction-actions";
+    const detailsButton = document.createElement("button");
+    detailsButton.type = "button";
+    detailsButton.className = "btn secondary wallet-details-btn";
+    detailsButton.textContent = "Details";
+    detailsButton.addEventListener("click", () => showWalletTransactionDetails(item, title.textContent, date, reference));
     const receipt = document.createElement("button");
     receipt.type = "button";
     receipt.className = "btn secondary wallet-receipt-btn";
     receipt.textContent = "Receipt / Save";
     receipt.setAttribute("aria-label", "Open receipt for " + (title.textContent || "wallet transaction"));
     receipt.addEventListener("click", () => printWalletReceipt(item, title.textContent, date, reference));
-    actions.append(receipt);
+    actions.append(detailsButton, receipt);
     main.append(info, amount);
     row.append(main, actions);
     target.appendChild(row);
   });
 }
+
+function showWalletTransactionDetails(item, title, dateLabel, reference) {
+  const dialog = $("walletDetailsDialog");
+  const body = $("walletDetailsBody");
+  const negative = transactionDirection(item) === "out";
+  const rows = [
+    ["Description", title || "Wallet transaction"],
+    ["Direction", negative ? "Money out" : "Money in"],
+    ["Amount", (negative ? "−" : "+") + "₦" + formatMoney(item.amount)],
+    ["Status", String(item.status || "processed").replace(/_/g, " ")],
+    ["Date", dateLabel || "Date unavailable"],
+    ["Reference", reference || item.id || "Not available"],
+    ["Transaction type", item.type || "Not available"],
+    ["Category", item.itemType || "Not available"],
+    ["Payment method", item.paymentMethod || item.channel || "Not recorded"],
+    ["Description / note", item.description || item.note || "No additional note"]
+  ];
+  body.replaceChildren();
+  rows.forEach(([label, value]) => {
+    const row = document.createElement("div");
+    row.className = "wallet-detail-row";
+    const name = document.createElement("span");
+    name.textContent = label;
+    const content = document.createElement("strong");
+    content.textContent = String(value);
+    row.append(name, content);
+    body.appendChild(row);
+  });
+  dialog.showModal();
+}
+
+$("walletDetailsClose").addEventListener("click", () => $("walletDetailsDialog").close());
+$("walletDetailsDialog").addEventListener("click", event => {
+  if (event.target === $("walletDetailsDialog")) $("walletDetailsDialog").close();
+});
 
 function escapeReceiptText(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -564,6 +634,7 @@ async function loadWalletTransactions(user) {
   }
 }
 
+$("walletSearch").addEventListener("input", renderWalletTransactions);
 $("walletTypeFilter").addEventListener("change", renderWalletTransactions);
 $("walletPeriodFilter").addEventListener("change", renderWalletTransactions);
 $("refreshTransactions").addEventListener("click", async () => {
