@@ -70,7 +70,7 @@ module.exports=async function handler(req,res){
   }
   if(action==="report"){
    const targetUid=clean(body.targetUid),conversationId=clean(body.conversationId),reason=clean(body.reason),details=clean(body.details);
-   if(!targetUid||targetUid===uid||!["spam","harassment","impersonation","other"].includes(reason)||details.length>1000)return send(res,400,{error:"Choose a report reason and keep details under 1,000 characters."});
+   if(!targetUid||targetUid===uid||!conversationId||!["spam","harassment","impersonation","other"].includes(reason)||details.length>1000)return send(res,400,{error:"Choose a report reason and keep details under 1,000 characters."});
    if(conversationId){const snap=await conversations.doc(conversationId).get();if(!snap.exists||!Array.isArray(snap.data().memberUids)||!snap.data().memberUids.includes(uid)||!snap.data().memberUids.includes(targetUid))return send(res,403,{error:"This report is not linked to a conversation you can access."});}
    const report=await db.collection("memberReports").add({reporterUid:uid,reportedUid:targetUid,conversationId:conversationId||null,reason,details,createdAt:admin.firestore.FieldValue.serverTimestamp(),status:"open"});
    return send(res,200,{success:true,reportId:report.id});
