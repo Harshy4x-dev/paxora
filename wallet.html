@@ -201,6 +201,21 @@ footer{border-top-color:rgba(231,198,110,.09)}
 .wallet-transaction .muted{display:block;font-size:11px;line-height:1.6}
 .wallet-transaction .txn-amount{white-space:nowrap;font:800 13px Manrope,sans-serif}
 @media(max-width:560px){.wallet-overview{gap:7px}.wallet-stat{padding:12px 10px}.wallet-stat span{font-size:10px}.wallet-filters{grid-template-columns:1fr 1fr}.wallet-filters .btn{grid-column:1/-1;width:100%}}
+
+/* Transaction receipt action and refined history rows */
+.wallet-transaction{align-items:flex-start;gap:12px}
+.wallet-transaction-main{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1;min-width:0}
+.wallet-transaction-info{min-width:0}
+.wallet-transaction-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.wallet-receipt-btn{padding:8px 11px!important;border-radius:10px!important;font-size:11px!important;white-space:nowrap}
+.wallet-transaction .txn-amount{display:block;text-align:right}
+@media(max-width:560px){
+ .wallet-transaction{display:block;padding:15px 0}
+ .wallet-transaction-main{align-items:flex-start}
+ .wallet-transaction-actions{margin-top:11px;justify-content:flex-end}
+ .wallet-transaction .txn-amount{font-size:12px}
+}
+
 </style>
 </head>
 <body>
@@ -479,9 +494,57 @@ function renderWalletTransactions() {
     const negative = transactionDirection(item) === "out";
     amount.style.color = negative ? "#FF9A62" : "#E7C66E";
     amount.textContent = (negative ? "−" : "+") + "₦" + formatMoney(item.amount);
-    row.append(left, amount);
+    const main = document.createElement("div");
+    main.className = "wallet-transaction-main";
+    const info = document.createElement("div");
+    info.className = "wallet-transaction-info";
+    info.append(left);
+    const actions = document.createElement("div");
+    actions.className = "wallet-transaction-actions";
+    const receipt = document.createElement("button");
+    receipt.type = "button";
+    receipt.className = "btn secondary wallet-receipt-btn";
+    receipt.textContent = "Receipt / Save";
+    receipt.setAttribute("aria-label", "Open receipt for " + (title.textContent || "wallet transaction"));
+    receipt.addEventListener("click", () => printWalletReceipt(item, title.textContent, date, reference));
+    actions.append(receipt);
+    main.append(info, amount);
+    row.append(main, actions);
     target.appendChild(row);
   });
+}
+
+function escapeReceiptText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
+
+function printWalletReceipt(item, title, dateLabel, reference) {
+  const negative = transactionDirection(item) === "out";
+  const amount = (negative ? "−" : "+") + "₦" + formatMoney(item.amount);
+  const receiptRef = reference || item.id || "Not available";
+  const status = String(item.status || "processed").replace(/_/g, " ");
+  const w = window.open("", "_blank", "noopener,noreferrer");
+  if (!w) {
+    alert("Please allow pop-ups to open or save your receipt.");
+    return;
+  }
+  const rows = [
+    ["Transaction", title || "Wallet transaction"],
+    ["Direction", negative ? "Money out" : "Money in"],
+    ["Amount", amount],
+    ["Date", dateLabel || "Date unavailable"],
+    ["Status", status],
+    ["Reference", receiptRef]
+  ];
+  const details = rows.map(([label, value]) =>
+    "<div class=\"detail\"><span>" + escapeReceiptText(label) +
+    "</span><strong>" + escapeReceiptText(value) + "</strong></div>"
+  ).join("");
+  w.document.open();
+  w.document.write("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>PAXORA Wallet Receipt</title><style>*{box-sizing:border-box}body{margin:0;padding:28px;background:#f4f1ed;color:#17120e;font:14px/1.6 Arial,sans-serif}.receipt{max-width:620px;margin:20px auto;padding:30px;background:#fff;border:1px solid #e4d8ca;border-radius:16px}.brand{font-size:23px;font-weight:900;letter-spacing:3px;color:#17120e}.brand span{color:#e85b16}.sub{margin:5px 0 25px;color:#776d64;font-size:12px}.heading{font-size:19px;font-weight:800;margin:0 0 18px}.detail{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid #eee5dc}.detail span{color:#776d64}.detail strong{text-align:right;overflow-wrap:anywhere}.foot{margin-top:24px;padding-top:14px;border-top:1px solid #eee5dc;color:#776d64;font-size:11px}.actions{max-width:620px;margin:0 auto 20px;display:flex;justify-content:flex-end}.actions button{padding:11px 17px;border:0;border-radius:9px;background:#e85b16;color:#fff;font-weight:700}@media print{body{padding:0;background:#fff}.receipt{margin:0 auto;border:0}.actions{display:none}}</style></head><body><div class=\"actions\"><button onclick=\"window.print()\">Print / Save as PDF</button></div><main class=\"receipt\"><div class=\"brand\">PAX<span>ORA</span></div><div class=\"sub\">WE CREATE. WE INNOVATE. WE ELEVATE.</div><h1 class=\"heading\">Wallet transaction receipt</h1>" + details + "<div class=\"foot\">This document summarises the transaction recorded in your PAXORA wallet. Keep it for your records.</div></main></body></html>");
+  w.document.close();
 }
 
 async function loadWalletTransactions(user) {
