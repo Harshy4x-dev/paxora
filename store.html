@@ -253,6 +253,37 @@ footer{color:var(--store-muted)!important;border-color:var(--store-line)!importa
 @media(max-width:680px){#grid.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#grid .cover{height:88px!important;min-height:88px!important}#grid .body{padding:11px!important}#grid .body h2{font-size:13px!important}}
 @media(max-width:360px){#grid.grid{grid-template-columns:1fr!important}}
 
+
+/* BLACK EMBER FINAL PASS — Store, catalogue and account panels */
+:root{--bg:#050505;--panel:#11100F;--accent:#FF5E00;--text:#F5F1EC;--muted:#AAA39A;--border:rgba(231,198,110,.19);--store-bg:#0B0A09;--store-card:#11100F;--store-ink:#F5F1EC;--store-muted:#AAA39A;--store-blue:#FF5E00;--store-lav:#21170F;--store-line:rgba(231,198,110,.19)}
+body{background:radial-gradient(ellipse at 86% 0%,rgba(255,94,0,.12),transparent 34%),radial-gradient(ellipse at 8% 65%,rgba(231,198,110,.055),transparent 38%),#050505!important;color:#F5F1EC!important}
+header{background:rgba(5,5,5,.88)!important;border-bottom:1px solid rgba(231,198,110,.16)!important}
+.brand-name,.brand{color:#F5F1EC!important}.brand-name span,.brand span{color:#FF5E00!important}
+.eyebrow,.body small{color:#E7C66E!important}
+.notice{background:linear-gradient(115deg,rgba(255,94,0,.10),rgba(231,198,110,.045))!important;border:1px solid rgba(231,198,110,.22)!important;color:#D5CEC4!important}
+.notice b{color:#E7C66E!important}
+.toolbar input{background:rgba(255,255,255,.045)!important;color:#F5F1EC!important;border:1px solid rgba(231,198,110,.2)!important}
+.toolbar input::placeholder{color:#8D857B!important}
+.filters button{background:rgba(255,255,255,.035)!important;color:#AAA39A!important;border:1px solid rgba(231,198,110,.16)!important}
+.filters button.active{background:rgba(255,94,0,.13)!important;color:#FF8A4D!important;border-color:rgba(255,94,0,.55)!important}
+#grid .card{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.018) 70%,rgba(255,94,0,.035))!important;border:1px solid rgba(231,198,110,.18)!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 18px 42px rgba(0,0,0,.28)!important}
+#grid .card:hover{border-color:rgba(255,94,0,.5)!important;box-shadow:inset 0 1px rgba(255,255,255,.12),0 22px 46px rgba(0,0,0,.4)!important}
+#grid .cover{background:radial-gradient(circle at 82% 12%,rgba(255,94,0,.28),transparent 43%),linear-gradient(135deg,#21150E,#090807)!important;color:#F5F1EC!important}
+#grid .cover small{color:#E7C66E!important}
+#grid .body h2,#grid .price{color:#F5F1EC!important}
+#grid .body p,#grid .price-usd{color:#AAA39A!important}
+#grid .status{background:rgba(231,198,110,.09)!important;color:#E7C66E!important;border:1px solid rgba(231,198,110,.25)!important}
+#grid .card button,#myStoreInvoices button:last-child,#myPurchases button:last-child{background:linear-gradient(110deg,#FF5E00,#D94A00)!important;color:#fff!important;border:1px solid rgba(255,145,85,.55)!important}
+#grid .card button+button,#myStoreInvoices button,#myPurchases button{background:rgba(231,198,110,.08)!important;color:#E7C66E!important;border:1px solid rgba(231,198,110,.25)!important}
+#myStoreInvoices,#myPurchases{background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018))!important;border:1px solid rgba(231,198,110,.2)!important;box-shadow:0 18px 42px rgba(0,0,0,.25)!important}
+#myStoreInvoices h2,#myPurchases h2{color:#F5F1EC!important}
+#myStoreInvoices p,#myPurchases p{color:#AAA39A!important}
+#storeInvoiceList>div,#purchaseList>div{background:rgba(255,255,255,.035)!important;border:1px solid rgba(231,198,110,.15)!important}
+#storeInvoiceList strong,#purchaseList strong{color:#F5F1EC!important}
+#storeInvoiceList div[style*="font-size"],#purchaseList div[style*="font-size"]{color:#AAA39A!important}
+footer{color:#AAA39A!important;border-color:rgba(231,198,110,.16)!important}
+@media(max-width:680px){.links{gap:10px;font-size:10px}.hero{padding-top:52px}}
+
 </style>
   <link rel="stylesheet" href="/paxora-theme.css?v=4">
 <link rel="stylesheet" href="/paxora-site-theme.css">
