@@ -194,6 +194,14 @@ service cloud.firestore {
       allow create, update, delete: if isMasterAdmin();
     }
 
+    // Practice evidence is private to its student and the Master Admin.
+    // Evidence writes are performed by the authenticated server API.
+    match /academyProgress/{progressId}/practiceSubmissions/{lessonId} {
+      allow get, list: if isMasterAdmin()
+        || (isSignedIn() && resource.data.studentUid == request.auth.uid);
+      allow create, update, delete: if isMasterAdmin();
+    }
+
     match /academyCertificates/{certificateId} {
       allow get, list: if isMasterAdmin()
         || (isSignedIn() && resource.data.studentUid == request.auth.uid);
