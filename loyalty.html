@@ -61,7 +61,7 @@ h1 span{color:var(--accent)}
 .transaction-list{display:grid;gap:11px}
 .transaction{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;border:1px solid var(--border);border-radius:15px;background:#ffffff05}
 .transaction-left{display:flex;align-items:center;gap:13px;min-width:0}
-.transaction-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;color:var(--accent);background:rgba(83,214,194,.1);font-size:19px}
+.transaction-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;color:var(--accent);background:rgba(83,214,194,.1);font-size:19px}.transaction-icon svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .transaction-info{min-width:0}
 .transaction-info strong{display:block;font-size:13px;overflow-wrap:anywhere}
 .transaction-info small{display:block;color:var(--muted);font-size:11px}
@@ -365,7 +365,7 @@ function renderTransactions(records){
   return `
    <article class="transaction">
     <div class="transaction-left">
-     <div class="transaction-icon">${positive?"✦":"↘"}</div>
+     <div class="transaction-icon">${positive?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 17 17M17 7v10H7"/></svg>'}</div>
      <div class="transaction-info">
       <strong>${description}</strong>
       <small>${formatDate(data.createdAt)}</small>
