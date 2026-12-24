@@ -216,7 +216,8 @@
 
     /* Expanded Black Ember AI conversation workspace */
     #paxora-ai{right:24px;bottom:22px}
-    #paxora-chat-toggle{width:64px;height:64px;border:1px solid rgba(231,198,110,.65);background:linear-gradient(135deg,#FF5E00,#B94300 58%,#E7C66E);color:#050505;font-size:24px;box-shadow:0 12px 38px rgba(255,94,0,.24),inset 0 1px rgba(255,255,255,.35)}
+    #paxora-chat-toggle{width:64px;height:64px;display:grid;place-items:center;border:1px solid rgba(231,198,110,.65);background:linear-gradient(135deg,#FF5E00,#B94300 58%,#E7C66E);color:#050505;font-size:24px;box-shadow:0 12px 38px rgba(255,94,0,.24),inset 0 1px rgba(255,255,255,.35)}
+    #paxora-chat-toggle svg{width:27px;height:27px;display:block}#paxora-chat-send svg{width:21px;height:21px;display:block;margin:auto}
     #paxora-chat-window{width:min(570px,calc(100vw - 36px));height:min(760px,calc(100dvh - 112px));bottom:86px;right:0;border:1px solid rgba(231,198,110,.3);border-radius:24px;background:linear-gradient(150deg,#15110d,#070707 70%);box-shadow:0 28px 90px rgba(0,0,0,.65),0 0 34px rgba(255,94,0,.09)}
     .paxora-chat-header{min-height:78px;padding:20px 22px;background:linear-gradient(115deg,rgba(255,94,0,.19),rgba(231,198,110,.07),rgba(12,10,8,.94));border-bottom:1px solid rgba(231,198,110,.2)}
     .paxora-chat-brand{color:#F5F1EC;font:800 17px Manrope,"DM Sans",sans-serif;letter-spacing:1.3px}
@@ -270,7 +271,7 @@
           aria-label="Your message"
           required
         >
-        <button id="paxora-chat-send" type="submit" aria-label="Send message">➤</button>
+        <button id="paxora-chat-send" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-5.5 16-3-6.5L4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.5 13.5 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       </form>
 
       <div class="paxora-chat-footer">
@@ -279,7 +280,7 @@
     </section>
 
     <button id="paxora-chat-toggle" aria-label="Open PAXORA AI Assistant">
-      ✦
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 14.5 9.5 21.2 12l-6.7 2.5L12 21.2l-2.5-6.7L2.8 12l6.7-2.5L12 2.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.1" fill="currentColor"/></svg>
     </button>
   `;
 
@@ -307,14 +308,14 @@
 
   function openChat() {
     chatWindow.classList.add("open");
-    toggle.textContent = "×";
+    toggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     toggle.setAttribute("aria-label", "Close PAXORA AI Assistant");
     input.focus();
   }
 
   function closeChat() {
     chatWindow.classList.remove("open");
-    toggle.textContent = "✦";
+    toggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 14.5 9.5 21.2 12l-6.7 2.5L12 21.2l-2.5-6.7L2.8 12l6.7-2.5L12 2.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.1" fill="currentColor"/></svg>';
     toggle.setAttribute("aria-label", "Open PAXORA AI Assistant");
   }
 
