@@ -68,8 +68,10 @@ module.exports = async function handler(req, res) {
       const practiceIds = Array.isArray(existingProgress.completedPracticeLessonIds)
         ? existingProgress.completedPracticeLessonIds.map(String)
         : [];
-      if (!practiceIds.includes(String(lessonId))) {
-        return res.status(400).json({ error: "Complete and save this lesson's practice before marking the lesson complete." });
+      const submissionSnap = await progressRef.collection("practiceSubmissions").doc(String(lessonId)).get();
+      if (!practiceIds.includes(String(lessonId)) || !submissionSnap.exists ||
+          submissionSnap.data().studentUid !== decoded.uid) {
+        return res.status(400).json({ error: "Submit and save this lesson's practice evidence before marking the lesson complete." });
       }
     }
 
