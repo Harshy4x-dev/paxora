@@ -634,7 +634,9 @@ $("googleButton").addEventListener("click",async()=>{
    clearPending();
   }
 
-  const result=await auth.signInWithPopup(provider);
+  // Redirect authentication avoids popup blockers, especially on iPhone and in-app browsers.
+  await auth.signInWithRedirect(provider);
+  return;
   await result.user.reload();
   const isNewUser=!!(result.additionalUserInfo&&result.additionalUserInfo.isNewUser);
   if(result.user.emailVerified){
