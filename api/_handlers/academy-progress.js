@@ -13,7 +13,7 @@ module.exports = async function handler(req, res) {
     const decoded = await admin.auth().verifyIdToken(token);
     if (!decoded.email_verified) return res.status(403).json({ error: "Please verify your email first." });
 
-    const { courseId, lessonId, progressType } = req.body || {};
+    const { courseId, lessonId, progressType, practiceSubmission, codeSubmission } = req.body || {};
     if (!courseId || !lessonId || !["lesson", "practice"].includes(progressType)) {
       return res.status(400).json({ error: "Course, lesson and progress type are required." });
     }
@@ -38,6 +38,27 @@ module.exports = async function handler(req, res) {
     } else {
       const legacyLesson = await db.collection("academyCourses").doc(courseId).collection("lessons").doc(String(lessonId)).get();
       if (!legacyLesson.exists) return res.status(400).json({ error: "Lesson does not belong to this course." });
+    }
+
+    // Practice completion requires actual written evidence, saved server-side.
+    if (progressType === "practice") {
+      const evidence = typeof practiceSubmission === "string" ? practiceSubmission.trim() : "";
+      const code = typeof codeSubmission === "string" ? codeSubmission : "";
+      if (evidence.length < 30) {
+        return res.status(400).json({ error: "Please describe what you completed (at least 30 characters) before submitting your practice." });
+      }
+      if (evidence.length > 12000 || code.length > 30000) {
+        return res.status(400).json({ error: "Your practice submission is too large. Please shorten it and try again." });
+      }
+      await progressRef.collection("practiceSubmissions").doc(String(lessonId)).set({
+        studentUid: decoded.uid,
+        courseId,
+        lessonId: String(lessonId),
+        writtenEvidence: evidence,
+        codeSubmission: code,
+        submittedAt: admin.firestore.FieldValue.serverTimestamp(),
+        updatedAt: admin.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
     }
 
     // Enforce the practice-first rule on the server, not just in the browser UI.
