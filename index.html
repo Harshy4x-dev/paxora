@@ -61,4 +61,5 @@ const clock=new THREE.Clock();function resize(){const w=host.clientWidth,h=host.
 function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();mx+=(tx-mx)*.035;my+=(ty-my)*.035;group.rotation.y=t*.17+mx*.45;group.rotation.x=Math.sin(t*.24)*.12+my*.28;wire.rotation.y=-t*.12;dust.rotation.y=t*.018;bead.position.set(Math.cos(t*.8)*1.7,Math.sin(t*.8)*.6,Math.sin(t*.8)*.4);renderer.render(scene,camera)}animate();
 }catch(e){canvas.style.display="none"}}
 </script>
+<script src="/chat-widget.js" defer></script>
 </body></html>
