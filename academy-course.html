@@ -515,8 +515,11 @@ body{background-image:radial-gradient(ellipse 70% 45% at 88% 0%,rgba(255,94,0,.1
             <h4 style="margin-top:18px">Your extra challenge</h4><p id="practiceChallenge"></p>
             <h4 style="margin-top:18px">What to submit</h4><ul id="practiceDeliverables"></ul>
             <div class="rubric"><strong>How your work is assessed</strong><ul id="practiceRubric"></ul></div>
+            <h4 style="margin-top:18px">Your practice submission</h4>
+            <p>Describe what you completed, the decisions you made, and how your result meets the task requirements. Your submission is saved privately to your Academy progress.</p>
+            <textarea id="practiceSubmission" maxlength="12000" rows="6" placeholder="Write your work summary and evidence here (at least 30 characters)..." style="width:100%;box-sizing:border-box;margin:10px 0;padding:14px;border-radius:10px;border:1px solid #cbd5e1;background:#0f172a;color:#f5f1ec;font:14px/1.6 inherit"></textarea>
             <h4 style="margin-top:18px">Completion checklist</h4><ul id="practiceSuccess"></ul>
-            <button class="practice-done" id="practiceDoneBtn">Mark practice as completed</button>
+            <button class="practice-done" id="practiceDoneBtn">Submit practice evidence</button>
             <p id="practiceStatus" class="status-message"></p>
           </section>
 
@@ -681,7 +684,9 @@ body{background-image:radial-gradient(ellipse 70% 45% at 88% 0%,rgba(255,94,0,.1
       const done=practiceIsComplete(lesson,index);
       const btn=document.getElementById("practiceDoneBtn");
       btn.disabled=done;
-      btn.textContent=done?"Activity completed ✓":"Mark practical activity as completed";
+      btn.textContent=done?"Practice submitted ✓":"Submit practice evidence";
+      document.getElementById("practiceSubmission").value="";
+      document.getElementById("practiceSubmission").disabled=done;
       document.getElementById("practiceStatus").textContent=done?"Your practical completion is saved.":"Complete the activity and prepare your submission before marking it done.";
     }
 
@@ -689,15 +694,24 @@ body{background-image:radial-gradient(ellipse 70% 45% at 88% 0%,rgba(255,94,0,.1
       if(!currentUser||!getCurrentLesson())return;
       const lesson=getCurrentLesson(),id=practiceId(lesson,currentLessonIndex);
       if(practiceIsComplete(lesson,currentLessonIndex))return;
-      const btn=document.getElementById("practiceDoneBtn");btn.disabled=true;btn.textContent="Saving…";
+      const btn=document.getElementById("practiceDoneBtn");
+      const evidence=document.getElementById("practiceSubmission").value.trim();
+      if(evidence.length<30){
+        document.getElementById("practiceStatus").textContent="Please write at least 30 characters describing your completed work before submitting.";
+        document.getElementById("practiceSubmission").focus();
+        return;
+      }
+      btn.disabled=true;btn.textContent="Submitting…";
       try{
         const token=await currentUser.getIdToken();
-        const response=await fetch("/api/academy-progress",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({courseId,lessonId:id,progressType:"practice"})});
+        const codeBox=document.getElementById("codeWorkspace");
+        const codeSubmission=codeBox.style.display==="none"?"":document.getElementById("studentCode").value;
+        const response=await fetch("/api/academy-progress",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({courseId,lessonId:id,progressType:"practice",practiceSubmission:evidence,codeSubmission})});
         const result=await response.json();
         if(!response.ok)throw new Error(result.error||"Save failed");
         completedPracticeLessonIds.push(id);
         renderPractice(lesson,currentLessonIndex);
-        document.getElementById("statusMessage").textContent="Practice saved. You can now mark this lesson complete.";
+        document.getElementById("statusMessage").textContent="Practice evidence submitted and saved. You can now mark this lesson complete.";
         completeBtn.disabled=false;
       }catch(error){
         document.getElementById("practiceStatus").textContent=error.message||"Could not save practice. Please try again.";
