@@ -15,7 +15,7 @@ module.exports=async function handler(req,res){
   if(!header.startsWith("Bearer "))return send(res,401,{error:"Sign in to manage PAXORA connections."});
   const admin=getFirebaseAdmin(),user=await admin.auth().verifyIdToken(header.slice(7));
   if(!user.email_verified)return send(res,403,{error:"Verify your PAXORA email before managing connections."});
-  const db=getFirestore(),conversations=db.collection("memberConversations"),uid=user.uid;
+  const db=getFirestore(),uid=user.uid;
   const body=req.body||{},action=clean(body.action);
   if(action==="search-members"){
    const term=clean(body.query).toLowerCase();
