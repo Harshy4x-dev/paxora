@@ -760,18 +760,6 @@ body{background-image:radial-gradient(ellipse 70% 45% at 88% 0%,rgba(255,94,0,.1
         <a href="academy-coding-lab.html">Open Coding Lab →</a>
       </section>
 
-      <section class="wallet-summary" aria-label="PAXORA wallet summary">
-        <div class="wallet-summary-head">
-          <div><small>PAXORA ACCOUNT</small><h2>My Wallet</h2><p>Your cash balance and loyalty rewards, together in one place.</p></div>
-          <a href="wallet.html">Manage Wallet ↗</a>
-        </div>
-        <div class="wallet-summary-values">
-          <div><span>Available cash</span><strong>₦<b id="academyWalletBalance">—</b></strong></div>
-          <div><span>Loyalty points</span><strong><b id="academyLoyaltyPoints">—</b> <em>PTS</em></strong></div>
-        </div>
-        <p class="wallet-summary-note" id="academyWalletNote">Loading your PAXORA wallet…</p>
-      </section>
-
       <section class="stats">
         <div class="stat-card">
           <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
@@ -877,30 +865,6 @@ body{background-image:radial-gradient(ellipse 70% 45% at 88% 0%,rgba(255,94,0,.1
 
       document.getElementById("userAvatar").textContent =
         name.charAt(0).toUpperCase();
-    }
-
-    const money = value => Number(value || 0).toLocaleString("en-NG", {minimumFractionDigits:2,maximumFractionDigits:2});
-
-    async function loadAcademyWallet(user) {
-      const balanceEl = document.getElementById("academyWalletBalance");
-      const pointsEl = document.getElementById("academyLoyaltyPoints");
-      const noteEl = document.getElementById("academyWalletNote");
-      try {
-        const [walletSnap, loyaltySnap] = await Promise.all([
-          getDoc(doc(db, "wallets", user.uid)),
-          getDoc(doc(db, "loyaltyAccounts", user.uid))
-        ]);
-        const balance = walletSnap.exists() ? Number(walletSnap.data().balance || 0) : 0;
-        const points = loyaltySnap.exists() ? Math.max(0, Number(loyaltySnap.data().pointsBalance || 0)) : 0;
-        balanceEl.textContent = money(balance);
-        pointsEl.textContent = points.toLocaleString("en-NG");
-        noteEl.textContent = "Wallet and loyalty balances are read from your existing verified PAXORA account. Loyalty points are rewards, not cash.";
-      } catch (error) {
-        console.error("Academy wallet summary failed:", error);
-        balanceEl.textContent = "—";
-        pointsEl.textContent = "—";
-        noteEl.textContent = "Wallet details are temporarily unavailable. Open Wallet to try again.";
-      }
     }
 
     async function loadCourses(user) {
@@ -1101,7 +1065,7 @@ body{background-image:radial-gradient(ellipse 70% 45% at 88% 0%,rgba(255,94,0,.1
       }
 
       setStudentInfo(user);
-      await Promise.all([loadCourses(user), loadAcademyWallet(user)]);
+      await Promise.all([loadCourses(user),]);
     });
 
     document.getElementById("logoutBtn").addEventListener(
