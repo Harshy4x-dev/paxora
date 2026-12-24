@@ -23,3 +23,11 @@
   }
   .topnav .action{padding:9px 11px;font-size:9px;white-space:nowrap}
 }
+
+/* Hero visual: use a real digital studio photograph instead of the decorative star/orbital artwork. */
+.visual:before,.visual:after{display:none!important}
+.visual{overflow:hidden;border:1px solid rgba(231,198,110,.22);border-radius:26px;background:#090909;box-shadow:0 24px 70px rgba(0,0,0,.35),0 0 38px rgba(255,94,0,.07)}
+.visual .agency-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:25px;filter:saturate(.82) contrast(1.04)}
+.visual .visual-label{padding:9px 12px;border:1px solid rgba(231,198,110,.28);border-radius:999px;background:rgba(5,5,5,.76);backdrop-filter:blur(12px);color:#E7C66E}
+.visual .visual-label.top{top:20px;right:20px}.visual .visual-label.bottom{bottom:20px;left:20px}
+@media(max-width:650px){.visual{border-radius:20px}.visual .agency-photo{border-radius:19px}.visual .visual-label.top{top:12px;right:12px}.visual .visual-label.bottom{bottom:12px;left:12px}}
