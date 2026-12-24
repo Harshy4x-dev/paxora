@@ -329,7 +329,7 @@
   });
 
   addMessage(
-    "Hello! 👋 Welcome to PAXORA. I'm your AI assistant. Ask me about our services, pricing, or your next project. How can I help?",
+    "Hello! Welcome to PAXORA. I'm your AI assistant. Ask me about our services, pricing, or your next project. How can I help?",
     "bot"
   );
 
