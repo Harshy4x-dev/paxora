@@ -122,7 +122,7 @@ function render(){
  if(!filtered.length){grid.innerHTML='<div class="message">No courses match those filters. Try a different search.</div>';return;}
  grid.innerHTML=filtered.map(c=>{
  const id=esc(c.id),title=esc(c.title||"Untitled Course"),desc=esc(c.shortDescription||c.description||"Course description coming soon."),category=esc(c.category||"Digital Skills"),lev=esc(c.level||"All levels"),image=c.thumbnailUrl||c.thumbnail||c.image||"";
- const thumb=image?'<img src="'+esc(image)+'" alt="'+title+'" loading="lazy" onerror="this.remove()">':'✦';
+ const thumb=image?'<img src="'+esc(image)+'" alt="'+title+'" loading="lazy" onerror="this.remove()">':'<svg viewBox="0 0 24 24" aria-hidden="true" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2.8 14.5 9.5 21.2 12l-6.7 2.5L12 21.2l-2.5-6.7L2.8 12l6.7-2.5L12 2.8Z"/></svg>';
  const free=hasAcademyPass||c.isFree===true||Number(c.price||0)<=0;
  return '<article class="course"><div class="thumb">'+thumb+'</div><div class="course-body"><div class="tags"><span class="tag">'+category+'</span><span class="tag">'+lev+'</span></div><h3>'+title+'</h3><p>'+desc+'</p><div class="price-row"><span class="price">'+priceOf(c)+'</span><button class="pill" data-course="'+id+'" data-free="'+free+'">'+(free?"Enroll Free":"Enroll Now")+'</button></div></div></article>';
  }).join("");
