@@ -19,6 +19,19 @@ function send(res, status, data) {
   return res.status(status).json(data);
 }
 
+
+async function commitInChunks(db, operations) {
+  for (let offset = 0; offset < operations.length; offset += 450) {
+    const batch = db.batch();
+    operations.slice(offset, offset + 450).forEach((operation) => {
+      if (operation.type === "delete") batch.delete(operation.ref);
+      else if (operation.type === "update") batch.update(operation.ref, operation.data);
+      else batch.set(operation.ref, operation.data, operation.options || {});
+    });
+    await batch.commit();
+  }
+}
+
 function cleanCourse(input = {}) {
   const course = {};
 
@@ -106,13 +119,21 @@ function cleanCourse(input = {}) {
       }
 
       return {
-        id: String(lesson.id || `lesson-${index + 1}`),
+        id: String(lesson.id || `lesson-${index + 1}`).trim(),
         title: String(lesson.title || "").trim(),
         content: String(lesson.content || ""),
         videoUrl: String(lesson.videoUrl || "").trim(),
         duration: String(lesson.duration || "").trim(),
       };
     });
+
+    const lessonIds = course.lessons.map((lesson) => lesson.id);
+    if (lessonIds.some((id) => !id || id.length > 150)) {
+      throw new Error("Lesson IDs must be between 1 and 150 characters.");
+    }
+    if (new Set(lessonIds).size !== lessonIds.length) {
+      throw new Error("Duplicate lesson IDs are not allowed.");
+    }
   }
 
   return course;
@@ -203,15 +224,16 @@ module.exports = async function handler(req, res) {
       }
 
       const docRef = coursesRef.doc();
-      const batch = db.batch();
-      batch.set(docRef, newCourse);
+      const operations = [{ type: "set", ref: docRef, data: newCourse }];
       (course.lessons || []).forEach((lesson, index) => {
         const lessonId = String(lesson.id || `lesson-${index + 1}`);
-        batch.set(docRef.collection("lessons").doc(lessonId), {
-          ...lesson, id: lessonId, sortOrder: index + 1
+        operations.push({
+          type: "set",
+          ref: docRef.collection("lessons").doc(lessonId),
+          data: { ...lesson, id: lessonId, sortOrder: index + 1 }
         });
       });
-      await batch.commit();
+      await commitInChunks(db, operations);
 
       return send(res, 201, {
         message: "Course created successfully.",
@@ -270,8 +292,7 @@ module.exports = async function handler(req, res) {
       const updateData = { ...course };
       const incomingLessons = updateData.lessons;
       delete updateData.lessons;
-      const batch = db.batch();
-      batch.update(docRef, {
+      const operations = [{ type: "update", ref: docRef, data: {
         ...updateData,
         lessonCount: incomingLessons !== undefined
           ? incomingLessons.length
@@ -279,25 +300,30 @@ module.exports = async function handler(req, res) {
         lessons: admin.firestore.FieldValue.delete(),
         updatedBy: decoded.uid,
         updatedAt: admin.firestore.FieldValue.serverTimestamp(),
-      });
+      }}];
       if (incomingLessons !== undefined) {
         const oldLessons = await docRef.collection("lessons").get();
-        oldLessons.docs.forEach((lessonDoc) => batch.delete(lessonDoc.ref));
+        oldLessons.docs.forEach((lessonDoc) => operations.push({ type: "delete", ref: lessonDoc.ref }));
         incomingLessons.forEach((lesson, index) => {
           const lessonId = String(lesson.id || `lesson-${index + 1}`);
-          batch.set(docRef.collection("lessons").doc(lessonId), {
-            ...lesson, id: lessonId, sortOrder: index + 1
+          operations.push({
+            type: "set",
+            ref: docRef.collection("lessons").doc(lessonId),
+            data: { ...lesson, id: lessonId, sortOrder: index + 1 }
           });
         });
       } else if (Array.isArray(currentCourse.lessons) && currentCourse.lessons.length) {
         currentCourse.lessons.forEach((lesson, index) => {
           const lessonId = String(lesson.id || `lesson-${index + 1}`);
-          batch.set(docRef.collection("lessons").doc(lessonId), {
-            ...lesson, id: lessonId, sortOrder: index + 1
-          }, { merge: true });
+          operations.push({
+            type: "set",
+            ref: docRef.collection("lessons").doc(lessonId),
+            data: { ...lesson, id: lessonId, sortOrder: index + 1 },
+            options: { merge: true }
+          });
         });
       }
-      await batch.commit();
+      await commitInChunks(db, operations);
 
       return send(res, 200, {
         message: "Course updated successfully.",
@@ -323,11 +349,12 @@ module.exports = async function handler(req, res) {
         });
       }
 
-      const batch = db.batch();
       const lessonsSnapshot = await docRef.collection("lessons").get();
-      lessonsSnapshot.docs.forEach((lessonDoc) => batch.delete(lessonDoc.ref));
-      batch.delete(docRef);
-      await batch.commit();
+      const operations = lessonsSnapshot.docs.map((lessonDoc) => ({
+        type: "delete", ref: lessonDoc.ref
+      }));
+      operations.push({ type: "delete", ref: docRef });
+      await commitInChunks(db, operations);
 
       return send(res, 200, {
         message: "Course deleted successfully.",
