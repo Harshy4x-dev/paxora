@@ -192,7 +192,7 @@ footer{padding:27px 0;border-top:1px solid var(--border);color:var(--muted);font
     </div>
    </div>
    <div class="transaction-list" id="transactionList">
-    <div class="empty"><div class="empty-icon">✦</div>Your points activity will appear here.</div>
+    <div class="empty"><div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.8 14.7 9.3 21.2 12 14.7 14.7 12 21.2 9.3 14.7 2.8 12 9.3 9.3Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>Your points activity will appear here.</div>
    </div>
   </section>
 
@@ -349,7 +349,7 @@ function renderTransactions(records){
  if(!records.length){
   list.innerHTML=`
    <div class="empty">
-    <div class="empty-icon">✦</div>
+    <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.8 14.7 9.3 21.2 12 14.7 14.7 12 21.2 9.3 14.7 2.8 12 9.3 9.3Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
     No loyalty transactions yet. Your points history will appear here
     after your first qualifying project.
    </div>`;
