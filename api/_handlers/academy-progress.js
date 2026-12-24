@@ -31,14 +31,27 @@ module.exports = async function handler(req, res) {
     }
 
     const course = courseSnap.data();
-    let lessons = Array.isArray(course.lessons) ? course.lessons : [];
-    if (lessons.length) {
-      const valid = lessons.some((lesson, index) => String(lesson.id || index) === String(lessonId));
-      if (!valid) return res.status(400).json({ error: "Lesson does not belong to this course." });
+    const embeddedLessons = Array.isArray(course.lessons) ? course.lessons : [];
+    let lessonData = null;
+
+    if (embeddedLessons.length) {
+      lessonData = embeddedLessons.find((lesson, index) =>
+        String(lesson.id || index) === String(lessonId)
+      ) || null;
     } else {
-      const legacyLesson = await db.collection("academyCourses").doc(courseId).collection("lessons").doc(String(lessonId)).get();
-      if (!legacyLesson.exists) return res.status(400).json({ error: "Lesson does not belong to this course." });
+      const lessonSnap = await courseRef.collection("lessons").doc(String(lessonId)).get();
+      if (lessonSnap.exists) lessonData = lessonSnap.data();
     }
+
+    if (!lessonData) {
+      return res.status(400).json({ error: "Lesson does not belong to this course." });
+    }
+
+    if (!lessonData.practice || typeof lessonData.practice !== "object" || Array.isArray(lessonData.practice)) {
+      return res.status(400).json({ error: "This lesson does not have a valid practice task." });
+    }
+
+    const lessons = embeddedLessons;
 
     // Practice completion requires actual written evidence, saved server-side.
     if (progressType === "practice") {
