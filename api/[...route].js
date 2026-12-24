@@ -36,7 +36,7 @@ const handlers = {
   "business-portal": require("./_handlers/business-portal"),
   "member-profile": require("./_handlers/member-profile"),
   "member-connections": require("./_handlers/member-connections"),
-  "member-push": require("./_handlers/member-push"),
+
   "enquiry-notification": require("./_handlers/enquiry-notification"),
   "project-notification": require("./_handlers/project-notification"),
   "account-notification": require("./_handlers/account-notification"),
