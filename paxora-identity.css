@@ -1,42 +1,38 @@
-/* PAXORA / NEW IDENTITY — editorial futurism. Public pages only. */
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{--px-paper:#f1efe8;--px-ink:#111216;--px-muted:#696b72;--px-blue:#3547ff;--px-lime:#d8ff48;--px-line:rgba(17,18,22,.16);--px-panel:#e7e5de;--px-dark:#111216;color-scheme:light}
+/* PAXORA shared identity — one premium dark visual system for member and extension pages. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+:root{color-scheme:dark;--px-bg:#050505;--px-surface:#0d0b09;--px-panel:#14110e;--px-ink:#f5f1ec;--px-muted:#aaa39a;--px-orange:#ff5e00;--px-gold:#e7c66e;--px-line:rgba(231,198,110,.2);--px-glass:rgba(255,255,255,.045)}
 *{box-sizing:border-box}
-html{background:var(--px-paper)!important;color-scheme:light!important;scroll-behavior:smooth}
-body{background:var(--px-paper)!important;color:var(--px-ink)!important;font-family:"Space Grotesk",Manrope,sans-serif!important;line-height:1.55!important;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
-h1,h2,h3,h4,h5,h6,.brand,.brand span{font-family:"Space Grotesk",Manrope,sans-serif!important;color:var(--px-ink)!important;letter-spacing:-.055em}
-p,small,.muted,.subtitle,.description{color:var(--px-muted)!important}
+html{background:var(--px-bg)!important;color-scheme:dark!important;scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 86% 0,rgba(255,94,0,.105),transparent 34%),radial-gradient(ellipse at 4% 75%,rgba(231,198,110,.055),transparent 38%),var(--px-bg)!important;color:var(--px-ink)!important;font-family:"DM Sans",Manrope,sans-serif!important;line-height:1.65!important;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,255,255,.014) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.014) 1px,transparent 1px);background-size:72px 72px}
+h1,h2,h3,h4,h5,h6,.brand,.logo{font-family:Manrope,"DM Sans",sans-serif!important;color:var(--px-ink)!important;letter-spacing:-.055em}
+p,small,.muted,.subtitle,.description,.sub,.intro{color:var(--px-muted)!important}
 a{color:inherit}
-header,nav,.navbar,.nav,.nav-inner,.site-header{background:rgba(241,239,232,.88)!important;color:var(--px-ink)!important;border-color:var(--px-line)!important;box-shadow:none!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+header,nav,.navbar,.nav,.nav-inner,.site-header,.top{background:rgba(5,5,5,.82)!important;color:var(--px-ink)!important;border-color:var(--px-line)!important;box-shadow:none!important;backdrop-filter:blur(22px)!important;-webkit-backdrop-filter:blur(22px)!important}
 header{border-bottom:1px solid var(--px-line)!important}
-.brand,.brand-name{font-weight:800!important;letter-spacing:-.07em!important;color:var(--px-ink)!important}
-.brand span{color:var(--px-blue)!important}
-.nav-links,.navlinks,.links{color:var(--px-muted)!important}
-.nav-links a,.navlinks a,.links a{color:var(--px-ink)!important}
-.nav-links a:hover,.nav-links a.active,.navlinks a:hover,.links a:hover{color:var(--px-blue)!important}
-button,.btn,.button,.cta,.glass-btn,.primary-btn,.nav-store,[type=submit],a.button,a.btn,.pill{background:var(--px-blue)!important;color:#fff!important;border:1px solid var(--px-blue)!important;border-radius:4px!important;box-shadow:5px 5px 0 var(--px-lime)!important;font:700 13px/1.2 "Space Grotesk",sans-serif!important;letter-spacing:.01em!important;transition:transform .2s,box-shadow .2s!important}
-button:hover,.btn:hover,.button:hover,.cta:hover,.glass-btn:hover,.primary-btn:hover,[type=submit]:hover,a.button:hover,a.btn:hover,.pill:hover{transform:translate(-2px,-2px)!important;box-shadow:8px 8px 0 var(--px-lime)!important}
-button:disabled,[type=submit]:disabled{opacity:.55!important}
-input,select,textarea{background:#fff!important;color:var(--px-ink)!important;border:1px solid var(--px-line)!important;border-radius:3px!important;box-shadow:none!important}
-input::placeholder,textarea::placeholder{color:#85858a!important}
-input:focus,select:focus,textarea:focus{border-color:var(--px-blue)!important;box-shadow:0 0 0 3px rgba(53,71,255,.12)!important}
-select option{background:#fff!important;color:var(--px-ink)!important}
-.card,.panel,.box,.service-card,.course-card,.product-card,.article-card,.feature-card,.glass,.cut,.modal-content,.contact-info,.form-panel,.community,.contact-item,.pricing-disclaimer,.process-card,.cta-box,.store-tile,.extension-card,.why-card,.capability,.approach-card,.about-visual,.collective-panel,.stat-card,.project,.article,.modal-card,.notice,.invoice,.welcome-card,.dashboard-card,.support-card,.pricing-card,.hero-panel{background:var(--px-panel)!important;color:var(--px-ink)!important;border:1px solid var(--px-line)!important;border-radius:3px!important;box-shadow:8px 8px 0 rgba(17,18,22,.08)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.card p,.panel p,.box p,.service-card p,.course-card p,.product-card p,.article-card p,.feature-card p,.glass p,.cut p,.contact-info p,.contact-item p,.process-card p,.extension-card p,.why-card p,.capability p,.project p,.article p{color:var(--px-muted)!important}
-.lav,.mint,.store-spotlight,.feature-highlight{background:#dfe2ff!important}
-.badge,.tag,.pill:not(button),.status,.category{border-radius:2px!important;background:var(--px-lime)!important;color:var(--px-ink)!important;border:1px solid var(--px-ink)!important}
+.brand,.brand-name,.logo{font-weight:800!important;color:var(--px-ink)!important}
+.brand span,.logo span,.logo i{color:var(--px-gold)!important}
+.nav-links,.navlinks,.links,.toplinks{color:var(--px-muted)!important}
+.nav-links a,.navlinks a,.links a,.toplinks a{color:var(--px-ink)!important}
+.nav-links a:hover,.nav-links a.active,.navlinks a:hover,.links a:hover,.toplinks a:hover{color:var(--px-gold)!important}
+button,.btn,.button,.cta,.glass-btn,.primary-btn,.nav-store,[type=submit],a.button,a.btn,.pill{background:linear-gradient(120deg,rgba(255,94,0,.22),rgba(231,198,110,.12))!important;color:var(--px-ink)!important;border:1px solid rgba(255,94,0,.62)!important;border-radius:999px!important;box-shadow:inset 0 1px rgba(255,255,255,.12),0 0 26px rgba(255,94,0,.08)!important;font:700 12px/1.25 Manrope,sans-serif!important;letter-spacing:.015em!important;transition:transform .2s,border-color .2s,box-shadow .2s!important}
+button:hover,.btn:hover,.button:hover,.cta:hover,.glass-btn:hover,.primary-btn:hover,[type=submit]:hover,a.button:hover,a.btn:hover,.pill:hover{transform:translateY(-2px)!important;border-color:var(--px-gold)!important;box-shadow:0 0 30px rgba(255,94,0,.16),inset 0 1px rgba(255,255,255,.14)!important}
+button:disabled,[type=submit]:disabled{opacity:.5!important}
+input,select,textarea{background:#0b0b0b!important;color:var(--px-ink)!important;border:1px solid var(--px-line)!important;border-radius:12px!important;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#77716a!important}
+input:focus,select:focus,textarea:focus{border-color:var(--px-orange)!important;box-shadow:0 0 0 3px rgba(255,94,0,.12)!important}
+select option{background:#111!important;color:var(--px-ink)!important}
+.card,.panel,.box,.service-card,.course-card,.product-card,.article-card,.feature-card,.glass,.cut,.modal-content,.contact-info,.form-panel,.community,.contact-item,.pricing-disclaimer,.process-card,.cta-box,.store-tile,.extension-card,.why-card,.capability,.approach-card,.about-visual,.collective-panel,.stat-card,.project,.article,.modal-card,.notice,.invoice,.welcome-card,.dashboard-card,.support-card,.pricing-card,.hero-panel,.offer,.messenger,.thread,.sidebar{background:linear-gradient(145deg,rgba(25,21,17,.94),rgba(9,9,9,.96))!important;color:var(--px-ink)!important;border:1px solid var(--px-line)!important;border-radius:18px!important;box-shadow:inset 0 1px rgba(255,255,255,.055),0 18px 48px rgba(0,0,0,.24)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+.card p,.panel p,.box p,.service-card p,.course-card p,.product-card p,.article-card p,.feature-card p,.glass p,.cut p,.contact-info p,.contact-item p,.process-card p,.extension-card p,.why-card p,.capability p,.project p,.article p,.offer p{color:var(--px-muted)!important}
+.badge,.tag,.status,.category{border-radius:999px!important;background:rgba(231,198,110,.1)!important;color:var(--px-gold)!important;border:1px solid var(--px-line)!important}
 hr,footer{border-color:var(--px-line)!important}
 footer{color:var(--px-muted)!important}
-footer a{color:var(--px-blue)!important}
+footer a{color:var(--px-gold)!important}
 img{max-width:100%}
-::selection{background:var(--px-lime);color:var(--px-ink)}
-:focus-visible{outline:2px solid var(--px-blue)!important;outline-offset:4px}
+::selection{background:var(--px-gold);color:#050505}
+:focus-visible{outline:2px solid var(--px-gold)!important;outline-offset:4px}
 .hero,.hero-content{position:relative}
-.eyebrow,.kicker,.eyebrow span{font:500 10px/1.4 "DM Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--px-blue)!important}
-.hero h1,h1{font-weight:700!important;letter-spacing:-.075em!important}
-@media(max-width:700px){.nav-links,.navlinks,.links{gap:10px!important;flex-wrap:wrap}.container,.wrap,.w{width:min(100% - 32px,1160px)!important;padding-left:0!important;padding-right:0!important}.card,.panel,.box,.service-card,.course-card,.product-card,.article-card,.feature-card,.glass,.cut,.contact-info,.contact-item,.pricing-card{box-shadow:5px 5px 0 rgba(17,18,22,.08)!important}}
+.eyebrow,.kicker,.eyebrow span{font:500 10px/1.4 "DM Mono",monospace!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:var(--px-gold)!important}
+.hero h1,h1{font-weight:800!important;letter-spacing:-.075em!important}
+@media(max-width:700px){.nav-links,.navlinks,.links,.toplinks{gap:10px!important;flex-wrap:wrap}.container,.wrap,.w,.shell{width:min(100% - 30px,1160px)!important;padding-left:0!important;padding-right:0!important}.card,.panel,.box,.service-card,.course-card,.product-card,.article-card,.feature-card,.glass,.cut,.contact-info,.contact-item,.pricing-card{box-shadow:inset 0 1px rgba(255,255,255,.05),0 12px 30px rgba(0,0,0,.22)!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* Auth screen retains its existing layout and behaviour, but adopts the new palette. */
-.auth-container,.auth-card,.auth-box{background:#f7f6f1!important;color:var(--px-ink)!important;border:1px solid var(--px-line)!important;border-radius:4px!important;box-shadow:12px 12px 0 var(--px-lime)!important}
-.auth-container h1,.auth-container h2,.auth-card h1,.auth-card h2{color:var(--px-ink)!important}
