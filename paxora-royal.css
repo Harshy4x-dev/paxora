@@ -4,3 +4,22 @@
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding:62px 0 55px}.hero h1{font-size:clamp(62px,11vw,100px)}.visual{height:460px}.story-grid{gap:35px}.extensions{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){.shell{width:calc(100% - 36px)}.topline{height:72px}.topnav{gap:12px}.topnav a:not(.action){display:none}.topnav .action{padding:11px 14px;font-size:10px}.wordmark{font-size:23px}.hero{padding:58px 0 44px;gap:10px}.hero h1{font-size:clamp(58px,15vw,88px);margin:23px 0}.hero-copy{font-size:13px}.hero-meta{margin-top:38px;gap:18px}.hero-meta strong{font-size:16px}.visual{height:355px;margin:0 -12px}.visual-label.top{top:15px;right:14px}.visual-label.bottom{bottom:15px;left:14px}.visual-index{bottom:15px;right:14px}.section{padding:75px 0}.section-head{display:block;margin-bottom:30px}.section-head>p{margin-top:18px}.capabilities,.steps{grid-template-columns:1fr}.cap{min-height:205px;padding:22px}.story-grid{grid-template-columns:1fr;gap:30px}.story-art{min-height:300px}.story-copy h2{font-size:44px}.story-points{gap:12px}.extensions{grid-template-columns:repeat(2,1fr)}.extension{min-height:145px;padding:16px}.final-cta{padding:78px 0}.final-cta h2{font-size:clamp(49px,13vw,76px)}footer{font-size:9px;line-height:1.8}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 /* PAXORA signature lockup */
 .wordmark.brand-lockup{display:flex;align-items:center;width:210px;height:62px;flex:0 0 auto;letter-spacing:0}.wordmark.brand-lockup img{display:block;width:100%;height:auto;max-height:58px;object-fit:contain}.wordmark.brand-lockup span{display:none}@media(max-width:650px){.wordmark.brand-lockup{width:164px;height:52px}.wordmark.brand-lockup img{max-height:48px}}
+
+
+/* Keep the member profile discoverable in the mobile homepage navigation. */
+@media(max-width:650px){
+  .topline{gap:8px}
+  .topnav{gap:8px;flex:0 0 auto}
+  .topnav a[href="profile.html"]{
+    display:inline-flex!important;
+    align-items:center;
+    justify-content:center;
+    padding:9px 10px;
+    border:1px solid rgba(231,198,110,.38);
+    border-radius:999px;
+    color:#E7C66E!important;
+    font:700 10px Manrope,sans-serif;
+    white-space:nowrap;
+  }
+  .topnav .action{padding:9px 11px;font-size:9px;white-space:nowrap}
+}
